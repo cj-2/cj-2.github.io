@@ -72,3 +72,22 @@ test("sem JavaScript de URL: o ?v= é só estilo e largura (2 letras)", async ({
   await page.goto(POST);
   expect(new URL(page.url()).searchParams.get("v")).toMatch(/^[ntrx][ept]$/);
 });
+
+test("o estilo que o site põe sozinho (janela sazonal) fica marcado; clicar no botão vira escolha da pessoa", async ({ page }) => {
+  const guardado = (chave) => page.evaluate((c) => localStorage.getItem(c), chave);
+  await page.goto(POST);
+  expect(await guardado("estiloAuto")).toBe("natal"); // foi o site, não a pessoa
+  await page.locator(".style-toggle").click(); // natal → terminal
+  expect(await guardado("estilo")).toBe("terminal");
+  expect(await guardado("estiloAuto")).toBeNull(); // quando a janela acabar, o terminal continua
+});
+
+test("voltar ao estilo padrão pelo botão também é lembrado (a escolha é sempre gravada)", async ({ page }) => {
+  await page.goto(POST);
+  const botao = page.locator(".style-toggle");
+  for (let i = 0; i < 4; i++) await botao.click(); // dá a volta: natal → ... → natal
+  await expect(page.locator("html")).toHaveAttribute("data-style", "natal");
+  expect(await page.evaluate(() => localStorage.getItem("estilo"))).toBe("natal");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-style", "natal");
+});

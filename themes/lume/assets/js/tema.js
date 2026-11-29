@@ -1,7 +1,7 @@
 // Controles do menu: estilo (natal/terminal/normal/retrô), largura e cor (sistema/claro/escuro).
 // O estado fica em atributos do <html>:
-//   data-style="natal"     -> estilo natal, pixel art (padrão; o script do <head> o aplica,
-//                             a menos que o visitante tenha escolhido outro)
+//   data-style="natal"     -> estilo natal, pixel art (o script do <head> o aplica nas janelas
+//                             sazonais de [params.estilos], a menos que o visitante tenha escolhido outro)
 //   data-style="terminal"  -> estilo terminal
 //   sem data-style         -> estilo normal (o "moderno")
 //   data-style="retro"     -> estilo retrô (site antigo)
@@ -10,8 +10,10 @@
 
 // A lógica "pura" (sem DOM) fica em logica.js e é testada em tests/unit/logica.test.mjs.
 // O Hugo (js.Build) junta os dois arquivos em um só.
+import * as params from "@params"; // vem do hugo.toml, via head.html: { ativos: [...] }
 import {
   ESTILOS,
+  estilosAtivos,
   LARGURAS,
   proximoDaLista,
   codigoVisual,
@@ -73,7 +75,8 @@ document.querySelectorAll(".theme-toggle").forEach((btn) => {
 
 // ---------- Estilo ----------
 // Ciclo do botão: natal -> terminal -> normal (moderno) -> retrô (site antigo) -> natal
-// (a ordem fica em ESTILOS, em logica.js)
+// (a ordem fica em ESTILOS, em logica.js; só entram os estilos ativos em [params.estilos])
+const ESTILOS_ATIVOS = estilosAtivos(ESTILOS, params.ativos);
 const NOME_ESTILO = { normal: "normal", terminal: "terminal", retro: "retrô", natal: "natal" };
 
 function estiloAtual() {
@@ -81,7 +84,7 @@ function estiloAtual() {
 }
 
 function proximoEstilo() {
-  return proximoDaLista(ESTILOS, estiloAtual());
+  return proximoDaLista(ESTILOS_ATIVOS, estiloAtual());
 }
 
 function atualizarBotaoEstilo() {
@@ -97,8 +100,10 @@ document.querySelectorAll(".style-toggle").forEach((btn) => {
     const proximo = proximoEstilo();
     if (proximo === "normal") delete root.dataset.style;
     else root.dataset.style = proximo;
-    // Natal é o padrão, então só os outros precisam ser lembrados.
-    salvar("estilo", proximo === "natal" ? null : proximo);
+    // Sempre guarda a escolha, mesmo que seja o padrão: assim ela não muda se o padrão mudar.
+    salvar("estilo", proximo);
+    // Agora o estilo é escolha da pessoa, não mais o que o site pôs numa janela sazonal (ver head.html).
+    salvar("estiloAuto", null);
     atualizarBotaoEstilo();
     sincronizarUrl();
   });

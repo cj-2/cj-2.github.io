@@ -18,8 +18,26 @@ export function criarSite(ajustar) {
   fs.cpSync(path.join(RAIZ, "themes"), path.join(dir, "themes"), { recursive: true });
   fs.cpSync(path.join(TESTES, "fixtures", "content"), path.join(dir, "content"), { recursive: true });
   fs.cpSync(path.join(TESTES, "fixtures", "data"), path.join(dir, "data"), { recursive: true });
+  // Os testes não dependem do que o dono configurou em [params.estilos] (nem do dia de hoje).
+  definirEstilos(dir, fs.readFileSync(path.join(TESTES, "fixtures", "estilos.toml"), "utf8"));
   if (ajustar) ajustar(dir);
   return dir;
+}
+
+/**
+ * Troca a configuração `[params.estilos]` (e as `[[params.estilos.sazonais]]`) do hugo.toml do site
+ * temporário por `bloco`. Passe "" para testar o site sem nenhuma configuração de estilos.
+ */
+export function definirEstilos(dir, bloco) {
+  const arq = path.join(dir, "hugo.toml");
+  const toml = fs.readFileSync(arq, "utf8");
+  // do cabeçalho [params.estilos] até o próximo cabeçalho que NÃO seja dele (ou o fim do arquivo)
+  const semBloco = toml.replace(/^[ \t]*\[params\.estilos\][\s\S]*?(?=^[ \t]*\[{1,2}(?!\[?params\.estilos)|(?![\s\S]))/m, "");
+  // O bloco entra logo antes de [menu] (que vem depois de [params]): no fim do arquivo ele seria
+  // lido como filho do último cabeçalho, o [markup...].
+  const ponto = semBloco.indexOf("\n[menu]");
+  const novo = ponto === -1 ? `${semBloco}\n${bloco}` : `${semBloco.slice(0, ponto)}\n${bloco}${semBloco.slice(ponto)}`;
+  fs.writeFileSync(arq, novo);
 }
 
 /** Roda o Hugo (com rascunhos, como no `hugo server -D`) e devolve a pasta gerada e o que ele escreveu. */

@@ -58,11 +58,13 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
 - Templates: mantenha a lógica nos partials; `baseof.html` só define o esqueleto.
 - CSS: use as variáveis de `:root` em vez de cores fixas. O tema tem 4 estilos × 3 cores:
   - estilo: `data-style="terminal"`, `"retro"` ou `"natal"` no `<html>` (sem o atributo = normal;
-    o natal é o padrão porque o script do `<head>` o aplica a quem não escolheu nada; a
-    ordem do botão é natal → terminal → normal → retrô);
-  - estilo temático (hoje o natal): na primeira visita depois que ele entra, o `<head>` o aplica
-    mesmo a quem tinha escolhido outro estilo e grava `estiloTematicoVisto` no `localStorage`
-    para não repetir. Para lançar outro tema sazonal, troque a variável `tematico` em `head.html`.
+    o padrão vem de `[params.estilos]`; a ordem do botão é natal → terminal → normal → retrô);
+  - `[params.estilos]` no `hugo.toml` controla os estilos **ativos**, o **padrão** e as **janelas
+    sazonais** (`MM-DD` a `MM-DD`, ex.: o natal): na primeira visita de cada ano dentro da janela
+    o estilo é aplicado mesmo a quem escolheu outro (`estiloTematicoVisto` no `localStorage`
+    evita repetir). A data é avaliada no navegador (`head.html`); a validação, que derruba o build
+    se houver erro, fica em `_partials/config-estilos.html`. Para lançar outro tema sazonal,
+    adicione uma `[[params.estilos.sazonais]]` — não edite o JavaScript.
   - cor: `data-theme="light|dark"` (sem o atributo = segue o sistema).
 
   Toda variável de cor nova precisa existir nos **oito** blocos: normal claro e escuro

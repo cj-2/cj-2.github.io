@@ -13,6 +13,7 @@ import {
   limitarGnomoY,
   escolherSemRepetir,
   posicaoNaFaixa,
+  estilosAtivos,
 } from "../../themes/lume/assets/js/logica.js";
 
 test("o ciclo de estilos é natal → terminal → normal → retrô → natal", () => {
@@ -102,4 +103,15 @@ test("os presentes nascem em faixas separadas, em ordem, sem se sobrepor", () =>
       anterior = x;
     }
   }
+});
+
+test("estilosAtivos: filtra o ciclo mantendo a ordem do tema, não a da configuração", () => {
+  assert.deepEqual(estilosAtivos(ESTILOS, ["retro", "natal"]), ["natal", "retro"]);
+  assert.deepEqual(estilosAtivos(ESTILOS, ESTILOS), ESTILOS);
+});
+
+test("estilosAtivos: ignora nomes desconhecidos e, sem nenhum válido, não deixa o ciclo vazio", () => {
+  assert.deepEqual(estilosAtivos(ESTILOS, ["terminal", "inexistente"]), ["terminal"]);
+  assert.deepEqual(estilosAtivos(ESTILOS, []), ESTILOS);
+  assert.deepEqual(estilosAtivos(ESTILOS, undefined), ESTILOS);
 });

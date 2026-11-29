@@ -14,6 +14,20 @@ enableRobotsTXT = true
   toc = true       # sumário nos posts (pode desligar por post com `toc: false`)
   terminalPrompt = 'cj-2@blog'
 
+  # Estilos do tema (ver docs/05-tema-lume.md). Um erro de digitação aqui derruba o build.
+  [params.estilos]
+    ativos = ['natal', 'terminal', 'normal', 'retro']   # os que o botão e o ?v= aceitam (tire um para desativá-lo)
+    padrao = 'normal'                                   # de quem nunca escolheu, fora das janelas abaixo
+
+    # Janelas sazonais: de 'inicio' a 'fim' (MM-DD, os dois dias inclusos) o estilo é aplicado
+    # automaticamente, uma vez por visitante e por ano. Se inicio vier depois de fim, a janela
+    # atravessa a virada do ano. Ao acabar, quem ficou com o estilo que o site escolheu volta
+    # ao padrão; quem escolheu por conta própria mantém. Pode haver várias [[...sazonais]].
+    [[params.estilos.sazonais]]
+      estilo = 'natal'
+      inicio = '11-15'
+      fim = '01-06'
+
 [menu]
   [[menu.main]]
     identifier = 'posts'

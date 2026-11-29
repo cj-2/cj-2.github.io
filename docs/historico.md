@@ -5,6 +5,45 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-11-29 — Estilos ativos e janelas sazonais no `hugo.toml`
+
+**O quê:** um bloco `[params.estilos]` no `hugo.toml` passou a controlar os estilos **sem mexer em
+JavaScript**: `ativos` (quais o botão e o `?v=` aceitam), `padrao` (de quem nunca escolheu) e
+`[[params.estilos.sazonais]]` (um estilo aplicado automaticamente entre duas datas `MM-DD`, com
+`inicio` e `fim` inclusos; `12-20` a `01-06` atravessa a virada do ano). Antes, "natal" era um
+valor fixo dentro do `head.html`. Detalhes em [05-tema-lume.md](05-tema-lume.md).
+
+**Como funciona:**
+- Um partial (`config-estilos.html`) lê e **valida** a configuração; um erro de digitação (estilo
+  inexistente, data fora de `MM-DD`, padrão desativado...) derruba o build em vez de publicar um
+  site errado. O resultado vai para o script do `<head>` como JSON (`var CFG = ...`) e para o
+  `tema.js` via `js.Build` com `params`.
+- **A data é avaliada no navegador**, não no Hugo. O site é estático: o Hugo só roda no deploy,
+  então uma janela calculada no build só mudaria quando alguém publicasse de novo.
+- Dentro da janela, o estilo vale **uma vez por visitante e por ano** (a marca guardada é
+  `natal:2026`); depois vale a escolha da pessoa, como antes. Quando a janela acaba, quem ficou
+  com o estilo que o **site** escolheu (chave `estiloAuto`) volta ao padrão; quem escolheu sozinho
+  (clicou no botão ou abriu um link com `?v=`) mantém.
+- O botão passou a **gravar sempre** a escolha (antes o natal era "ausência de valor"), porque o
+  padrão agora pode mudar. Estilo salvo que foi desativado cai no padrão.
+
+**Por quê:** pedir "desligue o terminal" ou "o natal é só em dezembro" não deveria exigir editar
+JavaScript e esperar que ninguém tivesse a versão antiga guardada.
+
+**Aprendizado:**
+- Em site estático, o que depende da data de **hoje** precisa rodar no navegador; o Hugo só sabe a
+  data do build.
+- `default` do Hugo trata lista vazia como "ausente": `ativos = []` virava "todos" em silêncio.
+  Trocamos por `isset` e o teste de "ativos vazio" passou a exigir que o build falhe.
+- Um regex do helper de testes quase passou despercebido: `\[{1,2}(?!params)` recua para um
+  colchete só em `[[params...]]` e deixa de reconhecer o bloco. Testes de infraestrutura também
+  têm bugs.
+- Os testes não leem o `hugo.toml` real nem o relógio: o site temporário recebe a configuração de
+  `tests/fixtures/estilos.toml` (janela de 01-01 a 31-12, sempre ativa). As janelas de verdade são
+  testadas em `unit/head-script.test.mjs` com uma data combinada.
+
+---
+
 ## 2026-11-21 — Testes automáticos e TDD (4 camadas)
 
 **O quê:** a pasta `tests/` (fora do site) com 92 testes em 4 camadas: **lógica pura** (`node:test`,

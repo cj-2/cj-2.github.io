@@ -203,8 +203,13 @@ git checkout HEAD -- caminho/do/arquivo                         # desfaz a brinc
   (`animation: none`) antes de clicar.
 - **Dados de teste precisam provocar o bug.** Veja a seção anterior.
 - **O primeiro acesso é especial.** Todo teste de navegador começa sem nada salvo, como um
-  visitante novo; por isso o natal (tema temático) aparece, mesmo em links com `?v=`. Para
+  visitante novo; por isso o estilo sazonal aparece, mesmo em links com `?v=`. Para
   testar "depois da primeira visita", abra a página uma vez antes.
+- **Os testes não leem o `hugo.toml` real nem o relógio.** O site temporário troca o bloco
+  `[params.estilos]` pelo de `tests/fixtures/estilos.toml` (janela de 01-01 a 31-12, sempre ativa),
+  então o natal aparece para o visitante novo em qualquer dia. As janelas de verdade (limites,
+  virada de ano, fim da janela) são testadas em `unit/head-script.test.mjs`, com uma data
+  combinada no lugar do relógio; os erros de configuração, em `render/estilos.test.mjs`.
 
 ## O que não vale a pena testar com TDD
 

@@ -1,0 +1,10 @@
+[params.estilos]
+  ativos = ["natal", "terminal", "normal", "retro"]
+  padrao = "normal"
+
+  # Janela que cobre o ano todo: nos testes de navegador, um visitante novo sempre cai no natal,
+  # em qualquer dia em que os testes rodem. As janelas de verdade são testadas em unit/head-script.
+  [[params.estilos.sazonais]]
+    estilo = "natal"
+    inicio = "01-01"
+    fim = "12-31"

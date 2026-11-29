@@ -1,0 +1,49 @@
+{{/*
+  Lê [params.estilos] do hugo.toml, VALIDA e devolve um dicionário pronto para o navegador:
+    ativos    estilos disponíveis (botão e ?v=), sempre na ordem do botão
+    padrao    estilo de quem nunca escolheu nada (fora das janelas sazonais)
+    sazonais  janelas em que um estilo é aplicado automaticamente (datas MM-DD)
+
+  Um erro de digitação aqui derrota o build (errorf) em vez de publicar um site com o estilo
+  errado. Quem aplica as janelas é o script do head.html, no navegador, pois o site é estático
+  e um build do Hugo não roda todo dia.
+*/}}
+{{- $todos := slice "natal" "terminal" "normal" "retro" -}}
+{{- $cfg := site.Params.estilos | default dict -}}
+
+{{- /* isset (e não default): "ativos = []" é erro, não "todos" */ -}}
+{{- $pedidos := $todos -}}
+{{- if isset $cfg "ativos" }}{{ $pedidos = $cfg.ativos }}{{ end -}}
+{{- range $pedidos -}}
+  {{- if not (in $todos .) -}}
+    {{- errorf "[params.estilos] ativos: o estilo %q não existe. Use: %s" . (delimit $todos ", ") -}}
+  {{- end -}}
+{{- end -}}
+{{- $ativos := slice -}}
+{{- range $todos -}}
+  {{- if in $pedidos . -}}{{- $ativos = $ativos | append . -}}{{- end -}}
+{{- end -}}
+{{- if not $ativos -}}
+  {{- errorf "[params.estilos] ativos: precisa ter ao menos um estilo (%s)" (delimit $todos ", ") -}}
+{{- end -}}
+
+{{- $padrao := $cfg.padrao | default (cond (in $ativos "normal") "normal" (index $ativos 0)) -}}
+{{- if not (in $ativos $padrao) -}}
+  {{- errorf "[params.estilos] padrao: %q precisa estar entre os estilos ativos (%s)" $padrao (delimit $ativos ", ") -}}
+{{- end -}}
+
+{{- $data := `^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$` -}}
+{{- $sazonais := slice -}}
+{{- range $cfg.sazonais -}}
+  {{- if not (in $ativos .estilo) -}}
+    {{- errorf "[[params.estilos.sazonais]]: o estilo %q precisa estar entre os estilos ativos (%s)" .estilo (delimit $ativos ", ") -}}
+  {{- end -}}
+  {{- range slice .inicio .fim -}}
+    {{- if not (findRE $data (string .)) -}}
+      {{- errorf "[[params.estilos.sazonais]]: a data %q é inválida; use o formato MM-DD (ex.: \"12-25\"), com inicio e fim" . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $sazonais = $sazonais | append (dict "estilo" .estilo "inicio" .inicio "fim" .fim) -}}
+{{- end -}}
+
+{{- return (dict "ativos" $ativos "padrao" $padrao "sazonais" $sazonais) -}}

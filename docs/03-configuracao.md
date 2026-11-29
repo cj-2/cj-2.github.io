@@ -60,6 +60,10 @@ disponibiliza nos templates como `site.Params.nome`.
                                   # o padrão é 'visitante@blog'
 ```
 
+Dentro de `[params]` também mora `[params.estilos]`, que controla **quais estilos ficam
+disponíveis, qual é o padrão e em que datas um estilo sazonal (como o natal) entra sozinho**.
+Ele tem uma seção própria em [05-tema-lume.md](05-tema-lume.md#estilos-ativos-e-janelas-sazonais-paramsestilos).
+
 Exemplo de uso no template (`home.html`):
 
 ```go-html-template

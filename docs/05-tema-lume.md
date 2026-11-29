@@ -178,10 +178,9 @@ veria a página piscar no visual errado a cada carregamento.
 
 ### Estilo terminal
 
-**É o estilo padrão.** O script do `<head>` põe `data-style="terminal"` em quem nunca
-escolheu nada. Só quem clicou no botão para voltar ao normal fica com o normal: nesse
-caso o `localStorage` guarda `estilo = normal`. (Sem JavaScript o site aparece no estilo
-normal, porque é o que o CSS faz quando o atributo não existe.)
+O estilo de quem nunca escolheu é o `padrao` de `[params.estilos]`; o script do `<head>` aplica
+`data-style="terminal"` quando é ele. (Sem JavaScript o site aparece no estilo normal, porque é o
+que o CSS faz quando o atributo não existe.)
 
 Fica todo em `assets/css/terminal.css`, com regras que começam por
 `[data-style="terminal"]`. Ele tem as próprias variáveis de cor (claro e escuro) e troca
@@ -263,10 +262,57 @@ definidas nos três blocos de sempre: claro, escuro do sistema (`@media`) e `dat
 A variável `--retro-on-accent` existe porque o texto do selo "rascunho" precisa ser branco
 sobre vermelho (claro) mas preto sobre laranja (escuro): contraste medido, não chutado.
 
-**Ciclo do botão de estilo:** normal → terminal → retrô → normal. O ícone mostra para qual
-estilo o clique leva (`.go-terminal`, `.go-retro`, `.go-normal` no `header.html`). No
-`localStorage`, `estilo` guarda `normal` ou `retro`; o terminal (padrão) é a *ausência* do
-valor.
+**Ciclo do botão de estilo:** natal → terminal → normal → retrô → natal (só os estilos ativos, ver
+[Estilos ativos e janelas sazonais](#estilos-ativos-e-janelas-sazonais-paramsestilos)). O ícone
+mostra para qual estilo o clique leva (`.go-terminal`, `.go-retro`, `.go-normal`, `.go-natal` no
+`header.html`). No `localStorage`, `estilo` guarda sempre a escolha atual (`natal`, `terminal`,
+`normal` ou `retro`).
+
+## Estilos ativos e janelas sazonais (`[params.estilos]`)
+
+Quais estilos existem para o visitante, qual é o padrão e quando um estilo "temático" entra
+sozinho ficam no `hugo.toml`:
+
+```toml
+[params.estilos]
+  ativos = ['natal', 'terminal', 'normal', 'retro']  # tire um para desativá-lo
+  padrao = 'normal'                                  # de quem nunca escolheu
+
+  [[params.estilos.sazonais]]
+    estilo = 'natal'
+    inicio = '11-15'   # MM-DD, inclusivo
+    fim    = '01-06'   # inicio depois de fim = a janela atravessa a virada do ano
+```
+
+| Opção | O que faz |
+|-------|-----------|
+| `ativos` | Estilos aceitos pelo botão e pelo `?v=`. O botão percorre só eles, na ordem do tema (natal → terminal → normal → retrô). Com um só, o botão some. Quem tinha salvo um estilo desativado cai no padrão. |
+| `padrao` | Estilo de quem nunca escolheu, fora das janelas. Precisa estar em `ativos`. Sem ele: `normal`. |
+| `sazonais` | Zero ou mais janelas. Cada uma aplica `estilo` entre `inicio` e `fim`. O estilo precisa estar em `ativos`. |
+
+Sem `[params.estilos]` nenhum, valem todos os estilos, padrão `normal` e nenhuma janela.
+
+**Regras da janela** (o script está no `head.html`):
+
+1. **Uma vez por visitante e por ano.** Na primeira visita dentro da janela o estilo sazonal é
+   aplicado mesmo a quem tinha escolhido outro, e até sobre o `?v=` da URL (o site reescreve o
+   `?v=` a cada visita, então um link antigo traria o estilo velho). Depois vale a escolha da
+   pessoa. No ano seguinte a janela vale de novo.
+2. **Quando a janela acaba**, quem ficou com o estilo que o **site** escolheu volta ao padrão.
+   Quem escolheu sozinho (botão ou link com `?v=`) continua com o que escolheu. O site sabe a
+   diferença pela chave `estiloAuto` do `localStorage`, que o clique no botão apaga.
+3. **Várias janelas:** vale a primeira da lista que contém o dia de hoje.
+
+**A data é a do navegador do visitante**, não a do build: o site é estático, e o Hugo só roda no
+deploy. Por isso as janelas funcionam sem precisar publicar de novo na virada.
+
+**Erros de digitação derrubam o build** (`errorf` no partial `config-estilos.html`), com a
+mensagem dizendo o que corrigir: estilo inexistente, `ativos` vazio, `padrao` desativado, data
+fora do formato `MM-DD`. Melhor falhar no deploy do que publicar um site com o estilo errado.
+
+**Chaves do `localStorage`:** `estilo` (escolha atual), `estiloAuto` (estilo posto pelo site, só
+enquanto ninguém escolheu outro), `estiloTematicoVisto` (`estilo:ano` da última janela aplicada),
+`largura` e `tema` (cor).
 
 ## Destaque de código (`chroma.css`)
 

@@ -10,6 +10,16 @@ export const LARGURAS = ["narrow", "default", "full"];
 export const COD_ESTILO = { normal: "n", terminal: "t", retro: "r", natal: "x" };
 export const COD_LARGURA = { narrow: "e", default: "p", full: "t" };
 
+/**
+ * Estilos que o botão deve percorrer: os `ativos` do hugo.toml, sempre na ORDEM do tema (`todos`),
+ * não na da configuração. Nomes desconhecidos são ignorados; sem nenhum válido, vale a lista toda
+ * (o ciclo nunca fica vazio).
+ */
+export function estilosAtivos(todos, ativos) {
+  const lista = todos.filter((e) => Array.isArray(ativos) && ativos.includes(e));
+  return lista.length ? lista : todos;
+}
+
 /** Próximo item de uma lista circular. Valor desconhecido cai no primeiro item. */
 export function proximoDaLista(lista, atual) {
   return lista[(lista.indexOf(atual) + 1) % lista.length];
