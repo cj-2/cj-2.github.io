@@ -3,8 +3,12 @@ title: Desenhando no seu passado
 description: "O que contava nunca contou, e como mudar o seu passado."
 date: 2026-11-29T14:48:29.064Z
 preview: ""
-draft: true
-tags: []
+draft: false
+publicDraft: true
+tags:
+    - github
+    - progresso
+    - ai
 categories: []
 build:
   publishResources: false
@@ -24,15 +28,15 @@ Acredito que a maioria das pessoas saibam do que se trata, porém caso alguém n
 
 Retornando o assunto, antes que eu te lev parar em outro lugar longe do intuito desse texto... A forma que eu "gravava" meu tempo no início da carreira está aí: [wakatime.com/@caarlos](https://wakatime.com/@caarlos).  Essa ferramenta chamada [WakaTime](https://wakatime.com/).
 
-Irei incluir um print, pois não sei quanto tempo essa ferramenta deve viver (todos sistemas morrem um dia, como nós). 
+Irei incluir um print, pois não sei quanto tempo essa ferramenta deve viver (todos sistemas morrem um dia, como nós).
 
-![alt text](wakatime.png#original)
+![Painel do WakaTime, está vazio de "pontinhos" por que parei de usar a um bom tempo.](wakatime.png#original)
 
 > Não mudei nada, nem foto, urls e nick de usuário por respeito ao meu passado.
 
 Todo esse tempo com certeza foi me trazia um sentimento enorme de conquista... Bobo eu, mas feliz. Com certeza um garoto feliz!
 
-## Modificando o passado
+## A noção do passado
 
 Com certeza todo mundo tem vontade de mudar alguma coisa do passado, eu com certeza não faria várias bobagens que cometi no passado se tivesse a cabeça de hoje. É um sentimento comum!
 
@@ -44,10 +48,19 @@ Mas existe algumas formas de "re-escrever" o passado, e posso admitir que é at�
 
 ### O que tratamos como verdade
 
-Por um bom tempo um detalhe, apesar que um pouco óbvio, me passou despercebido.
+Por um bom tempo um detalhe, apesar que um pouco óbvio, me passou despercebido. (Eu sou uma pessoa que é a favor de re-afirmar o óbvio, pois o que é para mim, pode não ser para você).
 
-(Eu sou uma pessoa que é a favor de re-afirmar o óbvio, pois que pode ser para mim, não pode ser para você).
+Uma das nossas marcas registradas de "sucesso" como um bom desenvolvedor era ter uma página bem cheia de pontinhos no GitHub:
 
+![Meu progresso de 2024, estava até bem "desenhadinho".](github-2024.png#original)
 
-> Continua aqui... Podemos introduzir uns prints do github, falar da falsa sensação e da "mentira" do histórico da nossa vida de "programers" e introduzir o projeto de desenhar no repo.
+Link do perfil [aqui](https://github.com/cj-2?tab=overview&from=2024-12-01&to=2024-12-31).
+
+É magnífico, é quase uma pintura de arte própria para que é da área. ~~(Mesmo que meus pontinho de 2024 não foram tão surpreendentes...).~~
+
+Mas você sabe que isso é fraudável certo? Hoje em dia é mais fácil ainda... E é com isso que vamos trabalhar!
+
+## Brincando com o passado
+
+> Continua aqui... Podemos introduzir uns prints do github, falar da falsa sensação e da "mentira" do histórico da nossa vida de "programadores" e introduzir o projeto de desenhar no repo.
 
