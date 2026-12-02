@@ -117,7 +117,20 @@ permitido.
   nunca `git add -A` ou `git add .`) e deixe os textos dele para ele commitar.
 - Não altere `git config` (user.name, user.email etc.).
 - Mensagens de commit em português, no imperativo e curtas (ex.: `Adiciona página Sobre`).
-- Só faça commit, push, criação de branch ou PR quando o dono pedir.
+- Só faça commit, push, criação de branch ou PR quando o dono pedir (exceto o fluxo abaixo, que
+  já é o padrão para mudanças de projeto: pedir a mudança é pedir a branch e o PR).
+
+### Fluxo de branch e PR
+
+- **`main` é só do conteúdo do dono**: posts, rascunhos e o que ele mesmo escreve (`content/`).
+  Ele commita direto nela.
+- **Qualquer outra mudança** (tema, CSS, JS, templates, testes, configuração, workflow, `docs/`,
+  agentes, regras como este arquivo) **nunca vai direto para a `main`**: crie uma branch, faça os
+  commits nela, dê push e, no final, **abra um PR** para a `main` (`gh pr create`), com título e
+  descrição em português. A descrição do PR também não leva atribuição a IA (regra acima).
+- O dono costuma criar o **worktree** onde o código será alterado. Se já houver um, trabalhe nele;
+  se não houver, peça ou pergunte antes de mexer na pasta principal.
+- **Não faça o merge** do PR: quem revisa e mescla é o dono.
 - Nunca use `--force`, `--no-verify` ou reescreva histórico sem pedido explícito.
 
 ## Documentação de aprendizado (`docs/`)

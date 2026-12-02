@@ -4,6 +4,21 @@ Diário das mudanças, com **o que** foi feito, **por quê** e **o que dá para 
 Entradas mais recentes no topo.
 
 ---
+
+## 2026-12-02 — Fluxo de branch e PR para mudanças de projeto
+
+**O quê:** o `AGENTS.md` ganhou a seção "Fluxo de branch e PR": a `main` fica só com o conteúdo
+que o dono escreve (posts e rascunhos); qualquer outra mudança (tema, templates, testes,
+configuração, docs, regras) vai numa branch, com push e PR no final, que o dono revisa e mescla.
+
+**Por quê:** separar o que é texto dele do que é código dá uma chance de revisão antes de a
+mudança chegar à `main`, que é o que o GitHub Pages publica.
+
+**Aprendizado:** um *worktree* (`git worktree add`) deixa outra branch aberta em outra pasta, sem
+trocar a branch da pasta principal — dá para escrever na `main` e revisar código ao mesmo tempo.
+
+---
+
 ## 2026-12-02 — Links externos com ícone e em nova aba
 
 **O quê:** links externos escritos no Markdown (`[texto](https://outro-site.com)`) agora abrem
