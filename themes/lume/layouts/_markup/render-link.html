@@ -1,0 +1,14 @@
+{{- /*
+  Render hook de links: roda para cada [texto](destino) escrito no Markdown.
+  Links externos (http/https para outro domínio) abrem em nova aba e ganham a classe
+  "externo", que mostra o ícone de link externo (ver main.css). Links internos e
+  âncoras (#secao) continuam normais.
+  rel="noopener noreferrer" impede que a página aberta controle esta aba.
+*/ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $base := urls.Parse site.BaseURL -}}
+{{- $externo := and $u.Host (in (slice "http" "https") $u.Scheme) (ne $u.Host $base.Host) -}}
+<a href="{{ .Destination | safeURL }}"
+  {{- with .Title }} title="{{ . }}"{{ end -}}
+  {{- if $externo }} class="externo" target="_blank" rel="noopener noreferrer"{{ end -}}
+>{{ .Text }}</a>

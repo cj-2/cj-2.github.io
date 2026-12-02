@@ -4,6 +4,26 @@ Diário das mudanças, com **o que** foi feito, **por quê** e **o que dá para 
 Entradas mais recentes no topo.
 
 ---
+## 2026-12-02 — Links externos com ícone e em nova aba
+
+**O quê:** links externos escritos no Markdown (`[texto](https://outro-site.com)`) agora abrem
+em uma nova aba e mostram um pequeno ícone de "link externo" depois do texto. Links internos
+e âncoras continuam abrindo na mesma aba.
+
+**Como:**
+- `themes/lume/layouts/_markup/render-link.html`: um *render hook* de links (o mesmo recurso
+  que o `render-image.html` usa para imagens). Se o destino é `http(s)` e o domínio é diferente
+  do `baseURL`, o `<a>` ganha `class="externo"`, `target="_blank"` e `rel="noopener noreferrer"`.
+- `main.css`: `a.externo::after` desenha o ícone com `mask` + SVG embutido e
+  `background-color: currentColor`, então ele herda a cor do link nos 4 estilos × 3 cores sem
+  precisar de uma variável nova.
+
+**Aprendizado:** o `rel="noopener"` evita que a página aberta consiga controlar a aba de
+origem (`window.opener`); e usar `currentColor` em máscara é um jeito de ter ícone que acompanha
+qualquer tema. Docs: [Render hooks](https://gohugo.io/render-hooks/links/).
+
+---
+
 
 ## 2026-11-29 — Estilos ativos e janelas sazonais no `hugo.toml`
 
