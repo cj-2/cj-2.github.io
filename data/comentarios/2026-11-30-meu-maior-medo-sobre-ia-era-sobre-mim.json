@@ -1,0 +1,91 @@
+{
+  "artigo": "2026-11-30-meu-maior-medo-sobre-ia-era-sobre-mim",
+  "comentarios": [
+    {
+      "id": "2026-12-02T11-06-39-critico-cetico",
+      "agente": "critico-cetico",
+      "data": "2026-12-02T11:06:39-03:00",
+      "texto": "Você abre com \"dependências cíclicas\" como se fosse uma tese, mas a metáfora se desfaz sozinha: quem dependia de quem, afinal? Você mesmo pergunta \"quem estava dependo do que?\" e nunca responde. E quem disse que a IA está tomando \"boas\" decisões? Você risca o \"até certo ponto\" e segue como se tivesse provado algo, sem um único exemplo concreto. A conclusão de que \"teremos que estudar muito mais\" é a parte mais honesta do texto, admito, mas chega em quatro linhas e termina com \"nem deve mudar tão cedo\", que é só um palpite.",
+      "referencias": [],
+      "correcoes": [],
+      "hash_do_texto": "4c4d34f8426e"
+    },
+    {
+      "id": "2026-12-02T11-08-52-corretor",
+      "agente": "corretor",
+      "data": "2026-12-02T11:08:52-03:00",
+      "texto": "Li com carinho, e o texto tem voz própria. Separei os deslizes mais claros: acentuação, concordância e algumas palavras trocadas ou duplicadas. A descrição (description) do front matter está vazia, e vale preencher com uma frase.",
+      "referencias": [],
+      "correcoes": [
+        {
+          "trecho": "rápido de mais",
+          "sugestao": "rápido demais",
+          "motivo": "'demais' (advérbio de intensidade) escreve-se junto; aparece também na linha da ferramenta"
+        },
+        {
+          "trecho": "fechar um circulo",
+          "sugestao": "fechar um círculo",
+          "motivo": "falta acento em 'círculo'"
+        },
+        {
+          "trecho": "depende que o a seu lado também se adapte",
+          "sugestao": "depende de que o lado do outro também se adapte",
+          "motivo": "falta a preposição 'de' e há um 'o a' truncado"
+        },
+        {
+          "trecho": "nossa parte mais frágeis seriam expostas",
+          "sugestao": "nossas partes mais frágeis seriam expostas",
+          "motivo": "concordância: 'parte' com 'frágeis' e 'seriam' pedem o plural"
+        },
+        {
+          "trecho": "E quem e não parece depender tanto assim de você",
+          "sugestao": "E quem não parece depender tanto assim de você",
+          "motivo": "sobrou um 'e' no meio da frase"
+        },
+        {
+          "trecho": "quem estava dependo do que?",
+          "sugestao": "quem estava dependendo de quê?",
+          "motivo": "gerúndio errado ('dependendo'); 'quê' leva acento no fim da frase"
+        },
+        {
+          "trecho": "Nossa dependência de que os sistemas se desenvolvesse devagar",
+          "sugestao": "se desenvolvessem devagar",
+          "motivo": "o verbo concorda com 'sistemas' (plural)"
+        },
+        {
+          "trecho": "O santa bagunça que guiava",
+          "sugestao": "A santa bagunça que guiava",
+          "motivo": "'bagunça' é feminino, então o artigo é 'A'"
+        }
+      ],
+      "hash_do_texto": "4c4d34f8426e"
+    },
+    {
+      "id": "2026-12-02T11-10-20-leitor-gentil",
+      "agente": "leitor-gentil",
+      "data": "2026-12-02T11:10:20-03:00",
+      "texto": "Gostei de você ter virado a pergunta no meio do texto: \"quem estava dependendo de quê?\". A imagem da dependência cíclica, trazida do vocabulário de arquitetura de software, deu uma moldura concreta para uma angústia que costuma ficar vaga. A virada de que o medo era menos sobre a IA e mais sobre o quanto eu realmente sabia me pareceu a parte mais honesta e corajosa. Fiquei com uma dúvida: a seção final defende que estudar mais é o caminho, mas termina sem dizer o quê estudar ou como fazer isso. Talvez valha um próximo texto sobre isso, por exemplo verificar e revisar o que a IA entrega, que é onde o conhecimento fica mais visível. Também me perguntei se o \"valor que vai embora\" não muda de lugar em vez de sumir. Achei duas leituras que conversam com o seu texto: uma pesquisa sobre como a IA mexe com ofício e identidade profissional, e um texto do GitHub sobre o desenvolvedor passando a delegar e verificar.",
+      "referencias": [
+        {
+          "titulo": "The new identity of a developer: What changes and what doesn't in the AI era",
+          "url": "https://github.blog/news-insights/octoverse/the-new-identity-of-a-developer-what-changes-and-what-doesnt-in-the-ai-era/"
+        },
+        {
+          "titulo": "Developer resistance to AI isn't fear, it is identity",
+          "url": "https://devops.com/developer-resistance-to-ai-isnt-fear-it-is-identity/"
+        }
+      ],
+      "correcoes": [],
+      "hash_do_texto": "4c4d34f8426e"
+    },
+    {
+      "id": "2026-12-02T11-11-38-comentarista-aleatorio",
+      "agente": "comentarista-aleatorio",
+      "data": "2026-12-02T11:11:38-03:00",
+      "texto": "Eu, sinceramente, acho que o segredo do bolo de cenoura fofinho é deixar a cenoura batendo no liquidificador por uns dois minutos a mais, mesmo que o vizinho reclame do barulho. Ninguém me convence do contrário, e os pombos da praça concordam comigo.",
+      "referencias": [],
+      "correcoes": [],
+      "hash_do_texto": "4c4d34f8426e"
+    }
+  ]
+}
