@@ -13,6 +13,9 @@ enableRobotsTXT = true
   homePosts = 10   # quantos posts aparecem na página inicial
   toc = true       # sumário nos posts (pode desligar por post com `toc: false`)
   terminalPrompt = 'cj-2@blog'
+  # Cloudflare Web Analytics (sem cookies). Cole aqui o token do painel da Cloudflare;
+  # vazio = desligado. Só vale no site publicado, nunca no `hugo server`.
+  cloudflareToken = '57ee26120244464dbfbe325110711871'
 
   # Estilos do tema (ver docs/05-tema-lume.md). Um erro de digitação aqui derruba o build.
   [params.estilos]

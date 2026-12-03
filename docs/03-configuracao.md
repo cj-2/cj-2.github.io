@@ -58,7 +58,14 @@ disponibiliza nos templates como `site.Params.nome`.
   toc = true            # sumário nos posts
   # terminalPrompt = 'voce@blog'  # (opcional) texto do prompt no estilo terminal;
                                   # o padrão é 'visitante@blog'
+  cloudflareToken = ''  # token do Cloudflare Web Analytics; vazio = sem contagem de visitas
 ```
+
+Sobre o `cloudflareToken`: o partial `_partials/analytics.html` só escreve o `<script>` da
+Cloudflare quando o token está preenchido **e** o build é de produção (`hugo.IsProduction`),
+então o `hugo server` nunca conta suas próprias visitas. O token não é segredo (aparece no
+HTML de qualquer jeito). Para ligar: crie o site em *Analytics e logs > Web Analytics* no
+painel da Cloudflare (sem mudar o DNS), copie o token do snippet e cole no `hugo.toml`.
 
 Dentro de `[params]` também mora `[params.estilos]`, que controla **quais estilos ficam
 disponíveis, qual é o padrão e em que datas um estilo sazonal (como o natal) entra sozinho**.

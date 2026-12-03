@@ -1,0 +1,10 @@
+{{/* Cloudflare Web Analytics: contagem de visitas sem cookies.
+     Só entra no site publicado (hugo.IsProduction) e só se params.cloudflareToken estiver
+     preenchido no hugo.toml; no `hugo server` ou sem token não sai nada.
+     O token vem do painel da Cloudflare (Analytics e logs > Web Analytics) e não é segredo:
+     ele aparece no HTML de qualquer forma. */}}
+{{ with site.Params.cloudflareToken }}
+  {{ if hugo.IsProduction }}
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{{ dict "token" . | jsonify }}"></script>
+  {{ end }}
+{{ end }}

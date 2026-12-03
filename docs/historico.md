@@ -5,6 +5,33 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-02 — Analytics com Cloudflare Web Analytics
+
+**O quê:** o site passa a poder contar visitas com o Cloudflare Web Analytics. Basta colar o
+token do painel da Cloudflare em `cloudflareToken` (em `[params]` no `hugo.toml`); enquanto
+estiver vazio, nada muda.
+
+**Como:**
+- `themes/lume/layouts/_partials/analytics.html`: escreve o `<script defer ...beacon.min.js>` com
+  `data-cf-beacon='{"token": "..."}'`. Só sai se o token existir **e** `hugo.IsProduction`.
+- `head.html` chama o partial no fim, então vale para todas as páginas.
+- `tests/render/analytics.test.mjs`: 4 testes (produção com token, todas as páginas, nenhum
+  script em desenvolvimento, nenhum script sem token).
+
+**Por quê:** a Cloudflare não usa cookies (sem banner de consentimento), é grátis e funciona sem
+mudar o DNS, o que combina com um site no GitHub Pages. A condição de produção evita contar
+as visitas do próprio dono em `hugo server`.
+
+**Aprendizado:** `environment` do Hugo: `hugo server` é *development* e `hugo` é *production*;
+nos testes dá para forçar com `--environment`. Também: o `html/template` do Go escapa as aspas
+dentro de atributos (`&#34;`); o navegador desfaz isso, então o JSON do `data-cf-beacon` chega
+intacto. E um detalhe de teste: o `hugo.toml` usa fim de linha CRLF, então regex que mexe nele
+precisa de `
+?
+`.
+
+---
+
 ## 2026-12-02 — Fluxo de branch e PR para mudanças de projeto
 
 **O quê:** o `AGENTS.md` ganhou a seção "Fluxo de branch e PR": a `main` fica só com o conteúdo
