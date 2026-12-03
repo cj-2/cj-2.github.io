@@ -1,5 +1,5 @@
 # Compila o site com Hugo e publica no GitHub Pages a cada push na main e também quando chega,
-# é editado ou apagado um comentário na categoria "comentarios" do GitHub Discussions (ver
+# é editado ou apagado um comentário no GitHub Discussions (ver
 # docs/11-comentarios-github.md), mais uma vez por dia (pega o que os eventos não pegam).
 # No GitHub: Settings → Pages → Source = "GitHub Actions".
 name: Deploy Hugo site to Pages
@@ -32,9 +32,6 @@ defaults:
 
 jobs:
   build:
-    # Discussões de OUTRAS categorias não precisam refazer o site; o resto (push, agendamento,
-    # manual) sempre roda. O slug tem de ser o mesmo de --categoria em scripts/buscar_discussoes.py.
-    if: ${{ !startsWith(github.event_name, 'discussion') || github.event.discussion.category.slug == 'comentarios' }}
     runs-on: ubuntu-latest
     env:
       HUGO_VERSION: 0.168.0

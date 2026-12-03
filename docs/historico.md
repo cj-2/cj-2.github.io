@@ -13,14 +13,14 @@ minutos, a cada build.
 
 **Como:**
 - `scripts/buscar_discussoes.py` (Python, só biblioteca padrão) lê as discussões da categoria
-  `comentarios` pelo GraphQL e grava `data/discussoes.json` (gerado, no `.gitignore`).
+  `Comentários` (slug `comentários`) pelo GraphQL e grava `data/discussoes.json` (gerado, no `.gitignore`).
 - O **título da discussão é o caminho do post** (`/posts/meu-post/`, o `.RelPermalink`). Nada de
   front matter: a ligação usa só o que o Hugo já calcula.
 - Partials `comentarios-leitores.html` e `comentario-leitor.html`, chamados no `page.html`. Reusam
   as classes `cw-*` da área dos agentes, então herdam os 4 estilos × 3 cores.
 - `hugo.yaml` roda também em `discussion`, `discussion_comment` e uma vez por dia, com permissão
   só de leitura (`discussions: read`). Se o script falhar, o deploy segue sem a área.
-- 14 testes Python (conversão, paginação, "nunca derruba o build") e 9 de renderização
+- 15 testes Python (conversão, paginação, "nunca derruba o build") e 9 de renderização
   (inclusive site em subpasta).
 
 **Por quê:** a proposta do blog é ser estático e simples. Um servidor intermediário (Cloudflare
@@ -36,6 +36,10 @@ atraso de minutos. A discussão é criada à mão para o build não precisar de 
   `safeHTML` sem risco de XSS; trocar a fonte desse HTML exigiria rever isso.
 - Eventos criados com o `GITHUB_TOKEN` não disparam outros workflows (sem loop de builds), e
   gatilhos como `discussion` e `schedule` só valem para o workflow que está na `main`.
+- **O slug de uma categoria nasce do nome, com acento** (`Comentários` -> `comentários`). A
+  primeira versão esperava `comentarios` e só um teste contra o repositório real mostrou o erro;
+  teste com dados falsos não pega isso. Por isso o script compara slugs normalizando o Unicode
+  (NFC) e o workflow não filtra por categoria.
 
 ---
 

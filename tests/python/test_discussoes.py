@@ -63,6 +63,14 @@ class Converter(unittest.TestCase):
             r = self.m.converter([discussao(1, titulo)], "comentarios")
             self.assertEqual(list(r), ["/posts/um/"], titulo)
 
+    def test_slug_com_acento_casa_mesmo_em_outra_forma_de_unicode(self):
+        # O GitHub criou o slug "comentários" (com acento) a partir do nome da categoria. O "á" pode
+        # vir como um caractere só (NFC) ou como "a" + acento solto (NFD): os dois têm de casar.
+        nfc, nfd = "comentários", "comentários"
+        for slug in (nfc, nfd):
+            r = self.m.converter([discussao(1, "/posts/um/", slug)], nfc)
+            self.assertEqual(list(r), ["/posts/um/"], repr(slug))
+
     def test_ignora_discussoes_de_outras_categorias(self):
         r = self.m.converter([discussao(1, "/posts/um/", "geral"), discussao(2, "/posts/dois/")], "comentarios")
         self.assertEqual(list(r), ["/posts/dois/"])
@@ -155,7 +163,7 @@ class Principal(unittest.TestCase):
     def test_grava_o_json_com_o_caminho_do_post_como_chave(self):
         self.requisicao = lambda q, v, t: {"data": {"repository": {"discussions": {
             "pageInfo": {"hasNextPage": False, "endCursor": None},
-            "nodes": [discussao(4, "/posts/um/", comentarios=[comentario()])]}}}}
+            "nodes": [discussao(4, "/posts/um/", "comentários", comentarios=[comentario()])]}}}}
         codigo, _ = self.rodar()
         self.assertEqual(codigo, 0)
         dados = json.loads(self.saida.read_text(encoding="utf-8"))

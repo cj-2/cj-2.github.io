@@ -46,9 +46,13 @@ caminho é o `.RelPermalink` da página (o que vem do nome da pasta ou do `slug`
 
 1. **Settings → General → Features → Discussions**: marcar.
 2. Aba **Discussions → ícone de lápis ao lado de "Categories"**: criar uma categoria chamada
-   `Comentários` (o slug vira `comentarios`), com o formato **Announcement**. Nesse formato só
-   quem tem permissão de escrita no repositório (você) cria discussões, mas qualquer pessoa
-   comenta. Assim ninguém abre discussões soltas ali.
+   `Comentários`. O GitHub cria o **slug** a partir do nome, **com acento** (`comentários`), e é o
+   slug que o script compara (`CATEGORIA_PADRAO`); um nome diferente gera um slug diferente, e
+   então `--categoria` precisa acompanhar. Para ver o slug de uma categoria:
+   `gh api graphql -f query='{repository(owner:"DONO",name:"REPO"){discussionCategories(first:20){nodes{name slug}}}}'`.
+   O formato recomendado é **Announcement** (em tese só quem mantém o repositório abre discussões,
+   e qualquer pessoa comenta). Se o GitHub não deixar comentar nesse formato, use **Open-ended
+   discussion**; nesse caso convém o script aceitar só discussões criadas por você.
 3. Para cada post publicado: **New discussion** → categoria `Comentários` → título = caminho do
    post (ex.: `/posts/meu-post/`). O corpo pode ter o nome do artigo e um link; é livre.
 
@@ -90,9 +94,10 @@ GITHUB_TOKEN=$(gh auth token) GITHUB_REPOSITORY=dono/repo python scripts/buscar_
 Detalhes que importam:
 
 - `permissions` ganhou `discussions: read` (**só leitura**; o build não escreve nada no GitHub).
-- O job `build` tem um `if` que ignora eventos de discussão de **outras categorias**: só
-  `comentarios` refaz o site. O slug aparece nesse `if` e no padrão de `--categoria` do script; se
-  mudar um, mude o outro.
+- Qualquer evento de discussão (de qualquer categoria) refaz o site; o script é quem escolhe a
+  categoria. Deixei sem filtro no workflow porque o slug tem acento e eu não sei como ele chega no
+  evento do Actions: um filtro errado faria os comentários novos não dispararem nada em silêncio.
+  Custo de não filtrar: um build à toa quando alguém mexe em outra categoria.
 - Os gatilhos `discussion*` e `schedule` **só valem para o workflow que está na `main`**: depois
   de mesclar, é que passam a funcionar.
 - O `concurrency: pages` que já existia garante um build de cada vez, mesmo com vários

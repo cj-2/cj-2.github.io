@@ -6,7 +6,7 @@ os comentários são uma "foto" tirada a cada build: o Hugo lê o JSON e gera o 
 
 Como as discussões se ligam aos posts: o TÍTULO da discussão é o caminho do post, por exemplo
 `/posts/meu-post/` (o mesmo que `.RelPermalink` no Hugo). Só entram discussões da categoria
-configurada (padrão: `comentarios`). Ver docs/11-comentarios-github.md.
+configurada (padrão: `comentários`, o slug que o GitHub criou para a categoria "Comentários"). Ver docs/11-comentarios-github.md.
 
 Só usa a biblioteca padrão do Python. Se algo der errado (sem token, API fora do ar), o script
 avisa e termina com sucesso SEM gravar nada: o site sai sem a área de comentários dos leitores,
@@ -19,12 +19,16 @@ import argparse
 import json
 import os
 import sys
+import unicodedata
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 API = "https://api.github.com/graphql"
+# Slug da categoria no GitHub. Ele nasce do NOME da categoria ("Comentários" -> "comentários", com
+# acento): confira em Discussions > a categoria > a URL, ou com a consulta do docs/11.
+CATEGORIA_PADRAO = "comentários"
 # O Brasil não tem horário de verão desde 2019, então um deslocamento fixo basta (e não depende de
 # banco de fusos instalado, que o Python do Windows não traz).
 FUSO = timezone(timedelta(hours=-3))
@@ -57,6 +61,11 @@ query($dono: String!, $repo: String!, $depois: String) {
 
 class ErroDiscussoes(Exception):
     """Qualquer falha ao falar com o GitHub (rede, permissão, resposta estranha)."""
+
+
+def _mesmo_slug(a, b):
+    """Compara slugs com acento sem depender da forma do Unicode ("á" inteiro ou "a" + acento solto)."""
+    return unicodedata.normalize("NFC", a) == unicodedata.normalize("NFC", b)
 
 
 def normalizar_caminho(titulo):
@@ -95,7 +104,7 @@ def converter(discussoes, categoria):
     """
     saida = {}
     for d in sorted(discussoes, key=lambda d: d["number"]):  # a mais antiga vence título repetido
-        if d["category"]["slug"] != categoria:
+        if not _mesmo_slug(d["category"]["slug"], categoria):
             continue
         caminho = normalizar_caminho(d["title"])
         if caminho in saida:
@@ -155,7 +164,7 @@ def main(argv=None, env=None, requisicao=requisicao_http):
     env = os.environ if env is None else env
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--saida", default="data/discussoes.json", help="arquivo gerado (padrão: data/discussoes.json)")
-    p.add_argument("--categoria", default="comentarios", help="slug da categoria das discussões (padrão: comentarios)")
+    p.add_argument("--categoria", default=CATEGORIA_PADRAO, help=f"slug da categoria das discussões (padrão: {CATEGORIA_PADRAO})")
     args = p.parse_args(argv)
 
     token = env.get("GITHUB_TOKEN", "")
