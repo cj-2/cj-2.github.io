@@ -79,7 +79,7 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
 - Posts: front matter em YAML com `title`, `date`, `draft`, `tags`, `description`.
 - Agentes comentaristas: o ID (ex.: `corretor`) identifica o agente nos JSON; o nome que aparece
   na página fica só em `data/agentes.json` (campo `nome`), então renomear é mexer num lugar só.
-- Comentários dos leitores: vêm do GitHub Discussions (categoria `Comentários`, slug `comentários`) e se ligam ao post
+- Comentários dos leitores: vêm do GitHub Discussions (categoria `Comments`, slug `comments`) e se ligam ao post
   pelo **caminho dele** (título da discussão = `.RelPermalink`, ex.: `/posts/meu-post/`). O script
   `scripts/buscar_discussoes.py` roda no workflow e gera `data/discussoes.json`; nunca edite esse
   arquivo à mão. Ver `docs/11-comentarios-github.md`.
