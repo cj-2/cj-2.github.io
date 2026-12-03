@@ -8,6 +8,7 @@ publicDraft: true
 tags:
     - reflexões
 categories: []
+slug: meu-maior-medo-era-sobre-mim
 build:
   publishResources: false
 ---

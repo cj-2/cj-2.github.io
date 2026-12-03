@@ -10,6 +10,7 @@ tags:
     - progresso
     - ai
 categories: []
+slug: desenhando-no-seu-passado
 build:
   publishResources: false
 ---
