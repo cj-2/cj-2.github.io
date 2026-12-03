@@ -19,6 +19,7 @@ Leia na ordem se estiver começando do zero:
 | 8 | [08-cache.md](08-cache.md) | Cache do navegador: por que o site às vezes aparece velho e como o projeto contorna isso |
 | 9 | [09-agentes-comentaristas.md](09-agentes-comentaristas.md) | Os 4 agentes de IA que comentam os artigos e onde os comentários ficam guardados |
 | 10 | [10-testes.md](10-testes.md) | Testes e TDD: as 4 camadas (lógica, Python, renderização, navegador) e como desenvolver começando pelo teste |
+| 11 | [11-comentarios-github.md](11-comentarios-github.md) | Comentários dos leitores vindos do GitHub Discussions: script, workflow, caminho do post e limites |
 
 E sempre que quiser saber **o que mudou e por quê**:
 

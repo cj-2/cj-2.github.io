@@ -598,3 +598,4 @@ html[data-style="natal"] { background: var(--bg); }
 [data-style="natal"] .cw-thread > summary { border-radius: 0; }
 [data-style="natal"] .cw-rodape { border-top: 4px solid var(--natal-outline); }
 [data-style="natal"] .cw-rodape textarea, [data-style="natal"] .cw-rodape button { border: 3px solid var(--natal-outline); border-radius: 0; }
+[data-style="natal"] .cw-botao { border: 3px solid var(--natal-outline); border-radius: 0; }

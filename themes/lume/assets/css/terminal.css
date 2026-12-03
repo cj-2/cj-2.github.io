@@ -216,3 +216,4 @@
 [data-style="terminal"] .cw-lista > .cw-comentario + .cw-comentario { border-top-style: dashed; }
 [data-style="terminal"] .cw-avatar { border-radius: 4px; }
 [data-style="terminal"] .cw-barra-selo, [data-style="terminal"] .cw-thread > summary { border-radius: 3px; }
+[data-style="terminal"] .cw-botao { border-radius: 3px; }

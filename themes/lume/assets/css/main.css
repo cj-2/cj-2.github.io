@@ -654,6 +654,32 @@ pre {
   border-radius: var(--radius);
 }
 .cw-rodape textarea:disabled, .cw-rodape button:disabled { cursor: not-allowed; opacity: 0.7; }
+
+/* Comentários de leitores (partials comentarios-leitores.html e comentario-leitor.html): reaproveitam
+   as classes cw-* acima; aqui só o que é diferente (avatar do GitHub, texto em HTML, link-botão). */
+.cw-avatar { overflow: hidden; }
+.cw-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cw-nome a { color: inherit; text-decoration: none; }
+.cw-nome a:hover { text-decoration: underline; }
+.cw-texto-html > :first-child { margin-top: 0; }
+.cw-texto-html > :last-child { margin-bottom: 0; }
+.cw-texto-html p, .cw-texto-html ul, .cw-texto-html ol, .cw-texto-html blockquote, .cw-texto-html pre { margin: 0 0 0.6rem; }
+.cw-texto-html img { max-width: 100%; height: auto; }
+.cw-texto-html pre { overflow-x: auto; padding: 0.6rem 0.8rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.88rem; }
+.cw-texto-html blockquote { padding-left: 0.8rem; border-left: 3px solid var(--border); color: var(--muted); }
+.cw-rodape-leitores { align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.cw-rodape-aviso { flex: 1 1 14rem; margin: 0; color: var(--muted); font-size: 0.8rem; }
+.cw-botao {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+}
+.cw-botao:hover { background: var(--surface); text-decoration: none; }
 @media (max-width: 560px) {
   .cw-corpo { padding: 0.25rem 0.75rem; }
   .cw-comentario { gap: 0.55rem; }

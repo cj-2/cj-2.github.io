@@ -34,6 +34,8 @@ themes/lume/              tema próprio
 tests/                    testes (não vão para o site; ver docs/10-testes.md): unit, python, render, e2e
 .claude/agents/           os 4 agentes comentaristas (personalidades; ver docs/09-agentes-comentaristas.md)
 data/agentes.json         cadastro dos agentes (nome de exibição e ícone)
+data/discussoes.json      GERADO no build (não versionado): comentários dos leitores (GitHub Discussions)
+scripts/                  scripts de apoio ao build (buscar_discussoes.py; ver docs/11-comentarios-github.md)
 data/comentarios/         um JSON por artigo com os comentários dos agentes (só cresce)
 docs/                     documentação de aprendizado (NÃO é publicada no site)
 ```
@@ -77,6 +79,10 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
 - Posts: front matter em YAML com `title`, `date`, `draft`, `tags`, `description`.
 - Agentes comentaristas: o ID (ex.: `corretor`) identifica o agente nos JSON; o nome que aparece
   na página fica só em `data/agentes.json` (campo `nome`), então renomear é mexer num lugar só.
+- Comentários dos leitores: vêm do GitHub Discussions (categoria `Comentários`, slug `comentários`) e se ligam ao post
+  pelo **caminho dele** (título da discussão = `.RelPermalink`, ex.: `/posts/meu-post/`). O script
+  `scripts/buscar_discussoes.py` roda no workflow e gera `data/discussoes.json`; nunca edite esse
+  arquivo à mão. Ver `docs/11-comentarios-github.md`.
 - Comentários dos agentes: ficam em `data/comentarios/<pasta-do-artigo>.json`, com data real e
   sem apagar os antigos. A área só aparece em artigos publicados ou com `publicDraft: true`.
   Respostas em thread usam `em_resposta_a`. A skill `/comentar` (`.claude/skills/comentar/`) grava

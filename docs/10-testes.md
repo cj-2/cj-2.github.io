@@ -28,8 +28,8 @@ parecido com o uso real:
 | Camada | O que testa | Ferramenta | Comando (dentro de `tests/`) | Nº de testes |
 |---|---|---|---|---|
 | 1. **Lógica pura** (`tests/unit/`) | funções sem tela: ciclo de estilos, código `?v=`, debounce, posição do gnomo, e o script do `<head>` | `node:test` (já vem no Node) | `npm run unit` | 26 |
-| 2. **Python** (`tests/python/`) | o script da skill `/comentar`: datas, threads, validações | `unittest` (já vem no Python) | `npm run python` | 22 |
-| 3. **Renderização** (`tests/render/`) | o HTML que o Hugo gera: quando a área de comentários aparece, threads, "Ler mais", nomes | Hugo de verdade + conferência do HTML | `npm run render` | 18 |
+| 2. **Python** (`tests/python/`) | o script da skill `/comentar` (datas, threads, validações) e o `scripts/buscar_discussoes.py` (comentários do GitHub) | `unittest` (já vem no Python) | `npm run python` | 37 |
+| 3. **Renderização** (`tests/render/`) | o HTML que o Hugo gera: quando as áreas de comentários aparecem, threads, "Ler mais", nomes, comentários dos leitores | Hugo de verdade + conferência do HTML | `npm run render` | 42 |
 | 4. **Navegador** (`tests/e2e/`) | cliques, rolagem, `localStorage`, URL, layout, o tema de Natal | Playwright (abre o Edge) | `npm run e2e` | 26 |
 
 `npm test` roda as quatro em sequência.
@@ -72,7 +72,7 @@ tests/
   package.json            scripts (unit, python, render, e2e) e o Playwright
   playwright.config.js    configuração dos testes de navegador
   unit/                   camada 1: lógica pura e script do <head>
-  python/                 camada 2: script da skill /comentar
+  python/                 camada 2: script da skill /comentar e o buscar_discussoes.py
   render/                 camada 3: HTML gerado pelo Hugo
   e2e/                    camada 4: Playwright
   helpers/                site-temporario.mjs (monta o site de teste), servidor-e2e.mjs
