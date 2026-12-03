@@ -1,0 +1,35 @@
+{
+  "/posts/com-discussao/": {
+    "numero": 12,
+    "url": "https://github.com/dono-ficticio/repo-ficticio/discussions/12",
+    "comentarios": [
+      {
+        "id": "DC_primeiro",
+        "autor": {"login": "ana-teste", "url": "https://github.com/ana-teste", "avatar": "https://avatars.example.org/ana.png"},
+        "data": "2026-12-01T12:30:00-03:00",
+        "html": "<p>Gostei do <strong>texto</strong>, mas discordo do <code>segundo</code> parágrafo.</p>",
+        "respostas": [
+          {
+            "id": "DC_resposta",
+            "autor": {"login": "beto-teste", "url": "https://github.com/beto-teste", "avatar": ""},
+            "data": "2026-12-01T13:00:00-03:00",
+            "html": "<p>Concordo com a Ana.</p>",
+            "respostas": []
+          }
+        ]
+      },
+      {
+        "id": "DC_segundo",
+        "autor": {"login": "ghost", "url": "https://github.com/ghost", "avatar": ""},
+        "data": "2026-12-02T09:00:00-03:00",
+        "html": "<p>Outro comentário.</p>",
+        "respostas": []
+      }
+    ]
+  },
+  "/posts/publicado/": {
+    "numero": 13,
+    "url": "https://github.com/dono-ficticio/repo-ficticio/discussions/13",
+    "comentarios": []
+  }
+}

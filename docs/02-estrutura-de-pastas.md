@@ -20,6 +20,7 @@ blog/
 │       ├── hugo.toml       ← valores padrão do tema
 │       ├── layouts/        ← templates HTML
 │       └── assets/         ← CSS e JS do tema
+├── scripts/                ← scripts de apoio ao build (ex.: buscar_discussoes.py; ver 11-comentarios-github.md)
 ├── docs/                   ← esta documentação (não vai para o site)
 ├── tests/                  ← testes automáticos (não vão para o site; ver 10-testes.md)
 ├── .github/workflows/

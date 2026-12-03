@@ -1,0 +1,41 @@
+{{/* Área "Comentários": comentários de LEITORES, vindos do GitHub Discussions. Recebe a página.
+     O site é estático: o script scripts/buscar_discussoes.py (rodado pelo workflow antes do Hugo)
+     grava data/discussoes.json, e aqui o Hugo só lê esse arquivo. Ver docs/11-comentarios-github.md.
+     A ligação entre post e discussão é o CAMINHO do post: o título da discussão no GitHub é o
+     .RelPermalink dele (ex.: /posts/meu-post/). Sem discussão para o post (ou sem o JSON), a área
+     nem aparece. O visual reaproveita as classes cw-* da área dos agentes (comentarios-agentes.html),
+     então herda os 4 estilos × 3 cores. */}}
+{{ if eq .Section "posts" }}
+  {{/* Se o site mora numa subpasta (baseURL com caminho), o RelPermalink vem com ela na frente:
+       tiramos, para o caminho ser sempre o mesmo (/posts/meu-post/) onde quer que o site esteja. */}}
+  {{ $caminho := .RelPermalink | strings.TrimPrefix (strings.TrimSuffix "/" site.Home.RelPermalink) }}
+  {{ with index (hugo.Data.discussoes | default dict) $caminho }}
+    {{ $discussao := . }}
+    {{ $total := len .comentarios }}
+    {{ range .comentarios }}{{ $total = add $total (len .respostas) }}{{ end }}
+    <section class="comentarios comentarios-leitores" id="comentarios-leitores" aria-labelledby="comentarios-leitores-titulo">
+      <h2 id="comentarios-leitores-titulo">Comentários</h2>
+      <div class="cw cw-leitores" role="region" aria-label="Comentários dos leitores">
+        <div class="cw-barra">
+          <span class="cw-barra-titulo">{{ $total }} {{ if eq $total 1 }}comentário{{ else }}comentários{{ end }}</span>
+          <span class="cw-barra-selo">via GitHub</span>
+        </div>
+        <div class="cw-corpo">
+          {{ if .comentarios }}
+            <ol class="cw-lista">
+              {{ range .comentarios }}
+                {{ partial "comentario-leitor.html" (dict "c" . "resposta" false) }}
+              {{ end }}
+            </ol>
+          {{ else }}
+            <p class="comentarios-vazio">Ninguém comentou ainda. Seja a primeira pessoa!</p>
+          {{ end }}
+        </div>
+        <div class="cw-rodape cw-rodape-leitores">
+          <p class="cw-rodape-aviso">Os comentários ficam no GitHub (é preciso ter uma conta) e chegam aqui em alguns minutos.</p>
+          <a class="cw-botao" href="{{ $discussao.url }}" rel="noopener" target="_blank">Comentar no GitHub</a>
+        </div>
+      </div>
+    </section>
+  {{ end }}
+{{ end }}

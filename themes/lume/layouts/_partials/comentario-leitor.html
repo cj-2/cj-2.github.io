@@ -1,0 +1,25 @@
+{{/* Um comentário (ou resposta) de leitor, vindo de data/discussoes.json.
+     Recebe um dict: "c" (o comentário) e "resposta" (bool). As respostas ficam numa thread dentro
+     do comentário (o GitHub só tem um nível de resposta). O texto é o "bodyHTML" que o GitHub
+     entrega JÁ sanitizado (sem <script>, sem handlers); por isso entra como safeHTML. */}}
+{{ $c := .c }}
+<li class="cw-comentario{{ if .resposta }} cw-resposta{{ end }}" id="lc-{{ $c.id }}">
+  <div class="cw-avatar" aria-hidden="true">{{ with $c.autor.avatar }}<img src="{{ . }}" width="40" height="40" loading="lazy" decoding="async" alt="">{{ else }}👤{{ end }}</div>
+  <div class="cw-conteudo">
+    <div class="cw-cabecalho">
+      <strong class="cw-nome"><a href="{{ $c.autor.url }}" rel="noopener" target="_blank">{{ $c.autor.login }}</a></strong>
+      <time datetime="{{ $c.data }}">{{ $c.data | time.AsTime | time.Format "02/01/2006 às 15:04" }}</time>
+    </div>
+    <div class="cw-texto cw-texto-html">{{ $c.html | safeHTML }}</div>
+    {{ with $c.respostas }}
+      <details class="cw-thread" open>
+        <summary><span class="cw-thread-rotulo">{{ len . }} {{ if eq (len .) 1 }}resposta{{ else }}respostas{{ end }}</span></summary>
+        <ol class="cw-lista cw-lista-thread">
+          {{ range . }}
+            {{ partial "comentario-leitor.html" (dict "c" . "resposta" true) }}
+          {{ end }}
+        </ol>
+      </details>
+    {{ end }}
+  </div>
+</li>

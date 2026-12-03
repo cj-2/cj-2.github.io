@@ -5,6 +5,40 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-03 — Comentários dos leitores com GitHub Discussions
+
+**O quê:** cada post pode ganhar uma área "Comentários" com o que os leitores escreveram no
+GitHub Discussions, mais um botão "Comentar no GitHub". Os comentários chegam ao site em alguns
+minutos, a cada build.
+
+**Como:**
+- `scripts/buscar_discussoes.py` (Python, só biblioteca padrão) lê as discussões da categoria
+  `comentarios` pelo GraphQL e grava `data/discussoes.json` (gerado, no `.gitignore`).
+- O **título da discussão é o caminho do post** (`/posts/meu-post/`, o `.RelPermalink`). Nada de
+  front matter: a ligação usa só o que o Hugo já calcula.
+- Partials `comentarios-leitores.html` e `comentario-leitor.html`, chamados no `page.html`. Reusam
+  as classes `cw-*` da área dos agentes, então herdam os 4 estilos × 3 cores.
+- `hugo.yaml` roda também em `discussion`, `discussion_comment` e uma vez por dia, com permissão
+  só de leitura (`discussions: read`). Se o script falhar, o deploy segue sem a área.
+- 14 testes Python (conversão, paginação, "nunca derruba o build") e 9 de renderização
+  (inclusive site em subpasta).
+
+**Por quê:** a proposta do blog é ser estático e simples. Um servidor intermediário (Cloudflare
+Worker) daria comentários na hora, mas é infraestrutura e código a manter; aqui o preço é um
+atraso de minutos. A discussão é criada à mão para o build não precisar de permissão de escrita.
+
+**Aprendizado:**
+- A API GraphQL do GitHub **exige token até para ler repositório público**, por isso o navegador
+  não pode consultá-la direto; o build (que tem o `GITHUB_TOKEN`) faz isso por ele.
+- `.RelPermalink` inclui a subpasta do `baseURL`; como a chave vem sem ela, o partial a remove
+  (`strings.TrimPrefix`), e há um teste de mutação para isso.
+- O GitHub já entrega o comentário em HTML sanitizado (`bodyHTML`), então o template usa
+  `safeHTML` sem risco de XSS; trocar a fonte desse HTML exigiria rever isso.
+- Eventos criados com o `GITHUB_TOKEN` não disparam outros workflows (sem loop de builds), e
+  gatilhos como `discussion` e `schedule` só valem para o workflow que está na `main`.
+
+---
+
 ## 2026-12-02 — Fluxo de branch e PR para mudanças de projeto
 
 **O quê:** o `AGENTS.md` ganhou a seção "Fluxo de branch e PR": a `main` fica só com o conteúdo

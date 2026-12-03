@@ -31,6 +31,9 @@ on:
   workflow_dispatch:
 ```
 Roda a cada push na `main` e também manualmente (botão "Run workflow" na aba Actions).
+Também roda quando chega um comentário no GitHub Discussions e uma vez por dia; isso, o novo
+passo "Buscar comentários" e a permissão `discussions: read` estão explicados em
+[11-comentarios-github.md](11-comentarios-github.md).
 
 ```yaml
 permissions:

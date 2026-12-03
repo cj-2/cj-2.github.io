@@ -1,4 +1,6 @@
-# Compila o site com Hugo e publica no GitHub Pages a cada push na main.
+# Compila o site com Hugo e publica no GitHub Pages a cada push na main e também quando chega,
+# é editado ou apagado um comentário na categoria "comentarios" do GitHub Discussions (ver
+# docs/11-comentarios-github.md), mais uma vez por dia (pega o que os eventos não pegam).
 # No GitHub: Settings → Pages → Source = "GitHub Actions".
 name: Deploy Hugo site to Pages
 
@@ -6,9 +8,17 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Estes três só rodam a partir do workflow que está na main (regra do GitHub).
+  discussion:
+    types: [created, edited, deleted]
+  discussion_comment:
+    types: [created, edited, deleted]
+  schedule:
+    - cron: '17 6 * * *'   # 06:17 UTC, todo dia
 
 permissions:
   contents: read
+  discussions: read   # para o script ler os comentários (não escreve nada)
   pages: write
   id-token: write
 
@@ -22,6 +32,9 @@ defaults:
 
 jobs:
   build:
+    # Discussões de OUTRAS categorias não precisam refazer o site; o resto (push, agendamento,
+    # manual) sempre roda. O slug tem de ser o mesmo de --categoria em scripts/buscar_discussoes.py.
+    if: ${{ !startsWith(github.event_name, 'discussion') || github.event.discussion.category.slug == 'comentarios' }}
     runs-on: ubuntu-latest
     env:
       HUGO_VERSION: 0.168.0
@@ -41,6 +54,13 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
+
+      - name: Buscar comentários do GitHub Discussions
+        # Se falhar, o site sai sem a área de comentários dos leitores, mas o deploy continua.
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/buscar_discussoes.py
 
       - name: Build with Hugo
         run: |
