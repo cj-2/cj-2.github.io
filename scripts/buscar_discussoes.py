@@ -6,7 +6,7 @@ os comentários são uma "foto" tirada a cada build: o Hugo lê o JSON e gera o 
 
 Como as discussões se ligam aos posts: o TÍTULO da discussão é o caminho do post, por exemplo
 `/posts/meu-post/` (o mesmo que `.RelPermalink` no Hugo). Só entram discussões da categoria
-configurada (padrão: `comentários`, o slug que o GitHub criou para a categoria "Comentários"). Ver docs/11-comentarios-github.md.
+configurada (padrão: `comments`, o slug da categoria "Comments"). Ver docs/11-comentarios-github.md.
 
 Só usa a biblioteca padrão do Python. Se algo der errado (sem token, API fora do ar), o script
 avisa e termina com sucesso SEM gravar nada: o site sai sem a área de comentários dos leitores,
@@ -26,9 +26,10 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 API = "https://api.github.com/graphql"
-# Slug da categoria no GitHub. Ele nasce do NOME da categoria ("Comentários" -> "comentários", com
-# acento): confira em Discussions > a categoria > a URL, ou com a consulta do docs/11.
-CATEGORIA_PADRAO = "comentários"
+# Slug da categoria no GitHub. Ele nasce do NOME da categoria ("Comments" -> "comments"; um nome com
+# acento gera slug com acento): confira com a consulta do docs/11. O workflow (hugo.yaml) tem o mesmo
+# slug no `if` do job; se mudar um, mude o outro.
+CATEGORIA_PADRAO = "comments"
 # O Brasil não tem horário de verão desde 2019, então um deslocamento fixo basta (e não depende de
 # banco de fusos instalado, que o Python do Windows não traz).
 FUSO = timezone(timedelta(hours=-3))

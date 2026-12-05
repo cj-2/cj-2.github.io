@@ -163,7 +163,7 @@ class Principal(unittest.TestCase):
     def test_grava_o_json_com_o_caminho_do_post_como_chave(self):
         self.requisicao = lambda q, v, t: {"data": {"repository": {"discussions": {
             "pageInfo": {"hasNextPage": False, "endCursor": None},
-            "nodes": [discussao(4, "/posts/um/", "comentários", comentarios=[comentario()])]}}}}
+            "nodes": [discussao(4, "/posts/um/", "comments", comentarios=[comentario()])]}}}}
         codigo, _ = self.rodar()
         self.assertEqual(codigo, 0)
         dados = json.loads(self.saida.read_text(encoding="utf-8"))
