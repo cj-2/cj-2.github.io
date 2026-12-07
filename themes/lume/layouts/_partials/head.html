@@ -76,7 +76,7 @@
 
       // Regra da janela: na PRIMEIRA vez que o visitante abre o site depois que ela começou, o
       // estilo sazonal é mostrado mesmo para quem já tinha escolhido outro. A URL não influencia o
-      // estilo (o antigo ?v= foi removido: a pessoa escolhe no seletor ou no botão do menu).
+      // estilo (o antigo ?v= foi removido: a pessoa escolhe no seletor ou na barra de controles).
       var forcar = !!janela && localStorage.getItem("estiloTematicoVisto") !== janela.id;
 
       // Seletor de estilo (o tema.js abre o <dialog id="seletor-tema"> quando vê data-seletor):

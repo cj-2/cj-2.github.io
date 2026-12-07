@@ -10,7 +10,7 @@ existe. Por isso, na **primeira visita** abre uma janela **"Como você prefere l
 │ Este blog tem alguns estilos visuais...  │
 │ ( ) Natal      (•) Terminal              │
 │ ( ) Normal     ( ) Retrô                 │
-│ Dá para mudar depois no botão do menu.   │
+│ Dá para mudar depois na barra ao lado.   │
 │                            [ Continuar ] │
 └──────────────────────────────────────────┘
 ```
@@ -29,7 +29,7 @@ existe. Por isso, na **primeira visita** abre uma janela **"Como você prefere l
 
 ## Ordem das opções
 
-A mesma ordem vale no seletor e no botão do menu: **o estilo sazonal da época (se houver), o normal
+A mesma ordem vale no seletor e no botão de estilo da barra de controles: **o estilo sazonal da época (se houver), o normal
 (o `padrao`) e os demais** (terminal, retrô). Na época do natal: Natal, Normal, Terminal, Retrô.
 Fora dela: Normal, Terminal, Retrô. Quem monta a ordem é o `config-estilos.html` (sazonais na ordem
 das janelas, depois o `padrao`, depois o resto), e o `head.html` só tira o que não está na época.
@@ -37,7 +37,7 @@ das janelas, depois o `padrao`, depois o resto), e o `head.html` só tira o que 
 ## Estilo sazonal só existe na época
 
 Um estilo que aparece em `[[params.estilos.sazonais]]` (hoje o natal) só está disponível dentro da
-janela dele. **Fora da época ele não aparece no seletor, nem no botão do menu.** Quem o estava usando (recebido do site ou escolhido por conta própria)
+janela dele. **Fora da época ele não aparece no seletor, nem na barra de controles.** Quem o estava usando (recebido do site ou escolhido por conta própria)
 **volta ao padrão**, e o `estilo` salvo é limpo. Quando a janela volta no ano seguinte, a regra da primeira
 visita da janela se aplica de novo. Por isso o `padrao` do `hugo.toml` não pode ser um estilo
 sazonal (o build falha explicando).

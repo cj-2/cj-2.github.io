@@ -76,6 +76,11 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
   (`main.css`), terminal, retrô e natal claro e escuro (`terminal.css`, `retro.css`,
   `natal.css`). Os blocos escuros têm sempre
   duas versões: `@media (prefers-color-scheme: dark)` e `[data-theme="dark"]`.
+- Barra de controles: os botões de estilo, largura e cor ficam numa barra FIXA ao lado da página
+  (`_partials/controles-tema.html`, CSS `.controles` em `main.css`), não no cabeçalho: lateral
+  direita na vertical em telas ≥ 1200px, canto de baixo na horizontal nas menores. O JavaScript
+  liga os botões por classe (`.style-toggle`, `.width-toggle`, `.theme-toggle`), então mexer no
+  lugar deles é só HTML/CSS. Ver `docs/05-tema-lume.md`.
 - Seletor de estilo: um `<dialog id="seletor-tema">` (`_partials/seletor-tema.html`) abre na
   **primeira visita** e na **primeira visita de cada janela sazonal** (já com o estilo da época
   marcado). Quem decide se abre é o script do `head.html` (`<html data-seletor>`); quem abre é o
@@ -83,7 +88,7 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
   sazonais fora da época (um estilo que está em `sazonais` só existe dentro da janela dele; fora
   dela some do botão e do seletor, quem o usava volta ao padrão, e ele não pode ser o
   `padrao`). A URL não escolhe estilo: o antigo `?v=` foi removido (a pessoa escolhe no seletor ou
-  no botão do menu; a escolha fica no `localStorage`). Ao criar um estilo novo, adicione nome e descrição nele. Ver `docs/13-seletor-de-estilo.md`.
+  na barra de controles; a escolha fica no `localStorage`). Ao criar um estilo novo, adicione nome e descrição nele. Ver `docs/13-seletor-de-estilo.md`.
 - Qualquer mudança visual deve ser testada nas 12 combinações (os quatro estilos com
   sistema, claro e escuro).
 - Não adicione dependências (npm, frameworks CSS, temas externos) sem pedir.

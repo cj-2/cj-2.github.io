@@ -4,7 +4,7 @@ O lume foi feito do zero para este blog. Objetivo: visual minimalista, foco em l
 modo claro/escuro e zero dependências externas.
 
 Ele tem **três estilos** (normal, terminal e retrô) e **três opções de cor** (sistema, claro e
-escuro). Os botões do menu controlam isso de forma independente, o que dá 9
+escuro). Os botões da barra de controles (ao lado da página) controlam isso de forma independente, o que dá 9
 combinações.
 
 ```
@@ -261,6 +261,14 @@ As cores ficam em variáveis (`--retro-link`, `--retro-btn`, `--retro-hi`, `--re
 definidas nos três blocos de sempre: claro, escuro do sistema (`@media`) e `data-theme="dark"`.
 A variável `--retro-on-accent` existe porque o texto do selo "rascunho" precisa ser branco
 sobre vermelho (claro) mas preto sobre laranja (escuro): contraste medido, não chutado.
+
+**Barra de controles:** os três botões (estilo, largura do texto e cor) ficam numa barra fixa
+(`_partials/controles-tema.html`, CSS `.controles` em `main.css`), então acompanham a rolagem. Em
+telas de 1200px ou mais ficam na lateral direita, na vertical, e na largura total a página reserva
+o espaço da barra para não ficar por baixo dela; nas menores vão para o canto de baixo, na
+horizontal. O `tema.js` liga os botões por classe, então o lugar deles é só HTML e CSS, e as regras
+de cada estilo (`.style-toggle`, etc., em `natal.css`, `retro.css`, `terminal.css`) continuam
+valendo.
 
 **Ordem de escolha (botão e seletor):** o estilo sazonal da época, se houver → o padrão (normal) → os
 demais na ordem do tema (terminal, retrô), e volta ao começo. Só entram os estilos disponíveis hoje

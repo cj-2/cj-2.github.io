@@ -5,6 +5,27 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-07 — Controles de aparência acompanham a página
+
+**O quê:** os botões de estilo, largura do texto e cor saíram do cabeçalho (que rola junto com a
+página e some) e foram para uma barra fixa ao lado da página: lateral direita, na vertical, em
+telas de 1200px ou mais; canto de baixo, na horizontal, nas menores.
+
+**Como:** novo partial `controles-tema.html` (o HTML dos botões foi movido, sem mudanças), incluído
+no `baseof.html`; o `<li class="menu-controls">` do cabeçalho foi removido. CSS `.controles` em
+`main.css` com `position: fixed`; na largura total a página reserva espaço à direita para a barra.
+O `tema.js` não mudou: ele já ligava os botões por classe. Testes: `render/controles` (HTML) e
+`e2e/controles.spec.js` (rolagem, lateral, não cobrir o texto, tela estreita).
+
+**Por quê:** quem lê um artigo longo não precisa voltar ao topo para trocar o tamanho do texto, o
+estilo ou a cor.
+
+**Aprendizado:** `position: fixed` tira o elemento do fluxo, então ele pode cobrir o texto: foi
+preciso testar a posição dele contra a da página (`getBoundingClientRect`) em tela larga, em largura
+total e em tela estreita, e escolher um lugar diferente para cada caso.
+
+---
+
 ## 2026-12-07 — Ordem de escolha: sazonal, normal, demais
 
 **O quê:** no seletor e no botão do menu a sequência agora é: o estilo sazonal da época (se

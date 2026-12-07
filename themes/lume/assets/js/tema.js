@@ -1,4 +1,4 @@
-// Controles do menu: estilo (natal/terminal/normal/retrô), largura e cor (sistema/claro/escuro).
+// Controles da barra ao lado da página (controles-tema.html): estilo (natal/terminal/normal/retrô), largura e cor (sistema/claro/escuro).
 // O estado fica em atributos do <html>:
 //   data-style="natal"     -> estilo natal, pixel art (o script do <head> o aplica nas janelas
 //                             sazonais de [params.estilos], a menos que o visitante tenha escolhido outro)
@@ -92,7 +92,7 @@ function mostrarEstilo(nome) {
   else root.dataset.style = nome;
 }
 
-// A pessoa ESCOLHEU este estilo (botão do menu ou "Continuar" do seletor): mostra e grava.
+// A pessoa ESCOLHEU este estilo (barra de controles ou "Continuar" do seletor): mostra e grava.
 function escolherEstilo(nome) {
   mostrarEstilo(nome);
   // Sempre guarda a escolha, mesmo que seja o padrão: assim ela não muda se o padrão mudar.

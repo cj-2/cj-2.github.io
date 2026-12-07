@@ -152,9 +152,33 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
 .menu a:hover,
 .menu a[aria-current="page"] { color: var(--text); }
 
-.menu-controls {
+/* Barra de controles (estilo, largura e cor), FIXA ao lado da página: acompanha a rolagem.
+   Telas largas: lateral direita, na vertical, centralizada na altura. Telas estreitas: canto de
+   baixo, na horizontal (uma lateral fixa cobriria o texto). Só variáveis de cor: vale nos 4 estilos
+   e nas 3 cores; os botões ganham o visual de cada estilo pelas regras que já existiam para eles. */
+.controles {
+  position: fixed;
+  z-index: 30;
+  right: 0.75rem;
+  bottom: 0.75rem;
   display: flex;
+  flex-direction: row;
   gap: 0.4rem;
+  padding: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+@media (min-width: 1200px) {
+  .controles {
+    top: 50%;
+    bottom: auto;
+    flex-direction: column;
+    transform: translateY(-50%);
+  }
+  /* Largura total: a página vai até a borda da tela, então reserva o espaço da barra */
+  :root[data-width="full"] main.container { padding-right: 4.5rem; }
 }
 .theme-toggle,
 .style-toggle,
