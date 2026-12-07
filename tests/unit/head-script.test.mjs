@@ -45,7 +45,7 @@ function rodar({ search = "", salvo = {}, quebrado = false, hoje = NO_NATAL, con
   }
   const root = { dataset: {} };
   vm.runInNewContext(codigo, { document: { documentElement: root }, location: { search }, localStorage, URLSearchParams, Date: DataFixa });
-  return { style: root.dataset.style, width: root.dataset.width, theme: root.dataset.theme, seletor: root.dataset.seletor, store };
+  return { style: root.dataset.style, width: root.dataset.width, theme: root.dataset.theme, seletor: root.dataset.seletor, estilos: root.dataset.estilos, store };
 }
 
 // ---------- padrão (fora de qualquer janela) ----------
@@ -148,8 +148,10 @@ test("quando a janela acaba, quem ficou com o estilo que o SITE escolheu volta a
   assert.equal(r.store.has("estiloAuto"), false);
 });
 
-test("quando a janela acaba, quem ESCOLHEU o estilo sazonal (sem estiloAuto) continua com ele", () => {
-  assert.equal(rodar({ hoje: FORA, salvo: { estiloTematicoVisto: "natal:2026", estilo: "natal" } }).style, "natal");
+test("quando a janela acaba, quem ESCOLHEU o estilo sazonal (sem estiloAuto) também volta ao padrão: fora da época ele não existe", () => {
+  const r = rodar({ hoje: FORA, salvo: { estiloTematicoVisto: "natal:2026", estilo: "natal" } });
+  assert.equal(r.style, undefined); // padrão = normal
+  assert.equal(r.store.has("estilo"), false);
 });
 
 test("quando a janela acaba, quem trocou de estilo continua com o que escolheu", () => {
@@ -157,10 +159,42 @@ test("quando a janela acaba, quem trocou de estilo continua com o que escolheu",
   assert.equal(rodar({ hoje: FORA, salvo: { estiloTematicoVisto: "natal:2026", estilo: "retro" } }).style, "retro");
 });
 
-test("depois da janela, um link com ?v= do estilo sazonal vale e passa a ser escolha da pessoa", () => {
-  const r = rodar({ hoje: FORA, search: "?v=xp", salvo: { ...MARCA, estilo: "natal" } });
-  assert.equal(r.style, "natal");
+test("depois da janela, um link com ?v= do estilo sazonal é ignorado (o estilo só existe na época)", () => {
+  const r = rodar({ hoje: FORA, search: "?v=xp", salvo: { estiloTematicoVisto: "natal:2026", estilo: "terminal" } });
+  assert.equal(r.style, "terminal");
+  assert.equal(r.store.get("estilo"), "terminal");
+});
+
+// ---------- estilo sazonal só existe na época ----------
+// Um estilo que aparece em [[params.estilos.sazonais]] só está disponível dentro da janela. O script
+// deixa a lista de hoje em <html data-estilos="..."> (na ordem do tema) para o tema.js e o seletor.
+
+test("fora da janela o estilo sazonal não está disponível; dentro, está (na ordem do tema)", () => {
+  assert.equal(rodar({ hoje: FORA }).estilos, "terminal,normal,retro");
+  assert.equal(rodar().estilos, "natal,terminal,normal,retro");
+});
+
+test("estilo sem janela (terminal, normal, retrô) está sempre disponível", () => {
+  assert.ok(rodar({ hoje: FORA }).estilos.includes("terminal"));
+  assert.ok(rodar({ hoje: "2027-01-07" }).estilos.includes("retro"));
+  assert.equal(rodar({ hoje: FORA, config: { ...CONFIG, sazonais: [] } }).estilos, "natal,terminal,normal,retro"); // sem janela, natal é comum
+});
+
+test("com várias janelas do mesmo estilo, vale se QUALQUER uma contém hoje", () => {
+  const duas = { ...CONFIG, sazonais: [{ estilo: "natal", inicio: "12-01", fim: "12-31" }, { estilo: "natal", inicio: "06-10", fim: "06-20" }] };
+  assert.ok(rodar({ hoje: "2026-06-15", config: duas }).estilos.startsWith("natal"));
+  assert.ok(!rodar({ hoje: "2026-07-15", config: duas }).estilos.includes("natal"));
+});
+
+test("fora da janela, quem tinha o estilo sazonal salvo volta ao padrão e a chave é limpa", () => {
+  const r = rodar({ hoje: FORA, salvo: { estiloTematicoVisto: "natal:2026", estilo: "natal", estiloAuto: "natal" }, config: { ...CONFIG, padrao: "terminal" } });
+  assert.equal(r.style, "terminal");
+  assert.equal(r.store.has("estilo"), false);
   assert.equal(r.store.has("estiloAuto"), false);
+});
+
+test("estilo sazonal em localStorage bloqueado: vale o padrão fora da janela (já testado) e o seletor não abre", () => {
+  assert.equal(rodar({ quebrado: true, hoje: FORA }).seletor, undefined);
 });
 
 // ---------- estilos ativos ----------
@@ -276,4 +310,10 @@ test("seletor: sem localStorage não abre (não daria para lembrar e abriria em 
 test("seletor: com um estilo só não há o que escolher, então não abre", () => {
   const um = { ativos: ["normal"], padrao: "normal", sazonais: [] };
   assert.equal(rodar({ hoje: FORA, config: um }).seletor, undefined);
+});
+
+test("seletor: o que conta é o que está disponível hoje (fora da época, o sazonal não entra na conta)", () => {
+  const doisComNatal = { ativos: ["natal", "normal"], padrao: "normal", sazonais: [{ estilo: "natal", inicio: "12-01", fim: "12-31" }] };
+  assert.equal(rodar({ hoje: FORA, config: doisComNatal }).seletor, undefined); // só sobra o normal
+  assert.equal(rodar({ config: doisComNatal }).seletor, "sazonal");
 });

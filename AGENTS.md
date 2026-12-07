@@ -78,8 +78,10 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
 - Seletor de estilo: um `<dialog id="seletor-tema">` (`_partials/seletor-tema.html`) abre na
   **primeira visita** e na **primeira visita de cada janela sazonal** (já com o estilo da época
   marcado). Quem decide se abre é o script do `head.html` (`<html data-seletor>`); quem abre é o
-  `tema.js`. Ele lista só os estilos ativos de `[params.estilos]`: ao criar um estilo novo,
-  adicione nome e descrição nele. Ver `docs/13-seletor-de-estilo.md`.
+  `tema.js`. Ele lista só os estilos disponíveis hoje: os ativos de `[params.estilos]`, menos os
+  sazonais fora da época (um estilo que está em `sazonais` só existe dentro da janela dele; fora
+  dela some do botão, do seletor e do `?v=`, quem o usava volta ao padrão, e ele não pode ser o
+  `padrao`). Ao criar um estilo novo, adicione nome e descrição nele. Ver `docs/13-seletor-de-estilo.md`.
 - Qualquer mudança visual deve ser testada nas 12 combinações (os quatro estilos com
   sistema, claro e escuro).
 - Não adicione dependências (npm, frameworks CSS, temas externos) sem pedir.

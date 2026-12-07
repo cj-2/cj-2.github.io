@@ -288,7 +288,7 @@ sozinho ficam no `hugo.toml`:
 |-------|-----------|
 | `ativos` | Estilos aceitos pelo botão e pelo `?v=`. O botão percorre só eles, na ordem do tema (natal → terminal → normal → retrô). Com um só, o botão some. Quem tinha salvo um estilo desativado cai no padrão. |
 | `padrao` | Estilo de quem nunca escolheu, fora das janelas. Precisa estar em `ativos`. Sem ele: `normal`. |
-| `sazonais` | Zero ou mais janelas. Cada uma aplica `estilo` entre `inicio` e `fim`. O estilo precisa estar em `ativos`. |
+| `sazonais` | Zero ou mais janelas. Cada uma aplica `estilo` entre `inicio` e `fim`, e o estilo **só existe dentro delas**. O estilo precisa estar em `ativos` e não pode ser o `padrao`. |
 
 Sem `[params.estilos]` nenhum, valem todos os estilos, padrão `normal` e nenhuma janela.
 
@@ -298,9 +298,13 @@ Sem `[params.estilos]` nenhum, valem todos os estilos, padrão `normal` e nenhum
    aplicado mesmo a quem tinha escolhido outro, e até sobre o `?v=` da URL (o site reescreve o
    `?v=` a cada visita, então um link antigo traria o estilo velho). Depois vale a escolha da
    pessoa. No ano seguinte a janela vale de novo.
-2. **Quando a janela acaba**, quem ficou com o estilo que o **site** escolheu volta ao padrão.
-   Quem escolheu sozinho (botão ou link com `?v=`) continua com o que escolheu. O site sabe a
-   diferença pela chave `estiloAuto` do `localStorage`, que o clique no botão apaga.
+2. **O estilo sazonal só existe na época dele.** Fora da janela ele some do botão, do seletor
+   (ver [13](13-seletor-de-estilo.md)) e do `?v=` (que é ignorado), e **todo mundo que o estava
+   usando volta ao padrão**, tenha o site posto ou a pessoa escolhido. Por isso o `padrao` não pode
+   ser um estilo que aparece em `sazonais` (o build falha). O script do `head.html` deixa a lista
+   do que está disponível hoje em `<html data-estilos="...">` para o `tema.js`. A chave
+   `estiloAuto` do `localStorage` marca o que o **site** pôs (o clique no botão ou o "Continuar" do
+   seletor a apagam).
 3. **Várias janelas:** vale a primeira da lista que contém o dia de hoje.
 
 **A data é a do navegador do visitante**, não a do build: o site é estático, e o Hugo só roda no

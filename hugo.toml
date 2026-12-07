@@ -27,8 +27,9 @@ enableGitInfo = true
 
     # Janelas sazonais: de 'inicio' a 'fim' (MM-DD, os dois dias inclusos) o estilo é aplicado
     # automaticamente, uma vez por visitante e por ano. Se inicio vier depois de fim, a janela
-    # atravessa a virada do ano. Ao acabar, quem ficou com o estilo que o site escolheu volta
-    # ao padrão; quem escolheu por conta própria mantém. Pode haver várias [[...sazonais]].
+    # atravessa a virada do ano. Um estilo que aparece aqui SÓ EXISTE dentro da janela dele: fora
+    # da época some do botão, do seletor e do ?v=, e quem o estava usando volta ao padrão (por isso
+    # ele não pode ser o 'padrao'). Pode haver várias [[...sazonais]].
     [[params.estilos.sazonais]]
       estilo = 'natal'
       inicio = '11-15'

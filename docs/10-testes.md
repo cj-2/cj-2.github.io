@@ -30,7 +30,7 @@ parecido com o uso real:
 | 1. **Lógica pura** (`tests/unit/`) | funções sem tela: ciclo de estilos, código `?v=`, debounce, posição do gnomo, e o script do `<head>` | `node:test` (já vem no Node) | `npm run unit` | 26 |
 | 2. **Python** (`tests/python/`) | o script da skill `/comentar` (datas, threads, validações) e o `scripts/buscar_discussoes.py` (comentários do GitHub) | `unittest` (já vem no Python) | `npm run python` | 37 |
 | 3. **Renderização** (`tests/render/`) | o HTML que o Hugo gera: quando as áreas de comentários aparecem, threads, "Ler mais", nomes, comentários dos leitores | Hugo de verdade + conferência do HTML | `npm run render` | 42 |
-| 4. **Navegador** (`tests/e2e/`) | cliques, rolagem, `localStorage`, URL, layout, o tema de Natal | Playwright (abre o Edge) | `npm run e2e` | 37 |
+| 4. **Navegador** (`tests/e2e/`) | cliques, rolagem, `localStorage`, URL, layout, o tema de Natal | Playwright (abre o Edge) | `npm run e2e` | 42 |
 
 `npm test` roda as quatro em sequência.
 
@@ -208,6 +208,9 @@ git checkout HEAD -- caminho/do/arquivo                         # desfaz a brinc
 - **Visitante novo vê o seletor de estilo aberto** (um `<dialog>` modal que bloqueia os cliques).
   Os specs que não são sobre ele importam `test` de `e2e/base.js`, que o fecha assim que a página
   carrega; só `seletor.spec.js` usa o `test` do Playwright direto.
+- **Testar "fora da época" precisa de outro site.** O site de teste principal tem o natal o ano
+  todo (porta 1399); `e2e/epoca.spec.js` usa um segundo (porta 1398, natal de 15 a 20/12) e fixa o
+  relógio do navegador com `page.clock.setFixedTime`.
 - **O evento `close` do `<dialog>` chega depois de ele sumir.** `toBeHidden()` passa antes de o
   `tema.js` gravar ou desfazer o estilo; esperar o resultado com `expect.poll` evita um teste que
   passa às vezes e falha outras.

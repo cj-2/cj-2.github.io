@@ -19,37 +19,59 @@
     // Configuração do hugo.toml: { ativos: [...], padrao: "...", sazonais: [{ estilo, inicio, fim }] }
     var CFG = {{ $estilos | jsonify | safeJS }};
     var NOMES = { n: "normal", t: "terminal", r: "retro", x: "natal" };
-    function ativo(e) { return CFG.ativos.indexOf(e) !== -1; }
 
-    // Janela sazonal de HOJE (ou null). Datas MM-DD, início e fim inclusivos; se o início for
-    // depois do fim (ex.: 12-20 a 01-06) a janela atravessa a virada do ano. O "id" é o estilo +
-    // o ano em que a janela COMEÇOU: em 3 de janeiro ele ainda é o do dezembro anterior, então
-    // quem já viu a janela não é forçado de novo na virada.
+    // Uma janela sazonal contém hoje? Datas MM-DD, início e fim inclusivos; se o início for depois
+    // do fim (ex.: 12-20 a 01-06) a janela atravessa a virada do ano.
+    var d = new Date();
+    var hoje = (d.getMonth() + 1) * 100 + d.getDate();
+    function contemHoje(s) {
+      var ini = +s.inicio.replace("-", "");
+      var fim = +s.fim.replace("-", "");
+      return ini <= fim ? hoje >= ini && hoje <= fim : hoje >= ini || hoje <= fim;
+    }
+
+    // Janela sazonal de HOJE (ou null). O "id" é o estilo + o ano em que a janela COMEÇOU: em 3 de
+    // janeiro ele ainda é o do dezembro anterior, então quem já viu a janela não é forçado de novo
+    // na virada.
     function janelaDeHoje() {
-      var d = new Date();
-      var hoje = (d.getMonth() + 1) * 100 + d.getDate();
       for (var i = 0; i < CFG.sazonais.length; i++) {
         var s = CFG.sazonais[i];
+        if (!contemHoje(s)) continue;
         var ini = +s.inicio.replace("-", "");
         var fim = +s.fim.replace("-", "");
-        var dentro = ini <= fim ? hoje >= ini && hoje <= fim : hoje >= ini || hoje <= fim;
-        if (!dentro) continue;
         var ano = d.getFullYear() - (ini > fim && hoje <= fim ? 1 : 0);
         return { estilo: s.estilo, id: s.estilo + ":" + ano };
       }
       return null;
     }
 
+    // Estilos DISPONÍVEIS hoje. Um estilo que aparece em alguma janela sazonal só existe DENTRO de
+    // uma janela dele (fora da época não é oferecido, nem pelo botão, nem pelo seletor, nem por
+    // ?v=); os demais ativos estão sempre disponíveis. A lista vai para o tema.js em
+    // <html data-estilos="natal,terminal,..."> (na ordem do tema).
+    var DISPONIVEIS = CFG.ativos.filter(function (e) {
+      var restrito = false;
+      for (var i = 0; i < CFG.sazonais.length; i++) {
+        if (CFG.sazonais[i].estilo !== e) continue;
+        restrito = true;
+        if (contemHoje(CFG.sazonais[i])) return true;
+      }
+      return !restrito;
+    });
+    function ativo(e) { return DISPONIVEIS.indexOf(e) !== -1; }
+    root.dataset.estilos = DISPONIVEIS.join(",");
+
     var janela = janelaDeHoje();
     try {
       var cor = localStorage.getItem("tema");
       if (cor === "light" || cor === "dark") root.dataset.theme = cor;
 
-      // Fim da janela: quem ficou com o estilo que o SITE escolheu (guardado em "estiloAuto")
-      // volta ao padrão. Quem escolheu por conta própria (botão ou link) não tem "estiloAuto".
-      var auto = localStorage.getItem("estiloAuto");
-      if (auto && !janela) {
-        if (localStorage.getItem("estilo") === auto) localStorage.removeItem("estilo");
+      // Fim da janela: o estilo sazonal deixa de existir, então quem o estava usando (tanto quem o
+      // recebeu do site, marcado em "estiloAuto", quanto quem o escolheu) volta ao padrão. Vale
+      // também para um estilo que foi desativado no hugo.toml. Limpa o que ficou salvo.
+      var salvo = localStorage.getItem("estilo");
+      if (salvo && !ativo(salvo)) {
+        localStorage.removeItem("estilo");
         localStorage.removeItem("estiloAuto");
       }
 
@@ -67,7 +89,7 @@
       // Decidido ANTES de o ?v= e a janela gravarem o estilo, senão todo mundo pareceria "antigo".
       // Com um estilo só não há o que escolher.
       var abrirSeletor = null;
-      if (CFG.ativos.length > 1) {
+      if (DISPONIVEIS.length > 1) {
         var vValido = /^[ntrx][ept]$/.test(new URLSearchParams(location.search).get("v") || "");
         if (forcar) abrirSeletor = "sazonal";
         else if (!localStorage.getItem("estilo") && !localStorage.getItem("seletorVisto") && !vValido) abrirSeletor = "primeira";

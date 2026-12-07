@@ -94,6 +94,18 @@ test("'padrao' fora dos estilos ativos faz o build falhar", () => {
   assert.match(mensagem(`[params.estilos]\n  ativos = ["terminal", "normal"]\n  padrao = "natal"\n`), /padrao/);
 });
 
+test("'padrao' que só existe numa janela sazonal faz o build falhar (fora da época ele não existe)", () => {
+  const m = mensagem(`[params.estilos]
+  padrao = "natal"
+  [[params.estilos.sazonais]]
+    estilo = "natal"
+    inicio = "12-01"
+    fim = "12-31"
+`);
+  assert.match(m, /padrao/);
+  assert.match(m, /janela sazonal/);
+});
+
 test("janela sazonal com estilo desativado faz o build falhar", () => {
   falha(`[params.estilos]
   ativos = ["terminal", "normal"]

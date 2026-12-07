@@ -27,6 +27,20 @@ existe. Por isso, na **primeira visita** abre uma janela **"Como você prefere l
   confirmar, vira escolha dela e não volta ao padrão quando a janela acaba (a marca `estiloAuto`
   é apagada). Se só fechar com Esc, vale a regra de sempre da janela sazonal.
 
+## Estilo sazonal só existe na época
+
+Um estilo que aparece em `[[params.estilos.sazonais]]` (hoje o natal) só está disponível dentro da
+janela dele. **Fora da época ele não aparece no seletor, nem no botão do menu, e um `?v=` dele é
+ignorado.** Quem o estava usando (recebido do site ou escolhido por conta própria) **volta ao
+padrão**, e o `estilo` salvo é limpo. Quando a janela volta no ano seguinte, a regra da primeira
+visita da janela se aplica de novo. Por isso o `padrao` do `hugo.toml` não pode ser um estilo
+sazonal (o build falha explicando).
+
+O site é estático e não sabe a data do visitante, então o `<dialog>` traz todos os estilos ativos no
+HTML. O script do `head.html` calcula quais estão disponíveis **hoje** (data do navegador) e
+os deixa em `<html data-estilos="terminal,normal,retro">`; o `tema.js` esconde do seletor e do
+botão o que não está na lista. O seletor só abre se houver mais de um estilo disponível.
+
 ## Quem decide e quem abre
 
 | Peça | Papel |
@@ -56,6 +70,8 @@ a descrição dele nos dois dicionários no topo de `seletor-tema.html`.
 - `tests/render/seletor.test.mjs`: o HTML (um radio por estilo ativo, só os ativos, sem `<dialog>`
   com um estilo só).
 - `tests/e2e/seletor.spec.js`: prévia, Continuar, Esc, sazonal, quem já escolheu, foco.
+- `tests/e2e/epoca.spec.js`: fora e dentro da época do natal (relógio fixado com `page.clock`, num
+  segundo site de teste na porta 1398 com o natal só de 15 a 20 de dezembro).
 - Os outros specs de navegador usam `tests/e2e/base.js`, que fecha o diálogo ao carregar.
 
 ## Referências

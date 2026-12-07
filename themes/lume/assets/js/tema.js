@@ -76,7 +76,9 @@ document.querySelectorAll(".theme-toggle").forEach((btn) => {
 // ---------- Estilo ----------
 // Ciclo do botão: natal -> terminal -> normal (moderno) -> retrô (site antigo) -> natal
 // (a ordem fica em ESTILOS, em logica.js; só entram os estilos ativos em [params.estilos])
-const ESTILOS_ATIVOS = estilosAtivos(ESTILOS, params.ativos);
+// Os estilos DISPONÍVEIS hoje vêm do script do <head> (<html data-estilos>): um estilo sazonal só
+// existe dentro da janela dele. Sem o atributo (não deveria acontecer), vale a lista do hugo.toml.
+const ESTILOS_ATIVOS = estilosAtivos(ESTILOS, root.dataset.estilos ? root.dataset.estilos.split(",") : params.ativos);
 const NOME_ESTILO = { normal: "normal", terminal: "terminal", retro: "retrô", natal: "natal" };
 
 function estiloAtual() {
@@ -90,6 +92,7 @@ function proximoEstilo() {
 function atualizarBotaoEstilo() {
   const texto = `Mudar para o estilo ${NOME_ESTILO[proximoEstilo()]}`;
   document.querySelectorAll(".style-toggle").forEach((btn) => {
+    btn.hidden = ESTILOS_ATIVOS.length < 2; // fora da época pode sobrar um estilo só: nada a trocar
     btn.setAttribute("aria-label", texto);
     btn.title = texto;
   });
@@ -161,7 +164,13 @@ const dialogoSeletor = document.getElementById("seletor-tema");
 function abrirSeletor(motivo) {
   const original = estiloAtual();
   const opcoes = [...dialogoSeletor.querySelectorAll('input[name="estilo-seletor"]')];
-  opcoes.forEach((o) => (o.checked = o.value === original));
+  // Só os estilos disponíveis hoje: fora da época o sazonal some da lista.
+  opcoes.forEach((o) => {
+    const disponivel = ESTILOS_ATIVOS.includes(o.value);
+    o.disabled = !disponivel;
+    o.closest("label").hidden = !disponivel;
+    o.checked = o.value === original;
+  });
   dialogoSeletor.querySelectorAll(".seletor-msg").forEach((m) => (m.hidden = m.dataset.quando !== motivo));
   const estacao = dialogoSeletor.querySelector(".seletor-estacao");
   if (estacao) estacao.textContent = NOME_ESTILO[original];

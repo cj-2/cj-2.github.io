@@ -5,6 +5,28 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-07 — Estilo sazonal só existe na época
+
+**O quê:** fora da janela de um estilo sazonal (hoje o natal, de 15/11 a 06/01) ele deixa de
+aparecer no seletor, no botão do menu e no `?v=`; quem o estava usando volta ao padrão.
+
+**Como:** o script do `head.html` calcula os estilos *disponíveis hoje* (`ativos` menos os
+sazonais fora de uma janela deles) e os deixa em `<html data-estilos>`; o `tema.js` usa essa lista
+no botão e esconde as opções que sobram no seletor. Um estilo salvo que não está disponível é
+removido do `localStorage`. `config-estilos.html` agora recusa um `padrao` sazonal. Testes:
+unit (`head-script`), render (`estilos`) e e2e (`epoca.spec.js`, com um segundo site de teste e
+`page.clock`).
+
+**Por quê:** o tema de época só faz sentido na época; fora dela ele não é uma opção, e o seletor
+não deve oferecê-lo.
+
+**Aprendizado:** o site é estático, então o HTML não sabe a data do visitante: tudo o que depende
+do dia é decidido no navegador. Mudou também uma regra anterior: quem *escolheu* o natal e a janela
+acabou antes continuava com ele; agora todos voltam ao padrão. Para testar "outro dia", o
+Playwright tem `page.clock.setFixedTime`.
+
+---
+
 ## 2026-12-07 — Seletor de estilo na primeira visita
 
 **O quê:** quem entra no blog pela primeira vez vê uma janela "Como você prefere ler?" com os

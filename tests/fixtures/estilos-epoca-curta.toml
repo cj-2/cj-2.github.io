@@ -1,0 +1,11 @@
+[params.estilos]
+  ativos = ["natal", "terminal", "normal", "retro"]
+  padrao = "normal"
+
+  # Janela CURTA (15 a 20 de dezembro), usada pelo segundo servidor dos testes de navegador
+  # (porta 1398) para testar o que acontece FORA da época do estilo sazonal. O relógio do
+  # navegador é fixado pelos testes (page.clock), então não depende do dia em que rodam.
+  [[params.estilos.sazonais]]
+    estilo = "natal"
+    inicio = "12-15"
+    fim = "12-20"
