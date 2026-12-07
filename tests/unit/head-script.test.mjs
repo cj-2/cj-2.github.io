@@ -9,7 +9,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
-import { ESTILOS, LARGURAS, codigoVisual, lerCodigoVisual } from "../../themes/lume/assets/js/logica.js";
 
 const html = fs.readFileSync(new URL("../../themes/lume/layouts/_partials/head.html", import.meta.url), "utf8");
 const codigoComMarca = html.match(/<script>([\s\S]*?)<\/script>/)[1];
@@ -78,15 +77,14 @@ test("dentro da janela, visitante novo abre no estilo sazonal e o script anota o
   assert.equal(r.store.get("estiloTematicoVisto"), "natal:2026"); // estilo + ano da janela
 });
 
-test("primeira visita na janela com ?v= de outro estilo: o sazonal vence (o ?v= reescrito pelo site não é escolha)", () => {
-  const r = rodar({ search: "?v=tp" });
-  assert.equal(r.style, "natal");
-  assert.equal(r.store.get("estilo"), "natal");
-});
-
-test("primeira visita na janela: a largura do ?v= continua valendo", () => {
-  assert.equal(rodar({ search: "?v=te" }).width, "narrow");
-  assert.equal(rodar({ search: "?v=xt" }).width, "full");
+test("o ?v= da URL (do antigo link compartilhável) não faz mais nada: nem estilo, nem largura", () => {
+  const r = rodar({ hoje: FORA, search: "?v=te", salvo: { estilo: "retro" } });
+  assert.equal(r.style, "retro"); // vale o que a pessoa escolheu, não o link
+  assert.equal(r.width, undefined);
+  assert.equal(r.store.get("estilo"), "retro");
+  assert.equal(rodar({ hoje: FORA, search: "?v=tp" }).style, undefined); // sem nada salvo: o padrão
+  assert.equal(rodar({ hoje: FORA, search: "?v=tp" }).store.has("estilo"), false);
+  assert.equal(rodar({ search: "?v=tp" }).style, "natal"); // e na época continua valendo o sazonal
 });
 
 test("quem tinha o retrô salvo e ainda não viu o sazonal deste ano vê o natal uma vez", () => {
@@ -159,12 +157,6 @@ test("quando a janela acaba, quem trocou de estilo continua com o que escolheu",
   assert.equal(rodar({ hoje: FORA, salvo: { estiloTematicoVisto: "natal:2026", estilo: "retro" } }).style, "retro");
 });
 
-test("depois da janela, um link com ?v= do estilo sazonal é ignorado (o estilo só existe na época)", () => {
-  const r = rodar({ hoje: FORA, search: "?v=xp", salvo: { estiloTematicoVisto: "natal:2026", estilo: "terminal" } });
-  assert.equal(r.style, "terminal");
-  assert.equal(r.store.get("estilo"), "terminal");
-});
-
 // ---------- estilo sazonal só existe na época ----------
 // Um estilo que aparece em [[params.estilos.sazonais]] só está disponível dentro da janela. O script
 // deixa a lista de hoje em <html data-estilos="..."> (na ordem do tema) para o tema.js e o seletor.
@@ -205,17 +197,10 @@ test("estilo salvo que foi desativado cai no padrão", () => {
   assert.equal(rodar({ hoje: FORA, salvo: { estilo: "retro" }, config: { ...semRetro, padrao: "terminal" } }).style, "terminal");
 });
 
-test("?v= com estilo desativado é ignorado (e a largura do link continua valendo)", () => {
-  const semRetro = { ...CONFIG, ativos: ["natal", "terminal", "normal"] };
-  const r = rodar({ hoje: FORA, search: "?v=re", salvo: { estilo: "terminal" }, config: semRetro });
-  assert.equal(r.style, "terminal");
-  assert.equal(r.width, "narrow");
-});
-
 test("com um estilo só ativo, ele vale sempre", () => {
   const so = { ativos: ["terminal"], padrao: "terminal", sazonais: [] };
   assert.equal(rodar({ hoje: FORA, config: so }).style, "terminal");
-  assert.equal(rodar({ hoje: FORA, search: "?v=xp", salvo: { estilo: "natal" }, config: so }).style, "terminal");
+  assert.equal(rodar({ hoje: FORA, salvo: { estilo: "natal" }, config: so }).style, "terminal");
 });
 
 test("sem janelas configuradas, nunca há mudança automática", () => {
@@ -227,17 +212,6 @@ test("sem janelas configuradas, nunca há mudança automática", () => {
 
 // ---------- o que não mudou ----------
 
-test("depois da primeira vez, o ?v= de um link vence o estilo salvo", () => {
-  const r = rodar({ search: "?v=tp", salvo: { ...MARCA, estilo: "retro" } });
-  assert.equal(r.style, "terminal");
-  assert.equal(r.store.get("estilo"), "terminal");
-  assert.equal(r.store.has("estiloAuto"), false); // agora é escolha de link, não do site
-});
-
-test("?v= inválido é ignorado", () => {
-  assert.equal(rodar({ search: "?v=zz", salvo: { ...MARCA, estilo: "retro" } }).style, "retro");
-});
-
 test("a cor (claro/escuro) vem só do que a pessoa salvou, nunca da URL", () => {
   assert.equal(rodar({ salvo: { ...MARCA, tema: "dark" } }).theme, "dark");
   assert.equal(rodar({ salvo: { ...MARCA, tema: "light" } }).theme, "light");
@@ -245,29 +219,16 @@ test("a cor (claro/escuro) vem só do que a pessoa salvou, nunca da URL", () => 
   assert.equal(rodar({ search: "?v=xp&tema=dark", salvo: MARCA }).theme, undefined);
 });
 
-test("largura salva é aplicada, e ?v=..p volta para a largura padrão", () => {
+test("largura salva é aplicada; sem nada salvo vale a padrão", () => {
   assert.equal(rodar({ salvo: { ...MARCA, largura: "narrow" } }).width, "narrow");
-  const r = rodar({ search: "?v=xp", salvo: { ...MARCA, largura: "narrow" } });
-  assert.equal(r.width, undefined);
-  assert.equal(r.store.has("largura"), false);
+  assert.equal(rodar({ salvo: { ...MARCA, largura: "full" } }).width, "full");
+  assert.equal(rodar({ salvo: MARCA }).width, undefined);
 });
 
 test("localStorage bloqueado (ex.: navegação privada): não quebra; vale o sazonal na janela e o padrão fora dela", () => {
   assert.equal(rodar({ quebrado: true }).style, "natal");
   assert.equal(rodar({ quebrado: true, hoje: FORA }).style, undefined);
   assert.equal(rodar({ quebrado: true, hoje: FORA, config: { ...CONFIG, padrao: "retro" } }).style, "retro");
-});
-
-test("o script do <head> e o tema.js entendem o ?v= do mesmo jeito, nas 12 combinações", () => {
-  for (const estilo of ESTILOS) {
-    for (const largura of LARGURAS) {
-      const codigoUrl = codigoVisual(estilo, largura);
-      const r = rodar({ search: `?v=${codigoUrl}`, salvo: MARCA });
-      const esperado = lerCodigoVisual(codigoUrl);
-      assert.equal(r.style ?? "normal", esperado.estilo, `estilo de ?v=${codigoUrl}`);
-      assert.equal(r.width ?? "default", esperado.largura, `largura de ?v=${codigoUrl}`);
-    }
-  }
 });
 
 // ---------- seletor de estilo (decide só SE abre; quem abre é o tema.js) ----------
@@ -290,14 +251,12 @@ test("seletor: quem já escolheu um estilo antes (ou já viu o seletor) não vê
   assert.equal(rodar({ salvo: { ...MARCA, seletorVisto: "1" } }).seletor, undefined);
 });
 
-test("seletor: link compartilhado (?v=) já traz o visual escolhido, então não abre fora da janela", () => {
-  assert.equal(rodar({ hoje: FORA, search: "?v=tp" }).seletor, undefined);
-  assert.equal(rodar({ hoje: FORA, search: "?v=zz" }).seletor, "primeira"); // código inválido não conta
+test("seletor: um ?v= antigo na URL não conta como escolha: o seletor abre do mesmo jeito", () => {
+  assert.equal(rodar({ hoje: FORA, search: "?v=tp" }).seletor, "primeira");
 });
 
 test("seletor: na janela, quem ainda não viu o sazonal deste ano o vê de novo, mesmo já tendo escolhido outro", () => {
   assert.equal(rodar({ salvo: { estilo: "retro", seletorVisto: "1" } }).seletor, "sazonal");
-  assert.equal(rodar({ search: "?v=tp" }).seletor, "sazonal");
   const proximoAno = rodar({ hoje: "2027-12-05", salvo: { ...MARCA, estilo: "retro", seletorVisto: "1" } });
   assert.equal(proximoAno.seletor, "sazonal");
 });

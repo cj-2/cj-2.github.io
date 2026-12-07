@@ -30,9 +30,8 @@ existe. Por isso, na **primeira visita** abre uma janela **"Como você prefere l
 ## Estilo sazonal só existe na época
 
 Um estilo que aparece em `[[params.estilos.sazonais]]` (hoje o natal) só está disponível dentro da
-janela dele. **Fora da época ele não aparece no seletor, nem no botão do menu, e um `?v=` dele é
-ignorado.** Quem o estava usando (recebido do site ou escolhido por conta própria) **volta ao
-padrão**, e o `estilo` salvo é limpo. Quando a janela volta no ano seguinte, a regra da primeira
+janela dele. **Fora da época ele não aparece no seletor, nem no botão do menu.** Quem o estava usando (recebido do site ou escolhido por conta própria)
+**volta ao padrão**, e o `estilo` salvo é limpo. Quando a janela volta no ano seguinte, a regra da primeira
 visita da janela se aplica de novo. Por isso o `padrao` do `hugo.toml` não pode ser um estilo
 sazonal (o build falha explicando).
 
@@ -49,8 +48,9 @@ botão o que não está na lista. O seletor só abre se houver mais de um estilo
 | `_partials/seletor-tema.html` | O `<dialog>` com um radio por estilo **ativo**, com nome e descrição. Sem JavaScript nunca aparece. |
 | `tema.js` (`abrirSeletor`) | Abre com `showModal()`, controla prévia, "Continuar" e desfazer. Grava `seletorVisto` ao abrir. |
 
-Quando abre ("primeira"): nada salvo no `localStorage` (nem `estilo` nem `seletorVisto`) **e** sem
-`?v=` válido na URL (um link compartilhado já traz o visual de quem o enviou). Quando abre
+Quando abre ("primeira"): nada salvo no `localStorage` (nem `estilo` nem `seletorVisto`) . A URL
+não influencia nada: o antigo `?v=` foi removido, e um `?v=` que sobrou em algum link é ignorado.
+Quando abre
 ("sazonal"): a janela de hoje ainda não foi vista (a mesma regra do estilo sazonal). Nunca abre com
 um estilo só ativo, nem com o `localStorage` bloqueado (não daria para lembrar e abriria em toda
 página). Quem já tinha escolhido um estilo antes desta funcionalidade não é incomodado.

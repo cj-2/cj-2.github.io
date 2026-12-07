@@ -16,7 +16,6 @@ import {
   estilosAtivos,
   LARGURAS,
   proximoDaLista,
-  codigoVisual,
   permiteMensagem,
   limitarGnomoY,
   escolherSemRepetir,
@@ -30,19 +29,6 @@ function salvar(chave, valor) {
     if (valor) localStorage.setItem(chave, valor);
     else localStorage.removeItem(chave);
   } catch (e) {}
-}
-
-// ---------- Link compartilhável ----------
-// Mantém ?v=XY na barra de endereço (curto de propósito), para que copiar o link
-// compartilhe o visual. X = estilo (n/t/r/x), Y = largura (e/p/t); ver o script do head.html.
-// A cor (claro/escuro) fica de fora de propósito.
-// replaceState troca a URL sem recarregar a página nem poluir o histórico.
-function sincronizarUrl() {
-  const url = new URL(location.href);
-  url.searchParams.delete("estilo");
-  url.searchParams.delete("largura");
-  url.searchParams.set("v", codigoVisual(estiloAtual(), larguraAtual()));
-  history.replaceState(null, "", url);
 }
 
 // ---------- Cor ----------
@@ -112,7 +98,6 @@ function escolherEstilo(nome) {
   // Agora o estilo é escolha da pessoa, não mais o que o site pôs numa janela sazonal (ver head.html).
   salvar("estiloAuto", null);
   atualizarBotaoEstilo();
-  sincronizarUrl();
 }
 
 document.querySelectorAll(".style-toggle").forEach((btn) => {
@@ -145,14 +130,12 @@ document.querySelectorAll(".width-toggle").forEach((btn) => {
     else root.dataset.width = proxima;
     salvar("largura", proxima === "default" ? null : proxima);
     atualizarBotaoLargura();
-    sincronizarUrl();
   });
 });
 
 atualizarBotaoCor();
 atualizarBotaoEstilo();
 atualizarBotaoLargura();
-sincronizarUrl();
 
 // ---------- Seletor de estilo da primeira visita ----------
 // O script do <head> decide SE abre (data-seletor="primeira" | "sazonal", ver head.html); aqui só

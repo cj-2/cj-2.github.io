@@ -286,7 +286,7 @@ sozinho ficam no `hugo.toml`:
 
 | Opção | O que faz |
 |-------|-----------|
-| `ativos` | Estilos aceitos pelo botão e pelo `?v=`. O botão percorre só eles, na ordem do tema (natal → terminal → normal → retrô). Com um só, o botão some. Quem tinha salvo um estilo desativado cai no padrão. |
+| `ativos` | Estilos oferecidos pelo botão e pelo seletor. O botão percorre só eles, na ordem do tema (natal → terminal → normal → retrô). Com um só, o botão some. Quem tinha salvo um estilo desativado cai no padrão. |
 | `padrao` | Estilo de quem nunca escolheu, fora das janelas. Precisa estar em `ativos`. Sem ele: `normal`. |
 | `sazonais` | Zero ou mais janelas. Cada uma aplica `estilo` entre `inicio` e `fim`, e o estilo **só existe dentro delas**. O estilo precisa estar em `ativos` e não pode ser o `padrao`. |
 
@@ -295,11 +295,10 @@ Sem `[params.estilos]` nenhum, valem todos os estilos, padrão `normal` e nenhum
 **Regras da janela** (o script está no `head.html`):
 
 1. **Uma vez por visitante e por ano.** Na primeira visita dentro da janela o estilo sazonal é
-   aplicado mesmo a quem tinha escolhido outro, e até sobre o `?v=` da URL (o site reescreve o
-   `?v=` a cada visita, então um link antigo traria o estilo velho). Depois vale a escolha da
+   aplicado mesmo a quem tinha escolhido outro. Depois vale a escolha da
    pessoa. No ano seguinte a janela vale de novo.
 2. **O estilo sazonal só existe na época dele.** Fora da janela ele some do botão, do seletor
-   (ver [13](13-seletor-de-estilo.md)) e do `?v=` (que é ignorado), e **todo mundo que o estava
+   (ver [13](13-seletor-de-estilo.md)), e **todo mundo que o estava
    usando volta ao padrão**, tenha o site posto ou a pessoa escolhido. Por isso o `padrao` não pode
    ser um estilo que aparece em `sazonais` (o build falha). O script do `head.html` deixa a lista
    do que está disponível hoje em `<html data-estilos="...">` para o `tema.js`. A chave

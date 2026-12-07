@@ -56,10 +56,9 @@ test("quando a época acaba, quem estava no natal (por escolha própria) volta a
   await expect(page.locator("#seletor-tema")).toBeHidden();
 });
 
-test("fora da época um link com ?v= do natal é ignorado", async ({ page }) => {
+test("fora da época um ?v=xp antigo na URL não traz o natal de volta", async ({ page }) => {
   await page.clock.setFixedTime(FORA);
   await page.addInitScript(() => localStorage.setItem("seletorVisto", "1"));
   await page.goto(`${POST}?v=xp`);
   expect(await estilo(page)).toBeNull();
-  expect(new URL(page.url()).searchParams.get("v")).toBe("np"); // o site reescreve com o estilo que vale
 });

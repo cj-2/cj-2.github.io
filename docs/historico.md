@@ -5,6 +5,27 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-07 — Fim do `?v=` da URL: a pessoa escolhe no seletor
+
+**O quê:** removido o link compartilhável (`?v=XY`): o site não escreve mais o código na barra de
+endereço nem lê o que vier nela. O estilo vem só do `localStorage` (escolha no seletor ou no
+botão do menu), do padrão ou da janela sazonal.
+
+**Como:** saíram o bloco do `?v=` do `head.html`, `sincronizarUrl()` do `tema.js`, e
+`codigoVisual`/`lerCodigoVisual` (e as tabelas de códigos) do `logica.js`, com os testes
+correspondentes. O seletor da primeira visita deixou de ter a exceção "link com `?v=` válido".
+Links antigos com `?v=` continuam abrindo normalmente: o parâmetro é só ignorado.
+
+**Por quê:** o `?v=` trazia muitas regras (vencer o salvo, perder para a janela sazonal, ser
+reescrito a cada visita, tratar estilo desativado ou inválido) para um ganho pequeno. Com o
+seletor, a pessoa escolhe ao entrar, e tudo fica mais simples de entender e de testar.
+
+**Aprendizado:** remover um recurso também é trabalho de projeto: foi preciso apagar código, testes e
+documentação juntos, e decidir o que acontece com os links antigos que já circulam (aqui: ignorar
+em silêncio, sem quebrar nada).
+
+---
+
 ## 2026-12-07 — Estilo sazonal só existe na época
 
 **O quê:** fora da janela de um estilo sazonal (hoje o natal, de 15/11 a 06/01) ele deixa de

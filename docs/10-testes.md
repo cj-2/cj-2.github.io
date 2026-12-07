@@ -27,10 +27,10 @@ parecido com o uso real:
 
 | Camada | O que testa | Ferramenta | Comando (dentro de `tests/`) | Nº de testes |
 |---|---|---|---|---|
-| 1. **Lógica pura** (`tests/unit/`) | funções sem tela: ciclo de estilos, código `?v=`, debounce, posição do gnomo, e o script do `<head>` | `node:test` (já vem no Node) | `npm run unit` | 26 |
+| 1. **Lógica pura** (`tests/unit/`) | funções sem tela: ciclo de estilos, debounce, posição do gnomo, e o script do `<head>` | `node:test` (já vem no Node) | `npm run unit` | 26 |
 | 2. **Python** (`tests/python/`) | o script da skill `/comentar` (datas, threads, validações) e o `scripts/buscar_discussoes.py` (comentários do GitHub) | `unittest` (já vem no Python) | `npm run python` | 37 |
 | 3. **Renderização** (`tests/render/`) | o HTML que o Hugo gera: quando as áreas de comentários aparecem, threads, "Ler mais", nomes, comentários dos leitores | Hugo de verdade + conferência do HTML | `npm run render` | 42 |
-| 4. **Navegador** (`tests/e2e/`) | cliques, rolagem, `localStorage`, URL, layout, o tema de Natal | Playwright (abre o Edge) | `npm run e2e` | 42 |
+| 4. **Navegador** (`tests/e2e/`) | cliques, rolagem, `localStorage`, URL, layout, o tema de Natal | Playwright (abre o Edge) | `npm run e2e` | 40 |
 
 `npm test` roda as quatro em sequência.
 
@@ -172,7 +172,7 @@ teste que falha se o bug voltar:
 | O trenó perdeu o clique porque herdou `pointer-events: none` da faixa do céu | "o trenó recebe o clique de verdade" e "clicar no Papai Noel…" (camada 4) |
 | O trenó saindo pela direita criava rolagem horizontal | "o trenó saindo pela direita não cria rolagem horizontal" e "a página não ganha rolagem horizontal" em 3 larguras (camada 4) |
 | "Ler mais" jogava a página para o fim (checkbox escondido fora do lugar) | "'Ler mais' expande e recolhe… SEM mexer na rolagem" (camada 4) e "o checkbox fica DENTRO do rótulo" (camada 3) |
-| `?v=` de um favorito antigo impedia o tema temático de aparecer | testes da regra do tema temático (camadas 1 e 4) |
+| `?v=` de um favorito antigo impedia o tema temático de aparecer (o `?v=` foi removido depois; a regra continua testada) | testes da regra do tema temático (camadas 1 e 4) |
 | O nome de um agente teria de ser trocado em cada comentário | "renomear um agente… muda o nome em todos os comentários" (camadas 2 e 3) |
 | Rascunho comum mostrando comentários | "rascunho comum NÃO mostra a área…" (camada 3) |
 
@@ -203,7 +203,7 @@ git checkout HEAD -- caminho/do/arquivo                         # desfaz a brinc
   (`animation: none`) antes de clicar.
 - **Dados de teste precisam provocar o bug.** Veja a seção anterior.
 - **O primeiro acesso é especial.** Todo teste de navegador começa sem nada salvo, como um
-  visitante novo; por isso o estilo sazonal aparece, mesmo em links com `?v=`. Para
+  visitante novo; por isso o estilo sazonal aparece. Para
   testar "depois da primeira visita", abra a página uma vez antes.
 - **Visitante novo vê o seletor de estilo aberto** (um `<dialog>` modal que bloqueia os cliques).
   Os specs que não são sobre ele importam `test` de `e2e/base.js`, que o fecha assim que a página

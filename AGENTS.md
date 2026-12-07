@@ -80,8 +80,9 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
   marcado). Quem decide se abre é o script do `head.html` (`<html data-seletor>`); quem abre é o
   `tema.js`. Ele lista só os estilos disponíveis hoje: os ativos de `[params.estilos]`, menos os
   sazonais fora da época (um estilo que está em `sazonais` só existe dentro da janela dele; fora
-  dela some do botão, do seletor e do `?v=`, quem o usava volta ao padrão, e ele não pode ser o
-  `padrao`). Ao criar um estilo novo, adicione nome e descrição nele. Ver `docs/13-seletor-de-estilo.md`.
+  dela some do botão e do seletor, quem o usava volta ao padrão, e ele não pode ser o
+  `padrao`). A URL não escolhe estilo: o antigo `?v=` foi removido (a pessoa escolhe no seletor ou
+  no botão do menu; a escolha fica no `localStorage`). Ao criar um estilo novo, adicione nome e descrição nele. Ver `docs/13-seletor-de-estilo.md`.
 - Qualquer mudança visual deve ser testada nas 12 combinações (os quatro estilos com
   sistema, claro e escuro).
 - Não adicione dependências (npm, frameworks CSS, temas externos) sem pedir.

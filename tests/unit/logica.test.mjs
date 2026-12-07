@@ -7,8 +7,6 @@ import {
   ESTILOS,
   LARGURAS,
   proximoDaLista,
-  codigoVisual,
-  lerCodigoVisual,
   permiteMensagem,
   limitarGnomoY,
   escolherSemRepetir,
@@ -26,27 +24,6 @@ test("o ciclo de estilos é natal → terminal → normal → retrô → natal",
 
 test("um valor desconhecido cai no primeiro item da lista", () => {
   assert.equal(proximoDaLista(ESTILOS, "xyz"), "natal");
-});
-
-test("o código visual junta estilo e largura em 2 letras", () => {
-  assert.equal(codigoVisual("natal", "default"), "xp");
-  assert.equal(codigoVisual("terminal", "narrow"), "te");
-  assert.equal(codigoVisual("normal", "default"), "np");
-  assert.equal(codigoVisual("retro", "full"), "rt");
-});
-
-test("ler o código devolve o que foi escrito, nas 12 combinações", () => {
-  for (const estilo of ESTILOS) {
-    for (const largura of LARGURAS) {
-      assert.deepEqual(lerCodigoVisual(codigoVisual(estilo, largura)), { estilo, largura });
-    }
-  }
-});
-
-test("códigos inválidos são ignorados (devolvem null)", () => {
-  for (const ruim of ["zz", "xz", "", "XP", "xpp", "x", null, undefined, 42]) {
-    assert.equal(lerCodigoVisual(ruim), null, `deveria ignorar ${JSON.stringify(ruim)}`);
-  }
 });
 
 test("a mensagem sempre aparece no primeiro clique, mesmo logo que a página abre", () => {
