@@ -30,7 +30,7 @@ parecido com o uso real:
 | 1. **Lógica pura** (`tests/unit/`) | funções sem tela: ciclo de estilos, debounce, posição do gnomo, e o script do `<head>` | `node:test` (já vem no Node) | `npm run unit` | 26 |
 | 2. **Python** (`tests/python/`) | o script da skill `/comentar` (datas, threads, validações) e o `scripts/buscar_discussoes.py` (comentários do GitHub) | `unittest` (já vem no Python) | `npm run python` | 37 |
 | 3. **Renderização** (`tests/render/`) | o HTML que o Hugo gera: quando as áreas de comentários aparecem, threads, "Ler mais", nomes, comentários dos leitores | Hugo de verdade + conferência do HTML | `npm run render` | 42 |
-| 4. **Navegador** (`tests/e2e/`) | cliques, rolagem, `localStorage`, URL, layout, o tema de Natal | Playwright (abre o Edge) | `npm run e2e` | 47 |
+| 4. **Navegador** (`tests/e2e/`) | cliques, rolagem, `localStorage`, URL, layout, o tema de Natal | Playwright (abre o Edge) | `npm run e2e` | 48 |
 
 `npm test` roda as quatro em sequência.
 

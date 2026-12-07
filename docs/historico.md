@@ -20,6 +20,10 @@ O `tema.js` não mudou: ele já ligava os botões por classe. Testes: `render/co
 **Por quê:** quem lê um artigo longo não precisa voltar ao topo para trocar o tamanho do texto, o
 estilo ou a cor.
 
+**Ajuste:** a barra nasceu arredondada (pílula); nos estilos de botão quadrado (natal, retrô e
+terminal) isso destoava, então cada um ganhou a moldura retangular dele (`.controles` em
+`natal.css`, `retro.css` e `terminal.css`), testada pelo raio de borda computado.
+
 **Aprendizado:** `position: fixed` tira o elemento do fluxo, então ele pode cobrir o texto: foi
 preciso testar a posição dele contra a da página (`getBoundingClientRect`) em tela larga, em largura
 total e em tela estreita, e escolher um lugar diferente para cada caso.

@@ -268,7 +268,8 @@ telas de 1200px ou mais ficam na lateral direita, na vertical, e na largura tota
 o espaço da barra para não ficar por baixo dela; nas menores vão para o canto de baixo, na
 horizontal. O `tema.js` liga os botões por classe, então o lugar deles é só HTML e CSS, e as regras
 de cada estilo (`.style-toggle`, etc., em `natal.css`, `retro.css`, `terminal.css`) continuam
-valendo.
+valendo. O formato da barra acompanha o dos botões: arredondada no estilo normal e retangular nos
+estilos de botão quadrado (natal com moldura pixel, retrô em relevo, terminal com canto de 6px).
 
 **Ordem de escolha (botão e seletor):** o estilo sazonal da época, se houver → o padrão (normal) → os
 demais na ordem do tema (terminal, retrô), e volta ao começo. Só entram os estilos disponíveis hoje

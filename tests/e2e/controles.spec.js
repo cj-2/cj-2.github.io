@@ -76,3 +76,17 @@ test("a barra não fica em cima do cabeçalho nem some em nenhum dos estilos", a
     await page.locator(".style-toggle").click();
   }
 });
+
+test("a barra acompanha o formato dos botões: arredondada no normal, retangular nos estilos de botão quadrado", async ({ page }) => {
+  await page.goto(POST);
+  const raio = () => barra(page).evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
+  const botaoRaio = () => page.locator(".theme-toggle").evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
+  // ordem do botão de estilo no site de teste: natal → normal → terminal → retrô
+  const esperado = { natal: "0px", normal: "999px", terminal: "6px", retro: "0px" };
+  for (const estilo of ["natal", "normal", "terminal", "retro"]) {
+    if (estilo !== "natal") await page.locator(".style-toggle").click();
+    expect(await raio(), `barra no estilo ${estilo}`).toBe(esperado[estilo]);
+    // e é sempre o mesmo "tipo" de canto que o dos botões (redondo com redondo, quadrado com quadrado)
+    expect((await raio()) === "999px", `barra e botões combinam no ${estilo}`).toBe((await botaoRaio()) === "999px");
+  }
+});
