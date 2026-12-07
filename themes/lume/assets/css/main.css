@@ -246,6 +246,14 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
   font-size: 0.875rem;
   color: var(--muted);
 }
+/* Status de alteração do post (usa só variáveis: vale nos 12 modos) */
+.post-alteracao { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--muted); }
+.historico { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--muted); }
+.historico summary { cursor: pointer; }
+.historico-lista { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+.historico-lista li { margin: 0.2rem 0; }
+.historico-lista code { font-size: 0.8rem; }
+.historico-assunto { color: var(--text); }
 /* Aviso de "rascunho público" no topo do post (usa só variáveis: vale nos 9 modos) */
 .aviso {
   margin: 0 0 1.5rem;

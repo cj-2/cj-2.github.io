@@ -20,6 +20,7 @@ Leia na ordem se estiver começando do zero:
 | 9 | [09-agentes-comentaristas.md](09-agentes-comentaristas.md) | Os 4 agentes de IA que comentam os artigos e onde os comentários ficam guardados |
 | 10 | [10-testes.md](10-testes.md) | Testes e TDD: as 4 camadas (lógica, Python, renderização, navegador) e como desenvolver começando pelo teste |
 | 11 | [11-comentarios-github.md](11-comentarios-github.md) | Comentários dos leitores vindos do GitHub Discussions: script, workflow, caminho do post e limites |
+| 12 | [12-status-de-alteracao.md](12-status-de-alteracao.md) | "Última alteração" e histórico de cada post, tirados do git na hora do build |
 
 E sempre que quiser saber **o que mudou e por quê**:
 

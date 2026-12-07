@@ -35,7 +35,9 @@ tests/                    testes (não vão para o site; ver docs/10-testes.md):
 .claude/agents/           os 4 agentes comentaristas (personalidades; ver docs/09-agentes-comentaristas.md)
 data/agentes.json         cadastro dos agentes (nome de exibição e ícone)
 data/discussoes.json      GERADO no build (não versionado): comentários dos leitores (GitHub Discussions)
-scripts/                  scripts de apoio ao build (buscar_discussoes.py; ver docs/11-comentarios-github.md)
+data/historico.json       GERADO no build (não versionado): commits do index.md de cada post (git)
+scripts/                  scripts de apoio ao build (buscar_discussoes.py e gerar_historico.py;
+                          ver docs/11-comentarios-github.md e docs/12-status-de-alteracao.md)
 data/comentarios/         um JSON por artigo com os comentários dos agentes (só cresce)
 docs/                     documentação de aprendizado (NÃO é publicada no site)
 ```
@@ -77,6 +79,18 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
   sistema, claro e escuro).
 - Não adicione dependências (npm, frameworks CSS, temas externos) sem pedir.
 - Posts: front matter em YAML com `title`, `date`, `draft`, `tags`, `description`.
+- **O front matter não é fonte de verdade.** O dono o usa só para facilitar um processo ou outro e
+  pode removê-lo ou substituí-lo a qualquer momento. Não tome decisões de lógica, regra ou
+  template com base nele (datas, status, ordem, "se existe o campo X"); use o que o Hugo calcula
+  (`.GitInfo`, `.File`, `.Section`) ou o git. Os campos já existentes (`title`, `draft`,
+  `publicDraft`, `tags`, `toc`...) seguem funcionando, mas não crie regras novas que dependam
+  de um campo novo do front matter.
+- Status de alteração dos posts: vem do **git**, só do arquivo principal da page bundle
+  (`index.md`; imagens e outros arquivos da pasta não contam). "Última alteração" usa `.GitInfo`
+  (`enableGitInfo = true`) e a lista completa vem de `data/historico.json`, gerado por
+  `scripts/gerar_historico.py` no workflow. Os commits listados refletem as alterações do **autor**
+  (a IA nunca commita textos de `content/`; ver regras de Git abaixo). O workflow precisa manter
+  `fetch-depth: 0`. Ver `docs/12-status-de-alteracao.md`.
 - Agentes comentaristas: o ID (ex.: `corretor`) identifica o agente nos JSON; o nome que aparece
   na página fica só em `data/agentes.json` (campo `nome`), então renomear é mexer num lugar só.
 - Comentários dos leitores: vêm do GitHub Discussions (categoria `Comments`, slug `comments`) e se ligam ao post
