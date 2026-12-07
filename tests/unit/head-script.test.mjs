@@ -16,7 +16,7 @@ assert.equal((codigoComMarca.match(/\{\{/g) ?? []).length, 1, "o script do <head
 
 // Configuração de teste: natal de 1 a 31 de dezembro; fora disso, o estilo normal.
 const CONFIG = {
-  ativos: ["natal", "terminal", "normal", "retro"],
+  ativos: ["natal", "normal", "terminal", "retro"], // a ordem que o config-estilos.html entrega
   padrao: "normal",
   sazonais: [{ estilo: "natal", inicio: "12-01", fim: "12-31" }],
 };
@@ -162,14 +162,14 @@ test("quando a janela acaba, quem trocou de estilo continua com o que escolheu",
 // deixa a lista de hoje em <html data-estilos="..."> (na ordem do tema) para o tema.js e o seletor.
 
 test("fora da janela o estilo sazonal não está disponível; dentro, está (na ordem do tema)", () => {
-  assert.equal(rodar({ hoje: FORA }).estilos, "terminal,normal,retro");
-  assert.equal(rodar().estilos, "natal,terminal,normal,retro");
+  assert.equal(rodar({ hoje: FORA }).estilos, "normal,terminal,retro");
+  assert.equal(rodar().estilos, "natal,normal,terminal,retro"); // sazonal, normal, demais
 });
 
 test("estilo sem janela (terminal, normal, retrô) está sempre disponível", () => {
   assert.ok(rodar({ hoje: FORA }).estilos.includes("terminal"));
   assert.ok(rodar({ hoje: "2027-01-07" }).estilos.includes("retro"));
-  assert.equal(rodar({ hoje: FORA, config: { ...CONFIG, sazonais: [] } }).estilos, "natal,terminal,normal,retro"); // sem janela, natal é comum
+  assert.equal(rodar({ hoje: FORA, config: { ...CONFIG, sazonais: [] } }).estilos, "natal,normal,terminal,retro"); // sem janela, natal é comum
 });
 
 test("com várias janelas do mesmo estilo, vale se QUALQUER uma contém hoje", () => {

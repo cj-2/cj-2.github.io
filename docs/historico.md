@@ -5,6 +5,24 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-07 — Ordem de escolha: sazonal, normal, demais
+
+**O quê:** no seletor e no botão do menu a sequência agora é: o estilo sazonal da época (se
+houver), o normal (o `padrao`) e os demais (terminal, retrô). Antes seguia a ordem fixa do tema
+(natal, terminal, normal, retrô).
+
+**Como:** `config-estilos.html` entrega `ativos` já ordenados (sazonais, padrão, resto); o
+`head.html` só filtra o que está na época, então a ordem se mantém; `estilosAtivos` (logica.js)
+passou a respeitar a ordem recebida. O ícone do botão, que antes era fixo no CSS para o ciclo antigo
+(e já errava fora da época), agora segue `data-proximo`, gravado pelo `tema.js`.
+
+**Aprendizado:** uma ordem decidida em um lugar só (aqui, o partial de configuração) evita que
+botão, seletor e HTML discordem. E um ícone "para onde o clique leva" não deve ser calculado por CSS
+com a ordem escrita à mão: quando a sequência muda (ou depende da data), a fonte da verdade tem de
+ser o JavaScript.
+
+---
+
 ## 2026-12-07 — Fim do `?v=` da URL: a pessoa escolhe no seletor
 
 **O quê:** removido o link compartilhável (`?v=XY`): o site não escreve mais o código na barra de

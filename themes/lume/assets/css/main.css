@@ -188,16 +188,16 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
 :root[data-theme="light"] .theme-toggle .icon-sun,
 :root[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
 
-/* Botão de estilo: o ícone mostra o estilo para o qual o clique LEVA
-   (normal -> terminal -> retrô -> normal) */
+/* Botão de estilo: o ícone mostra o estilo para o qual o clique LEVA (o tema.js grava o
+   estilo seguinte em data-proximo, seguindo a ordem: sazonal, normal, demais) */
 /* Extras do estilo natal (trenó, gnomo, mensagem): só o natal.css os mostra */
 .natal-only { display: none; }
 
 .style-toggle svg { display: none; }
-:root[data-style="natal"] .style-toggle .go-terminal,
-:root[data-style="terminal"] .style-toggle .go-normal,
-:root:not([data-style]) .style-toggle .go-retro,
-:root[data-style="retro"] .style-toggle .go-natal { display: block; }
+.style-toggle[data-proximo="terminal"] .go-terminal,
+.style-toggle[data-proximo="normal"] .go-normal,
+.style-toggle[data-proximo="retro"] .go-retro,
+.style-toggle[data-proximo="natal"] .go-natal { display: block; }
 
 /* Elementos que só existem no estilo terminal */
 .term-bar,

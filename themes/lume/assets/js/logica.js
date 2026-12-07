@@ -7,12 +7,13 @@ export const ESTILOS = ["natal", "terminal", "normal", "retro"];
 export const LARGURAS = ["narrow", "default", "full"];
 
 /**
- * Estilos que o botão deve percorrer: os `ativos` do hugo.toml, sempre na ORDEM do tema (`todos`),
- * não na da configuração. Nomes desconhecidos são ignorados; sem nenhum válido, vale a lista toda
- * (o ciclo nunca fica vazio).
+ * Estilos que o botão e o seletor percorrem, NA ORDEM RECEBIDA (`ativos`): quem a define é o
+ * config-estilos.html (sazonais, depois o padrão, depois os demais) e o head.html tira os que estão
+ * fora da época. Nomes desconhecidos (que não estão em `todos`) são ignorados; sem nenhum válido,
+ * vale a lista toda (o ciclo nunca fica vazio).
  */
 export function estilosAtivos(todos, ativos) {
-  const lista = todos.filter((e) => Array.isArray(ativos) && ativos.includes(e));
+  const lista = (Array.isArray(ativos) ? ativos : []).filter((e) => todos.includes(e));
   return lista.length ? lista : todos;
 }
 

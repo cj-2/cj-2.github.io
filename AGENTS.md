@@ -62,7 +62,8 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
 - Templates: mantenha a lógica nos partials; `baseof.html` só define o esqueleto.
 - CSS: use as variáveis de `:root` em vez de cores fixas. O tema tem 4 estilos × 3 cores:
   - estilo: `data-style="terminal"`, `"retro"` ou `"natal"` no `<html>` (sem o atributo = normal;
-    o padrão vem de `[params.estilos]`; a ordem do botão é natal → terminal → normal → retrô);
+    o padrão vem de `[params.estilos]`; a ordem de escolha, no botão e no seletor, é: o estilo sazonal da época (se houver), o
+    padrão (normal) e os demais);
   - `[params.estilos]` no `hugo.toml` controla os estilos **ativos**, o **padrão** e as **janelas
     sazonais** (`MM-DD` a `MM-DD`, ex.: o natal): na primeira visita de cada ano dentro da janela
     o estilo é aplicado mesmo a quem escolheu outro (`estiloTematicoVisto` no `localStorage`

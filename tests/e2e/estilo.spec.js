@@ -10,10 +10,10 @@ test("visitante novo abre no estilo natal", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-style", "natal");
 });
 
-test("o botão de estilo percorre natal → terminal → normal → retrô → natal e não mexe na URL", async ({ page }) => {
+test("o botão de estilo percorre natal → normal → terminal → retrô → natal e não mexe na URL", async ({ page }) => {
   await page.goto(POST);
   const botao = page.locator(".style-toggle");
-  for (const attr of ["terminal", null, "retro", "natal"]) { // null = normal = sem o atributo data-style
+  for (const attr of [null, "terminal", "retro", "natal"]) { // null = normal = sem o atributo data-style
     await botao.click();
     if (attr) await expect(page.locator("html")).toHaveAttribute("data-style", attr);
     else await expect(page.locator("html")).not.toHaveAttribute("data-style", /.+/);
@@ -23,6 +23,7 @@ test("o botão de estilo percorre natal → terminal → normal → retrô → n
 
 test("a escolha de estilo é lembrada ao recarregar", async ({ page }) => {
   await page.goto(POST);
+  await page.locator(".style-toggle").click(); // normal
   await page.locator(".style-toggle").click(); // terminal
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-style", "terminal");
@@ -62,9 +63,9 @@ test("o estilo que o site põe sozinho (janela sazonal) fica marcado; clicar no 
   const guardado = (chave) => page.evaluate((c) => localStorage.getItem(c), chave);
   await page.goto(POST);
   expect(await guardado("estiloAuto")).toBe("natal"); // foi o site, não a pessoa
-  await page.locator(".style-toggle").click(); // natal → terminal
-  expect(await guardado("estilo")).toBe("terminal");
-  expect(await guardado("estiloAuto")).toBeNull(); // quando a janela acabar, o terminal continua
+  await page.locator(".style-toggle").click(); // natal → normal
+  expect(await guardado("estilo")).toBe("normal");
+  expect(await guardado("estiloAuto")).toBeNull(); // quando a janela acabar, o normal continua
 });
 
 test("voltar ao estilo padrão pelo botão também é lembrado (a escolha é sempre gravada)", async ({ page }) => {
@@ -75,4 +76,14 @@ test("voltar ao estilo padrão pelo botão também é lembrado (a escolha é sem
   expect(await page.evaluate(() => localStorage.getItem("estilo"))).toBe("natal");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-style", "natal");
+});
+
+test("o ícone do botão mostra o estilo para o qual o clique leva (o próximo da sequência)", async ({ page }) => {
+  await page.goto(POST); // natal → o próximo é o normal
+  const botao = page.locator(".style-toggle");
+  for (const proximo of ["normal", "terminal", "retro", "natal"]) {
+    await expect(botao).toHaveAttribute("data-proximo", proximo);
+    await expect(botao.locator(`.go-${proximo}`)).toBeVisible();
+    await botao.click();
+  }
 });

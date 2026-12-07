@@ -60,8 +60,9 @@ document.querySelectorAll(".theme-toggle").forEach((btn) => {
 });
 
 // ---------- Estilo ----------
-// Ciclo do botão: natal -> terminal -> normal (moderno) -> retrô (site antigo) -> natal
-// (a ordem fica em ESTILOS, em logica.js; só entram os estilos ativos em [params.estilos])
+// Ciclo do botão e ordem do seletor: o estilo sazonal da época (se houver) -> normal (o padrão) -> os
+// demais (terminal, retrô). A ordem vem de config-estilos.html e a lista do que existe HOJE vem do
+// script do <head> (<html data-estilos>); aqui só a seguimos.
 // Os estilos DISPONÍVEIS hoje vêm do script do <head> (<html data-estilos>): um estilo sazonal só
 // existe dentro da janela dele. Sem o atributo (não deveria acontecer), vale a lista do hugo.toml.
 const ESTILOS_ATIVOS = estilosAtivos(ESTILOS, root.dataset.estilos ? root.dataset.estilos.split(",") : params.ativos);
@@ -79,6 +80,7 @@ function atualizarBotaoEstilo() {
   const texto = `Mudar para o estilo ${NOME_ESTILO[proximoEstilo()]}`;
   document.querySelectorAll(".style-toggle").forEach((btn) => {
     btn.hidden = ESTILOS_ATIVOS.length < 2; // fora da época pode sobrar um estilo só: nada a trocar
+    btn.dataset.proximo = proximoEstilo(); // o CSS mostra o ícone do estilo para onde o clique leva
     btn.setAttribute("aria-label", texto);
     btn.title = texto;
   });

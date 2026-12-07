@@ -14,16 +14,17 @@ import {
   estilosAtivos,
 } from "../../themes/lume/assets/js/logica.js";
 
-test("o ciclo de estilos é natal → terminal → normal → retrô → natal", () => {
-  assert.deepEqual(ESTILOS, ["natal", "terminal", "normal", "retro"]);
-  assert.equal(proximoDaLista(ESTILOS, "natal"), "terminal");
-  assert.equal(proximoDaLista(ESTILOS, "terminal"), "normal");
-  assert.equal(proximoDaLista(ESTILOS, "normal"), "retro");
-  assert.equal(proximoDaLista(ESTILOS, "retro"), "natal"); // volta ao começo
+test("ESTILOS é só o vocabulário do tema; o ciclo de verdade segue a ordem de escolha (sazonal, normal, demais)", () => {
+  assert.deepEqual([...ESTILOS].sort(), ["natal", "normal", "retro", "terminal"]);
+  const ordem = ["natal", "normal", "terminal", "retro"]; // o que o head.html entrega na época do natal
+  assert.equal(proximoDaLista(ordem, "natal"), "normal");
+  assert.equal(proximoDaLista(ordem, "normal"), "terminal");
+  assert.equal(proximoDaLista(ordem, "terminal"), "retro");
+  assert.equal(proximoDaLista(ordem, "retro"), "natal"); // volta ao começo
 });
 
 test("um valor desconhecido cai no primeiro item da lista", () => {
-  assert.equal(proximoDaLista(ESTILOS, "xyz"), "natal");
+  assert.equal(proximoDaLista(["natal", "normal"], "xyz"), "natal");
 });
 
 test("a mensagem sempre aparece no primeiro clique, mesmo logo que a página abre", () => {
@@ -82,9 +83,9 @@ test("os presentes nascem em faixas separadas, em ordem, sem se sobrepor", () =>
   }
 });
 
-test("estilosAtivos: filtra o ciclo mantendo a ordem do tema, não a da configuração", () => {
-  assert.deepEqual(estilosAtivos(ESTILOS, ["retro", "natal"]), ["natal", "retro"]);
-  assert.deepEqual(estilosAtivos(ESTILOS, ESTILOS), ESTILOS);
+test("estilosAtivos: mantém a ordem recebida (quem ordena é o config-estilos.html: sazonal, padrão, demais)", () => {
+  assert.deepEqual(estilosAtivos(ESTILOS, ["retro", "natal"]), ["retro", "natal"]);
+  assert.deepEqual(estilosAtivos(ESTILOS, ["natal", "normal", "terminal", "retro"]), ["natal", "normal", "terminal", "retro"]);
 });
 
 test("estilosAtivos: ignora nomes desconhecidos e, sem nenhum válido, não deixa o ciclo vazio", () => {

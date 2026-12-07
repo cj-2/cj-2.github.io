@@ -1,6 +1,6 @@
 {{/*
   Lê [params.estilos] do hugo.toml, VALIDA e devolve um dicionário pronto para o navegador:
-    ativos    estilos disponíveis (botão e seletor), sempre na ordem do botão
+    ativos    estilos disponíveis (botão e seletor), na ordem de escolha: sazonais, padrão, demais
     padrao    estilo de quem nunca escolheu nada (fora das janelas sazonais)
     sazonais  janelas em que um estilo é aplicado automaticamente (datas MM-DD)
 
@@ -54,4 +54,16 @@
   {{- $sazonais = $sazonais | append (dict "estilo" .estilo "inicio" .inicio "fim" .fim) -}}
 {{- end -}}
 
-{{- return (dict "ativos" $ativos "padrao" $padrao "sazonais" $sazonais) -}}
+{{- /* Ordem de escolha (botão e seletor): 1) os estilos sazonais, na ordem das janelas (o head.html tira
+       os que estão fora da época); 2) o padrão; 3) os demais, na ordem do tema. Assim, na época, o
+       sazonal vem primeiro, depois o normal e as outras opções. */ -}}
+{{- $ordem := slice -}}
+{{- range $sazonais -}}
+  {{- if not (in $ordem .estilo) }}{{ $ordem = $ordem | append .estilo }}{{ end -}}
+{{- end -}}
+{{- $ordem = $ordem | append $padrao -}}
+{{- range $ativos -}}
+  {{- if not (in $ordem .) }}{{ $ordem = $ordem | append . }}{{ end -}}
+{{- end -}}
+
+{{- return (dict "ativos" $ordem "padrao" $padrao "sazonais" $sazonais) -}}

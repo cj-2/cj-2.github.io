@@ -16,7 +16,7 @@ const estilo = (page) => page.locator("html").getAttribute("data-style");
 test("dentro da época o seletor oferece os 4 estilos, com o natal marcado", async ({ page }) => {
   await page.clock.setFixedTime(DENTRO);
   await page.goto(POST);
-  expect(await opcoesVisiveis(page)).toEqual(["natal", "terminal", "normal", "retro"]);
+  expect(await opcoesVisiveis(page)).toEqual(["natal", "normal", "terminal", "retro"]);
   await expect(page.locator('#seletor-tema input[value="natal"]')).toBeChecked();
 });
 
@@ -24,7 +24,7 @@ test("fora da época o seletor não oferece o natal e abre no estilo padrão", a
   await page.clock.setFixedTime(FORA);
   await page.goto(POST);
   await expect(page.locator("#seletor-tema")).toBeVisible();
-  expect(await opcoesVisiveis(page)).toEqual(["terminal", "normal", "retro"]);
+  expect(await opcoesVisiveis(page)).toEqual(["normal", "terminal", "retro"]);
   await expect(page.locator('#seletor-tema input[value="normal"]')).toBeChecked();
   await expect(page.locator('.seletor-msg[data-quando="primeira"]')).toBeVisible();
   expect(await estilo(page)).toBeNull();
@@ -40,7 +40,7 @@ test("fora da época o botão de estilo do menu pula o natal", async ({ page }) 
     await botao.click();
     visto.push(await estilo(page));
   }
-  expect(visto).toEqual(["retro", "terminal", null]); // normal → retrô → terminal → normal (sem natal)
+  expect(visto).toEqual(["terminal", "retro", null]); // normal → terminal → retrô → normal (sem natal)
 });
 
 test("quando a época acaba, quem estava no natal (por escolha própria) volta ao padrão", async ({ page }) => {

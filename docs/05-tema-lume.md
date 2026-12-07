@@ -262,10 +262,13 @@ definidas nos três blocos de sempre: claro, escuro do sistema (`@media`) e `dat
 A variável `--retro-on-accent` existe porque o texto do selo "rascunho" precisa ser branco
 sobre vermelho (claro) mas preto sobre laranja (escuro): contraste medido, não chutado.
 
-**Ciclo do botão de estilo:** natal → terminal → normal → retrô → natal (só os estilos ativos, ver
-[Estilos ativos e janelas sazonais](#estilos-ativos-e-janelas-sazonais-paramsestilos)). O ícone
-mostra para qual estilo o clique leva (`.go-terminal`, `.go-retro`, `.go-normal`, `.go-natal` no
-`header.html`). No `localStorage`, `estilo` guarda sempre a escolha atual (`natal`, `terminal`,
+**Ordem de escolha (botão e seletor):** o estilo sazonal da época, se houver → o padrão (normal) → os
+demais na ordem do tema (terminal, retrô), e volta ao começo. Só entram os estilos disponíveis hoje
+(ver [Estilos ativos e janelas sazonais](#estilos-ativos-e-janelas-sazonais-paramsestilos)). Na
+época do natal: natal → normal → terminal → retrô; fora dela: normal → terminal → retrô. A ordem é
+montada em `config-estilos.html` e o ícone do botão (`.go-terminal`, `.go-retro`, `.go-normal`,
+`.go-natal` no `header.html`) mostra o próximo da sequência: o `tema.js` grava o nome em
+`data-proximo` no botão e o CSS escolhe o ícone. No `localStorage`, `estilo` guarda sempre a escolha atual (`natal`, `terminal`,
 `normal` ou `retro`).
 
 ## Estilos ativos e janelas sazonais (`[params.estilos]`)
@@ -286,7 +289,7 @@ sozinho ficam no `hugo.toml`:
 
 | Opção | O que faz |
 |-------|-----------|
-| `ativos` | Estilos oferecidos pelo botão e pelo seletor. O botão percorre só eles, na ordem do tema (natal → terminal → normal → retrô). Com um só, o botão some. Quem tinha salvo um estilo desativado cai no padrão. |
+| `ativos` | Estilos oferecidos pelo botão e pelo seletor. O botão e o seletor seguem a ordem: sazonais, `padrao`, demais (ordem do tema). Com um só, o botão some. Quem tinha salvo um estilo desativado cai no padrão. |
 | `padrao` | Estilo de quem nunca escolheu, fora das janelas. Precisa estar em `ativos`. Sem ele: `normal`. |
 | `sazonais` | Zero ou mais janelas. Cada uma aplica `estilo` entre `inicio` e `fim`, e o estilo **só existe dentro delas**. O estilo precisa estar em `ativos` e não pode ser o `padrao`. |
 

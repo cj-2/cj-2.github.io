@@ -26,9 +26,16 @@ test("o <dialog> do seletor existe, fechado (sem 'open') e com título para leit
   assert.match(html, /<h2 id="seletor-titulo">[^<]+<\/h2>/);
 });
 
-test("há uma opção (radio) por estilo ativo, na ordem do botão: natal, terminal, normal, retrô", () => {
+test("há uma opção (radio) por estilo ativo, na ordem do botão: sazonal (natal), normal, terminal, retrô", () => {
+  const dir = criarSite(); // a configuração dos testes tem o natal como estilo sazonal
+  pastas.push(dir);
+  const { saida } = construir(dir);
+  assert.deepEqual(valores(lerPagina(saida, POST)), ["natal", "normal", "terminal", "retro"]);
+});
+
+test("sem janela sazonal, o padrão vem primeiro e os demais seguem a ordem do tema", () => {
   const { saida } = comEstilos("");
-  assert.deepEqual(valores(lerPagina(saida, POST)), ["natal", "terminal", "normal", "retro"]);
+  assert.deepEqual(valores(lerPagina(saida, POST)), ["normal", "natal", "terminal", "retro"]);
 });
 
 test("estilos desativados no hugo.toml não aparecem no seletor", () => {
@@ -36,7 +43,7 @@ test("estilos desativados no hugo.toml não aparecem no seletor", () => {
   ativos = ["terminal", "normal"]
   padrao = "normal"
 `);
-  assert.deepEqual(valores(lerPagina(saida, POST)), ["terminal", "normal"]);
+  assert.deepEqual(valores(lerPagina(saida, POST)), ["normal", "terminal"]);
 });
 
 test("com um estilo só não há o que escolher: o <dialog> nem existe", () => {

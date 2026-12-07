@@ -10,8 +10,8 @@
           </li>
         {{ end }}
         <li class="menu-controls">
-          {{/* Estilo: natal -> terminal -> normal -> retrô -> natal (só os ativos em [params.estilos]).
-               O ícone mostra o estilo para o qual o botão leva. Com um estilo só, não há o que trocar. */}}
+          {{/* Estilo: sazonal da época -> normal -> demais (só os disponíveis hoje; ver head.html).
+               O ícone mostra o estilo para o qual o botão leva (o tema.js grava data-proximo). Com um estilo só, não há o que trocar. */}}
           {{ if gt (len (partial "config-estilos.html" .).ativos) 1 }}
           <button class="style-toggle" type="button" aria-label="Mudar para o estilo terminal" title="Mudar para o estilo terminal">
             <svg class="go-terminal" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m7 10 3 2.5L7 15M12.5 15.5H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>

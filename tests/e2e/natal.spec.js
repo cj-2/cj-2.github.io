@@ -88,7 +88,7 @@ test("clicar no balão fecha a mensagem", async ({ page }) => {
 
 test("fora do natal, o trenó, os gnomos e o balão ficam escondidos", async ({ page }) => {
   await page.goto(POST);
-  await page.locator(".style-toggle").click(); // terminal
+  await page.locator(".style-toggle").click(); // normal
   for (const seletor of [".natal-trineo", ".natal-gnomo", ".natal-gnomo-borda", ".natal-msg"]) {
     await expect(page.locator(seletor)).toBeHidden();
   }

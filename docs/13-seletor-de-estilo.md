@@ -27,6 +27,13 @@ existe. Por isso, na **primeira visita** abre uma janela **"Como você prefere l
   confirmar, vira escolha dela e não volta ao padrão quando a janela acaba (a marca `estiloAuto`
   é apagada). Se só fechar com Esc, vale a regra de sempre da janela sazonal.
 
+## Ordem das opções
+
+A mesma ordem vale no seletor e no botão do menu: **o estilo sazonal da época (se houver), o normal
+(o `padrao`) e os demais** (terminal, retrô). Na época do natal: Natal, Normal, Terminal, Retrô.
+Fora dela: Normal, Terminal, Retrô. Quem monta a ordem é o `config-estilos.html` (sazonais na ordem
+das janelas, depois o `padrao`, depois o resto), e o `head.html` só tira o que não está na época.
+
 ## Estilo sazonal só existe na época
 
 Um estilo que aparece em `[[params.estilos.sazonais]]` (hoje o natal) só está disponível dentro da
