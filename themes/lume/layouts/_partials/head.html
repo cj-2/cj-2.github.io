@@ -60,6 +60,19 @@
       // nunca valeria para quem já tinha visitado.
       var forcar = !!janela && localStorage.getItem("estiloTematicoVisto") !== janela.id;
 
+      // Seletor de estilo (o tema.js abre o <dialog id="seletor-tema"> quando vê data-seletor):
+      //   "sazonal"  = a janela de hoje ainda não foi vista (o estilo da época já vem aplicado, ver abaixo);
+      //   "primeira" = visitante novo: nada salvo (nem estilo, nem "seletorVisto") e sem ?v= válido
+      //                na URL (um link compartilhado já traz o visual de quem o enviou).
+      // Decidido ANTES de o ?v= e a janela gravarem o estilo, senão todo mundo pareceria "antigo".
+      // Com um estilo só não há o que escolher.
+      var abrirSeletor = null;
+      if (CFG.ativos.length > 1) {
+        var vValido = /^[ntrx][ept]$/.test(new URLSearchParams(location.search).get("v") || "");
+        if (forcar) abrirSeletor = "sazonal";
+        else if (!localStorage.getItem("estilo") && !localStorage.getItem("seletorVisto") && !vValido) abrirSeletor = "primeira";
+      }
+
       // Parâmetro da URL ?v=XY: X = estilo (n normal, t terminal, r retrô, x natal),
       // Y = largura (e estreita, p padrão, t total). A cor (claro/escuro) NÃO vem da URL.
       // Depois da primeira visita, o ?v= vence o que está salvo: é o que faz um link compartilhado
@@ -87,6 +100,7 @@
       var estilo = localStorage.getItem("estilo");
       if (!estilo || !ativo(estilo)) estilo = CFG.padrao;
       if (estilo !== "normal") root.dataset.style = estilo;
+      if (abrirSeletor) root.dataset.seletor = abrirSeletor;
     } catch (e) {
       // localStorage bloqueado: sem memória, vale o estilo da janela de hoje ou o padrão.
       var fallback = janela ? janela.estilo : CFG.padrao;

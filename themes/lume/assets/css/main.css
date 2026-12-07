@@ -246,6 +246,75 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
   font-size: 0.875rem;
   color: var(--muted);
 }
+/* ---- Seletor de estilo da primeira visita (<dialog>, ver seletor-tema.html) ----
+   Só variáveis de cor: acompanha cada estilo e cor automaticamente. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.seletor {
+  width: min(92vw, 40rem);
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+.seletor::backdrop { background: rgba(0, 0, 0, 0.55); }
+.seletor form { padding: 1.25rem 1.5rem 1.5rem; }
+.seletor h2 { margin: 0 0 0.5rem; font-size: 1.35rem; }
+.seletor-msg { margin: 0 0 1rem; color: var(--muted); }
+.seletor-opcoes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.seletor-opcao {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.6rem;
+  align-items: start;
+  padding: 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+}
+.seletor-opcao:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.seletor-opcao:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seletor-opcao input { margin: 0.25rem 0 0; accent-color: var(--accent); }
+.seletor-nome { font-weight: 700; }
+.seletor-desc { grid-column: 2; font-size: 0.85rem; color: var(--muted); }
+.seletor-dica { margin: 1rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.seletor-acoes { margin-top: 1rem; text-align: right; }
+.seletor-continuar {
+  padding: 0.55rem 1.4rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.seletor-continuar:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 30rem) {
+  .seletor-opcoes { grid-template-columns: 1fr; }
+}
+
 /* Status de alteração do post (usa só variáveis: vale nos 12 modos) */
 .post-alteracao { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--muted); }
 .historico { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--muted); }

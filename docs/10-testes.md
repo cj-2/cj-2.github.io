@@ -30,7 +30,7 @@ parecido com o uso real:
 | 1. **Lógica pura** (`tests/unit/`) | funções sem tela: ciclo de estilos, código `?v=`, debounce, posição do gnomo, e o script do `<head>` | `node:test` (já vem no Node) | `npm run unit` | 26 |
 | 2. **Python** (`tests/python/`) | o script da skill `/comentar` (datas, threads, validações) e o `scripts/buscar_discussoes.py` (comentários do GitHub) | `unittest` (já vem no Python) | `npm run python` | 37 |
 | 3. **Renderização** (`tests/render/`) | o HTML que o Hugo gera: quando as áreas de comentários aparecem, threads, "Ler mais", nomes, comentários dos leitores | Hugo de verdade + conferência do HTML | `npm run render` | 42 |
-| 4. **Navegador** (`tests/e2e/`) | cliques, rolagem, `localStorage`, URL, layout, o tema de Natal | Playwright (abre o Edge) | `npm run e2e` | 26 |
+| 4. **Navegador** (`tests/e2e/`) | cliques, rolagem, `localStorage`, URL, layout, o tema de Natal | Playwright (abre o Edge) | `npm run e2e` | 37 |
 
 `npm test` roda as quatro em sequência.
 
@@ -205,6 +205,12 @@ git checkout HEAD -- caminho/do/arquivo                         # desfaz a brinc
 - **O primeiro acesso é especial.** Todo teste de navegador começa sem nada salvo, como um
   visitante novo; por isso o estilo sazonal aparece, mesmo em links com `?v=`. Para
   testar "depois da primeira visita", abra a página uma vez antes.
+- **Visitante novo vê o seletor de estilo aberto** (um `<dialog>` modal que bloqueia os cliques).
+  Os specs que não são sobre ele importam `test` de `e2e/base.js`, que o fecha assim que a página
+  carrega; só `seletor.spec.js` usa o `test` do Playwright direto.
+- **O evento `close` do `<dialog>` chega depois de ele sumir.** `toBeHidden()` passa antes de o
+  `tema.js` gravar ou desfazer o estilo; esperar o resultado com `expect.poll` evita um teste que
+  passa às vezes e falha outras.
 - **Os testes não leem o `hugo.toml` real nem o relógio.** O site temporário troca o bloco
   `[params.estilos]` pelo de `tests/fixtures/estilos.toml` (janela de 01-01 a 31-12, sempre ativa),
   então o natal aparece para o visitante novo em qualquer dia. As janelas de verdade (limites,

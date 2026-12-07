@@ -45,7 +45,7 @@ function rodar({ search = "", salvo = {}, quebrado = false, hoje = NO_NATAL, con
   }
   const root = { dataset: {} };
   vm.runInNewContext(codigo, { document: { documentElement: root }, location: { search }, localStorage, URLSearchParams, Date: DataFixa });
-  return { style: root.dataset.style, width: root.dataset.width, theme: root.dataset.theme, store };
+  return { style: root.dataset.style, width: root.dataset.width, theme: root.dataset.theme, seletor: root.dataset.seletor, store };
 }
 
 // ---------- padrão (fora de qualquer janela) ----------
@@ -234,4 +234,46 @@ test("o script do <head> e o tema.js entendem o ?v= do mesmo jeito, nas 12 combi
       assert.equal(r.width ?? "default", esperado.largura, `largura de ?v=${codigoUrl}`);
     }
   }
+});
+
+// ---------- seletor de estilo (decide só SE abre; quem abre é o tema.js) ----------
+// O script marca <html data-seletor="primeira|sazonal"> e o tema.js abre o diálogo.
+
+test("seletor: visitante novo fora da janela abre o seletor ('primeira')", () => {
+  assert.equal(rodar({ hoje: FORA }).seletor, "primeira");
+});
+
+test("seletor: visitante novo dentro da janela abre o seletor ('sazonal'), já com o estilo da época aplicado", () => {
+  const r = rodar();
+  assert.equal(r.seletor, "sazonal");
+  assert.equal(r.style, "natal");
+});
+
+test("seletor: quem já escolheu um estilo antes (ou já viu o seletor) não vê de novo", () => {
+  assert.equal(rodar({ hoje: FORA, salvo: { estilo: "retro" } }).seletor, undefined);
+  assert.equal(rodar({ hoje: FORA, salvo: { seletorVisto: "1" } }).seletor, undefined);
+  assert.equal(rodar({ salvo: { ...MARCA, estilo: "retro" } }).seletor, undefined);
+  assert.equal(rodar({ salvo: { ...MARCA, seletorVisto: "1" } }).seletor, undefined);
+});
+
+test("seletor: link compartilhado (?v=) já traz o visual escolhido, então não abre fora da janela", () => {
+  assert.equal(rodar({ hoje: FORA, search: "?v=tp" }).seletor, undefined);
+  assert.equal(rodar({ hoje: FORA, search: "?v=zz" }).seletor, "primeira"); // código inválido não conta
+});
+
+test("seletor: na janela, quem ainda não viu o sazonal deste ano o vê de novo, mesmo já tendo escolhido outro", () => {
+  assert.equal(rodar({ salvo: { estilo: "retro", seletorVisto: "1" } }).seletor, "sazonal");
+  assert.equal(rodar({ search: "?v=tp" }).seletor, "sazonal");
+  const proximoAno = rodar({ hoje: "2027-12-05", salvo: { ...MARCA, estilo: "retro", seletorVisto: "1" } });
+  assert.equal(proximoAno.seletor, "sazonal");
+});
+
+test("seletor: sem localStorage não abre (não daria para lembrar e abriria em toda página)", () => {
+  assert.equal(rodar({ quebrado: true }).seletor, undefined);
+  assert.equal(rodar({ quebrado: true, hoje: FORA }).seletor, undefined);
+});
+
+test("seletor: com um estilo só não há o que escolher, então não abre", () => {
+  const um = { ativos: ["normal"], padrao: "normal", sazonais: [] };
+  assert.equal(rodar({ hoje: FORA, config: um }).seletor, undefined);
 });

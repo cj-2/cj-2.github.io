@@ -312,7 +312,8 @@ fora do formato `MM-DD`. Melhor falhar no deploy do que publicar um site com o e
 
 **Chaves do `localStorage`:** `estilo` (escolha atual), `estiloAuto` (estilo posto pelo site, só
 enquanto ninguém escolheu outro), `estiloTematicoVisto` (`estilo:ano` da última janela aplicada),
-`largura` e `tema` (cor).
+`largura` e `tema` (cor), `seletorVisto` (já viu o seletor de estilo; ver
+[13-seletor-de-estilo.md](13-seletor-de-estilo.md)).
 
 ## Destaque de código (`chroma.css`)
 

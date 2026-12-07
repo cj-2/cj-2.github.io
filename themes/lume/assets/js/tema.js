@@ -95,18 +95,25 @@ function atualizarBotaoEstilo() {
   });
 }
 
+// Só mostra o estilo na página (sem gravar nada). Usado também pela prévia do seletor.
+function mostrarEstilo(nome) {
+  if (nome === "normal") delete root.dataset.style;
+  else root.dataset.style = nome;
+}
+
+// A pessoa ESCOLHEU este estilo (botão do menu ou "Continuar" do seletor): mostra e grava.
+function escolherEstilo(nome) {
+  mostrarEstilo(nome);
+  // Sempre guarda a escolha, mesmo que seja o padrão: assim ela não muda se o padrão mudar.
+  salvar("estilo", nome);
+  // Agora o estilo é escolha da pessoa, não mais o que o site pôs numa janela sazonal (ver head.html).
+  salvar("estiloAuto", null);
+  atualizarBotaoEstilo();
+  sincronizarUrl();
+}
+
 document.querySelectorAll(".style-toggle").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const proximo = proximoEstilo();
-    if (proximo === "normal") delete root.dataset.style;
-    else root.dataset.style = proximo;
-    // Sempre guarda a escolha, mesmo que seja o padrão: assim ela não muda se o padrão mudar.
-    salvar("estilo", proximo);
-    // Agora o estilo é escolha da pessoa, não mais o que o site pôs numa janela sazonal (ver head.html).
-    salvar("estiloAuto", null);
-    atualizarBotaoEstilo();
-    sincronizarUrl();
-  });
+  btn.addEventListener("click", () => escolherEstilo(proximoEstilo()));
 });
 
 // ---------- Largura ----------
@@ -143,6 +150,38 @@ atualizarBotaoCor();
 atualizarBotaoEstilo();
 atualizarBotaoLargura();
 sincronizarUrl();
+
+// ---------- Seletor de estilo da primeira visita ----------
+// O script do <head> decide SE abre (data-seletor="primeira" | "sazonal", ver head.html); aqui só
+// abrimos o <dialog> (seletor-tema.html). Marcar uma opção mostra uma PRÉVIA; "Continuar" grava a
+// escolha; Esc ou clicar fora volta ao estilo de antes. Em todos os casos ele não reabre: o
+// "seletorVisto" é gravado já na abertura (e a janela sazonal tem a sua própria marca no head).
+const dialogoSeletor = document.getElementById("seletor-tema");
+
+function abrirSeletor(motivo) {
+  const original = estiloAtual();
+  const opcoes = [...dialogoSeletor.querySelectorAll('input[name="estilo-seletor"]')];
+  opcoes.forEach((o) => (o.checked = o.value === original));
+  dialogoSeletor.querySelectorAll(".seletor-msg").forEach((m) => (m.hidden = m.dataset.quando !== motivo));
+  const estacao = dialogoSeletor.querySelector(".seletor-estacao");
+  if (estacao) estacao.textContent = NOME_ESTILO[original];
+
+  opcoes.forEach((o) => o.addEventListener("change", () => mostrarEstilo(o.value)));
+  // Clicar no fundo escurecido (o clique cai no próprio <dialog>, fora do formulário) fecha.
+  dialogoSeletor.addEventListener("click", (e) => {
+    if (e.target === dialogoSeletor) dialogoSeletor.close();
+  });
+  dialogoSeletor.addEventListener("close", () => {
+    if (dialogoSeletor.returnValue === "confirmar") escolherEstilo(opcoes.find((o) => o.checked)?.value ?? original);
+    else mostrarEstilo(original); // Esc ou fundo: desfaz a prévia
+  });
+
+  salvar("seletorVisto", "1");
+  delete root.dataset.seletor;
+  dialogoSeletor.showModal();
+}
+
+if (dialogoSeletor && root.dataset.seletor) abrirSeletor(root.dataset.seletor);
 
 // ---------- Spoiler ----------
 // Clicar (ou Enter/Espaço, com o foco no spoiler) revela o texto de forma permanente.

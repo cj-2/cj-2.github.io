@@ -1,6 +1,6 @@
 // Estilo, largura, cor e o link compartilhável (?v=). Cada teste abre um navegador "novo", sem
 // nada salvo: é como um visitante que nunca entrou no site.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./base.js";
 
 const POST = "/posts/publicado/";
 const estilo = (page) => page.locator("html").getAttribute("data-style");

@@ -1,6 +1,6 @@
 // A área "Comentários Agênticos" no navegador: "Ler mais", threads, correções e layout.
 // Vários destes testes nasceram de bugs reais que só apareceram num navegador de verdade.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./base.js";
 
 const POST = "/posts/publicado/";
 

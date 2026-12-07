@@ -21,6 +21,7 @@ Leia na ordem se estiver começando do zero:
 | 10 | [10-testes.md](10-testes.md) | Testes e TDD: as 4 camadas (lógica, Python, renderização, navegador) e como desenvolver começando pelo teste |
 | 11 | [11-comentarios-github.md](11-comentarios-github.md) | Comentários dos leitores vindos do GitHub Discussions: script, workflow, caminho do post e limites |
 | 12 | [12-status-de-alteracao.md](12-status-de-alteracao.md) | "Última alteração" e histórico de cada post, tirados do git na hora do build |
+| 13 | [13-seletor-de-estilo.md](13-seletor-de-estilo.md) | O seletor de estilo que abre na primeira visita (e na primeira visita de cada época sazonal) |
 
 E sempre que quiser saber **o que mudou e por quê**:
 

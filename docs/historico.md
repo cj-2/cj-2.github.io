@@ -5,6 +5,36 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-07 — Seletor de estilo na primeira visita
+
+**O quê:** quem entra no blog pela primeira vez vê uma janela "Como você prefere ler?" com os
+estilos ativos (natal, terminal, normal, retrô). Marcar uma opção já mostra a página no estilo
+(prévia); "Continuar" grava a escolha; Esc ou clicar fora desfaz a prévia. Na primeira visita de
+cada janela sazonal (ex.: Natal) a janela abre de novo, já com o estilo da época marcado e uma
+mensagem explicando.
+
+**Como:**
+- `head.html`: o script que já aplicava o estilo antes de pintar a página também decide SE o
+  seletor abre e deixa `data-seletor="primeira|sazonal"` no `<html>`. A decisão é tomada antes de o
+  `?v=` e a janela gravarem o estilo; link com `?v=` válido, quem já escolheu e `localStorage`
+  bloqueado não veem o seletor.
+- `_partials/seletor-tema.html`: `<dialog>` nativo com um radio por estilo ativo (nome e descrição).
+- `tema.js`: `abrirSeletor()`; o clique do botão do menu e o "Continuar" passaram a usar a mesma
+  função `escolherEstilo()`. Estilo em `main.css`, só com variáveis (vale nos 4 estilos e nas 3 cores).
+- Testes: `unit/head-script` (quando abre), `render/seletor` (HTML) e `e2e/seletor.spec.js`
+  (comportamento). Os outros specs de navegador usam `e2e/base.js`, que fecha o diálogo.
+- Doc nova: `docs/13-seletor-de-estilo.md`.
+
+**Por quê:** ninguém "adivinha" que o blog tem estilos: o botão do menu é pequeno. Mostrar a
+escolha logo na entrada facilita a leitura, e reabrir na época sazonal deixa a pessoa decidir se
+quer o tema da época em vez de só recebê-lo.
+
+**Aprendizado:** o `<dialog>` com `showModal()` já traz foco preso, Esc e fundo escurecido de
+graça. O evento `close` dele chega *depois* de o diálogo sumir, então um teste que lê o estado
+logo após `toBeHidden()` é instável; espere o resultado com `expect.poll`.
+
+---
+
 ## 2026-12-07 — Status de alteração dos posts (git no build)
 
 **O quê:** cada post mostra "Última alteração: dd/mm/aaaa" e um bloco "Histórico de alterações (N)"
