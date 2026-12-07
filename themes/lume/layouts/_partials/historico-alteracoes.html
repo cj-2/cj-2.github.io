@@ -1,0 +1,27 @@
+{{/* Status de alteração do post: "Última alteração" + lista de todas as alterações.
+     Recebe a página como contexto. As datas vêm SEMPRE do git, nunca do front matter:
+       - "Última alteração": .GitInfo do Hugo (hugo.toml: enableGitInfo = true), olhando só o index.md;
+       - lista completa: data/historico.json, gerado no build por scripts/gerar_historico.py
+         (ver docs/12-status-de-alteracao.md). Sem o JSON, aparece só a linha da última alteração.
+     Post sem commit (rascunho novo) ou site sem repositório git: nada aparece. */}}
+{{ $commits := index (hugo.Data.historico | default dict) .File.ContentBaseName | default slice }}
+{{ with .GitInfo }}
+  <p class="post-alteracao">
+    Última alteração: <time datetime="{{ .AuthorDate.Format "2006-01-02" }}">{{ .AuthorDate.Format "02/01/2006" }}</time>
+  </p>
+{{ end }}
+{{ if $commits }}
+  <details class="historico">
+    <summary>Histórico de alterações ({{ len $commits }})</summary>
+    <ol class="historico-lista">
+      {{ range $commits }}
+        {{ $data := time.AsTime .data }}
+        <li>
+          <time datetime="{{ $data.Format "2006-01-02" }}">{{ $data.Format "02/01/2006" }}</time>
+          {{ if .url }}<a href="{{ .url }}" rel="noopener" target="_blank"><code>{{ .curto }}</code></a>{{ else }}<code>{{ .curto }}</code>{{ end }}
+          <span class="historico-assunto">{{ .assunto }}</span>
+        </li>
+      {{ end }}
+    </ol>
+  </details>
+{{ end }}

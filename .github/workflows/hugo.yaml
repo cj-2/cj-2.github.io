@@ -62,6 +62,11 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/buscar_discussoes.py
 
+      - name: Gerar histórico de alterações dos posts
+        # Se falhar, o site sai sem a lista de alterações, mas o deploy continua.
+        continue-on-error: true
+        run: python3 scripts/gerar_historico.py
+
       - name: Build with Hugo
         run: |
           hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"

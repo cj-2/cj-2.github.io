@@ -37,6 +37,11 @@ do arquivo é o conteúdo em Markdown.
 
 Você pode inventar outros campos; nos templates eles ficam em `.Params.nomeDoCampo`.
 
+> **O front matter é só um facilitador, não uma fonte de verdade.** Ele pode ser removido ou
+> trocado a qualquer momento, então o projeto não toma decisões importantes com base nele. Por
+> exemplo, a "última alteração" de um post vem dos **commits do git**, e não de um campo
+> `lastmod`. Ver [12-status-de-alteracao.md](12-status-de-alteracao.md).
+
 ## Rascunhos
 
 - `draft: true` → aparece no `hugo server -D` (com a flag `-D`), **não** aparece no

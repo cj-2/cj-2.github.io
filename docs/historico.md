@@ -5,6 +5,32 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-07 — Status de alteração dos posts (git no build)
+
+**O quê:** cada post mostra "Última alteração: dd/mm/aaaa" e um bloco "Histórico de alterações (N)"
+com data, link do commit e mensagem de cada alteração do `index.md`.
+
+**Como:**
+- `enableGitInfo = true` no `hugo.toml`: o Hugo passa a expor `.GitInfo` (último commit do arquivo).
+- `scripts/gerar_historico.py` roda no workflow antes do `hugo`, pergunta ao git os commits de cada
+  `content/posts/<pasta>/index.md` (`git log --follow`) e grava `data/historico.json` (não versionado).
+- Partial `historico-alteracoes.html`, chamado em `page.html`; estilo em `main.css` (só variáveis).
+- Regras novas no `AGENTS.md`: o front matter **não é fonte de verdade** (o dono pode removê-lo ou
+  trocá-lo) e o status vem só do `index.md` e dos commits do autor.
+- Testes: `tests/python/test_historico.py` (git de verdade em pasta temporária) e
+  `tests/render/historico.test.mjs`. Doc nova: `docs/12-status-de-alteracao.md`.
+
+**Por quê:** o git já guarda a verdade sobre quando um texto mudou; ler isso na hora do build evita
+campo manual (`lastmod`) que esquece de ser atualizado. O `.GitInfo` do Hugo só vê o último commit,
+então a lista completa precisou de um script, como nos comentários dos leitores.
+
+**Aprendizado:** `git log --follow -- <arquivo>` acompanha renomeações; clone raso (o padrão do
+`actions/checkout`) esconde o histórico, por isso o workflow usa `fetch-depth: 0` e o script se
+recusa a gravar uma lista incompleta. E dá para testar código que depende do git criando um
+repositório de verdade numa pasta temporária, com `GIT_AUTHOR_DATE` para fixar as datas.
+
+---
+
 ## 2026-12-03 — Comentários dos leitores com GitHub Discussions
 
 **O quê:** cada post pode ganhar uma área "Comentários" com o que os leitores escreveram no

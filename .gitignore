@@ -1,5 +1,6 @@
 /public/
 /data/discussoes.json
+/data/historico.json
 /resources/_gen/
 .hugo_build.lock
 /tests/node_modules/

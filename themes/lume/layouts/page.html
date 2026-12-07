@@ -5,7 +5,7 @@
     {{ partial "prompt.html" (dict "page" (.Parent | default site.Home) "cmd" (printf "cat %s" $arquivo)) }}
     <header class="post-header">
       <h1>{{ .Title }}</h1>
-      {{ if eq .Section "posts" }}{{ partial "post-meta.html" . }}{{ end }}
+      {{ if eq .Section "posts" }}{{ partial "post-meta.html" . }}{{ partial "historico-alteracoes.html" . }}{{ end }}
     </header>
 
     {{ if .Params.publicDraft }}
