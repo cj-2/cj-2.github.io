@@ -6,6 +6,7 @@
 import { defineConfig } from "@playwright/test";
 
 const PORTA = 1399;
+const PORTA_EPOCA = 1398; // site com o natal só de 15 a 20 de dezembro
 
 export default defineConfig({
   testDir: "./e2e",
@@ -21,12 +22,23 @@ export default defineConfig({
     locale: "pt-BR",
     trace: "retain-on-failure",
   },
-  // Sobe o site temporário (tema real + artigos fictícios) antes dos testes e derruba depois.
-  webServer: {
-    command: "node helpers/servidor-e2e.mjs",
-    url: `http://127.0.0.1:${PORTA}/`,
-    timeout: 60_000,
-    reuseExistingServer: false,
-    stderr: "pipe",
-  },
+  // Sobe os sites temporários (tema real + artigos fictícios de tests/fixtures) antes dos testes e
+  // derruba depois. O de sempre tem o natal o ano todo; o segundo (porta 1398) só de 15 a 20 de
+  // dezembro, para testar o que acontece fora da época (e2e/epoca.spec.js).
+  webServer: [
+    {
+      command: "node helpers/servidor-e2e.mjs",
+      url: `http://127.0.0.1:${PORTA}/`,
+      timeout: 60_000,
+      reuseExistingServer: false,
+      stderr: "pipe",
+    },
+    {
+      command: `node helpers/servidor-e2e.mjs ${PORTA_EPOCA} estilos-epoca-curta.toml`,
+      url: `http://127.0.0.1:${PORTA_EPOCA}/`,
+      timeout: 60_000,
+      reuseExistingServer: false,
+      stderr: "pipe",
+    },
+  ],
 });

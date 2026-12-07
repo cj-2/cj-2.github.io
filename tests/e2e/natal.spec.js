@@ -1,6 +1,6 @@
 // O tema de Natal: trenó, gnomos, mensagens, efeitos (corações, estrelas, presentes) e o "debounce".
 // A tela é de 1400px de largura (config), onde o gnomo do canto fica fixo no canto da tela.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./base.js";
 
 const POST = "/posts/publicado/";
 const balao = (page) => page.locator(".natal-msg");
@@ -88,7 +88,7 @@ test("clicar no balão fecha a mensagem", async ({ page }) => {
 
 test("fora do natal, o trenó, os gnomos e o balão ficam escondidos", async ({ page }) => {
   await page.goto(POST);
-  await page.locator(".style-toggle").click(); // terminal
+  await page.locator(".style-toggle").click(); // normal
   for (const seletor of [".natal-trineo", ".natal-gnomo", ".natal-gnomo-borda", ".natal-msg"]) {
     await expect(page.locator(seletor)).toBeHidden();
   }

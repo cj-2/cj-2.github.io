@@ -1,0 +1,42 @@
+{{/* Seletor de estilo da primeira visita: um <dialog> nativo (fechado por padrão, sem JavaScript
+     nunca aparece). Quem o abre é o tema.js, quando o script do <head> marca <html data-seletor>
+     (ver head.html): "primeira" para visitante novo e "sazonal" na primeira visita de cada janela
+     de [params.estilos.sazonais]. Os estilos listados são os ativos, na ordem do botão do menu.
+     Escolher uma opção mostra uma PRÉVIA na hora; "Continuar" grava a escolha; Esc/fechar volta
+     ao estilo de antes. Ver docs/13-seletor-de-estilo.md. */}}
+{{ $ativos := (partial "config-estilos.html" .).ativos }}
+{{ if gt (len $ativos) 1 }}
+  {{ $nomes := dict "natal" "Natal" "terminal" "Terminal" "normal" "Normal" "retro" "Retrô" }}
+  {{ $descricoes := dict
+      "natal" "Pixel art de fim de ano, com trenó e gnomos."
+      "terminal" "Janela de terminal, fonte monoespaçada e cores de console."
+      "normal" "Visual limpo e moderno, o mais neutro para ler."
+      "retro" "Cara de site antigo, dos primeiros tempos da internet." }}
+  <dialog id="seletor-tema" class="seletor" aria-labelledby="seletor-titulo">
+    <form method="dialog">
+      <h2 id="seletor-titulo">Como você prefere ler?</h2>
+      <p class="seletor-msg" data-quando="primeira">
+        Este blog tem alguns estilos visuais. Escolha o que deixa a leitura mais confortável para
+        você: ao marcar uma opção, a página já muda para você ver.
+      </p>
+      <p class="seletor-msg" data-quando="sazonal" hidden>
+        Estamos na época do estilo <strong class="seletor-estacao"></strong>, então já deixamos ele
+        selecionado. Se preferir outro, é só marcar: a página muda na hora para você ver.
+      </p>
+      <fieldset class="seletor-opcoes">
+        <legend class="sr-only">Estilo do blog</legend>
+        {{ range $ativos }}
+          <label class="seletor-opcao" data-estilo="{{ . }}">
+            <input type="radio" name="estilo-seletor" value="{{ . }}">
+            <span class="seletor-nome">{{ index $nomes . }}</span>
+            <span class="seletor-desc">{{ index $descricoes . }}</span>
+          </label>
+        {{ end }}
+      </fieldset>
+      <p class="seletor-dica">Dá para mudar depois a qualquer momento, na barra de controles ao lado da página.</p>
+      <div class="seletor-acoes">
+        <button type="submit" value="confirmar" class="seletor-continuar">Continuar</button>
+      </div>
+    </form>
+  </dialog>
+{{ end }}

@@ -6,36 +6,20 @@
 export const ESTILOS = ["natal", "terminal", "normal", "retro"];
 export const LARGURAS = ["narrow", "default", "full"];
 
-// Código curto da URL (?v=XY): X = estilo, Y = largura. O script do <head> (head.html) lê o mesmo código.
-export const COD_ESTILO = { normal: "n", terminal: "t", retro: "r", natal: "x" };
-export const COD_LARGURA = { narrow: "e", default: "p", full: "t" };
-
 /**
- * Estilos que o botão deve percorrer: os `ativos` do hugo.toml, sempre na ORDEM do tema (`todos`),
- * não na da configuração. Nomes desconhecidos são ignorados; sem nenhum válido, vale a lista toda
- * (o ciclo nunca fica vazio).
+ * Estilos que o botão e o seletor percorrem, NA ORDEM RECEBIDA (`ativos`): quem a define é o
+ * config-estilos.html (sazonais, depois o padrão, depois os demais) e o head.html tira os que estão
+ * fora da época. Nomes desconhecidos (que não estão em `todos`) são ignorados; sem nenhum válido,
+ * vale a lista toda (o ciclo nunca fica vazio).
  */
 export function estilosAtivos(todos, ativos) {
-  const lista = todos.filter((e) => Array.isArray(ativos) && ativos.includes(e));
+  const lista = (Array.isArray(ativos) ? ativos : []).filter((e) => todos.includes(e));
   return lista.length ? lista : todos;
 }
 
 /** Próximo item de uma lista circular. Valor desconhecido cai no primeiro item. */
 export function proximoDaLista(lista, atual) {
   return lista[(lista.indexOf(atual) + 1) % lista.length];
-}
-
-/** Junta estilo e largura no código da URL. Ex.: ("natal", "default") → "xp". */
-export function codigoVisual(estilo, largura) {
-  return COD_ESTILO[estilo] + COD_LARGURA[largura];
-}
-
-/** Lê o código da URL. Devolve { estilo, largura } ou null se for inválido. */
-export function lerCodigoVisual(codigo) {
-  if (typeof codigo !== "string" || codigo.length !== 2) return null;
-  const estilo = Object.keys(COD_ESTILO).find((k) => COD_ESTILO[k] === codigo[0]);
-  const largura = Object.keys(COD_LARGURA).find((k) => COD_LARGURA[k] === codigo[1]);
-  return estilo && largura ? { estilo, largura } : null;
 }
 
 /**

@@ -108,6 +108,8 @@
 [data-style="terminal"] .theme-toggle,
 [data-style="terminal"] .style-toggle,
 [data-style="terminal"] .width-toggle { border-radius: 4px; }
+/* Barra de controles: retangular como os botões, só com o canto levemente arredondado */
+[data-style="terminal"] .controles { border-radius: 6px; box-shadow: none; }
 
 /* ---- Janela do terminal ---- */
 [data-style="terminal"] .term-window {

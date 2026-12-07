@@ -152,9 +152,33 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
 .menu a:hover,
 .menu a[aria-current="page"] { color: var(--text); }
 
-.menu-controls {
+/* Barra de controles (estilo, largura e cor), FIXA ao lado da página: acompanha a rolagem.
+   Telas largas: lateral direita, na vertical, centralizada na altura. Telas estreitas: canto de
+   baixo, na horizontal (uma lateral fixa cobriria o texto). Só variáveis de cor: vale nos 4 estilos
+   e nas 3 cores; os botões ganham o visual de cada estilo pelas regras que já existiam para eles. */
+.controles {
+  position: fixed;
+  z-index: 30;
+  right: 0.75rem;
+  bottom: 0.75rem;
   display: flex;
+  flex-direction: row;
   gap: 0.4rem;
+  padding: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+@media (min-width: 1200px) {
+  .controles {
+    top: 50%;
+    bottom: auto;
+    flex-direction: column;
+    transform: translateY(-50%);
+  }
+  /* Largura total: a página vai até a borda da tela, então reserva o espaço da barra */
+  :root[data-width="full"] main.container { padding-right: 4.5rem; }
 }
 .theme-toggle,
 .style-toggle,
@@ -188,16 +212,16 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
 :root[data-theme="light"] .theme-toggle .icon-sun,
 :root[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
 
-/* Botão de estilo: o ícone mostra o estilo para o qual o clique LEVA
-   (normal -> terminal -> retrô -> normal) */
+/* Botão de estilo: o ícone mostra o estilo para o qual o clique LEVA (o tema.js grava o
+   estilo seguinte em data-proximo, seguindo a ordem: sazonal, normal, demais) */
 /* Extras do estilo natal (trenó, gnomo, mensagem): só o natal.css os mostra */
 .natal-only { display: none; }
 
 .style-toggle svg { display: none; }
-:root[data-style="natal"] .style-toggle .go-terminal,
-:root[data-style="terminal"] .style-toggle .go-normal,
-:root:not([data-style]) .style-toggle .go-retro,
-:root[data-style="retro"] .style-toggle .go-natal { display: block; }
+.style-toggle[data-proximo="terminal"] .go-terminal,
+.style-toggle[data-proximo="normal"] .go-normal,
+.style-toggle[data-proximo="retro"] .go-retro,
+.style-toggle[data-proximo="natal"] .go-natal { display: block; }
 
 /* Elementos que só existem no estilo terminal */
 .term-bar,
@@ -246,6 +270,76 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
   font-size: 0.875rem;
   color: var(--muted);
 }
+/* ---- Seletor de estilo da primeira visita (<dialog>, ver seletor-tema.html) ----
+   Só variáveis de cor: acompanha cada estilo e cor automaticamente. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.seletor {
+  width: min(92vw, 40rem);
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+.seletor::backdrop { background: rgba(0, 0, 0, 0.55); }
+.seletor form { padding: 1.25rem 1.5rem 1.5rem; }
+.seletor h2 { margin: 0 0 0.5rem; font-size: 1.35rem; }
+.seletor-msg { margin: 0 0 1rem; color: var(--muted); }
+.seletor-opcoes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.seletor-opcao {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.6rem;
+  align-items: start;
+  padding: 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+}
+.seletor-opcao[hidden], .style-toggle[hidden] { display: none !important; }
+.seletor-opcao:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.seletor-opcao:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seletor-opcao input { margin: 0.25rem 0 0; accent-color: var(--accent); }
+.seletor-nome { font-weight: 700; }
+.seletor-desc { grid-column: 2; font-size: 0.85rem; color: var(--muted); }
+.seletor-dica { margin: 1rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.seletor-acoes { margin-top: 1rem; text-align: right; }
+.seletor-continuar {
+  padding: 0.55rem 1.4rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.seletor-continuar:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 30rem) {
+  .seletor-opcoes { grid-template-columns: 1fr; }
+}
+
 /* Status de alteração do post (usa só variáveis: vale nos 12 modos) */
 .post-alteracao { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--muted); }
 .historico { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--muted); }

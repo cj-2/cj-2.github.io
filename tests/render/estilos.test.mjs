@@ -28,13 +28,13 @@ test("sem [params.estilos]: todos os estilos ativos, padrão normal e nenhuma ja
   const { saida, log } = comEstilos("");
   assert.doesNotMatch(log, /\bWARN\b|\bERROR\b/, log);
   assert.deepEqual(configNoHead(lerPagina(saida, POST)), {
-    ativos: ["natal", "terminal", "normal", "retro"],
+    ativos: ["normal", "natal", "terminal", "retro"], // sem janela: o padrão primeiro, os demais na ordem do tema
     padrao: "normal",
     sazonais: [],
   });
 });
 
-test("a configuração do hugo.toml chega ao <head> (ativos na ordem do tema, padrão e janelas)", () => {
+test("a configuração do hugo.toml chega ao <head> (ativos em ordem: sazonal, padrão, demais; padrão e janelas)", () => {
   const { saida, log } = comEstilos(`[params.estilos]
   ativos = ["retro", "natal", "normal"]
   padrao = "retro"
@@ -45,7 +45,7 @@ test("a configuração do hugo.toml chega ao <head> (ativos na ordem do tema, pa
 `);
   assert.doesNotMatch(log, /\bWARN\b|\bERROR\b/, log);
   assert.deepEqual(configNoHead(lerPagina(saida, POST)), {
-    ativos: ["natal", "normal", "retro"], // sempre na ordem do botão, não na da lista
+    ativos: ["natal", "retro", "normal"], // sazonal, depois o padrão (retrô), depois os demais; não a ordem da lista
     padrao: "retro",
     sazonais: [{ estilo: "natal", inicio: "12-20", fim: "01-06" }],
   });
@@ -94,6 +94,18 @@ test("'padrao' fora dos estilos ativos faz o build falhar", () => {
   assert.match(mensagem(`[params.estilos]\n  ativos = ["terminal", "normal"]\n  padrao = "natal"\n`), /padrao/);
 });
 
+test("'padrao' que só existe numa janela sazonal faz o build falhar (fora da época ele não existe)", () => {
+  const m = mensagem(`[params.estilos]
+  padrao = "natal"
+  [[params.estilos.sazonais]]
+    estilo = "natal"
+    inicio = "12-01"
+    fim = "12-31"
+`);
+  assert.match(m, /padrao/);
+  assert.match(m, /janela sazonal/);
+});
+
 test("janela sazonal com estilo desativado faz o build falhar", () => {
   falha(`[params.estilos]
   ativos = ["terminal", "normal"]
@@ -128,4 +140,20 @@ test("o hugo.toml de verdade do projeto tem uma configuração válida (build se
   assert.doesNotMatch(log, /\bWARN\b|\bERROR\b/, log);
   const cfg = configNoHead(lerPagina(saida, POST));
   assert.ok(cfg.ativos.includes(cfg.padrao), "o padrão precisa estar entre os ativos");
+});
+
+test("a ordem dos ativos é: estilos sazonais, o padrão e os demais na ordem do tema", () => {
+  const { saida } = comEstilos(`[params.estilos]
+  padrao = "normal"
+  [[params.estilos.sazonais]]
+    estilo = "retro"
+    inicio = "04-01"
+    fim = "04-30"
+  [[params.estilos.sazonais]]
+    estilo = "natal"
+    inicio = "12-01"
+    fim = "12-31"
+`);
+  // sazonais na ordem em que foram configurados (retrô, natal), depois o normal, depois o terminal
+  assert.deepEqual(configNoHead(lerPagina(saida, POST)).ativos, ["retro", "natal", "normal", "terminal"]);
 });

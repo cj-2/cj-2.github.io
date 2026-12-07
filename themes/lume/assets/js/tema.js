@@ -1,4 +1,4 @@
-// Controles do menu: estilo (natal/terminal/normal/retrô), largura e cor (sistema/claro/escuro).
+// Controles da barra ao lado da página (controles-tema.html): estilo (natal/terminal/normal/retrô), largura e cor (sistema/claro/escuro).
 // O estado fica em atributos do <html>:
 //   data-style="natal"     -> estilo natal, pixel art (o script do <head> o aplica nas janelas
 //                             sazonais de [params.estilos], a menos que o visitante tenha escolhido outro)
@@ -16,7 +16,6 @@ import {
   estilosAtivos,
   LARGURAS,
   proximoDaLista,
-  codigoVisual,
   permiteMensagem,
   limitarGnomoY,
   escolherSemRepetir,
@@ -30,19 +29,6 @@ function salvar(chave, valor) {
     if (valor) localStorage.setItem(chave, valor);
     else localStorage.removeItem(chave);
   } catch (e) {}
-}
-
-// ---------- Link compartilhável ----------
-// Mantém ?v=XY na barra de endereço (curto de propósito), para que copiar o link
-// compartilhe o visual. X = estilo (n/t/r/x), Y = largura (e/p/t); ver o script do head.html.
-// A cor (claro/escuro) fica de fora de propósito.
-// replaceState troca a URL sem recarregar a página nem poluir o histórico.
-function sincronizarUrl() {
-  const url = new URL(location.href);
-  url.searchParams.delete("estilo");
-  url.searchParams.delete("largura");
-  url.searchParams.set("v", codigoVisual(estiloAtual(), larguraAtual()));
-  history.replaceState(null, "", url);
 }
 
 // ---------- Cor ----------
@@ -74,9 +60,12 @@ document.querySelectorAll(".theme-toggle").forEach((btn) => {
 });
 
 // ---------- Estilo ----------
-// Ciclo do botão: natal -> terminal -> normal (moderno) -> retrô (site antigo) -> natal
-// (a ordem fica em ESTILOS, em logica.js; só entram os estilos ativos em [params.estilos])
-const ESTILOS_ATIVOS = estilosAtivos(ESTILOS, params.ativos);
+// Ciclo do botão e ordem do seletor: o estilo sazonal da época (se houver) -> normal (o padrão) -> os
+// demais (terminal, retrô). A ordem vem de config-estilos.html e a lista do que existe HOJE vem do
+// script do <head> (<html data-estilos>); aqui só a seguimos.
+// Os estilos DISPONÍVEIS hoje vêm do script do <head> (<html data-estilos>): um estilo sazonal só
+// existe dentro da janela dele. Sem o atributo (não deveria acontecer), vale a lista do hugo.toml.
+const ESTILOS_ATIVOS = estilosAtivos(ESTILOS, root.dataset.estilos ? root.dataset.estilos.split(",") : params.ativos);
 const NOME_ESTILO = { normal: "normal", terminal: "terminal", retro: "retrô", natal: "natal" };
 
 function estiloAtual() {
@@ -90,23 +79,31 @@ function proximoEstilo() {
 function atualizarBotaoEstilo() {
   const texto = `Mudar para o estilo ${NOME_ESTILO[proximoEstilo()]}`;
   document.querySelectorAll(".style-toggle").forEach((btn) => {
+    btn.hidden = ESTILOS_ATIVOS.length < 2; // fora da época pode sobrar um estilo só: nada a trocar
+    btn.dataset.proximo = proximoEstilo(); // o CSS mostra o ícone do estilo para onde o clique leva
     btn.setAttribute("aria-label", texto);
     btn.title = texto;
   });
 }
 
+// Só mostra o estilo na página (sem gravar nada). Usado também pela prévia do seletor.
+function mostrarEstilo(nome) {
+  if (nome === "normal") delete root.dataset.style;
+  else root.dataset.style = nome;
+}
+
+// A pessoa ESCOLHEU este estilo (barra de controles ou "Continuar" do seletor): mostra e grava.
+function escolherEstilo(nome) {
+  mostrarEstilo(nome);
+  // Sempre guarda a escolha, mesmo que seja o padrão: assim ela não muda se o padrão mudar.
+  salvar("estilo", nome);
+  // Agora o estilo é escolha da pessoa, não mais o que o site pôs numa janela sazonal (ver head.html).
+  salvar("estiloAuto", null);
+  atualizarBotaoEstilo();
+}
+
 document.querySelectorAll(".style-toggle").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const proximo = proximoEstilo();
-    if (proximo === "normal") delete root.dataset.style;
-    else root.dataset.style = proximo;
-    // Sempre guarda a escolha, mesmo que seja o padrão: assim ela não muda se o padrão mudar.
-    salvar("estilo", proximo);
-    // Agora o estilo é escolha da pessoa, não mais o que o site pôs numa janela sazonal (ver head.html).
-    salvar("estiloAuto", null);
-    atualizarBotaoEstilo();
-    sincronizarUrl();
-  });
+  btn.addEventListener("click", () => escolherEstilo(proximoEstilo()));
 });
 
 // ---------- Largura ----------
@@ -135,14 +132,50 @@ document.querySelectorAll(".width-toggle").forEach((btn) => {
     else root.dataset.width = proxima;
     salvar("largura", proxima === "default" ? null : proxima);
     atualizarBotaoLargura();
-    sincronizarUrl();
   });
 });
 
 atualizarBotaoCor();
 atualizarBotaoEstilo();
 atualizarBotaoLargura();
-sincronizarUrl();
+
+// ---------- Seletor de estilo da primeira visita ----------
+// O script do <head> decide SE abre (data-seletor="primeira" | "sazonal", ver head.html); aqui só
+// abrimos o <dialog> (seletor-tema.html). Marcar uma opção mostra uma PRÉVIA; "Continuar" grava a
+// escolha; Esc ou clicar fora volta ao estilo de antes. Em todos os casos ele não reabre: o
+// "seletorVisto" é gravado já na abertura (e a janela sazonal tem a sua própria marca no head).
+const dialogoSeletor = document.getElementById("seletor-tema");
+
+function abrirSeletor(motivo) {
+  const original = estiloAtual();
+  const opcoes = [...dialogoSeletor.querySelectorAll('input[name="estilo-seletor"]')];
+  // Só os estilos disponíveis hoje: fora da época o sazonal some da lista.
+  opcoes.forEach((o) => {
+    const disponivel = ESTILOS_ATIVOS.includes(o.value);
+    o.disabled = !disponivel;
+    o.closest("label").hidden = !disponivel;
+    o.checked = o.value === original;
+  });
+  dialogoSeletor.querySelectorAll(".seletor-msg").forEach((m) => (m.hidden = m.dataset.quando !== motivo));
+  const estacao = dialogoSeletor.querySelector(".seletor-estacao");
+  if (estacao) estacao.textContent = NOME_ESTILO[original];
+
+  opcoes.forEach((o) => o.addEventListener("change", () => mostrarEstilo(o.value)));
+  // Clicar no fundo escurecido (o clique cai no próprio <dialog>, fora do formulário) fecha.
+  dialogoSeletor.addEventListener("click", (e) => {
+    if (e.target === dialogoSeletor) dialogoSeletor.close();
+  });
+  dialogoSeletor.addEventListener("close", () => {
+    if (dialogoSeletor.returnValue === "confirmar") escolherEstilo(opcoes.find((o) => o.checked)?.value ?? original);
+    else mostrarEstilo(original); // Esc ou fundo: desfaz a prévia
+  });
+
+  salvar("seletorVisto", "1");
+  delete root.dataset.seletor;
+  dialogoSeletor.showModal();
+}
+
+if (dialogoSeletor && root.dataset.seletor) abrirSeletor(root.dataset.seletor);
 
 // ---------- Spoiler ----------
 // Clicar (ou Enter/Espaço, com o foco no spoiler) revela o texto de forma permanente.

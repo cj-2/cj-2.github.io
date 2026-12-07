@@ -22,13 +22,14 @@ enableGitInfo = true
 
   # Estilos do tema (ver docs/05-tema-lume.md). Um erro de digitação aqui derruba o build.
   [params.estilos]
-    ativos = ['natal', 'terminal', 'normal']   # os que o botão e o ?v= aceitam (tire um para desativá-lo)
+    ativos = ['natal', 'terminal', 'normal']   # os que o botão e o seletor oferecem (tire um para desativá-lo)
     padrao = 'normal'                                   # de quem nunca escolheu, fora das janelas abaixo
 
     # Janelas sazonais: de 'inicio' a 'fim' (MM-DD, os dois dias inclusos) o estilo é aplicado
     # automaticamente, uma vez por visitante e por ano. Se inicio vier depois de fim, a janela
-    # atravessa a virada do ano. Ao acabar, quem ficou com o estilo que o site escolheu volta
-    # ao padrão; quem escolheu por conta própria mantém. Pode haver várias [[...sazonais]].
+    # atravessa a virada do ano. Um estilo que aparece aqui SÓ EXISTE dentro da janela dele: fora
+    # da época some do botão e do seletor, e quem o estava usando volta ao padrão (por isso
+    # ele não pode ser o 'padrao'). Pode haver várias [[...sazonais]].
     [[params.estilos.sazonais]]
       estilo = 'natal'
       inicio = '11-15'

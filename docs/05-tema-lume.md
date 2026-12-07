@@ -4,7 +4,7 @@ O lume foi feito do zero para este blog. Objetivo: visual minimalista, foco em l
 modo claro/escuro e zero dependências externas.
 
 Ele tem **três estilos** (normal, terminal e retrô) e **três opções de cor** (sistema, claro e
-escuro). Os botões do menu controlam isso de forma independente, o que dá 9
+escuro). Os botões da barra de controles (ao lado da página) controlam isso de forma independente, o que dá 9
 combinações.
 
 ```
@@ -262,10 +262,22 @@ definidas nos três blocos de sempre: claro, escuro do sistema (`@media`) e `dat
 A variável `--retro-on-accent` existe porque o texto do selo "rascunho" precisa ser branco
 sobre vermelho (claro) mas preto sobre laranja (escuro): contraste medido, não chutado.
 
-**Ciclo do botão de estilo:** natal → terminal → normal → retrô → natal (só os estilos ativos, ver
-[Estilos ativos e janelas sazonais](#estilos-ativos-e-janelas-sazonais-paramsestilos)). O ícone
-mostra para qual estilo o clique leva (`.go-terminal`, `.go-retro`, `.go-normal`, `.go-natal` no
-`header.html`). No `localStorage`, `estilo` guarda sempre a escolha atual (`natal`, `terminal`,
+**Barra de controles:** os três botões (estilo, largura do texto e cor) ficam numa barra fixa
+(`_partials/controles-tema.html`, CSS `.controles` em `main.css`), então acompanham a rolagem. Em
+telas de 1200px ou mais ficam na lateral direita, na vertical, e na largura total a página reserva
+o espaço da barra para não ficar por baixo dela; nas menores vão para o canto de baixo, na
+horizontal. O `tema.js` liga os botões por classe, então o lugar deles é só HTML e CSS, e as regras
+de cada estilo (`.style-toggle`, etc., em `natal.css`, `retro.css`, `terminal.css`) continuam
+valendo. O formato da barra acompanha o dos botões: arredondada no estilo normal e retangular nos
+estilos de botão quadrado (natal com moldura pixel, retrô em relevo, terminal com canto de 6px).
+
+**Ordem de escolha (botão e seletor):** o estilo sazonal da época, se houver → o padrão (normal) → os
+demais na ordem do tema (terminal, retrô), e volta ao começo. Só entram os estilos disponíveis hoje
+(ver [Estilos ativos e janelas sazonais](#estilos-ativos-e-janelas-sazonais-paramsestilos)). Na
+época do natal: natal → normal → terminal → retrô; fora dela: normal → terminal → retrô. A ordem é
+montada em `config-estilos.html` e o ícone do botão (`.go-terminal`, `.go-retro`, `.go-normal`,
+`.go-natal` no `header.html`) mostra o próximo da sequência: o `tema.js` grava o nome em
+`data-proximo` no botão e o CSS escolhe o ícone. No `localStorage`, `estilo` guarda sempre a escolha atual (`natal`, `terminal`,
 `normal` ou `retro`).
 
 ## Estilos ativos e janelas sazonais (`[params.estilos]`)
@@ -286,21 +298,24 @@ sozinho ficam no `hugo.toml`:
 
 | Opção | O que faz |
 |-------|-----------|
-| `ativos` | Estilos aceitos pelo botão e pelo `?v=`. O botão percorre só eles, na ordem do tema (natal → terminal → normal → retrô). Com um só, o botão some. Quem tinha salvo um estilo desativado cai no padrão. |
+| `ativos` | Estilos oferecidos pelo botão e pelo seletor. O botão e o seletor seguem a ordem: sazonais, `padrao`, demais (ordem do tema). Com um só, o botão some. Quem tinha salvo um estilo desativado cai no padrão. |
 | `padrao` | Estilo de quem nunca escolheu, fora das janelas. Precisa estar em `ativos`. Sem ele: `normal`. |
-| `sazonais` | Zero ou mais janelas. Cada uma aplica `estilo` entre `inicio` e `fim`. O estilo precisa estar em `ativos`. |
+| `sazonais` | Zero ou mais janelas. Cada uma aplica `estilo` entre `inicio` e `fim`, e o estilo **só existe dentro delas**. O estilo precisa estar em `ativos` e não pode ser o `padrao`. |
 
 Sem `[params.estilos]` nenhum, valem todos os estilos, padrão `normal` e nenhuma janela.
 
 **Regras da janela** (o script está no `head.html`):
 
 1. **Uma vez por visitante e por ano.** Na primeira visita dentro da janela o estilo sazonal é
-   aplicado mesmo a quem tinha escolhido outro, e até sobre o `?v=` da URL (o site reescreve o
-   `?v=` a cada visita, então um link antigo traria o estilo velho). Depois vale a escolha da
+   aplicado mesmo a quem tinha escolhido outro. Depois vale a escolha da
    pessoa. No ano seguinte a janela vale de novo.
-2. **Quando a janela acaba**, quem ficou com o estilo que o **site** escolheu volta ao padrão.
-   Quem escolheu sozinho (botão ou link com `?v=`) continua com o que escolheu. O site sabe a
-   diferença pela chave `estiloAuto` do `localStorage`, que o clique no botão apaga.
+2. **O estilo sazonal só existe na época dele.** Fora da janela ele some do botão, do seletor
+   (ver [13](13-seletor-de-estilo.md)), e **todo mundo que o estava
+   usando volta ao padrão**, tenha o site posto ou a pessoa escolhido. Por isso o `padrao` não pode
+   ser um estilo que aparece em `sazonais` (o build falha). O script do `head.html` deixa a lista
+   do que está disponível hoje em `<html data-estilos="...">` para o `tema.js`. A chave
+   `estiloAuto` do `localStorage` marca o que o **site** pôs (o clique no botão ou o "Continuar" do
+   seletor a apagam).
 3. **Várias janelas:** vale a primeira da lista que contém o dia de hoje.
 
 **A data é a do navegador do visitante**, não a do build: o site é estático, e o Hugo só roda no
@@ -312,7 +327,8 @@ fora do formato `MM-DD`. Melhor falhar no deploy do que publicar um site com o e
 
 **Chaves do `localStorage`:** `estilo` (escolha atual), `estiloAuto` (estilo posto pelo site, só
 enquanto ninguém escolheu outro), `estiloTematicoVisto` (`estilo:ano` da última janela aplicada),
-`largura` e `tema` (cor).
+`largura` e `tema` (cor), `seletorVisto` (já viu o seletor de estilo; ver
+[13-seletor-de-estilo.md](13-seletor-de-estilo.md)).
 
 ## Destaque de código (`chroma.css`)
 

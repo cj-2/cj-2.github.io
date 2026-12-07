@@ -5,6 +5,122 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-07 — Controles de aparência acompanham a página
+
+**O quê:** os botões de estilo, largura do texto e cor saíram do cabeçalho (que rola junto com a
+página e some) e foram para uma barra fixa ao lado da página: lateral direita, na vertical, em
+telas de 1200px ou mais; canto de baixo, na horizontal, nas menores.
+
+**Como:** novo partial `controles-tema.html` (o HTML dos botões foi movido, sem mudanças), incluído
+no `baseof.html`; o `<li class="menu-controls">` do cabeçalho foi removido. CSS `.controles` em
+`main.css` com `position: fixed`; na largura total a página reserva espaço à direita para a barra.
+O `tema.js` não mudou: ele já ligava os botões por classe. Testes: `render/controles` (HTML) e
+`e2e/controles.spec.js` (rolagem, lateral, não cobrir o texto, tela estreita).
+
+**Por quê:** quem lê um artigo longo não precisa voltar ao topo para trocar o tamanho do texto, o
+estilo ou a cor.
+
+**Ajuste:** a barra nasceu arredondada (pílula); nos estilos de botão quadrado (natal, retrô e
+terminal) isso destoava, então cada um ganhou a moldura retangular dele (`.controles` em
+`natal.css`, `retro.css` e `terminal.css`), testada pelo raio de borda computado.
+
+**Aprendizado:** `position: fixed` tira o elemento do fluxo, então ele pode cobrir o texto: foi
+preciso testar a posição dele contra a da página (`getBoundingClientRect`) em tela larga, em largura
+total e em tela estreita, e escolher um lugar diferente para cada caso.
+
+---
+
+## 2026-12-07 — Ordem de escolha: sazonal, normal, demais
+
+**O quê:** no seletor e no botão do menu a sequência agora é: o estilo sazonal da época (se
+houver), o normal (o `padrao`) e os demais (terminal, retrô). Antes seguia a ordem fixa do tema
+(natal, terminal, normal, retrô).
+
+**Como:** `config-estilos.html` entrega `ativos` já ordenados (sazonais, padrão, resto); o
+`head.html` só filtra o que está na época, então a ordem se mantém; `estilosAtivos` (logica.js)
+passou a respeitar a ordem recebida. O ícone do botão, que antes era fixo no CSS para o ciclo antigo
+(e já errava fora da época), agora segue `data-proximo`, gravado pelo `tema.js`.
+
+**Aprendizado:** uma ordem decidida em um lugar só (aqui, o partial de configuração) evita que
+botão, seletor e HTML discordem. E um ícone "para onde o clique leva" não deve ser calculado por CSS
+com a ordem escrita à mão: quando a sequência muda (ou depende da data), a fonte da verdade tem de
+ser o JavaScript.
+
+---
+
+## 2026-12-07 — Fim do `?v=` da URL: a pessoa escolhe no seletor
+
+**O quê:** removido o link compartilhável (`?v=XY`): o site não escreve mais o código na barra de
+endereço nem lê o que vier nela. O estilo vem só do `localStorage` (escolha no seletor ou no
+botão do menu), do padrão ou da janela sazonal.
+
+**Como:** saíram o bloco do `?v=` do `head.html`, `sincronizarUrl()` do `tema.js`, e
+`codigoVisual`/`lerCodigoVisual` (e as tabelas de códigos) do `logica.js`, com os testes
+correspondentes. O seletor da primeira visita deixou de ter a exceção "link com `?v=` válido".
+Links antigos com `?v=` continuam abrindo normalmente: o parâmetro é só ignorado.
+
+**Por quê:** o `?v=` trazia muitas regras (vencer o salvo, perder para a janela sazonal, ser
+reescrito a cada visita, tratar estilo desativado ou inválido) para um ganho pequeno. Com o
+seletor, a pessoa escolhe ao entrar, e tudo fica mais simples de entender e de testar.
+
+**Aprendizado:** remover um recurso também é trabalho de projeto: foi preciso apagar código, testes e
+documentação juntos, e decidir o que acontece com os links antigos que já circulam (aqui: ignorar
+em silêncio, sem quebrar nada).
+
+---
+
+## 2026-12-07 — Estilo sazonal só existe na época
+
+**O quê:** fora da janela de um estilo sazonal (hoje o natal, de 15/11 a 06/01) ele deixa de
+aparecer no seletor, no botão do menu e no `?v=`; quem o estava usando volta ao padrão.
+
+**Como:** o script do `head.html` calcula os estilos *disponíveis hoje* (`ativos` menos os
+sazonais fora de uma janela deles) e os deixa em `<html data-estilos>`; o `tema.js` usa essa lista
+no botão e esconde as opções que sobram no seletor. Um estilo salvo que não está disponível é
+removido do `localStorage`. `config-estilos.html` agora recusa um `padrao` sazonal. Testes:
+unit (`head-script`), render (`estilos`) e e2e (`epoca.spec.js`, com um segundo site de teste e
+`page.clock`).
+
+**Por quê:** o tema de época só faz sentido na época; fora dela ele não é uma opção, e o seletor
+não deve oferecê-lo.
+
+**Aprendizado:** o site é estático, então o HTML não sabe a data do visitante: tudo o que depende
+do dia é decidido no navegador. Mudou também uma regra anterior: quem *escolheu* o natal e a janela
+acabou antes continuava com ele; agora todos voltam ao padrão. Para testar "outro dia", o
+Playwright tem `page.clock.setFixedTime`.
+
+---
+
+## 2026-12-07 — Seletor de estilo na primeira visita
+
+**O quê:** quem entra no blog pela primeira vez vê uma janela "Como você prefere ler?" com os
+estilos ativos (natal, terminal, normal, retrô). Marcar uma opção já mostra a página no estilo
+(prévia); "Continuar" grava a escolha; Esc ou clicar fora desfaz a prévia. Na primeira visita de
+cada janela sazonal (ex.: Natal) a janela abre de novo, já com o estilo da época marcado e uma
+mensagem explicando.
+
+**Como:**
+- `head.html`: o script que já aplicava o estilo antes de pintar a página também decide SE o
+  seletor abre e deixa `data-seletor="primeira|sazonal"` no `<html>`. A decisão é tomada antes de o
+  `?v=` e a janela gravarem o estilo; link com `?v=` válido, quem já escolheu e `localStorage`
+  bloqueado não veem o seletor.
+- `_partials/seletor-tema.html`: `<dialog>` nativo com um radio por estilo ativo (nome e descrição).
+- `tema.js`: `abrirSeletor()`; o clique do botão do menu e o "Continuar" passaram a usar a mesma
+  função `escolherEstilo()`. Estilo em `main.css`, só com variáveis (vale nos 4 estilos e nas 3 cores).
+- Testes: `unit/head-script` (quando abre), `render/seletor` (HTML) e `e2e/seletor.spec.js`
+  (comportamento). Os outros specs de navegador usam `e2e/base.js`, que fecha o diálogo.
+- Doc nova: `docs/13-seletor-de-estilo.md`.
+
+**Por quê:** ninguém "adivinha" que o blog tem estilos: o botão do menu é pequeno. Mostrar a
+escolha logo na entrada facilita a leitura, e reabrir na época sazonal deixa a pessoa decidir se
+quer o tema da época em vez de só recebê-lo.
+
+**Aprendizado:** o `<dialog>` com `showModal()` já traz foco preso, Esc e fundo escurecido de
+graça. O evento `close` dele chega *depois* de o diálogo sumir, então um teste que lê o estado
+logo após `toBeHidden()` é instável; espere o resultado com `expect.poll`.
+
+---
+
 ## 2026-12-07 — Status de alteração dos posts (git no build)
 
 **O quê:** cada post mostra "Última alteração: dd/mm/aaaa" e um bloco "Histórico de alterações (N)"

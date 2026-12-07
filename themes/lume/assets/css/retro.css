@@ -169,6 +169,15 @@
 }
 [data-style="retro"] .menu { gap: 0.5rem; }
 
+/* Barra de controles: retangular, em relevo como um painel do Windows 95 */
+[data-style="retro"] .controles {
+  border: 2px solid;
+  border-color: var(--retro-hi) var(--retro-lo) var(--retro-lo) var(--retro-hi);
+  border-radius: 0;
+  background: var(--retro-btn);
+  box-shadow: none;
+}
+
 /* ---- Janela do Windows 95: a "term-window" ganha barra de título e botões ---- */
 [data-style="retro"] .term-window {
   background: var(--surface);

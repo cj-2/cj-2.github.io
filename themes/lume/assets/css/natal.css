@@ -265,6 +265,15 @@ html[data-style="natal"] { background: var(--bg); }
 [data-style="natal"] .width-toggle:active { transform: translateY(4px); box-shadow: none; }
 [data-style="natal"] .menu { gap: 0.5rem; }
 
+/* Barra de controles: retangular como os botões pixel, com a mesma moldura grossa e sombra dura */
+[data-style="natal"] .controles {
+  padding: 0.5rem 0.5rem 0.65rem;
+  border: 3px solid var(--natal-outline);
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--natal-outline);
+}
+
 /* ---- Janela: moldura grossa, sombra dura e barra de título verde ---- */
 [data-style="natal"] .term-window {
   position: relative; /* âncora do gnomo agarrado na borda (::before, mais abaixo) */

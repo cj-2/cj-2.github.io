@@ -18,66 +18,83 @@
     var root = document.documentElement;
     // Configuração do hugo.toml: { ativos: [...], padrao: "...", sazonais: [{ estilo, inicio, fim }] }
     var CFG = {{ $estilos | jsonify | safeJS }};
-    var NOMES = { n: "normal", t: "terminal", r: "retro", x: "natal" };
-    function ativo(e) { return CFG.ativos.indexOf(e) !== -1; }
 
-    // Janela sazonal de HOJE (ou null). Datas MM-DD, início e fim inclusivos; se o início for
-    // depois do fim (ex.: 12-20 a 01-06) a janela atravessa a virada do ano. O "id" é o estilo +
-    // o ano em que a janela COMEÇOU: em 3 de janeiro ele ainda é o do dezembro anterior, então
-    // quem já viu a janela não é forçado de novo na virada.
+    // Uma janela sazonal contém hoje? Datas MM-DD, início e fim inclusivos; se o início for depois
+    // do fim (ex.: 12-20 a 01-06) a janela atravessa a virada do ano.
+    var d = new Date();
+    var hoje = (d.getMonth() + 1) * 100 + d.getDate();
+    function contemHoje(s) {
+      var ini = +s.inicio.replace("-", "");
+      var fim = +s.fim.replace("-", "");
+      return ini <= fim ? hoje >= ini && hoje <= fim : hoje >= ini || hoje <= fim;
+    }
+
+    // Janela sazonal de HOJE (ou null). O "id" é o estilo + o ano em que a janela COMEÇOU: em 3 de
+    // janeiro ele ainda é o do dezembro anterior, então quem já viu a janela não é forçado de novo
+    // na virada.
     function janelaDeHoje() {
-      var d = new Date();
-      var hoje = (d.getMonth() + 1) * 100 + d.getDate();
       for (var i = 0; i < CFG.sazonais.length; i++) {
         var s = CFG.sazonais[i];
+        if (!contemHoje(s)) continue;
         var ini = +s.inicio.replace("-", "");
         var fim = +s.fim.replace("-", "");
-        var dentro = ini <= fim ? hoje >= ini && hoje <= fim : hoje >= ini || hoje <= fim;
-        if (!dentro) continue;
         var ano = d.getFullYear() - (ini > fim && hoje <= fim ? 1 : 0);
         return { estilo: s.estilo, id: s.estilo + ":" + ano };
       }
       return null;
     }
 
+    // Estilos DISPONÍVEIS hoje. Um estilo que aparece em alguma janela sazonal só existe DENTRO de
+    // uma janela dele (fora da época não é oferecido, nem pelo botão, nem pelo seletor); os
+    // demais ativos estão sempre disponíveis. A lista vai para o tema.js em
+    // <html data-estilos="natal,terminal,..."> (na ordem do tema).
+    var DISPONIVEIS = CFG.ativos.filter(function (e) {
+      var restrito = false;
+      for (var i = 0; i < CFG.sazonais.length; i++) {
+        if (CFG.sazonais[i].estilo !== e) continue;
+        restrito = true;
+        if (contemHoje(CFG.sazonais[i])) return true;
+      }
+      return !restrito;
+    });
+    function ativo(e) { return DISPONIVEIS.indexOf(e) !== -1; }
+    root.dataset.estilos = DISPONIVEIS.join(",");
+
     var janela = janelaDeHoje();
     try {
       var cor = localStorage.getItem("tema");
       if (cor === "light" || cor === "dark") root.dataset.theme = cor;
 
-      // Fim da janela: quem ficou com o estilo que o SITE escolheu (guardado em "estiloAuto")
-      // volta ao padrão. Quem escolheu por conta própria (botão ou link) não tem "estiloAuto".
-      var auto = localStorage.getItem("estiloAuto");
-      if (auto && !janela) {
-        if (localStorage.getItem("estilo") === auto) localStorage.removeItem("estilo");
+      // Fim da janela: o estilo sazonal deixa de existir, então quem o estava usando (tanto quem o
+      // recebeu do site, marcado em "estiloAuto", quanto quem o escolheu) volta ao padrão. Vale
+      // também para um estilo que foi desativado no hugo.toml. Limpa o que ficou salvo.
+      var salvo = localStorage.getItem("estilo");
+      if (salvo && !ativo(salvo)) {
+        localStorage.removeItem("estilo");
         localStorage.removeItem("estiloAuto");
       }
 
       // Regra da janela: na PRIMEIRA vez que o visitante abre o site depois que ela começou, o
-      // estilo sazonal é mostrado mesmo para quem já tinha escolhido outro. Isso vale até sobre o
-      // ?v= da URL: o tema.js reescreve o ?v= a cada visita com o estilo de quem navegava, então
-      // endereços salvos/favoritos/histórico trazem o estilo antigo e, se o ?v= vencesse, a regra
-      // nunca valeria para quem já tinha visitado.
+      // estilo sazonal é mostrado mesmo para quem já tinha escolhido outro. A URL não influencia o
+      // estilo (o antigo ?v= foi removido: a pessoa escolhe no seletor ou na barra de controles).
       var forcar = !!janela && localStorage.getItem("estiloTematicoVisto") !== janela.id;
 
-      // Parâmetro da URL ?v=XY: X = estilo (n normal, t terminal, r retrô, x natal),
-      // Y = largura (e estreita, p padrão, t total). A cor (claro/escuro) NÃO vem da URL.
-      // Depois da primeira visita, o ?v= vence o que está salvo: é o que faz um link compartilhado
-      // abrir com o mesmo visual de quem o enviou. Estilo desativado no hugo.toml é ignorado.
-      var v = new URLSearchParams(location.search).get("v");
-      if (v && /^[ntrx][ept]$/.test(v)) {
-        if (!forcar && ativo(NOMES[v[0]])) {
-          localStorage.setItem("estilo", NOMES[v[0]]);
-          localStorage.removeItem("estiloAuto"); // agora é escolha de quem abriu o link
-        }
-        if (v[1] === "p") localStorage.removeItem("largura");
-        else localStorage.setItem("largura", v[1] === "e" ? "narrow" : "full");
+      // Seletor de estilo (o tema.js abre o <dialog id="seletor-tema"> quando vê data-seletor):
+      //   "sazonal"  = a janela de hoje ainda não foi vista (o estilo da época já vem aplicado, ver abaixo);
+      //   "primeira" = visitante novo: nada salvo (nem estilo, nem "seletorVisto").
+      // Decidido ANTES de a janela gravar o estilo, senão todo mundo pareceria "antigo".
+      // Com um estilo só não há o que escolher.
+      var abrirSeletor = null;
+      if (DISPONIVEIS.length > 1) {
+        if (forcar) abrirSeletor = "sazonal";
+        else if (!localStorage.getItem("estilo") && !localStorage.getItem("seletorVisto")) abrirSeletor = "primeira";
       }
+
       if (forcar) {
         localStorage.setItem("estilo", janela.estilo);
         localStorage.setItem("estiloAuto", janela.estilo);
-        // Lembra que a "mudança automática" já aconteceu: dali em diante vale a escolha da pessoa
-        // (ou o ?v= de um link), mesmo que seja outro estilo.
+        // Lembra que a "mudança automática" já aconteceu: dali em diante vale a escolha da pessoa,
+        // mesmo que seja outro estilo.
         localStorage.setItem("estiloTematicoVisto", janela.id);
       }
       var largura = localStorage.getItem("largura");
@@ -87,6 +104,7 @@
       var estilo = localStorage.getItem("estilo");
       if (!estilo || !ativo(estilo)) estilo = CFG.padrao;
       if (estilo !== "normal") root.dataset.style = estilo;
+      if (abrirSeletor) root.dataset.seletor = abrirSeletor;
     } catch (e) {
       // localStorage bloqueado: sem memória, vale o estilo da janela de hoje ou o padrão.
       var fallback = janela ? janela.estilo : CFG.padrao;
