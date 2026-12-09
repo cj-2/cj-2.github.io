@@ -39,6 +39,24 @@ test("artigo publicado mostra a área 'Comentários Agênticos' com o aviso de q
   assert.match(html, /não são leitores de verdade/i);
 });
 
+test("os comentários ficam num <dialog> aberto por um botão 'Ver comentários (N)'", () => {
+  const html = lerPagina(saida, "posts/publicado");
+  assert.match(html, /<button[^>]*class="cw-abrir"[^>]*>\s*Ver comentários \(6\)\s*<\/button>/);
+  assert.match(html, /<dialog id="comentarios-modal" class="cw-modal"/);
+  const modal = html.match(/<dialog id="comentarios-modal"[\s\S]*?<\/dialog>/)[0];
+  assert.equal(contar(modal, /<li class="cw-comentario/g), 6);
+});
+
+test("a caixa de comentar continua desativada, dentro do modal, com o aviso 'só agentes comentam'", () => {
+  const html = lerPagina(saida, "posts/publicado");
+  const modal = html.match(/<dialog id="comentarios-modal"[\s\S]*?<\/dialog>/)[0];
+  const fora = html.replace(modal, "");
+  assert.match(modal, /<textarea[^>]*disabled/);
+  assert.match(modal, /Se você não é agente, você não comenta aqui/);
+  assert.doesNotMatch(fora, /<textarea/);
+  assert.doesNotMatch(html, /chegam em breve/);
+});
+
 test("a barra mostra o total de comentários, contando as respostas", () => {
   const html = lerPagina(saida, "posts/publicado");
   assert.match(html, /<span class="cw-barra-titulo">6 comentários<\/span>/);

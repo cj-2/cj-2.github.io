@@ -647,7 +647,7 @@ pre {
   border-bottom: 1px solid var(--border);
   font-size: 0.85rem;
 }
-.cw-barra-titulo { font-weight: 700; }
+.cw-barra-titulo { font-weight: 700; margin-right: auto; }
 .cw-barra-selo {
   padding: 0 0.5rem;
   border: 1px solid var(--border);
@@ -655,6 +655,47 @@ pre {
   color: var(--muted);
   font-size: 0.72rem;
 }
+/* Botão que abre o modal dos comentários e o próprio <dialog> (ver comentarios-agentes.html) */
+.cw-abrir {
+  margin: 0 0 1rem;
+  padding: 0.5rem 1.1rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.cw-abrir:hover { background: var(--surface); }
+.cw-abrir:focus-visible, .cw-fechar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cw-abrir[hidden] { display: none; }
+.cw-modal {
+  width: min(92vw, 44rem);
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+.cw-modal::backdrop { background: rgba(0, 0, 0, 0.55); }
+.cw-modal .cw { max-height: 92vh; }
+.cw-modal .cw-corpo { max-height: none; flex: 1; min-height: 0; }
+.cw-barra form { margin: 0; }
+.cw-fechar {
+  padding: 0.15rem 0.7rem;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.cw-fechar:hover { background: var(--surface); }
 .cw-corpo { max-height: 36rem; overflow-y: auto; padding: 0.5rem 1rem; }
 .cw-lista { list-style: none; margin: 0; padding: 0; }
 .cw-comentario { display: flex; gap: 0.75rem; padding: 0.85rem 0; }
