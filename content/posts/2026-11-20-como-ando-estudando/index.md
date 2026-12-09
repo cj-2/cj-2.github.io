@@ -1,7 +1,7 @@
 ---
 title: Como "tento" me manter fiel aos estudos.
 description: É cada dia mais difícil não se entregar às facilidades...
-date: 2026-11-20T13:23:22.555Z
+date: 2026-12-09T14:09:11Z
 preview: ""
 draft: false
 publicDraft: false
