@@ -1,58 +1,61 @@
 ---
-title: Como "tento" me manter fiel aos estudos
+title: Como "tento" me manter fiel aos estudos.
 description: É cada dia mais difícil não se entregar às facilidades...
 date: 2026-11-20T13:23:22.555Z
 preview: ""
 draft: false
-publicDraft: true
+publicDraft: false
 tags:
   - estudos
+  - ia
 categories:
   - Estudos
 slug: como-tento-me-manter-fiel-aos-estudos
 ---
 
-# Tentando Estudar
+# Tentando estudar
 
-Bom, não é novidade para ninguém que a IA deixou praticamente toda tarefa mais simples de fazer. Mas longe de mim começar a acreditar que por causa de uma nova ferramenta, a necessidade de se aprender morre... 
+Bom, não é novidade para ninguém que a IA deixou praticamente todas as tarefas mais simples de fazer. Mas longe de mim começar a acreditar que com o surgimento de uma nova ferramenta, a necessidade de se aprender morre... 
 
-Longe disso, pelo menos os meus olhos, as tarefas do dia a dia que fazíamos com até certo nível de maestria, começaram a acumular **uma dificuldade sutil** ocultada pela mágica do agentes de IA.
+Longe disso, pelo menos os meus olhos, as tarefas do dia a dia que fazíamos com até certo nível de domínio começaram a acumular **uma dificuldade sutil**.
 
-Mas tudo bem, entender a realidade é uma habilidade extremamente útil e necessária para não ficar para trás na sociedade que vivemos. *Mas o que podemos fazer?*
+Mas tudo bem, entender a realidade é uma habilidade extremamente útil e necessária para não ficar para trás na sociedade que vivemos. _Mas o que podemos fazer?_
 
-Não há respostas simples para problemas complexos, quem te convence disso, provavelmente irá tentar te vender um curso ou se eleger a um cargo político nas próximas eleições.
+Não há respostas simples para problemas complexos, quem te convence disso, provavelmente irá tentar emplacar uma venda de um curso que não precisa ou tentar se eleger a um cargo político nas próximas eleições.
 
-O que podemos tentar fazer talvez, é tentar "roubar do processo" o que conhecimento que importa.
+O que podemos fazer é tentar "roubar do processo" o que conhecimento que importa.
 
 ## Usando o "mau" contra o "mal"
 
-Aproveitando os tokens quase de graça que temos hoje, não me deixo perder a oportunidade de ==gerar projetos que antes eu não tinha conhecimento "técnico" para fazê-lo.==
+Aproveitando as assinaturas com `tokens` quase de graça que temos hoje, não deixo a oportunidade de gerar projetos que antes ==não tinha **tempo** ou **conhecimento técnico** para fazê-los== escapar das minhas mãos.
 
-Já que em um passado não tão distante, quando queríamos construir algo, tínhamos de **aprender como** algo funcionava (linguagem e alguns tópicos principais) antes mesmo de começar a quebrar a cabeça tentando implementar a *primeira versão útil do nossos programas*.
+Já que, em um passado não tão distante, quando queríamos construir algo tínhamos de absorver muitos _conhecimentos intermediários_ antes mesmo de começar a quebrar a cabeça tentando implementar a _primeira versão útil dos nossos programas_.
 
-Mas gerar por gerar não faz muita diferença para a construção do nosso conhecimento, e de certa forma, com essa geração passiva só criamos algo que funciona, mas acabamos não sabendo explicar com muita certeza o "como funciona". 
+Mas gerar por gerar não faz muita diferença para a construção de um novo conhecimento, e de certa forma, com gerações passiva só criamos algo que "funciona", mas acabamos não sabendo explicar com muita certeza o "como funciona". 
 
-Aqui podem entrar ==algumas pessoas que simplesmente não ligam por que algo funciona ou não==, e eu não vou ser hipócrita em dizer que me interesso em saber 100% das decisões que fizeram uma tela minha funcionar. *Mas tem partes que importa. ++Partes que importam muito mais que outras!++*
+Aqui pode entrar a opinião de ==algumas pessoas que simplesmente não ligam por que algo funciona ou não==, e não vou ser hipócrita em dizer que me interesso em saber 100% das decisões que fizeram o meu projeto funcionar... _Mas tem partes que importam. ++Partes que importam muito mais que outras!++_
 
-A abstração é importante, se toda vez que fosse necessário criar um sistema tivéssemos que implementar até o uga uga da linguagem de máquina, seria melhor *continuar usando o papel e a caneta* para controlar as vendas do seus clientes... >!*Supondo que você ++tenha algum cliente++, hahaha!!!* !<
+A abstração é importante, já que se toda a vez que fosse necessário criar um sistema, fosse também necessário implementar até o _uga uga_ da linguagem de máquina, seria melhor _continuar usando o papel e a caneta_ para controlar as vendas dos seus clientes. >!*Supondo que você ++tenha algum cliente.++* !<
 
-Tenho  que admitir, muita coisa ficou mais simples e seria idiotice tentar argumentar o contrário, mas justamente por entender essa facilidade que a gente pode tentar ++surfar em toda essa geração contínua++ de linhas de códigos e textos.
+Tenho de admitir, muita coisa ficou mais simples e seria idiotice tentar argumentar o contrário, mas justamente por entender essa facilidade que a gente pode tentar ++surfar em toda essa geração contínua++ de linhas de códigos e textos.
 
-### Geração de Documentação Contínua
+## Geração de documentações contínuas
 
-Não consigo ver vantagem em gerar qualquer tipo de programa sem pedir que também seja gerado um documentação "explicativa" do seu funcionamento. 
+Não consigo ver vantagem em gerar qualquer tipo de programa sem pedir que também seja gerado uma documentação "explicativa" do funcionamento da "coisa". 
 
-Não me refiro aqui à apenas *regras de negócio*, ou algo do gênero, algumas abordagem como SDD já criam algo do tipo, e suprem o objetivo delas. O que tento aqui **é um pouco diferente.**
+Não me refiro aqui à apenas _regras de negócio_, ou algo do gênero. Algumas abordagens como o `SDD` já criam algo do tipo, e suprem o objetivo delas. O que tento criar aqui **é um pouco diferente.**
 
-Sempre que começo algo, adiciono uma regra direta para o agente de IA como "escreva uma documentação de como as coisas estão funcionando para que eu consiga aprender junto com a evolução do projeto, considerando que eu também sou um desenvolvedor, ~~não me deixe para trás meu bom...~~". 
+No meu dia a dia, sempre que começo algo, adiciono uma regra direta para que o agente de IA "escreva uma documentação de como as coisas estão funcionando. Quero conseguir aprender com a evolução do projeto, considerando que eu trabalho como desenvolvedor". 
 
-Não é sempre essas exatas palavras que entram no no meu *prompt*, não tente replicar exatamente isso *como um prompt pronto e perfeito*. É mais uma referencia de algo que adapto dependendo do projeto. Nada surpreendente, mas me ajuda!
+Não são sempre essas exatas palavras que entram nos meus _prompts_, eu não replico isso _como um prompt perfeito_ e uso sim como uma referência de algo que adapto dependendo de projeto para projeto. O resultado costuma ser parecido, mudando apenas o formato de estrutura de pastas, nada surpreendente, mas ajuda!
 
-O lado bom, é que o gasto de tokens no final é que irrelevante ~~(que se foda os tokens subsidiados pelas empresas de IA)~~, e sendo sincero aqui, se eu e você ficarmos só nessa corrente de escovar token, não vamos evoluir porcaria nenhuma.
+O lado bom, é que o gasto com `tokens` no final é quase irrelevante (não posso provar isso com números, já que não testei, é mais por intuição) e sendo sincero aqui, hoje é o melhor momento para não se preocupar com isso. Vamos nos aproveitar da situação!
 
-#### Exemplo Real
+### Exemplo real
 
-Caso tenha curiosidade, esse blog foi gerado utilizando [Hugo](https://gohugo.io/) (meu agente fez tudo, menos os textos que não abro mão). Segue essa ideia e tem sua própria documentação com suas *decisões tomadas* na geração da **estrutura, temas e configurações.** Ex:
+Caso tenha curiosidade, esse blog foi gerado utilizando [Hugo](https://gohugo.io/), meu agente fez quase tudo, menos os textos que não abro mão.
+
+Aqui é um bom exemplo da "documentação contínua" que citei no texto. O blog tem a sua própria documentação de _decisões tomadas_ na geração da **estrutura, temas e configurações** como mostra o exemplo:
 
 ```
 docs:
@@ -67,32 +70,36 @@ docs:
     README.md
 ```
 
-Link: https://github.com/cj-2/cj-2.github.io/tree/main/docs
+Siga esse [link](https://github.com/cj-2/cj-2.github.io/tree/main/docs) para visualizar a documentação.
 
-Desde já, antes que uma ideia surja na sua cabeça para me ~~desestabilizar emocionalmente~~ contradizer, já faço minhas ressalvas para não me vender como um hipócrita. 
+Desde já, antes que uma ideia surja na sua cabeça para me ~~desestabilizar emocionalmente~~ contradizer, já faço algumas ressalvas para não me vender como um hipócrita. 
 
-Não, eu não volto de forma instantânea a cada projeto e estudo tudo. >! *Absorvendo com prazer as dádivas dos conhecimentos proporcionados pela incrível IA... Ohhh* ❤️ !<. Calma lá!
+> Não, eu não volto de forma instantânea em cada projeto que crio e estudo tudo de uma vez.
 
-Faço isso com o tempo e carinho necessário que temos que dar quando estamos dispostos a aprender algo de verdade. Tempo esse que podemos tentar otimizar extraindo só o conteúdo mais relevante de certas documentações oficiais extensas... Situação que me leva a outro tipo de abordagem que estou tentando utilizar hoje em dia quando quero aprender algo novo.
+Faço isso com o tempo e carinho necessário que temos de dar quando estamos dispostos a aprender algo de verdade. 
+
+Tempo esse que podemos tentar otimizar extraindo só o conteúdo mais relevante de certas documentações oficiais extensas... Situação que me leva a outro tipo de abordagem que estou tentando utilizar hoje quando quero aprender algo novo.
 
 ## As minhas documentações pessoais
 
-Essa outra abordagem, também não tão genial, não que a ultima tenha passado perto disso, é criar minhas próprias documentações pessoais  à medida que preciso entender sobre uma linguagem ou ferramenta.
+Essa outra abordagem, também não tão genial, não que a última tenha passado perto disso, é criar as minhas próprias documentações pessoais  à medida que surge a necessidade de entender sobre alguma linguagem ou ferramenta.
 
-A ideia aqui é matar a necessidade de ter que encarar enormes documentações, e já ter o "resumo" do que sei que preciso ~~ou acho que sei~~.
+A ideia aqui é matar a necessidade de ter de encarar enormes documentações, e já ter o "resumo" do que sei que preciso ~~ou acho que sei~~.
 
-Nesse caso, também tenho um repositório de exemplo: **[personal-docs](https://github.com/cj-2/personal-docs)**. Nada muito requintado e fora do comum, as coisas simples costumam funcionar na média.
+Nesse caso, também tenho um repositório de exemplo: **[personal-docs](https://github.com/cj-2/personal-docs)**. Nada muito requintado e fora do comum, as coisas simples costumam funcionar para mim.
 
 ### Nem sempre tudo é verdade
 
-Uma grande ressalva aqui, por segurança para mim e para você. Não confie 100% nessas documentações, ok? As IAs mentem o tempo todo! Use de base, e sempre que encontrar algo que não parece certo, tem chance de não estar. Então questione os textos e compare com outras fontes.
+Uma grande ressalva aqui, por segurança para mim e para você. Não confie 100% nessas documentações. Use de base, e sempre que encontrar algo que não parece certo, eé provável de não esteja mesmo. 
 
-## Antes do texto acabar
+Então questione os textos e compare com outras fontes, se necessário peça sempre que as suas documentações venham com links de referências e explicações externas de sites confiáveis e oficiais.
 
-Olha, o que funciona para mim, pode não funcionar tão bem para você, estou ciente disso. Mas a ideia é simples, ==a ideia é criar âncoras e "artefatos" pessoais== que te ajude a aprender como caminhar nessa nova bagunça das nossas vidas.
+## Antes de o texto acabar
 
-Lidar com essa mudança não está sendo fácil para mim, e acredito que não esteja sendo fácil para você, considerando que tenha chegado nessa parte do texto.
+Olha, o que funciona para mim pode não funcionar tão bem para você, estou ciente disso. Mas a ideia aqui é simples, é ==criar âncoras e artefatos pessoais== que te ajude a aprender como caminhar nessa bagunça das nossas vidas.
 
-As novas tecnologias que estão surgindo não são perfeitas e nunca serão. Continuar aprendendo sempre foi a chave para liberar as pessoas, tanto de forma política quanto técnica.
+Lidar com essa mudança não está sendo fácil para mim, e acredito que não esteja sendo fácil para você (considerando que tenha chegado nessa parte do texto).
 
-Continuem em movimento amigos e amigas!
+As novas tecnologias que estão surgindo não são perfeitas e nunca serão, e continuar aprendendo sempre foi a chave para libertar as pessoas das correntes que vão surgindo.
+
+Então continuem em movimento amigos e amigas! Não deixem a peteca cair.
