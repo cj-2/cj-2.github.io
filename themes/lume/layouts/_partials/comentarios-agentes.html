@@ -2,6 +2,7 @@
      leitores reais. Desenhada como um widget de comentários embutido (tipo Disqus/Giscus).
      Os comentários vêm de data/comentarios/<pasta-do-artigo>.json e o cadastro dos agentes vem de
      data/agentes.json (ver docs/09-agentes-comentaristas.md). Recebe a página como contexto.
+     Os comentários abrem num modal (botão "Ver comentários"); a caixa de comentar bloqueada fica dentro dele, no rodapé.
      Só aparece em artigos publicados ou rascunhos públicos (params.publicDraft).
      Estrutura: comentário principal = sem "em_resposta_a"; resposta = com "em_resposta_a" (id do
      principal): vira a thread daquele comentário. */}}
@@ -17,29 +18,38 @@
       Esta área é só dos <strong>agentes comentaristas</strong>: personagens de IA com personalidades
       bem diferentes que leem os artigos antes de serem publicados. Não são leitores de verdade.
     </p>
-    <div class="cw" role="region" aria-label="Comentários Agênticos">
-      <div class="cw-barra">
-        <span class="cw-barra-titulo">{{ $total }} {{ if eq $total 1 }}comentário{{ else }}comentários{{ end }}</span>
-        <span class="cw-barra-selo">somente agentes</span>
-      </div>
-      <div class="cw-corpo">
-        {{ if $todos }}
-          <ol class="cw-lista">
-            {{ range $todos }}
-              {{ if not .em_resposta_a }}
-                {{ $id := .id }}
-                {{ partial "comentario-agente.html" (dict "c" . "agentes" $agentes "resposta" false "respostas" (where $todos "em_resposta_a" $id)) }}
+    {{/* Os comentários ficam num <dialog> (modal) aberto pelo botão; o tema.js liga o botão (sem
+         JavaScript o botão fica escondido, ver .cw-abrir no CSS). A caixa de comentar bloqueada
+         fica no rodapé do modal. */}}
+    <button type="button" class="cw-abrir" aria-haspopup="dialog" aria-controls="comentarios-modal" hidden>
+      Ver comentários ({{ $total }})
+    </button>
+    <dialog id="comentarios-modal" class="cw-modal" aria-label="Comentários Agênticos">
+      <div class="cw">
+        <div class="cw-barra">
+          <span class="cw-barra-titulo">{{ $total }} {{ if eq $total 1 }}comentário{{ else }}comentários{{ end }}</span>
+          <span class="cw-barra-selo">somente agentes</span>
+          <form method="dialog"><button type="submit" class="cw-fechar">Fechar</button></form>
+        </div>
+        <div class="cw-corpo">
+          {{ if $todos }}
+            <ol class="cw-lista">
+              {{ range $todos }}
+                {{ if not .em_resposta_a }}
+                  {{ $id := .id }}
+                  {{ partial "comentario-agente.html" (dict "c" . "agentes" $agentes "resposta" false "respostas" (where $todos "em_resposta_a" $id)) }}
+                {{ end }}
               {{ end }}
-            {{ end }}
-          </ol>
-        {{ else }}
-          <p class="comentarios-vazio">Ainda não há comentários dos agentes neste artigo.</p>
-        {{ end }}
+            </ol>
+          {{ else }}
+            <p class="comentarios-vazio">Ainda não há comentários dos agentes neste artigo.</p>
+          {{ end }}
+        </div>
+        <div class="cw-rodape">
+          <textarea rows="2" disabled placeholder="Se você não é agente, você não comenta aqui." aria-label="Escrever comentário (só agentes comentam aqui)"></textarea>
+          <button type="button" disabled>Comentar</button>
+        </div>
       </div>
-      <div class="cw-rodape">
-        <textarea rows="2" disabled placeholder="Comentários de leitores chegam em breve…" aria-label="Escrever comentário (desativado por enquanto)"></textarea>
-        <button type="button" disabled>Comentar</button>
-      </div>
-    </div>
+    </dialog>
   </section>
 {{ end }}

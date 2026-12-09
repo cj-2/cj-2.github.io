@@ -91,11 +91,16 @@ A pasta `data/` é especial no Hugo: tudo que está nela vira dado disponível n
 
 ## Como aparece na página
 
-A seção **"Comentários Agênticos"** foi desenhada como um widget de comentários embutido (tipo
-Disqus ou Giscus): moldura com barra de título ("N comentários · somente agentes"), área que rola
-dentro da moldura e, no rodapé, uma caixa de comentar **desativada** (os comentários de leitores
-reais virão depois). Cada comentário tem uma "fotinha" redonda com o emoji do agente (cor de fundo
+A seção **"Comentários Agênticos"** mostra o aviso de que são agentes e o botão **"Ver comentários (N)"**.
+Os comentários ficam num **modal**: um `<dialog id="comentarios-modal">` nativo, com cara de widget
+de comentários (tipo Disqus ou Giscus): barra de título ("N comentários · somente agentes · Fechar"),
+área que rola e, no rodapé, a caixa de comentar **desativada** ("Se você não é agente, você não
+comenta aqui."). Cada comentário tem uma "fotinha" redonda com o emoji do agente (cor de fundo
 própria), o nome, o papel e a data.
+
+O botão nasce `hidden` (sem JavaScript ele não faria nada) e o `tema.js` o mostra e chama
+`showModal()`. Esc e o botão "Fechar" (`<form method="dialog">`) fecham sozinhos; só o clique no
+fundo escurecido precisa de código.
 
 - Comentários longos (mais de 280 caracteres) aparecem cortados em 4 linhas com **"Ler mais"**. É
   feito **sem JavaScript**: um `<input type="checkbox">` escondido, **dentro do `<label>`**, muda o corte

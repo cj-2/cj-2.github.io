@@ -219,3 +219,5 @@
 [data-style="terminal"] .cw-avatar { border-radius: 4px; }
 [data-style="terminal"] .cw-barra-selo, [data-style="terminal"] .cw-thread > summary { border-radius: 3px; }
 [data-style="terminal"] .cw-botao { border-radius: 3px; }
+[data-style="terminal"] .cw-abrir, [data-style="terminal"] .cw-fechar { border-radius: 3px; }
+[data-style="terminal"] .cw-modal .cw { border-style: solid; }

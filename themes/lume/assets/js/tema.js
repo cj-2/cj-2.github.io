@@ -177,6 +177,20 @@ function abrirSeletor(motivo) {
 
 if (dialogoSeletor && root.dataset.seletor) abrirSeletor(root.dataset.seletor);
 
+// ---------- Comentários dos agentes: modal ----------
+// O botão "Ver comentários" nasce escondido (sem JavaScript ele não faria nada); aqui o mostramos e
+// ligamos ao <dialog>. Esc e o botão "Fechar" (form method="dialog") o fecham sozinhos; só o clique
+// no fundo escurecido (que cai no próprio <dialog>) precisa de código.
+const botaoComentarios = document.querySelector(".cw-abrir");
+const modalComentarios = document.getElementById("comentarios-modal");
+if (botaoComentarios && modalComentarios) {
+  botaoComentarios.hidden = false;
+  botaoComentarios.addEventListener("click", () => modalComentarios.showModal());
+  modalComentarios.addEventListener("click", (e) => {
+    if (e.target === modalComentarios) modalComentarios.close();
+  });
+}
+
 // ---------- Spoiler ----------
 // Clicar (ou Enter/Espaço, com o foco no spoiler) revela o texto de forma permanente.
 function revelar(el) {

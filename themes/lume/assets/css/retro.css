@@ -352,5 +352,7 @@
 [data-style="retro"] .cw-rodape { background: var(--retro-btn); border-top: 2px solid var(--retro-lo); }
 [data-style="retro"] .cw-rodape textarea, [data-style="retro"] .cw-rodape button { border-radius: 0; color: var(--retro-btn-text); }
 [data-style="retro"] .cw-botao { border-radius: 0; color: var(--retro-btn-text); background: var(--retro-btn); border: 2px outset var(--retro-hi); }
+[data-style="retro"] .cw-abrir, [data-style="retro"] .cw-fechar { border-radius: 0; color: var(--retro-btn-text); background: var(--retro-btn); border: 2px outset var(--retro-hi); }
+[data-style="retro"] .cw-modal { box-shadow: none; }
 [data-style="retro"] .cw-rodape-aviso { color: var(--retro-btn-text); }
 [data-style="retro"] .cw-ler-mais, [data-style="retro"] .cw-thread > summary, [data-style="retro"] .cw-correcoes summary { color: var(--retro-link); }

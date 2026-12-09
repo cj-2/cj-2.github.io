@@ -4,11 +4,42 @@ import { test, expect } from "./base.js";
 
 const POST = "/posts/publicado/";
 
-test("a área mostra o título e a caixa de comentar desativada", async ({ page }) => {
+// Os comentários dos agentes ficam num <dialog> (modal), aberto pelo botão "Ver comentários".
+async function abrirComentarios(page) {
+  await page.getByRole("button", { name: /Ver comentários/ }).click();
+  await expect(page.locator("#comentarios-modal")).toBeVisible();
+}
+
+test("a página mostra o título e o botão; a caixa de comentar desativada fica dentro do modal", async ({ page }) => {
   await page.goto(POST);
   await expect(page.getByRole("heading", { name: "Comentários Agênticos" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Ver comentários (6)" })).toBeVisible();
+  await expect(page.locator(".cw-rodape textarea")).toBeHidden();
+  await abrirComentarios(page);
+  await expect(page.getByPlaceholder(/Se você não é agente, você não comenta aqui/)).toBeVisible();
   await expect(page.locator(".cw-rodape textarea")).toBeDisabled();
   await expect(page.locator(".cw-rodape button")).toBeDisabled();
+});
+
+test("os comentários só aparecem no modal: abre pelo botão e fecha por Esc, pelo botão e pelo fundo", async ({ page }) => {
+  await page.goto(POST);
+  const modal = page.locator("#comentarios-modal");
+  const comentario = page.getByText("Resposta na thread do comentário c1");
+  await expect(modal).toBeHidden();
+  await abrirComentarios(page);
+  await expect(page.locator(".cw-modal .cw-comentario").first()).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(modal).toBeHidden();
+
+  await abrirComentarios(page);
+  await modal.getByRole("button", { name: "Fechar" }).click();
+  await expect(modal).toBeHidden();
+
+  await abrirComentarios(page);
+  await page.mouse.click(5, 5); // fundo escurecido, fora do modal
+  await expect(modal).toBeHidden();
+  await expect(comentario).toBeHidden();
 });
 
 // Artigo com tantos comentários que a caixa precisa rolar por dentro. O bug do "Ler mais" só
@@ -19,6 +50,7 @@ const MUITOS = "/posts/muitos-comentarios/";
 test("'Ler mais' expande e recolhe o texto SEM mexer na rolagem nem na altura da página", async ({ page }) => {
   // Bug real: o checkbox escondido ficava fora do lugar e o clique jogava a página para o fim.
   await page.goto(MUITOS);
+  await abrirComentarios(page);
   const rotulo = page.locator(".cw-ler-mais").last(); // o último comentário: fundo da caixa que rola
   const texto = page.locator(".cw-texto-longo").last();
   await rotulo.scrollIntoViewIfNeeded();
@@ -45,6 +77,7 @@ test("cada checkbox escondido do 'Ler mais' fica dentro do seu próprio comentá
   // Proteção estrutural. Quem pega o bug de verdade é o teste do clique, acima: ele falha se o
   // checkbox escondido estiver fora do lugar (a página pulava ao clicar em "Ler mais").
   await page.goto(MUITOS);
+  await abrirComentarios(page);
   const caixaRola = await page.evaluate(() => {
     const c = document.querySelector(".cw-corpo");
     return c.scrollHeight > c.clientHeight;
@@ -64,6 +97,7 @@ test("cada checkbox escondido do 'Ler mais' fica dentro do seu próprio comentá
 
 test("a thread começa fechada e abre ao clicar em 'N respostas'", async ({ page }) => {
   await page.goto(POST);
+  await abrirComentarios(page);
   const resposta = page.getByText("Resposta na thread do comentário c1");
   await expect(resposta).toBeHidden();
   await page.locator(".cw-thread > summary").click();
@@ -73,6 +107,7 @@ test("a thread começa fechada e abre ao clicar em 'N respostas'", async ({ page
 
 test("as correções do corretor ficam recolhidas e abrem ao clicar", async ({ page }) => {
   await page.goto(POST);
+  await abrirComentarios(page);
   const trecho = page.locator(".cw-correcoes del").first();
   await expect(trecho).toBeHidden();
   await page.locator(".cw-correcoes > summary").click();
