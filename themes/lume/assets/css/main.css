@@ -405,7 +405,10 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
   text-decoration: none;
 }
 .post-link:hover .post-link-title { color: var(--accent); }
-.post-link time {
+/* O contador fica logo antes da data, empurrado para a direita junto com ela. */
+.post-link-comentarios { margin-left: auto; }
+.post-link time,
+.post-link-comentarios {
   flex-shrink: 0;
   font-size: 0.85rem;
   color: var(--muted);
