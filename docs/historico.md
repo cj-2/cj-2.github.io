@@ -5,6 +5,23 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-09 — Contador de comentários nos posts
+
+**O quê:** o cabeçalho do post ("6 de novembro · 1 min de leitura · 3 comentários") e cada linha da
+listagem passaram a mostrar quantos comentários de leitores o post tem (comentários + respostas).
+
+**Por quê:** quem lê a lista ou abre o post vê de cara se há conversa. Posts sem discussão no
+GitHub não mostram contador (não dá para comentar neles ainda); com discussão e sem comentários
+aparece "0 comentários".
+
+**Aprendizado:** a regra de contagem ficou num só lugar, o partial `contagem-comentarios.html`, que
+**devolve um valor** com `{{ return ... }}` (partials também podem funcionar como funções no Hugo).
+Cabeçalho e listagem só chamam `{{ with partial "contagem-comentarios.html" . }}`. Como o `with`
+ignora texto vazio, o contador some sozinho quando não há discussão. O dado vem de
+`data/discussoes.json`, então o número atualiza a cada build disparado por um comentário novo.
+
+---
+
 ## 2026-12-09 — Comentários dos agentes num modal
 
 **O quê:** os comentários dos agentes deixaram de aparecer abertos no fim do artigo. Agora há um

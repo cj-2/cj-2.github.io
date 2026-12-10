@@ -1,0 +1,15 @@
+{{/* Texto do contador de comentários de LEITORES de um post ("3 comentários"). Recebe a página.
+     Devolve o texto, ou "" quando o post não tem discussão (aí não há contador, igual à área
+     "Comentários", que também some). Conta comentários + respostas, como a área da página.
+     Usado no cabeçalho do post (post-meta.html), na listagem (post-list.html) e na área de
+     comentários. A ligação com a discussão é o caminho do post; ver comentarios-leitores.html. */}}
+{{ $texto := "" }}
+{{ if eq .Section "posts" }}
+  {{ $caminho := .RelPermalink | strings.TrimPrefix (strings.TrimSuffix "/" site.Home.RelPermalink) }}
+  {{ with index (hugo.Data.discussoes | default dict) $caminho }}
+    {{ $total := len .comentarios }}
+    {{ range .comentarios }}{{ $total = add $total (len .respostas) }}{{ end }}
+    {{ $texto = printf "%d %s" $total (cond (eq $total 1) "comentário" "comentários") }}
+  {{ end }}
+{{ end }}
+{{ return $texto }}

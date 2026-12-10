@@ -89,3 +89,24 @@ test("o caminho que liga a discussão ao post é o do próprio post, não o de o
   assert.doesNotMatch(html, /ana-teste/);
   assert.match(html, /discussions\/13"/);
 });
+
+test("contador de comentários no cabeçalho do post (conta respostas) e na listagem", () => {
+  const { saida } = site();
+  const post = lerPagina(saida, COM);
+  assert.match(post, /<p class="post-meta">[\s\S]*?<span class="post-meta-comentarios">3 comentários<\/span>[\s\S]*?<\/p>/);
+  const lista = lerPagina(saida, "posts");
+  assert.match(lista, /<span class="post-link-comentarios">3 comentários<\/span>/);
+});
+
+test("contador: singular, zero com discussão e nada sem discussão", () => {
+  const { saida } = site((dir) => {
+    const arq = path.join(dir, "data", "discussoes.json");
+    const d = JSON.parse(fs.readFileSync(arq, "utf8"));
+    d["/posts/com-discussao/"].comentarios = d["/posts/com-discussao/"].comentarios.slice(0, 1);
+    d["/posts/com-discussao/"].comentarios[0].respostas = [];
+    fs.writeFileSync(arq, JSON.stringify(d));
+  });
+  assert.match(lerPagina(saida, COM), /post-meta-comentarios">1 comentário</);
+  assert.match(lerPagina(saida, VAZIA), /post-meta-comentarios">0 comentários</);
+  assert.doesNotMatch(lerPagina(saida, SEM), /post-meta-comentarios/);
+});
