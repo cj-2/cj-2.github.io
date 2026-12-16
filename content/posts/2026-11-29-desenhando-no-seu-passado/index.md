@@ -33,7 +33,7 @@ Retornando o assunto, antes que eu te leve parar em outro lugar longe do intuito
 
 Irei incluir um print, pois não sei quanto tempo essa ferramenta deve viver (todos sistemas morrem um dia, como nós):
 
-![Painel do WakaTime, está vazio de "pontinhos" por que parei de usar a um bom tempo.](wakatime.png#original)
+![Painel do WakaTime, está vazio de "pontinhos" por que parei de usar a um bom tempo.](img/wakatime.png#original)
 
 > Não mudei nada, nem foto, urls e nick de usuário por respeito ao meu passado.
 
@@ -55,7 +55,7 @@ Por um bom tempo um detalhe (apesar de um pouco óbvio) me passou despercebido. 
 
 Que uma das nossas marcas registradas de "sucesso" como desenvolvedor foi (por um período de tempo) ter uma página bem desenhadinha de pontinhos no GitHub... Os velhos programadores nessa época ~~estavam cagando e andando para isso~~ provavelmente não se importavam muito com isso, mas eu sou dessa época:
 
-![Meu progresso de 2024, estava até bem "desenhadinho".](github-2024.png#original)
+![Meu progresso de 2024, estava até bem "desenhadinho".](img/github-2024.png#original)
 
 Link do perfil [aqui](https://github.com/cj-2?tab=overview&from=2024-12-01&to=2024-12-31).
 
@@ -79,15 +79,15 @@ Como nesse ponto você já deve ter entendido o que vamos fazer, vamos para a br
 
 Começamos já com o resultado e depois com o como:
 
-![We Are, barquinho.](we-are.png#original)
+![We Are, barquinho.](img/we-are.png#original)
 
 O ano de 2020 aparentemente foi um ano com muita pirataria e buscas do One Piece.
 
-![O gnomo.](gnomo.png#original)
+![O gnomo.](img/gnomo.png#original)
 
 Já em 2019 parece insinuar que fiz uma viagem para [São Tomé das Letras](https://pt.wikipedia.org/wiki/S%C3%A3o_Thom%C3%A9_das_Letras) e acabei visitando gnomos nas florestas... Ao contrário do que aconteceu em 2018, em que representa uma realidade mais perto da minha vida:
 
-![Um garoto em seu computador.](no-pc.png#original)
+![Um garoto em seu computador.](img/no-pc.png#original)
 
 Uma gracinha não é mesmo? Antes tinha uma baleia meio esquisita em 2018, resolvi trocar, não estava representando fielmente minha personalidade semi criativa.
 
@@ -103,7 +103,7 @@ Minha primeira "solução" foi modificar a skill do agente para criar um reposit
 
 Mas até que por achar que tava demorando a criação do exemplo (outro detalhe), pedi isso aqui:
 
-![Otimização de milhões.](3s.png#original)
+![Otimização de milhões.](img/3s.png#original)
 
 Na real, sem piadinhas com meu prompt, nem eu sei o que eu falei, a IA entendeu outra coisa e deu a maior otimização de todos os meus scripts escritos... De 5 minutos para 3,6 segundos. Ela que tinha escrito e bolado como ia fazer a geração dos commits desde o início... Me ajuda aí!
 
