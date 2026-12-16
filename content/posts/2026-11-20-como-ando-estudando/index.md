@@ -1,6 +1,6 @@
 ---
 title: Como "tento" me manter fiel aos estudos.
-description: É cada dia mais difícil não se entregar às facilidades...
+description: É cada dia mais difícil não se entregar às facilidades.
 date: 2026-12-09T14:09:11Z
 preview: ""
 draft: false
@@ -15,21 +15,29 @@ slug: como-tento-me-manter-fiel-aos-estudos
 
 # Tentando estudar
 
-Bom, não é novidade para ninguém que a IA deixou praticamente todas as tarefas mais simples de fazer. Mas longe de mim começar a acreditar que com o surgimento de uma nova ferramenta, a necessidade de se aprender morre... 
+Bom, não é novidade para ninguém que a IA deixou praticamente todas as tarefas repetitivas mais fáceis de executar e validar, e com essa nova realidade podemos começar a acreditar que a necessidade de se aprender certos assuntos pode acabar morrendo. 
 
-Longe disso, pelo menos os meus olhos, as tarefas do dia a dia que fazíamos com até certo nível de domínio começaram a acumular **uma dificuldade sutil**.
+Para mim, o que também veio com esse lado positivo foi uma sensação de que algumas tarefas do dia a dia começaram a acumular uma **complexidade sutil** que antes não existia. Um exemplo disso é que muitas vezes por falta de tempo, ao escrevermos códigos mais simples não sentíamos a obrigação de escrever algum tipo de teste já que "entendíamos" o que o código deveria fazer.
 
-Mas tudo bem, entender a realidade é uma habilidade extremamente útil e necessária para não ficar para trás na sociedade que vivemos. _Mas o que podemos fazer?_
+Isso não era totalmente verdade, apesar da simplicidade dos códigos, afirmar uma compreensão mais profunda dos seus funcionamentos sem testes sempre pecou com a verdade. 
 
-Não há respostas simples para problemas complexos, quem te convence disso, provavelmente irá tentar emplacar uma venda de um curso que não precisa ou tentar se eleger a um cargo político nas próximas eleições.
+Juntando com isso com a necessidade real de se escrever testes antes de implementar algo com o uso de agentes de IA, modificar algo em códigos já mantidos por nosso amigos agentes pode quebrar algo e desatualizar testes. O que faz a dependência da utilizar IA aumentar a cada evolução de um projeto ou código.
 
-O que podemos fazer é tentar "roubar do processo" o que conhecimento que importa.
+Mas tudo bem, entender que isso se tornou a nossa nova realidade é uma habilidade necessária para não ficar para trás.
 
-## Usando o "mau" contra o "mal"
+Porém, apesar de não estar mais tentando nadar contra essa corrente, uma dúvida sempre volta na minha cabeça:
 
-Aproveitando as assinaturas com `tokens` quase de graça que temos hoje, não deixo a oportunidade de gerar projetos que antes ==não tinha **tempo** ou **conhecimento técnico** para fazê-los== escapar das minhas mãos.
+_"O que posso fazer para não ficar tão dependente em todos esses novos processos?"_
 
-Já que, em um passado não tão distante, quando queríamos construir algo tínhamos de absorver muitos _conhecimentos intermediários_ antes mesmo de começar a quebrar a cabeça tentando implementar a _primeira versão útil dos nossos programas_.
+Não consegui até agora encontrar uma resposta simples, mas suspeito que uma alternativa seja tentar "roubar do processo" o que conhecimento que importa.
+
+## Roubando o ladrão
+
+Aproveitando das assinaturas com _tokens_ quase de graça que temos disponíveis hoje, comecei a gerar projetos que ==não tinha tempo ou conhecimento técnico para construir==, já que num passado não tão distante, aprender algo novo podia demandar um bom tempo. 
+
+Construir algo em uma "área diferente" forçava em certos contextos absorver muitos _conhecimentos intermediários_ antes mesmo de começar a quebrar a cabeça tentando implementar a _primeira versão útil do novo programa_.
+
+<!-- A revisão parou aqui -->
 
 Mas gerar por gerar não faz muita diferença para a construção de um novo conhecimento, e de certa forma, com gerações passiva só criamos algo que "funciona", mas acabamos não sabendo explicar com muita certeza o "como funciona". 
 
