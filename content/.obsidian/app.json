@@ -1,0 +1,9 @@
+{
+  "useMarkdownLinks": true,
+  "showInlineTitle": false,
+  "readableLineLength": true,
+  "newLinkFormat": "relative",
+  "attachmentFolderPath": "./img",
+  "alwaysUpdateLinks": true,
+  "propertiesInDocument": "source"
+}
