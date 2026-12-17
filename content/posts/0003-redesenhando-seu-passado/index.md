@@ -1,5 +1,5 @@
 ---
-title: Desenhando no seu passado
+title: Redesenhando seu passado
 description: "O que contava nunca contou, e como mudar o seu passado."
 date: 2026-11-29T14:48:29.064Z
 preview: ""
@@ -10,7 +10,7 @@ tags:
     - projetos
     - ai
 categories: ["Projetos Pessoais"]
-slug: desenhando-no-seu-passado
+slug: redesenhando-seu-passado
 build:
   publishResources: false
 ---
