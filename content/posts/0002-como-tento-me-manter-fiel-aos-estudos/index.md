@@ -19,49 +19,57 @@ Bom, não é novidade para ninguém que a IA deixou praticamente todas as tarefa
 
 Para mim, o que também veio com esse lado positivo foi uma sensação de que algumas tarefas do dia a dia começaram a acumular uma **complexidade sutil** que antes não existia. Um exemplo disso é que muitas vezes por falta de tempo, ao escrevermos códigos mais simples não sentíamos a obrigação de escrever algum tipo de teste já que "entendíamos" o que o código deveria fazer.
 
-Isso não era totalmente verdade, apesar da simplicidade dos códigos, afirmar uma compreensão mais profunda dos seus funcionamentos sem testes sempre pecou com a verdade. 
+Isso não era totalmente verdade, apesar da simplicidade dos códigos, afirmar uma compreensão mais profunda dos seus funcionamentos sem testes sempre pecou um pouco com a verdade. 
 
-Juntando com isso com a necessidade real de se escrever testes antes de implementar algo com o uso de agentes de IA, modificar algo em códigos já mantidos por nosso amigos agentes pode quebrar algo e desatualizar testes. O que faz a dependência da utilizar IA aumentar a cada evolução de um projeto ou código.
+Agora o jogo mudou e a necessidade de testes se tornou ainda maior, considerando o uso de IA constante nos projetos, é praticamente obrigatório ter uma suíte de teste "parruda" entre nós, o que pode desencorajar alterações simples na mão, já que obriga aos programadores que mexerem nos códigos (aquelas alterações simples que a gente sempre fez) que são já mantido por agentes revisarem e corrigirem dezenas de testes, e de quebra ainda terem a chance real de travar algum CI/CD no caminho. 
 
-Mas tudo bem, entender que isso se tornou a nossa nova realidade é uma habilidade necessária para não ficar para trás.
+Se pensar bem, isso não é tão ruim, certo? Temos mais testes, mais "segurança", mas o outro lado da moeda é que isso faz a dependência em sempre utilizar IA aumentar a cada evolução de um projeto.
 
-Porém, apesar de não estar mais tentando nadar contra essa corrente, uma dúvida sempre volta na minha cabeça:
+Mas tudo bem, entender as mudanças que acontecem e a nossa nova realidade é uma habilidade importante para não ficar para trás.
 
-_"O que posso fazer para não ficar tão dependente em todos esses novos processos?"_
+Porém, contrariando um pouco o novo "jeito certo de fazer as coisas", sem nadar muito contra a corrente, me dou a liberdade de cultivar um certo questionamento que sempre volta à minha cabeça:
 
-Não consegui até agora encontrar uma resposta simples, mas suspeito que uma alternativa seja tentar "roubar do processo" o que conhecimento que importa.
+> _O que posso fazer para não ficar tão dependente de todos esses novos processos?_
+
+Não consegui até agora encontrar uma resposta simples, mas suspeito que uma alternativa seja usar a mesma tática dos treinamentos dos agentes e tentar "roubar um pouco processo" o conhecimento que importa.
 
 ## Roubando o ladrão
 
-Aproveitando das assinaturas com _tokens_ quase de graça que temos disponíveis hoje, comecei a gerar projetos que ==não tinha tempo ou conhecimento técnico para construir==, já que num passado não tão distante, aprender algo novo podia demandar um bom tempo. 
+Aproveitando das assinaturas comuns com _tokens_ quase de graça que temos disponíveis hoje, comecei a gerar projetos que ==não tinha tempo ou conhecimento técnico para construir==, já que num passado não tão distante, aprender algo novo podia demandar um bom tempo. 
 
 Construir algo em uma "área diferente" forçava em certos contextos absorver muitos _conhecimentos intermediários_ antes mesmo de começar a quebrar a cabeça tentando implementar a _primeira versão útil do novo programa_.
 
-<!-- A revisão parou aqui -->
+Mas gerar por gerar não faz muita diferença para o conhecimento de quem está atrás da cadeira do computador, e de certa forma, com gerações passiva só criamos algo que _"funciona"_, mas acabamos não sabendo explicar com muita certeza o _"como funciona"_. 
 
-Mas gerar por gerar não faz muita diferença para a construção de um novo conhecimento, e de certa forma, com gerações passiva só criamos algo que "funciona", mas acabamos não sabendo explicar com muita certeza o "como funciona". 
+Aqui pode acabar surgindo a opinião comum de algumas pessoas que simplesmente ==não ligam por que algo funciona ou não==, e não vou ser hipócrita, às vezes também sou assim, e seria hipócrita em dizer que me interesso em saber 100% das decisões que fizeram meu projeto funcionar. 
 
-Aqui pode entrar a opinião de ==algumas pessoas que simplesmente não ligam por que algo funciona ou não==, e não vou ser hipócrita em dizer que me interesso em saber 100% das decisões que fizeram o meu projeto funcionar... _Mas tem partes que importam. ++Partes que importam muito mais que outras!++_
+_Mas tem partes que importam, e outras ++partes que importam muito mais!++_
 
-A abstração é importante, já que se toda a vez que fosse necessário criar um sistema, fosse também necessário implementar até o _uga uga_ da linguagem de máquina, seria melhor _continuar usando o papel e a caneta_ para controlar as vendas dos seus clientes. >!*Supondo que você ++tenha algum cliente.++* !<
+## Abstração
 
-Tenho de admitir, muita coisa ficou mais simples e seria idiotice tentar argumentar o contrário, mas justamente por entender essa facilidade que a gente pode tentar ++surfar em toda essa geração contínua++ de linhas de códigos e textos.
+A abstração é importante, é o que faz o desenvolvimento andar. 
+
+Se em todo projeto de um novo sistema fosse necessário implementar do topo ao _uga uga_ da linguagem de máquina, seria melhor _continuar usando o bom e velho papel e a caneta_.
+
+Tenho de admitir, muita coisa ficou mais simples e seria idiotice tentar argumentar o contrário, mas justamente por entender essas facilidades que a gente pode tentar ++surfar em toda essa geração contínua++ de linhas de códigos e textos.
 
 ## Geração de documentações contínuas
 
-Não consigo ver vantagem em gerar qualquer tipo de programa sem pedir que também seja gerado uma documentação "explicativa" do funcionamento da "coisa". 
+Não consigo ver vantagem em gerar qualquer tipo de programa desde o nível de estudos ou até mesmo de produção sem orientar os agentes que criem uma documentação "explicativa" da arquitetura, tomadas de decisões importantes e implementações específicas que garantiram o funcionamento de todo o projeto. 
 
-Não me refiro aqui à apenas _regras de negócio_, ou algo do gênero. Algumas abordagens como o `SDD` já criam algo do tipo, e suprem o objetivo delas. O que tento criar aqui **é um pouco diferente.**
+Eu não estou me refiro aqui à apenas _regras de negócio_, ou algo do gênero. Algumas abordagens como o `SDD` já criam algo do tipo, e suprem o objetivo delas. O que tento criar aqui **é um pouco diferente.**
 
-No meu dia a dia, sempre que começo algo, adiciono uma regra direta para que o agente de IA "escreva uma documentação de como as coisas estão funcionando. Quero conseguir aprender com a evolução do projeto, considerando que eu trabalho como desenvolvedor". 
+No meu dia a dia, sempre que começo algo, ou logo após de ter feito alguma coisa sair do papel e funcionar, imponho uma regra direta para que o agente "escreva uma documentação de como as coisas estão funcionando. Quero conseguir aprender com a evolução do projeto, considerando que eu trabalho como desenvolvedor". 
 
-Não são sempre essas exatas palavras que entram nos meus _prompts_, eu não replico isso _como um prompt perfeito_ e uso sim como uma referência de algo que adapto dependendo de projeto para projeto. O resultado costuma ser parecido, mudando apenas o formato de estrutura de pastas, nada surpreendente, mas ajuda!
+Não são sempre essas exatas palavras que entram em meus _prompts_, não replico isso como um pedido perfeito e sim como uma referência, algo que adapto dependendo do projeto e às vezes tenho que repetir mais de uma vez (mesmo estando nas regras). Os agentes têm a mania de deixar de fazer certas coisas quando o contexto aumenta. 
 
-O lado bom, é que o gasto com `tokens` no final é quase irrelevante (não posso provar isso com números, já que não testei, é mais por intuição) e sendo sincero aqui, hoje é o melhor momento para não se preocupar com isso. Vamos nos aproveitar da situação!
+O resultado costuma ser parecido entre os projetos, mudando apenas o formato de estrutura de pastas às vezes, nada surpreendente, mas ajuda! A evolução natural disso é concretizar esse pedi em alguma _skill_ global, mas tenho preguiça e venho empurrando com a barriga. Quando fizer isso, volto aqui e coloco o link do repositório. 
+
+O lado bom disso tudo, é que o gasto com `tokens` no final é quase irrelevante (não posso provar isso com números, já que não testei, é mais por intuição), e sendo sincero, hoje é o melhor momento para não se preocupar muito com isso. Vamos nos aproveitar da situação e queimar a maior quantidade de `tokens`!
 
 ### Exemplo real
 
-Caso tenha curiosidade, esse blog foi gerado utilizando [Hugo](https://gohugo.io/), meu agente fez quase tudo, menos os textos que não abro mão.
+Caso tenha curiosidade, esse blog foi gerado utilizando [Hugo](https://gohugo.io/), meu agente fez quase tudo, menos os textos que não pretendo abrir mão, faz parte do meu hobby escrever os textos.
 
 Aqui é um bom exemplo da "documentação contínua" que citei no texto. O blog tem a sua própria documentação de _decisões tomadas_ na geração da **estrutura, temas e configurações** como mostra o exemplo:
 
@@ -78,15 +86,19 @@ docs:
     README.md
 ```
 
-Siga esse [link](https://github.com/cj-2/cj-2.github.io/tree/main/docs) para visualizar a documentação.
+Segue esse [link](https://github.com/cj-2/cj-2.github.io/tree/main/docs) para visualizar essa parte da documentação.
 
-Desde já, antes que uma ideia surja na sua cabeça para me ~~desestabilizar emocionalmente~~ contradizer, já faço algumas ressalvas para não me vender como um hipócrita. 
+Desde já, antes que uma ideia surja na sua cabeça para tentar me desestabilizar emocionalmente ~~contradizer~~, faço algumas ressalvas para não me vender como um hipócrita (reforçando novamente). 
 
-> Não, eu não volto de forma instantânea em cada projeto que crio e estudo tudo de uma vez.
+> Não, ==eu não volto de forma instantânea== em cada projeto que crio e estudo tudo de uma vez.
 
-Faço isso com o tempo e carinho necessário que temos de dar quando estamos dispostos a aprender algo de verdade. 
+Faço isso apenas quando arranjo tempo suficiente para tratar essas documentações com o carinho necessário exigido quando queremos entender e aprender algo de verdade. Caso contrário só iria bater o olho em um amontoado de textos e converter todo esse esforço em algo "inútil". 
 
-Tempo esse que podemos tentar otimizar extraindo só o conteúdo mais relevante de certas documentações oficiais extensas... Situação que me leva a outro tipo de abordagem que estou tentando utilizar hoje quando quero aprender algo novo.
+Seria uma perda de tempo.
+
+Falando em tempo, outra coisa que podemos fazer é tentar economizar nosso tempo extraindo só o conteúdo mais relevante das documentações oficiais que já existem. Ideia essa que me leva a outro tipo de abordagem que estou tentando utilizar no meu dia a dia quando quero aprender algo novo.
+
+<!-- Parei aqui na revisão -->
 
 ## As minhas documentações pessoais
 
