@@ -9,3 +9,4 @@
 /tests/.tmp/
 __pycache__/
 /assets/jsconfig.json
+/content/.obsidian/workspace.json
