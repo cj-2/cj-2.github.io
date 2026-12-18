@@ -98,27 +98,34 @@ Seria uma perda de tempo.
 
 Falando em tempo, outra coisa que podemos fazer é tentar economizar nosso tempo extraindo só o conteúdo mais relevante das documentações oficiais que já existem. Ideia essa que me leva a outro tipo de abordagem que estou tentando utilizar no meu dia a dia quando quero aprender algo novo.
 
-<!-- Parei aqui na revisão -->
+## Documentações pessoais
 
-## As minhas documentações pessoais
+Essa outra abordagem, também não é nada muito fora da curva, se trata de criar uma espécie de documentações pessoal à medida que surge a necessidade de entender sobre um novo assunto, linguagem ou ferramenta.
 
-Essa outra abordagem, também não tão genial, não que a última tenha passado perto disso, é criar as minhas próprias documentações pessoais  à medida que surge a necessidade de entender sobre alguma linguagem ou ferramenta.
+A ideia aqui é matar a necessidade de ter de encarar enormes documentações, se gerando o "resumo" do que sei que preciso ~~ou acho que sei~~. 
 
-A ideia aqui é matar a necessidade de ter de encarar enormes documentações, e já ter o "resumo" do que sei que preciso ~~ou acho que sei~~.
+De certa forma, essa abordagem acaba necessitando de um pouco mais de experiência que a anterior, pois a medida que avançamos em um assunto, começamos a entender em qual ponto "falta conhecimento".
 
-Nesse caso, também tenho um repositório de exemplo: **[personal-docs](https://github.com/cj-2/personal-docs)**. Nada muito requintado e fora do comum, as coisas simples costumam funcionar para mim.
+Considerando o meu caso (e de outros programadores), depois que aprendemos uma ou duas linguagens de programação, já temos uma boa noção do que precisamos saber para absorver bem mais uma.
+
+Nesse caso, também tenho um repositório de exemplo, o **[personal-docs](https://github.com/cj-2/personal-docs)**.
+
+Simples? Sim. Entretanto, as coisas simples costumam funcionar bem para mim.
 
 ### Nem sempre tudo é verdade
 
-Uma grande ressalva aqui, por segurança para mim e para você. Não confie 100% nessas documentações. Use de base, e sempre que encontrar algo que não parece certo, eé provável de não esteja mesmo. 
+Uma grande ressalva aqui, por segurança de todos que estão lendo o artigo (e para mim também). 
 
-Então questione os textos e compare com outras fontes, se necessário peça sempre que as suas documentações venham com links de referências e explicações externas de sites confiáveis e oficiais.
+Não confiem 100% nessas documentações geradas pelos agentes de IA, eles podem inventar coisas que não existem e até argumentarem bem, justificando uma informação A ou B que tiraram ~~da bunda~~ de seus treinamentos. 
 
-## Antes de o texto acabar
+Usem de base, e sempre que encontrarem algo que não parece certo, ==é bem provável de não esteja mesmo.== 
+Então questionem os textos e comparem com outras fontes, se necessário peça sempre que as suas documentações venham com links de referências e explicações externas de sites confiáveis e oficiais.
 
-Olha, o que funciona para mim pode não funcionar tão bem para você, estou ciente disso. Mas a ideia aqui é simples, é ==criar âncoras e artefatos pessoais== que te ajude a aprender como caminhar nessa bagunça das nossas vidas.
+## Antes do texto acabar
 
-Lidar com essa mudança não está sendo fácil para mim, e acredito que não esteja sendo fácil para você (considerando que tenha chegado nessa parte do texto).
+Olha, o que funciona para mim pode não funcionar tão bem para você, estou ciente disso. Mas a ideia aqui é simples, é ==criar âncoras e artefatos pessoais== que te ajude a aprender como caminhar nessa bagunça geral.
+
+Lidar com todas essas mudanças que a IA fez ao entrar no meio do jogo não está sendo fácil para mim, e acredito que não esteja sendo fácil para você (considerando que tenha chegado nessa parte do texto).
 
 As novas tecnologias que estão surgindo não são perfeitas e nunca serão, e continuar aprendendo sempre foi a chave para libertar as pessoas das correntes que vão surgindo.
 
