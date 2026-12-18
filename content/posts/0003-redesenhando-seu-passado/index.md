@@ -1,6 +1,6 @@
 ---
 title: Redesenhando seu passado
-description: "O que contava nunca contou, e como mudar o seu passado."
+description: "O que contava nunca contou, e como redesenhar o seu passado."
 date: 2026-11-29T14:48:29.064Z
 preview: ""
 draft: false
@@ -17,33 +17,43 @@ build:
 
 # O Desenho do seu "Progresso"
 
-Quando comecei a programar de "verdade" e tive meu grande surto de hiperfoco que mudou completamente os rumos da minha cerreira profissional, eu me apeguei a algo muito engraçado. **O controle  do meu tempo!** 
+Quando comecei a programar de "verdade" e tive meu grande surto de hiperfoco que mudou completamente os rumos da minha cerreira profissional, eu me apeguei a algo muito engraçado. 
+
+> **O controle do meu tempo!** 
 
 Todo o tempo que eu gastava programando me deixava empolgado e focado em continuar "pontuando" no meu progresso imaginário.
 
-Foi algo bem importante para mim, e fazia muito sentido na época, já que desde antes de entrar nessa vida de programador, e anteriormente ter atuado como "designer", em uma de minhas tentativas sem sucesso de me manter "focado" nos estudos para passar em uma faculdade, havia aprendido uma técnica chamada *Pomodoro*.
+A medida que fui aprendendo a programar melhor, até desenvolvi alguns projetos que envolviam cronômetros, painéis gráficos e tabelas, tudo para conseguir visualizar meu "esforço". Esse projeto antigo e o que ele se tornou hoje com o auxílio do desenvolvimento acelerado com agentes vai ser papo para outro artigo.
 
-Acredito que a maioria das pessoas saibam do que se trata, porém caso alguém não saiba, vou deixar esse [link aqui](https://pt.wikipedia.org/wiki/T%C3%A9cnica_pomodoro).
+Essa obsessão foi algo importante para mim, e fez muito sentido na época. Já que bem antes de entrar nessa vida de tecnologia, ou mesmo ter atuado como "designer", em uma de minhas tentativas sem sucesso de me manter focado nos estudos para passar em uma faculdade (não aconteceu naquela época), havia aprendido uma técnica chamada _Pomodoro_.
 
-É engraçado, essa tentativa de mensurar o tempo é algo que vem me acompanhando muito antes de estar fazendo o que estou fazendo hoje, e para ser sincero, certas coisas que vem mudando na minha área (ou melhor em todas) até me dão um pouco de empolgação, já que não é mais necessário perder tanto tempo em certas tarefas repetitivas.
+Acredito que a maioria das pessoas saiba do que se trata, porém, caso alguém não saiba, vou deixar esse [link aqui](https://pt.wikipedia.org/wiki/T%C3%A9cnica_pomodoro) explicando do que se trata.
 
-Retornando o assunto, antes que eu te leve parar em outro lugar longe do intuito desse texto... A forma que eu "gravava" meu tempo no início da carreira estava aqui: [@caarlos](https://wakatime.com/@caarlos).  Essa ferramenta chamada [WakaTime](https://wakatime.com/).
+É engraçado, e um pouco louco pensar sobre isso, já que essa tentativa de "capturar" o tempo é algo que vem me acompanhando a um bom tempo, muito antes de estar fazendo o que faço hoje. E para ser sincero, certas coisas que vem acontecendo na minha área (ou melhor em todas) até estão me dando um pouco de empolgação, já que não ataca exatamente a raiz desse problema e obsessão. 
 
-> Nota: Conversando com um colega de trabalhado sobre essa ferramenta, descobri que algumas pessoas tem uma péssima memoria da ferramenta, já que em algumas empresas já foi utilizada para fazer micro gestão... Deus me free!
+> Não é mais necessário perder tanto tempo em dezenas de tarefas repetitivas.
 
-Irei incluir um print, pois não sei quanto tempo essa ferramenta deve viver (todos sistemas morrem um dia, como nós):
+## Recuperando o fio da meada
 
-![Painel do WakaTime, está vazio de "pontinhos" por que parei de usar a um bom tempo.](img/wakatime.png#original)
+Retornando ao assunto, antes que eu te leve para um outro lugar bem longe do intuito desse texto... A forma que eu "gravava" meu tempo no início da carreira estava aqui: [\@caarlos](https://wakatime.com/@caarlos). Essa ferramenta chamada [WakaTime](https://wakatime.com/).
 
-> Não mudei nada, nem foto, urls e nick de usuário por respeito ao meu passado.
+> Nota: Conversando com colegas de trabalhado sobre essa ferramenta, descobri que algumas pessoas têm uma péssima memória dessa ferramenta, já que em algumas empresas já foi utilizada para fazer micro gestão dos funcionários... Deus me livre!
 
-Todo esse tempo, com toda certeza, me trazia um sentimento enorme de conquista no meu início de carreira... Bobo eu, mas feliz. Com certeza feliz! (Já meus colegas que eram micro gerenciados nem tanto...) 
+Irei incluir um print da minha página pois não sei quanto tempo essa ferramenta deve ficar de pé:
+
+![Painel do WakaTime, está vazio de "pontinhos" por que parei de usar a um bom tempo.](./img/wakatime.png#original)
+
+> Não mudei nada, nem foto, urls e o nick de usuário por "respeito" ao meu passado.
+
+Todo esse tempo com toda certeza me trazia um sentimento enorme de conquista no meu início de carreira... Fui bobo, mas fui feliz. Meus colegas que foram micro-gerenciados nem tanto.
 
 ## A noção do passado
 
-Com quase toda certeza, a maioria das pessoas tem vontade de mudar alguma coisa do passado, eu com certeza não faria várias bobagens que cometi no passado se tivesse a cabeça de hoje. É um sentimento comum!
+Com quase toda certeza, uma boa parte das pessoas que estão nesse mundo já sentiram vontade de mudar alguma coisa do passado… Eu pessoalmente não interpretaria várias bobagens se tivesse a cabeça de hoje.
 
-*Mas e se pudéssemos mudar o passado?*
+> _Mas e se pudéssemos mudar alguma coisa do passado?_
+
+<!-- Parei a revisão aqui -->
 
 Infelizmente a viagem no tempo para o passado não parece muito viável já que ninguém *ainda* voltou para matar o "bigodinho", e se voltou, voltou para um passado diferente dos nossos.
 
@@ -55,7 +65,7 @@ Por um bom tempo um detalhe (apesar de um pouco óbvio) me passou despercebido. 
 
 Que uma das nossas marcas registradas de "sucesso" como desenvolvedor foi (por um período de tempo) ter uma página bem desenhadinha de pontinhos no GitHub... Os velhos programadores nessa época ~~estavam cagando e andando para isso~~ provavelmente não se importavam muito com isso, mas eu sou dessa época:
 
-![Meu progresso de 2024, estava até bem "desenhadinho".](img/github-2024.png#original)
+![Meu progresso de 2024, estava até bem "desenhadinho".](./img/github-2024.png#original)
 
 Link do perfil [aqui](https://github.com/cj-2?tab=overview&from=2024-12-01&to=2024-12-31).
 
