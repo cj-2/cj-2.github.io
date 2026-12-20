@@ -15,21 +15,23 @@ build:
   publishResources: false
 ---
 
-# O Desenho do seu "Progresso"
+# O desenho do seu "progresso"
 
-Quando comecei a programar de "verdade" e tive meu grande surto de hiperfoco que mudou completamente os rumos da minha cerreira profissional, eu me apeguei a algo muito engraçado. 
+Quando comecei a programar e tive um dos meus últimos surtos de hiperfoco que me trouxeram algo de positivo, eu me apeguei a algo específico.
 
-> **O controle do meu tempo!** 
+> **O controle do meu tempo.** 
 
 Todo o tempo que eu gastava programando me deixava empolgado e focado em continuar "pontuando" no meu progresso imaginário.
 
-A medida que fui aprendendo a programar melhor, até desenvolvi alguns projetos que envolviam cronômetros, painéis gráficos e tabelas, tudo para conseguir visualizar meu "esforço". Esse projeto antigo e o que ele se tornou hoje com o auxílio do desenvolvimento acelerado com agentes vai ser papo para outro artigo.
+A medida que fui aprendendo a programar melhor, até desenvolvi alguns projetos que envolviam cronômetros, painéis gráficos e tabelas, tudo para conseguir visualizar meu "esforço". Esse projeto antigo e o que ele se tornou hoje com o auxílio do desenvolvimento acelerado utilizando IA vai ser papo para outro artigo.
 
-Essa obsessão foi algo importante para mim, e fez muito sentido na época. Já que bem antes de entrar nessa vida de tecnologia, ou mesmo ter atuado como "designer", em uma de minhas tentativas sem sucesso de me manter focado nos estudos para passar em uma faculdade (não aconteceu naquela época), havia aprendido uma técnica chamada _Pomodoro_.
+Essa obsessão foi algo importante para mim, e fez muito sentido na época. Já que bem antes de entrar nessa vida de tecnologia, em uma de minhas tentativas sem sucesso de me manter focado nos estudos para passar em uma faculdade (não aconteceu naquela época), havia aprendido uma técnica chamada _Pomodoro_.
 
 Acredito que a maioria das pessoas saiba do que se trata, porém, caso alguém não saiba, vou deixar esse [link aqui](https://pt.wikipedia.org/wiki/T%C3%A9cnica_pomodoro) explicando do que se trata.
 
-É engraçado, e um pouco louco pensar sobre isso, já que essa tentativa de "capturar" o tempo é algo que vem me acompanhando a um bom tempo, muito antes de estar fazendo o que faço hoje. E para ser sincero, certas coisas que vem acontecendo na minha área (ou melhor em todas) até estão me dando um pouco de empolgação, já que não ataca exatamente a raiz desse problema e obsessão. 
+É engraçado, e um pouco louco pensar sobre isso, já que essa tentativa de "capturar" o tempo é algo que vem me acompanhando a um bom tempo, muito antes de estar fazendo o que faço hoje.
+
+Algo positivo em todo essa revolução das IA é que, com essas ferramentas em mãos sendo usadas de forma inteligente conseguimos evitar muito trabalho repetitivo.
 
 > Não é mais necessário perder tanto tempo em dezenas de tarefas repetitivas.
 
