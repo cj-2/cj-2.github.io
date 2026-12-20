@@ -53,33 +53,31 @@ Com quase toda certeza, uma boa parte das pessoas que estão nesse mundo já sen
 
 > _Mas e se pudéssemos mudar alguma coisa do passado?_
 
-<!-- Parei a revisão aqui -->
+Infelizmente viagens no tempo não parecem muito viáveis já que ninguém voltou para levar de arrasta o "bigodinho", e se voltou ficou com preguiça de mudar as coisas.
 
-Infelizmente a viagem no tempo para o passado não parece muito viável já que ninguém *ainda* voltou para matar o "bigodinho", e se voltou, voltou para um passado diferente dos nossos.
+Mas existem algumas formas de "re-escrever" o passado.
 
-Mas "pode" existir algumas formas de "re-escrever" o passado, e admito que é até um pouco engraçada...
+## O que foi tratado como verdade
 
-### O que tratamos como verdade
-
-Por um bom tempo um detalhe (apesar de um pouco óbvio) me passou despercebido. (Eu sou uma pessoa que é a favor de re-afirmar o óbvio, pois o que é para mim, pode não ser para você).
-
-Que uma das nossas marcas registradas de "sucesso" como desenvolvedor foi (por um período de tempo) ter uma página bem desenhadinha de pontinhos no GitHub... Os velhos programadores nessa época ~~estavam cagando e andando para isso~~ provavelmente não se importavam muito com isso, mas eu sou dessa época:
+Por um bom tempo, um detalhe apesar de um pouco óbvio me passou despercebido, um dos indicativos que utilizava para visualizar meu "sucesso", e que desenhava um belo jardim de pontinhos verdes sempre dependeu de uma honestidade do seu autor.  
 
 ![Meu progresso de 2024, estava até bem "desenhadinho".](./img/github-2024.png#original)
 
-Link do perfil [aqui](https://github.com/cj-2?tab=overview&from=2024-12-01&to=2024-12-31).
+Link do meu gráfico de 2024 [aqui](https://github.com/cj-2?tab=overview&from=2024-12-01&to=2024-12-31).
 
-É magnífico, para mim é quase uma obra de arte própria ~~(mesmo que meus pontinho de 2024 não foram tão surpreendentes...).~~
+Os `commits` sempre foram modificáveis e nunca refletiram o momento exato em que cada modificação foi feita em um projeto. Essa liberdade sempre existiu e caso queira desenhar um pequeno pontinho em qualquer dia do ano em seu github, você só precisa modificar a data de um commit que já existe.
 
-Mas você sabe que isso sempre foi fraudável, certo? Hoje em dia é mais fácil ainda...
+Isso pode se desenrolar em algumas reflexões sobre seu dia a dia, como no caso daquele dia que você teve de descobrir quando um dos seus colegas de trabalho subiu aquela atualização catastrófica no projeto e o que sobrou foi apenas as datas dos `commits` feitos... Pode haver a chance de alguém ter tentado limpar a própria barra e mudado algumas datas...
 
 ## Brincando com o passado
 
 Considerando que esses pontinhos são registros modificáveis, e que o progresso e o que está descrito nesses gráficos depende puramente do honestidade do dono do perfil, pode ser bem fácil fazer o que bem entendermos com isso.
 
-Minha ideia aqui não é sujar seu histórico imaculado, não mais do que a IA já deve estar fazendo adicionando uma quantidade gigantesca de commits diários no seu github. É algo mais sutil e agradável.
+Minha ideia aqui não é sujar seu histórico imaculado, não mais do que a IA já deve estar fazendo adicionando uma quantidade gigantesca de commits diários nos seus repositórios. É algo mais sutil e agradável.
 
-Já que, apesar da minha inocência intocada sobre esse fato, isso de ceta forma sempre me pareceu algo como um tipo de pixel art monocromática, e é bem provável que alguém já tenha tido a mesma conclusão que eu e chegou a tentar desenhar algo aí, é um pensamento comum.
+Já que, apesar da minha inocência latente sobre esses fatos, esses gráficos de ceta forma sempre me pareceu algo como um tipo de pixelart monocromática, e é bem provável que alguém já tenha tido a mesma conclusão que eu e tentou desenhar algo engraçado em seu perfil.
+
+<!-- Parei aqui -->
 
 Como nesse ponto você já deve ter entendido o que vamos fazer, vamos para a brincadeira! 
 
@@ -89,15 +87,15 @@ Como nesse ponto você já deve ter entendido o que vamos fazer, vamos para a br
 
 Começamos já com o resultado e depois com o como:
 
-![We Are, barquinho.](img/we-are.png#original)
+![We Are, barquinho.](./img/we-are.png#original)
 
 O ano de 2020 aparentemente foi um ano com muita pirataria e buscas do One Piece.
 
-![O gnomo.](img/gnomo.png#original)
+![O gnomo.](./img/gnomo.png#original)
 
 Já em 2019 parece insinuar que fiz uma viagem para [São Tomé das Letras](https://pt.wikipedia.org/wiki/S%C3%A3o_Thom%C3%A9_das_Letras) e acabei visitando gnomos nas florestas... Ao contrário do que aconteceu em 2018, em que representa uma realidade mais perto da minha vida:
 
-![Um garoto em seu computador.](img/no-pc.png#original)
+![Um garoto em seu computador.](./img/no-pc.png#original)
 
 Uma gracinha não é mesmo? Antes tinha uma baleia meio esquisita em 2018, resolvi trocar, não estava representando fielmente minha personalidade semi criativa.
 
@@ -113,7 +111,7 @@ Minha primeira "solução" foi modificar a skill do agente para criar um reposit
 
 Mas até que por achar que tava demorando a criação do exemplo (outro detalhe), pedi isso aqui:
 
-![Otimização de milhões.](img/3s.png#original)
+![Otimização de milhões.](./img/3s.png#original)
 
 Na real, sem piadinhas com meu prompt, nem eu sei o que eu falei, a IA entendeu outra coisa e deu a maior otimização de todos os meus scripts escritos... De 5 minutos para 3,6 segundos. Ela que tinha escrito e bolado como ia fazer a geração dos commits desde o início... Me ajuda aí!
 
