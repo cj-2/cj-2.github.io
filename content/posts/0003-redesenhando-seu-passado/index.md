@@ -3,8 +3,8 @@ title: Redesenhando seu passado
 description: "O que contava nunca contou, e como redesenhar o seu passado."
 date: 2026-11-29T14:48:29.064Z
 preview: ""
-draft: false
-publicDraft: true
+draft: true
+publicDraft: false
 tags:
     - github
     - projetos
@@ -14,6 +14,8 @@ slug: redesenhando-seu-passado
 build:
   publishResources: false
 ---
+
+> Esse artigo será revisado e quebro em dois, por isso está sendo jogado para rascunho novamente.
 
 # O desenho do seu "progresso"
 

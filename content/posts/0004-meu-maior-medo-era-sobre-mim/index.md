@@ -3,8 +3,8 @@ title: Meu maior medo sobre IA era sobre mim
 description: ""
 date: 2026-11-30T14:07:09.532Z
 preview: ""
-draft: false
-publicDraft: true
+draft: true
+publicDraft: false
 tags:
     - reflexões
 categories: []
