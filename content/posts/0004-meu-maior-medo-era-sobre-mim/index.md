@@ -1,80 +1,109 @@
 ---
-title: Meu maior medo sobre IA era sobre mim
-description: ""
-date: 2026-11-30T14:07:09.532Z
+title: Meu maior medo era sobre mim
+description: "Não era a IA, era minha confiança, era sobre o quanto eu sabia."
+date: 2026-12-21T17:50:00Z
 preview: ""
-draft: true
+draft: false
 publicDraft: false
 tags:
     - reflexões
-categories: []
+categories: ["Minhas Reflexões"]
 slug: meu-maior-medo-era-sobre-mim
 build:
   publishResources: false
 ---
 
-# A corrida das dependências cíclicas
+# A corrida em círculos
 
-Algo que nossos amigos arquitetos sempre evitaram ao criar seus programas, era que seus módulos, sistemas e componentes dependessem do que não precisava.
+Um conceito interessante de se seguir ao desenvolver algum sistema é que partes diferentes do sistema não devam depender um das outras quando há a necessidade que ambas as partes tenham a liberdade de evoluírem sozinhas. Caso contrário, ambas as partes serão obrigadas a atualizem juntas.
 
-E pior do que depender do que não precisa é fechar um circulo em que para que meu lado do "sistema" cresça depende que o a seu lado também se adapte junto.
+Minha percepção é que uma das partes da minha vida está atualizando rápido de mais, e eu não estou conseguindo me atualizar tão rápido quando deveria...
 
-Agora parece que uma parte das nossas vidas/trabalhos está atualizando rápido de mais, não é? Estávamos presos em uma dependência cíclica com o que fazíamos.
+O que eu nunca esperei, é que uma parte tão frágil de mim seria exposta tão rapidamente. Já que sempre tive falhas e lacunas de conhecimentos antes não tão ameaçados descaradamente.
 
-O que eu (talvez outras pessoas também) não esperava era que nossa parte mais frágeis seriam expostas tão rapidamente. Sempre tivemos falhas, bugs escondidos e faltas de conhecimentos antes não ameaçados tão descaradamente.
+As ferramentas agora atualizam rápido de mais, criam sozinhas e na maior parte do tempo parecem não precisar mais de você. 
 
-A ferramenta agora atualiza rápido de mais, cria sozinha e na maior parte do tempo parece não precisar mais de você. 
+É como se vende e como "funcionam" de forma satisfatória em boa parte das tarefas do dia a dia.
 
-É como se vende e como até funciona de forma bem satisfatória em várias situações do dia a dia.
+Minha dependência de que os projetos que trabalhava se desenvolvessem devagar o suficiente para que minha compreensão crescesse junto não existe mais.
 
-Nossa dependência de que os sistemas se desenvolvesse devagar o suficiente para que nossa compreensão crescesse junto com nossos "filhos" foi quebrada, não existe mais esse contrato que parecia "justo" até poucos anos atrás.
+ O código que dependia do desenvolvedor, o trabalho que precisava de um profissional experiente já está andando "sozinho", e a máquina não parece depender mais tanto assim de nós.
 
-Mas pera aí... Então o código que dependia do desenvolvedor, o trabalho que precisava do profissional está andando "sozinho"? E quem e não parece depender tanto assim de você, e mesmo assim  está tomando ~~até certo ponto~~ "boas" decisões no caminho? 
+Que fato interessante da "nova realidade" não é mesmo? A dependência saiu do profissional competente para algo autônomo que custa a mensalidade de algumas centenas de reais.
 
-Que fato interessante da "nova realidade", não é mesmo? A dependência saiu do profissional competente para algo autônomo que custa a  mensalidade de algumas centenas de reais.
-
-Isso me faz pensar, quem estava dependo do que?
+Isso me faz pensar, quem antes estava dependo do quê?
 
 ## Meu grande círculo quebrado
 
-Quebrar dependências sempre pareceu algo bom quando nos falávamos do que estávamos criando, dos programas, dos fornecedores e das ferramentas...
+Remover dependências sempre pareceu algo bom, mas agora a realidade bate na porta e a dependência que está sendo removida é de nós mesmos, profissionais. 
 
-Mas agora realidade bate na porta, e é nós mesmos, os que quebrávamos as dependências, que precisamos arrebentar as nossas correntes e não depender mais de que uma coisa seja feita diretamente por nossas mãos... 
+Quando se falava de código era algo bom, agora parece uma piada triste, e a sensação é de que o meu valor está indo embora aos poucos...
 
-Quando a gente falava de código era bom né? Agora parece só uma coisa triste, parece que nosso valor vai embora aos poucos... A vida e o mundo é cruel para todos.
+Triste realidade para os apaixonados, o trabalho que empolgava agora só faz sentido como hobby, e eu não estava preparado para isso.
 
-Triste realidade para os apaixonados, o trabalho que apaixonava agora só faz sentido como hobby e ninguém estava preparado para isso.
+## Já não sabia tanto assim
 
-## Não sabíamos tanto assim
+Apesar de toda essa paixão pela área, pelo código e a sensação de estar construindo algo com minhas mãos serem removidas do jogo e se tornarem algo não tão importante.
 
-Apesar de toda essa paixão pela área, pelo código e a sensação de estar construindo algo com minhas mãos ser removida do jogo e se tornar algo não tão importante.
+O que demorei a entender é que não era a evolução extraordinária das inteligências artificiais e sua atuação na substituição dos trabalhos repetitivos que me ameaçavam. 
 
-O que demorei a entender que tanto me ameaçava não era a evolução extraordinário das inteligências artificiais e sua substituição pelos meus trabalhos manuais... Era o tanto que eu sabia.
+> Era o tanto que eu sabia naquele ponto.
 
-Vamos ser sinceros, apesar de toda a paixão, a maioria dos sistemas não tinha toda essa arquitetura e organização que criticamos do que uma IA consegue fazer. Nossos trabalhos sempre foram falhos e sempre houve mais do que não sabemos e fazemos do que realmente tirávamos do papel.
+Vamos ser sinceros, apesar de toda nossa paixão por desenvolvimento de software, a maioria dos sistemas não possuía toda essa arquitetura e organização que criticamos nos resultados que uma IA consegue fazer.
 
-O santa bagunça que guiava a maioria dos projetos... Hoje se organizar bem, seu projeto já sai com uma "Arquitetura Limpa", implementando testes automatizados e com CI/CD para publicação.
+Nossos trabalhos sempre foram falhos e sempre existiram buracos que não conseguíamos fechar nos projetos feitos por programadores reais. 
 
-É claro, quem consegue fazer isso é quem já tinha certo conhecimento da área, não é qualquer pessoa que vai tirar um sistema do zero até produção com extrema "delicadeza" aos detalhes importantes que faz um sistema ser "bem" sustentando pela vida útil daquele projeto.
+A desculpa não importa. Prazos, chefia, priorização de entregas… etc. 
 
-Mas mesmo aqui entra uma parte que cutuca o nosso ego, a maioria dos desenvolvedores ou nunca trabalhou ou teve muita dificuldade de desenvolver sistemas que se parecesse com o que agora é possível de uma LLM fazer com tanta facilidade.
+A santa bagunça é que guiava a maioria dos projetos... Hoje se organizar bem, nossos projetos já saem com uma arquitetura limpa, implementando testes automatizados e com CI/CD para publicação.
 
-Será que quando lutamos contra essas ferramentas não estamos apenas com medo de admitir nossa ignorância com o que pode ser feito com ela sem nosso "completo" controle?
+É claro que quem irá conseguir fazer algo assim serão apenas as pessoas que já possuem certos conhecimentos da área. 
 
-No início havia muito erro, começou a melhorar e agora "usando direito" a gente cria sistemas mesmo sem saber a linguagem de programação por traz, banco de dados e a biblioteca de componentes da interface dos nossos produtos.
+Não é qualquer pessoa que vai tirar um sistema do zero até produção com extrema "delicadeza" aos detalhes importantes que fazem um sistema ser "bem" sustentando durante a sua vida útil.
 
-Você estava preparado para isso? Eu com certeza não estava e veio em cima de mim como uma avalanche.
+Mas mesmo aqui entra uma parte que cutuca o nosso ego, uma boa parte dos desenvolvedores nunca trabalharam em sistemas tão organizados, ou se já trabalharam, tiveram dificuldades em mantê-los respeitando as boas práticas de organização e arquitetura, como hoje é possível com o uso de agentes.
 
-## O que veio junto com a avalanche
+Essa situação desconfortável me leva ao seguinte questionamento: 
 
-Enquanto tem quem argumente que não precisamos mas entender como cada coisa realmente funciona, eu tenho uma opinião um pouco diferente. 
+> "Será que agora quando lutamos contra essas ferramentas não estamos apenas com medo de admitir nossas lacunas de conhecimento e ignorâncias?" 
 
-Em vez de "estudar menos" para fazer algo, eu sou da opinião que para nós que seremos responsáveis por segurar todo tipo de sistemas, de atrocidades até os mais sofisticados possíveis, teremos que estudar muito mais amigos.
+O que me leva também ao próximo questionamento:
 
-O preço da ignorância de alguns, esses de extrema criatividade, esse que tocarão projetos disruptivos e revolucionários, cairá em nossas mãos.
+> "Será que o meu medo de perder o "controle" dos processos é na verdade o medo não conseguir acompanha o que a ferramenta me traz?"
 
-E com eles vem uma enorme complexidade e quantidade exorbitante de "novas coisas" a se entender.
+No início havia muito erros e depois começou a melhorar. Agora "usando direito" é possível cria sistemas sem saber a linguagem de programação por trás, o banco de dados e a biblioteca de componentes da interface do usuário.
 
-Antes era mais fácil, aprendíamos com o tempo, subíamos de cargo e as responsabilidade do saber saber vinha junta com a cadeira.
+Você estava preparado para isso? Eu com certeza não estava, e senti que tudo veio para cima de mim como uma avalanche!
 
-Não tá sendo mais bem assim e nem deve mudar tão cedo.
+## O que veio com a avalanche
+
+Enquanto há pessoas que não estão mais se importando em entender como as coisas funcionam por de trás dos panos, e às vezes até argumentem que não há mais necessidade de se fazer isso, eu mantenho uma opinião um pouco diferente.
+
+Em vez de "estudar menos" para fazer algo, eu sou da opinião de que para ser possível manter todo tipo de sistema, de atrocidades até os mais sofisticados, teremos que estudar muito mais.
+
+O preço da "ignorância" de alguns, não no sentido negativo já que há pessoas extremamente criativas sem muito conhecimento técnico construindo produtos, cairá em nossas mãos.
+
+E com eles virão também uma enorme complexidade em quantidades exorbitantes de "novas coisas" a se entender. 
+
+Já que os agentes não se limitam em certos momentos e acabam criando canhões para resolver soluções simples, e nesses casos, pessoas não técnicas não irão conseguir intervir no meio do desenvolvimento.
+
+Antes era um pouco mais fácil e aprendíamos com o tempo, subíamos de cargo e as "responsabilidades do saber" vinham com a cadeira.
+
+Não está sendo mais assim e nem deve mudar tão cedo. 
+
+Há cada dia aumenta a quantidade de código que revisamos e é cada vez mais comum ser necessário revisarmos códigos que fazem coisas que nunca implementamos na mão.
+
+A não ser que joguemos toda essa responsabilidade também para os agentes, em projetos que há necessidade de ter "segurança do código" a régua só aumenta.
+
+Antes de concluir o texto, eu não posso negar que em certos projetos a qualidade de código aumentou e as entregas foram feitas de forma mais ágil. 
+
+É de se esperar que boas ferramentas em boas mãos consigam fazer "milagres", mas negar que a quantidade de tópicos que precisamos entender só aumenta a medida que os projetos evoluem é mentir para si mesmo.
+
+## Notas finais
+
+Esse texto não tem a intensão de te convencer a pensar o mesmo que eu, o objetivo talvez beire ao oposto. 
+
+Tentei transmitir algo que estou sentido em relação a minha vida, e entendo que quem está lendo provavelmente possui uma interpretação diferente da realidade.
+
+Então fique a vontade para deixar sua opinião! Ficarei muito feliz em saber como pensa.
+
