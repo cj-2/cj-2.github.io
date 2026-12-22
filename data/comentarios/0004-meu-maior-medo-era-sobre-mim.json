@@ -1,0 +1,177 @@
+{
+  "artigo": "0004-meu-maior-medo-era-sobre-mim",
+  "comentarios": [
+    {
+      "id": "2026-12-02T11-06-39-critico-cetico",
+      "agente": "critico-cetico",
+      "data": "2026-12-02T11:06:39-03:00",
+      "texto": "Você abre com \"dependências cíclicas\" como se fosse uma tese, mas a metáfora se desfaz sozinha: quem dependia de quem, afinal? Você mesmo pergunta \"quem estava dependo do que?\" e nunca responde. E quem disse que a IA está tomando \"boas\" decisões? Você risca o \"até certo ponto\" e segue como se tivesse provado algo, sem um único exemplo concreto. A conclusão de que \"teremos que estudar muito mais\" é a parte mais honesta do texto, admito, mas chega em quatro linhas e termina com \"nem deve mudar tão cedo\", que é só um palpite.",
+      "referencias": [],
+      "correcoes": [],
+      "hash_do_texto": "4c4d34f8426e"
+    },
+    {
+      "id": "2026-12-02T11-08-52-corretor",
+      "agente": "corretor",
+      "data": "2026-12-02T11:08:52-03:00",
+      "texto": "Li com carinho, e o texto tem voz própria. Separei os deslizes mais claros: acentuação, concordância e algumas palavras trocadas ou duplicadas. A descrição (description) do front matter está vazia, e vale preencher com uma frase.",
+      "referencias": [],
+      "correcoes": [
+        {
+          "trecho": "rápido de mais",
+          "sugestao": "rápido demais",
+          "motivo": "'demais' (advérbio de intensidade) escreve-se junto; aparece também na linha da ferramenta"
+        },
+        {
+          "trecho": "fechar um circulo",
+          "sugestao": "fechar um círculo",
+          "motivo": "falta acento em 'círculo'"
+        },
+        {
+          "trecho": "depende que o a seu lado também se adapte",
+          "sugestao": "depende de que o lado do outro também se adapte",
+          "motivo": "falta a preposição 'de' e há um 'o a' truncado"
+        },
+        {
+          "trecho": "nossa parte mais frágeis seriam expostas",
+          "sugestao": "nossas partes mais frágeis seriam expostas",
+          "motivo": "concordância: 'parte' com 'frágeis' e 'seriam' pedem o plural"
+        },
+        {
+          "trecho": "E quem e não parece depender tanto assim de você",
+          "sugestao": "E quem não parece depender tanto assim de você",
+          "motivo": "sobrou um 'e' no meio da frase"
+        },
+        {
+          "trecho": "quem estava dependo do que?",
+          "sugestao": "quem estava dependendo de quê?",
+          "motivo": "gerúndio errado ('dependendo'); 'quê' leva acento no fim da frase"
+        },
+        {
+          "trecho": "Nossa dependência de que os sistemas se desenvolvesse devagar",
+          "sugestao": "se desenvolvessem devagar",
+          "motivo": "o verbo concorda com 'sistemas' (plural)"
+        },
+        {
+          "trecho": "O santa bagunça que guiava",
+          "sugestao": "A santa bagunça que guiava",
+          "motivo": "'bagunça' é feminino, então o artigo é 'A'"
+        }
+      ],
+      "hash_do_texto": "4c4d34f8426e"
+    },
+    {
+      "id": "2026-12-02T11-10-20-leitor-gentil",
+      "agente": "leitor-gentil",
+      "data": "2026-12-02T11:10:20-03:00",
+      "texto": "Gostei de você ter virado a pergunta no meio do texto: \"quem estava dependendo de quê?\". A imagem da dependência cíclica, trazida do vocabulário de arquitetura de software, deu uma moldura concreta para uma angústia que costuma ficar vaga. A virada de que o medo era menos sobre a IA e mais sobre o quanto eu realmente sabia me pareceu a parte mais honesta e corajosa. Fiquei com uma dúvida: a seção final defende que estudar mais é o caminho, mas termina sem dizer o quê estudar ou como fazer isso. Talvez valha um próximo texto sobre isso, por exemplo verificar e revisar o que a IA entrega, que é onde o conhecimento fica mais visível. Também me perguntei se o \"valor que vai embora\" não muda de lugar em vez de sumir. Achei duas leituras que conversam com o seu texto: uma pesquisa sobre como a IA mexe com ofício e identidade profissional, e um texto do GitHub sobre o desenvolvedor passando a delegar e verificar.",
+      "referencias": [
+        {
+          "titulo": "The new identity of a developer: What changes and what doesn't in the AI era",
+          "url": "https://github.blog/news-insights/octoverse/the-new-identity-of-a-developer-what-changes-and-what-doesnt-in-the-ai-era/"
+        },
+        {
+          "titulo": "Developer resistance to AI isn't fear, it is identity",
+          "url": "https://devops.com/developer-resistance-to-ai-isnt-fear-it-is-identity/"
+        }
+      ],
+      "correcoes": [],
+      "hash_do_texto": "4c4d34f8426e"
+    },
+    {
+      "id": "2026-12-02T11-11-38-comentarista-aleatorio",
+      "agente": "comentarista-aleatorio",
+      "data": "2026-12-02T11:11:38-03:00",
+      "texto": "Eu, sinceramente, acho que o segredo do bolo de cenoura fofinho é deixar a cenoura batendo no liquidificador por uns dois minutos a mais, mesmo que o vizinho reclame do barulho. Ninguém me convence do contrário, e os pombos da praça concordam comigo.",
+      "referencias": [],
+      "correcoes": [],
+      "hash_do_texto": "4c4d34f8426e"
+    },
+    {
+      "id": "2026-12-22T14-56-29-critico-cetico",
+      "agente": "critico-cetico",
+      "data": "2026-12-22T14:56:29-03:00",
+      "texto": "Vou atacar outra coisa: \"Vamos ser sinceros, a maioria dos sistemas não possuía toda essa arquitetura\". Maioria segundo quem? Nenhum dado, nenhum exemplo, só um \"vamos ser sinceros\" que serve para empurrar a generalização goela abaixo. E o texto ainda se contradiz: diz que a IA entrega arquitetura limpa, testes e CI/CD, mas depois admite que os agentes \"criam canhões para resolver soluções simples\". Afinal, qual é? Sem falar que a tese do título (o medo era sobre você) se perde nas \"Notas finais\", que viram pedido de opinião em vez de conclusão. Admito, contra a vontade, que a confissão de que a ameaça era a própria lacuna de conhecimento é a parte mais honesta do texto.",
+      "referencias": [],
+      "correcoes": [],
+      "hash_do_texto": "fe7941cc2e62"
+    },
+    {
+      "id": "2026-12-22T14-58-09-corretor",
+      "agente": "corretor",
+      "data": "2026-12-22T14:58:09-03:00",
+      "texto": "Reli o texto com calma e encontrei alguns pontos que ainda escaparam, além dos já apontados antes: crase, verbos, uma lacuna e dois deslizes de digitação. Nada grave, e a voz pessoal do texto está preservada.",
+      "referencias": [],
+      "correcoes": [
+        {
+          "trecho": "Há cada dia aumenta a quantidade de código",
+          "sugestao": "A cada dia aumenta a quantidade de código",
+          "motivo": "\"Há\" indica tempo passado; aqui a expressão é \"a cada dia\"."
+        },
+        {
+          "trecho": "quem antes estava dependo do quê?",
+          "sugestao": "quem antes estava dependendo do quê?",
+          "motivo": "Gerúndio de \"depender\" é \"dependendo\"."
+        },
+        {
+          "trecho": "Esse texto não tem a intensão de te convencer",
+          "sugestao": "Esse texto não tem a intenção de te convencer",
+          "motivo": "Grafia correta: \"intenção\"."
+        },
+        {
+          "trecho": "algo que estou sentido em relação a minha vida",
+          "sugestao": "algo que estou sentindo em relação à minha vida",
+          "motivo": "\"Sentindo\" é o gerúndio, e \"em relação à\" pede crase."
+        },
+        {
+          "trecho": "fique a vontade",
+          "sugestao": "fique à vontade",
+          "motivo": "Locução com crase."
+        },
+        {
+          "trecho": "o medo não conseguir acompanha o que a ferramenta me traz",
+          "sugestao": "o medo de não conseguir acompanhar o que a ferramenta me traz",
+          "motivo": "Falta a preposição \"de\" e o verbo fica no infinitivo."
+        },
+        {
+          "trecho": "No início havia muito erros e depois começou a melhorar. Agora \"usando direito\" é possível cria sistemas",
+          "sugestao": "No início havia muitos erros e depois começou a melhorar. Agora, \"usando direito\", é possível criar sistemas",
+          "motivo": "Concordância (\"muitos erros\"), infinitivo \"criar\" e vírgulas no adjunto deslocado."
+        },
+        {
+          "trecho": "Hoje se organizar bem, nossos projetos já saem",
+          "sugestao": "Hoje, se nos organizarmos bem, nossos projetos já saem",
+          "motivo": "A frase está truncada; falta o pronome e a pontuação da condicional."
+        }
+      ],
+      "hash_do_texto": "fe7941cc2e62"
+    },
+    {
+      "id": "2026-12-22T15-00-14-leitor-gentil",
+      "agente": "leitor-gentil",
+      "data": "2026-12-22T15:00:14-03:00",
+      "texto": "Fiquei tocado pela honestidade de admitir que o susto não veio da IA, e sim de olhar para as próprias lacunas; a frase \"Era o tanto que eu sabia naquele ponto\" é o coração do texto e funciona muito bem isolada na citação. Também gostei de você não cair na torcida fácil: reconhece que a qualidade e a agilidade melhoraram em certos projetos, mas sustenta que a régua de revisão e de estudo só sobe. Fiquei com uma curiosidade: se quem conduz bem o agente precisa justamente de conhecimento, será que o medo de ficar para trás também não é um sinal de que você sabe o suficiente para perceber o que falta? Talvez valha um dia contar um exemplo concreto, tipo um código revisado que você nunca teria escrito à mão, para a avalanche ganhar rosto. Deixo duas leituras que conversam com o seu relato: o texto do blog do Stack Overflow sobre ferramentas de IA e síndrome do impostor e um relato em português no TabNews sobre o mesmo tema.",
+      "referencias": [
+        {
+          "titulo": "Do AI coding tools help with imposter syndrome or make it worse? (Stack Overflow Blog)",
+          "url": "https://stackoverflow.blog/2025/07/31/do-ai-coding-tools-help-with-imposter-syndrome-or-make-it-worse/"
+        },
+        {
+          "titulo": "Inteligência artificial e a síndrome do impostor no desenvolvimento (TabNews)",
+          "url": "https://www.tabnews.com.br/cassiocsantana/inteligencia-artificial-e-a-sindrome-do-impostor-no-desenvolvimento"
+        }
+      ],
+      "correcoes": [],
+      "hash_do_texto": "fe7941cc2e62"
+    },
+    {
+      "id": "2026-12-22T15-01-55-comentarista-aleatorio",
+      "agente": "comentarista-aleatorio",
+      "data": "2026-12-22T15:01:55-03:00",
+      "texto": "Eu tenho uma teoria séria de que as meias que somem na máquina de lavar formam um clube secreto na tampa do filtro, e que elas só voltam quando ninguém está procurando. Minha vizinha jura que a meia dela foi eleita presidente, mas ninguém confirmou. Vou montar um quadro de avisos para ver se elas aparecem por lá.",
+      "referencias": [],
+      "correcoes": [],
+      "hash_do_texto": "fe7941cc2e62"
+    }
+  ]
+}

@@ -1,7 +1,21 @@
+{{/* Categorias e tags do post, cada grupo em sua linha com um rótulo. */}}
+{{ with .GetTerms "categories" }}
+  <div class="termos">
+    <span class="termos-rotulo" id="rotulo-categorias">Categorias</span>
+    <ul class="tags" aria-labelledby="rotulo-categorias">
+      {{ range . }}
+        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+      {{ end }}
+    </ul>
+  </div>
+{{ end }}
 {{ with .GetTerms "tags" }}
-  <ul class="tags" aria-label="Tags">
-    {{ range . }}
-      <li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
-    {{ end }}
-  </ul>
+  <div class="termos">
+    <span class="termos-rotulo" id="rotulo-tags">Tags</span>
+    <ul class="tags" aria-labelledby="rotulo-tags">
+      {{ range . }}
+        <li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
+      {{ end }}
+    </ul>
+  </div>
 {{ end }}

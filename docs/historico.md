@@ -5,6 +5,46 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-22 — Documentação em dia: sem Front Matter CMS, pastas numeradas, tags sem capitalização
+
+**O quê:** atualizei `AGENTS.md`, `docs/02`, `03`, `04`, `09` e a skill `/comentar` para refletir
+o que mudou na `main` e nas últimas mudanças:
+- o **Front Matter CMS foi removido** (`frontmatter.json` e `.frontmatter/`); o texto é editado
+  no Obsidian (`content/.obsidian/`);
+- as pastas dos posts agora são `NNNN-titulo` (`0001-...`), sem a data no nome;
+- `capitalizeListTitles = false`: tags e categorias aparecem como escritas (`#ia`, não `#Ia`),
+  e por isso `posts`, `tags` e `categories` ganharam um `_index.md` só com o título;
+- novas páginas **Categorias** e **Blogs** (`data/blogs.json`) no menu.
+
+**Por quê:** a documentação ainda falava de arquivo solto, de data no nome da pasta e do Front
+Matter CMS, e os exemplos de comentários apontavam para pastas que não existem mais.
+
+**O que dá para aprender:** a **pasta do post é a chave** dos comentários dos agentes
+(`data/comentarios/<pasta>.json`, lido por `.File.ContentBaseName`). Renomear a pasta sem
+renomear o JSON não dá erro de build: os comentários simplesmente deixam de aparecer. Erro
+silencioso é o pior tipo; vale conferir depois de renomear.
+
+---
+
+## 2026-12-22 — Páginas de Categorias e de Blogs recomendados
+
+**O quê:** duas páginas novas no menu. `/categories/` lista as categorias (o Hugo já criava essa
+taxonomia porque os posts têm `categories:`; faltava o menu, o título em português e o link no
+rodapé do post). `/blogs/` lista blogs que o autor recomenda, lidos de `data/blogs.json`.
+
+**Por quê:** categorias agrupam os posts por assunto (tags são mais soltas), e a lista de blogs
+é uma forma de retribuir a quem inspira o site.
+
+**O que dá para aprender:**
+- `taxonomy.html` e `term.html` servem **todas** as taxonomias; `.Data.Singular` diz se é `tag`
+  ou `category`, e dá para ajustar o texto (o `#` só nas tags).
+- O título de uma taxonomia vem de `content/<taxonomia>/_index.md`; sem ele o Hugo usa "Categories".
+- Um template em `layouts/blogs/list.html` vale só para a seção `blogs`. Os dados vêm de
+  `hugo.Data.blogs` (`site.Data` está depreciado desde o Hugo 0.156). Para recomendar outro
+  blog, basta um item novo no JSON, sem mexer em template.
+
+---
+
 ## 2026-12-09 — Contador de comentários nos posts
 
 **O quê:** o cabeçalho do post ("6 de novembro · 1 min de leitura · 3 comentários") e cada linha da

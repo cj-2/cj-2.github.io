@@ -12,7 +12,7 @@ Leia na ordem se estiver começando do zero:
 | 1 | [01-visao-geral.md](01-visao-geral.md) | O que é um site estático, o que o Hugo faz e o caminho do Markdown até o navegador |
 | 2 | [02-estrutura-de-pastas.md](02-estrutura-de-pastas.md) | Para que serve cada pasta e arquivo do projeto |
 | 3 | [03-configuracao.md](03-configuracao.md) | O `hugo.toml` linha por linha |
-| 4 | [04-conteudo.md](04-conteudo.md) | Como escrever posts: front matter, rascunhos, tags, archetypes |
+| 4 | [04-conteudo.md](04-conteudo.md) | Como escrever posts: front matter, rascunhos, tags, categorias, blogs recomendados, archetypes |
 | 5 | [05-tema-lume.md](05-tema-lume.md) | Como o tema foi construído: templates, partials, CSS, modo escuro |
 | 6 | [06-deploy.md](06-deploy.md) | Como o site vai para o ar com GitHub Actions + GitHub Pages |
 | 7 | [07-comandos.md](07-comandos.md) | Cola rápida de comandos do dia a dia |

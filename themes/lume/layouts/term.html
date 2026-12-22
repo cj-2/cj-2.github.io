@@ -1,8 +1,9 @@
 {{ define "main" }}
-  {{ partial "prompt.html" (dict "page" . "cmd" (printf "grep -l \"#%s\" ../../posts/*" .Title)) }}
+  {{ $ehTag := eq .Data.Singular "tag" }}
+  {{ partial "prompt.html" (dict "page" . "cmd" (printf "grep -l \"%s%s\" ../../posts/*" (cond $ehTag "#" "") .Title)) }}
   <header class="page-header">
-    <p class="eyebrow">Tag</p>
-    <h1>#{{ .Title }}</h1>
+    <p class="eyebrow">{{ cond $ehTag "Tag" "Categoria" }}</p>
+    <h1>{{ cond $ehTag "#" "" }}{{ .Title }}</h1>
   </header>
   {{ partial "post-list.html" .Pages }}
 {{ end }}

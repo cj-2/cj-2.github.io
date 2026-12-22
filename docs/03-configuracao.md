@@ -80,6 +80,11 @@ Exemplo de uso no template (`home.html`):
 O tema também tem um `themes/lume/hugo.toml` com valores **padrão**. Se o site não
 definir `homePosts`, vale o do tema. O do site sempre ganha.
 
+### `capitalizeListTitles = false`
+
+Linha solta no topo do `hugo.toml`. Impede o Hugo de capitalizar sozinho os títulos de
+seções, tags e categorias (`ia` continua `#ia`). Ver [04-conteudo.md](04-conteudo.md#maiúsculas-e-minúsculas).
+
 ### `[menu]` — menu de navegação
 
 ```toml
@@ -89,6 +94,8 @@ definir `homePosts`, vale o do tema. O do site sempre ganha.
   pageRef = '/posts'    # página de destino (o Hugo resolve a URL)
   weight = 10           # ordem: menor vem primeiro
 ```
+
+O menu tem hoje Posts, Tags, Categorias (`/categories`) e Blogs (`/blogs`).
 
 Usamos `pageRef` em vez de `url` porque assim o Hugo sabe *qual página* o item aponta e
 consegue marcar o item ativo (`aria-current="page"` no `header.html`).

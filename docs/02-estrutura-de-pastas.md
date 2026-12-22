@@ -9,9 +9,12 @@ blog/
 │   └── default.md          ← modelo de front matter para conteúdo novo
 ├── assets/                 ← (vazia) CSS/JS/imagens do SITE processados pelo Hugo
 ├── content/                ← TODO o conteúdo do blog
-│   └── posts/
-│       └── meu-primeiro-post.md
-├── data/                   ← (vazia) arquivos JSON/YAML/TOML para usar nos templates
+│   ├── posts/
+│   │   └── 0001-meu-primeiro-post/index.md   ← um post = uma pasta (page bundle)
+│   ├── categories/_index.md, tags/_index.md  ← só fixam o título das páginas de taxonomia
+│   ├── blogs/_index.md     ← página de blogs recomendados (dados em data/blogs.json)
+│   └── .obsidian/          ← configuração do Obsidian (o Hugo ignora pastas com ponto)
+├── data/                   ← dados para os templates (agentes, comentários, blogs...)
 ├── i18n/                   ← (vazia) traduções de textos da interface
 ├── layouts/                ← (vazia) templates do SITE que sobrescrevem os do tema
 ├── static/                 ← (vazia) arquivos copiados sem alteração (favicon, imagens)
@@ -64,5 +67,6 @@ O `.gitignore` exclui:
 - `public/` — é gerado; quem gera em produção é o GitHub Actions.
 - `resources/_gen/` — cache de imagens/CSS processados.
 - `.hugo_build.lock` — arquivo temporário de trava do build.
+- `content/.obsidian/workspace.json` — layout das janelas do Obsidian (muda a cada uso).
 
 Próximo: [03-configuracao.md](03-configuracao.md)
