@@ -1,15 +1,5 @@
 [
   {
-    "nome": "Julia Evans",
-    "url": "https://jvns.ca/",
-    "descricao": "Explicações claras e bem-humoradas sobre ferramentas, redes e sistemas."
-  },
-  {
-    "nome": "overreacted",
-    "url": "https://overreacted.io/",
-    "descricao": "Dan Abramov escrevendo sobre React e sobre como pensar em programação."
-  },
-  {
     "nome": "Tecnologia e Classe",
     "url": "https://www.tecnologiaeclasse.com.br/",
     "descricao": "Newsletter e canal (TeClas) sobre tecnologia e luta de classes."
