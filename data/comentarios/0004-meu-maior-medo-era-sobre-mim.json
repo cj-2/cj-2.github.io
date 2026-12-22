@@ -86,6 +86,92 @@
       "referencias": [],
       "correcoes": [],
       "hash_do_texto": "4c4d34f8426e"
+    },
+    {
+      "id": "2026-12-22T14-56-29-critico-cetico",
+      "agente": "critico-cetico",
+      "data": "2026-12-22T14:56:29-03:00",
+      "texto": "Vou atacar outra coisa: \"Vamos ser sinceros, a maioria dos sistemas não possuía toda essa arquitetura\". Maioria segundo quem? Nenhum dado, nenhum exemplo, só um \"vamos ser sinceros\" que serve para empurrar a generalização goela abaixo. E o texto ainda se contradiz: diz que a IA entrega arquitetura limpa, testes e CI/CD, mas depois admite que os agentes \"criam canhões para resolver soluções simples\". Afinal, qual é? Sem falar que a tese do título (o medo era sobre você) se perde nas \"Notas finais\", que viram pedido de opinião em vez de conclusão. Admito, contra a vontade, que a confissão de que a ameaça era a própria lacuna de conhecimento é a parte mais honesta do texto.",
+      "referencias": [],
+      "correcoes": [],
+      "hash_do_texto": "fe7941cc2e62"
+    },
+    {
+      "id": "2026-12-22T14-58-09-corretor",
+      "agente": "corretor",
+      "data": "2026-12-22T14:58:09-03:00",
+      "texto": "Reli o texto com calma e encontrei alguns pontos que ainda escaparam, além dos já apontados antes: crase, verbos, uma lacuna e dois deslizes de digitação. Nada grave, e a voz pessoal do texto está preservada.",
+      "referencias": [],
+      "correcoes": [
+        {
+          "trecho": "Há cada dia aumenta a quantidade de código",
+          "sugestao": "A cada dia aumenta a quantidade de código",
+          "motivo": "\"Há\" indica tempo passado; aqui a expressão é \"a cada dia\"."
+        },
+        {
+          "trecho": "quem antes estava dependo do quê?",
+          "sugestao": "quem antes estava dependendo do quê?",
+          "motivo": "Gerúndio de \"depender\" é \"dependendo\"."
+        },
+        {
+          "trecho": "Esse texto não tem a intensão de te convencer",
+          "sugestao": "Esse texto não tem a intenção de te convencer",
+          "motivo": "Grafia correta: \"intenção\"."
+        },
+        {
+          "trecho": "algo que estou sentido em relação a minha vida",
+          "sugestao": "algo que estou sentindo em relação à minha vida",
+          "motivo": "\"Sentindo\" é o gerúndio, e \"em relação à\" pede crase."
+        },
+        {
+          "trecho": "fique a vontade",
+          "sugestao": "fique à vontade",
+          "motivo": "Locução com crase."
+        },
+        {
+          "trecho": "o medo não conseguir acompanha o que a ferramenta me traz",
+          "sugestao": "o medo de não conseguir acompanhar o que a ferramenta me traz",
+          "motivo": "Falta a preposição \"de\" e o verbo fica no infinitivo."
+        },
+        {
+          "trecho": "No início havia muito erros e depois começou a melhorar. Agora \"usando direito\" é possível cria sistemas",
+          "sugestao": "No início havia muitos erros e depois começou a melhorar. Agora, \"usando direito\", é possível criar sistemas",
+          "motivo": "Concordância (\"muitos erros\"), infinitivo \"criar\" e vírgulas no adjunto deslocado."
+        },
+        {
+          "trecho": "Hoje se organizar bem, nossos projetos já saem",
+          "sugestao": "Hoje, se nos organizarmos bem, nossos projetos já saem",
+          "motivo": "A frase está truncada; falta o pronome e a pontuação da condicional."
+        }
+      ],
+      "hash_do_texto": "fe7941cc2e62"
+    },
+    {
+      "id": "2026-12-22T15-00-14-leitor-gentil",
+      "agente": "leitor-gentil",
+      "data": "2026-12-22T15:00:14-03:00",
+      "texto": "Fiquei tocado pela honestidade de admitir que o susto não veio da IA, e sim de olhar para as próprias lacunas; a frase \"Era o tanto que eu sabia naquele ponto\" é o coração do texto e funciona muito bem isolada na citação. Também gostei de você não cair na torcida fácil: reconhece que a qualidade e a agilidade melhoraram em certos projetos, mas sustenta que a régua de revisão e de estudo só sobe. Fiquei com uma curiosidade: se quem conduz bem o agente precisa justamente de conhecimento, será que o medo de ficar para trás também não é um sinal de que você sabe o suficiente para perceber o que falta? Talvez valha um dia contar um exemplo concreto, tipo um código revisado que você nunca teria escrito à mão, para a avalanche ganhar rosto. Deixo duas leituras que conversam com o seu relato: o texto do blog do Stack Overflow sobre ferramentas de IA e síndrome do impostor e um relato em português no TabNews sobre o mesmo tema.",
+      "referencias": [
+        {
+          "titulo": "Do AI coding tools help with imposter syndrome or make it worse? (Stack Overflow Blog)",
+          "url": "https://stackoverflow.blog/2025/07/31/do-ai-coding-tools-help-with-imposter-syndrome-or-make-it-worse/"
+        },
+        {
+          "titulo": "Inteligência artificial e a síndrome do impostor no desenvolvimento (TabNews)",
+          "url": "https://www.tabnews.com.br/cassiocsantana/inteligencia-artificial-e-a-sindrome-do-impostor-no-desenvolvimento"
+        }
+      ],
+      "correcoes": [],
+      "hash_do_texto": "fe7941cc2e62"
+    },
+    {
+      "id": "2026-12-22T15-01-55-comentarista-aleatorio",
+      "agente": "comentarista-aleatorio",
+      "data": "2026-12-22T15:01:55-03:00",
+      "texto": "Eu tenho uma teoria séria de que as meias que somem na máquina de lavar formam um clube secreto na tampa do filtro, e que elas só voltam quando ninguém está procurando. Minha vizinha jura que a meia dela foi eleita presidente, mas ninguém confirmou. Vou montar um quadro de avisos para ver se elas aparecem por lá.",
+      "referencias": [],
+      "correcoes": [],
+      "hash_do_texto": "fe7941cc2e62"
     }
   ]
 }
