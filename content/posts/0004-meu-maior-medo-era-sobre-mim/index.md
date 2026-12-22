@@ -1,13 +1,14 @@
 ---
 title: Meu maior medo era sobre mim
-description: "Não era a IA, era minha confiança, era sobre o quanto eu sabia."
+description: Não era a IA, era minha confiança, era sobre o quanto eu sabia.
 date: 2026-12-21T17:50:00Z
 preview: ""
 draft: false
 publicDraft: false
 tags:
     - reflexões
-categories: ["Minhas Reflexões"]
+categories: 
+    - Pessoal
 slug: meu-maior-medo-era-sobre-mim
 build:
   publishResources: false
