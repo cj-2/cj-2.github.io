@@ -5,13 +5,13 @@
     "descricao": "Blog do Fabio Akita sobre programação, Ruby on Rails e carreira."
   },
   {
-    "nome": "Tecnologia e Classe",
-    "url": "https://teclas.soberana.tv/",
-    "descricao": "Roteiros dos vídeos do canal Tecnologia e Classe, sobre tecnologia e luta de classes."
-  },
-  {
     "nome": "Matheus Fidelis",
     "url": "https://fidelissauro.dev/",
     "descricao": "Blog técnico de engenharia de software de Matheus Fidelis."
+  },
+  {
+    "nome": "Tecnologia e Classe",
+    "url": "https://teclas.soberana.tv/",
+    "descricao": "Roteiros dos vídeos do canal Tecnologia e Classe, sobre tecnologia e luta de classes."
   }
 ]
