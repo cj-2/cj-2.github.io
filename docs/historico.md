@@ -5,6 +5,25 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-22 — Páginas de Categorias e de Blogs recomendados
+
+**O quê:** duas páginas novas no menu. `/categories/` lista as categorias (o Hugo já criava essa
+taxonomia porque os posts têm `categories:`; faltava o menu, o título em português e o link no
+rodapé do post). `/blogs/` lista blogs que o autor recomenda, lidos de `data/blogs.json`.
+
+**Por quê:** categorias agrupam os posts por assunto (tags são mais soltas), e a lista de blogs
+é uma forma de retribuir a quem inspira o site.
+
+**O que dá para aprender:**
+- `taxonomy.html` e `term.html` servem **todas** as taxonomias; `.Data.Singular` diz se é `tag`
+  ou `category`, e dá para ajustar o texto (o `#` só nas tags).
+- O título de uma taxonomia vem de `content/<taxonomia>/_index.md`; sem ele o Hugo usa "Categories".
+- Um template em `layouts/blogs/list.html` vale só para a seção `blogs`. Os dados vêm de
+  `hugo.Data.blogs` (`site.Data` está depreciado desde o Hugo 0.156). Para recomendar outro
+  blog, basta um item novo no JSON, sem mexer em template.
+
+---
+
 ## 2026-12-09 — Contador de comentários nos posts
 
 **O quê:** o cabeçalho do post ("6 de novembro · 1 min de leitura · 3 comentários") e cada linha da

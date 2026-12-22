@@ -1,0 +1,18 @@
+{{ define "main" }}
+  {{ partial "prompt.html" (dict "page" . "cmd" "cat links.txt") }}
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </header>
+  {{/* Os blogs vêm de data/blogs.json: para recomendar mais um, é só acrescentar um item lá. */}}
+  <ul class="blog-list">
+    {{ range hugo.Data.blogs }}
+      <li>
+        <a class="blog-link" href="{{ .url }}" rel="noopener" target="_blank">
+          <span class="blog-nome">{{ .nome }}</span>
+          {{ with .descricao }}<span class="blog-descricao">{{ . }}</span>{{ end }}
+        </a>
+      </li>
+    {{ end }}
+  </ul>
+{{ end }}

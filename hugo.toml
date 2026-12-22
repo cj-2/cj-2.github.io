@@ -46,6 +46,16 @@ enableGitInfo = true
     name = 'Tags'
     pageRef = '/tags'
     weight = 20
+  [[menu.main]]
+    identifier = 'categorias'
+    name = 'Categorias'
+    pageRef = '/categories'
+    weight = 30
+  [[menu.main]]
+    identifier = 'blogs'
+    name = 'Blogs'
+    pageRef = '/blogs'
+    weight = 40
 
 [markup.highlight]
   noClasses = false   # usa as classes CSS do tema (claro/escuro)

@@ -438,6 +438,21 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
 }
 .count { color: var(--muted); font-size: 0.8em; margin-left: 0.15rem; }
 
+/* ---- Blogs recomendados ---- */
+.blog-list { list-style: none; margin: 0; padding: 0; }
+.blog-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px dashed var(--border);
+  color: var(--text);
+  text-decoration: none;
+}
+.blog-link:hover .blog-nome { color: var(--accent); }
+.blog-nome { font-weight: 600; }
+.blog-descricao { font-size: 0.9rem; color: var(--muted); }
+
 /* ---- Post ---- */
 .post-header { margin-bottom: 2rem; }
 .post-header h1 {

@@ -1,3 +1,10 @@
+{{ with .GetTerms "categories" }}
+  <ul class="tags" aria-label="Categorias">
+    {{ range . }}
+      <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+    {{ end }}
+  </ul>
+{{ end }}
 {{ with .GetTerms "tags" }}
   <ul class="tags" aria-label="Tags">
     {{ range . }}
