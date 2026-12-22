@@ -1,12 +1,12 @@
 [
   {
-    "nome": "Tecnologia e Classe",
-    "url": "https://www.tecnologiaeclasse.com.br/",
-    "descricao": "Newsletter e canal (TeClas) sobre tecnologia e luta de classes."
-  },
-  {
     "nome": "AkitaOnRails",
     "url": "https://akitaonrails.com/",
     "descricao": "Blog do Fabio Akita sobre programação, Ruby on Rails e carreira."
+  },
+  {
+    "nome": "Tecnologia e Classe",
+    "url": "https://www.tecnologiaeclasse.com.br/",
+    "descricao": "Newsletter e canal (TeClas) sobre tecnologia e luta de classes."
   }
 ]

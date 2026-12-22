@@ -1,6 +1,6 @@
 ---
-title: Blogs que recomendo
+title: Recomendações de Blogs
 description: Blogs que eu leio e acho que vale a pena você conhecer.
 ---
 
-Blogs que eu leio e recomendo.
+Recomendações de Blogs de tecnologia e assuntos diversos.
