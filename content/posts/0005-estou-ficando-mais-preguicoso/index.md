@@ -1,13 +1,14 @@
 ---
 title: Estou ficando mais preguiçoso
-description: "Minha impaciência só cresce."
+description: Minha impaciência só cresce
 date: 2026-12-22
 preview: ""
 draft: false
 publicDraft: false
 tags:
-    - pequenos desabafos
-categories: ["Desabafos"]
+    - desabafos
+categories: 
+    - Pessoal
 slug: estou-ficando-mais-preguicoso
 build:
   publishResources: false

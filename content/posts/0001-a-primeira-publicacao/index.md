@@ -1,10 +1,14 @@
 ---
 title: A primeira publicação
+description: Não se deve esperar muita coisa de algo que está começando.
 date: 2026-10-26
+preview: ""
 draft: false
+publicDraft: false
 tags:
   - reflexões
-description: Não se deve esperar muita coisa de algo que está começando.
+categories:
+  - Pessoal
 slug: a-primeira-publicacao
 lt-autocheck: true
 ---
