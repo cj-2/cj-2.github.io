@@ -7,6 +7,8 @@ enableRobotsTXT = true
 # Lê do git a data da última alteração de cada página (.GitInfo). Precisa do histórico completo
 # no CI (fetch-depth: 0). Ver docs/12-status-de-alteracao.md.
 enableGitInfo = true
+# Não coloca a primeira letra das tags e categorias em maiúscula sozinho: aparece como está no front matter.
+capitalizeListTitles = false
 
 [params]
   description = 'Blog pessoal, de estudos e da minha vida, não vamos nos resumir!'

@@ -11,7 +11,7 @@ dizem em `data/comentarios/<pasta-do-artigo>.json` (os comentários aparecem na 
 Agênticos" da página do artigo). Explicação completa: `docs/09-agentes-comentaristas.md`.
 
 Argumentos opcionais (`$ARGUMENTS`):
-- uma **pasta de artigo** (ex.: `2026-11-20-como-ando-estudando`) para comentar só ela;
+- uma **pasta de artigo** (ex.: `0002-como-tento-me-manter-fiel-aos-estudos`) para comentar só ela;
 - `--forcar` para comentar mesmo artigos que não mudaram desde a última rodada;
 - `--threads` para, além dos comentários principais, os agentes **responderem uns aos outros**
   (passo 6). Sozinho (sem artigo que mudou), `--threads` só abre threads nos comentários que ainda

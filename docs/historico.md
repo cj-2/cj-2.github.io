@@ -5,6 +5,27 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-22 — Documentação em dia: sem Front Matter CMS, pastas numeradas, tags sem capitalização
+
+**O quê:** atualizei `AGENTS.md`, `docs/02`, `03`, `04`, `09` e a skill `/comentar` para refletir
+o que mudou na `main` e nas últimas mudanças:
+- o **Front Matter CMS foi removido** (`frontmatter.json` e `.frontmatter/`); o texto é editado
+  no Obsidian (`content/.obsidian/`);
+- as pastas dos posts agora são `NNNN-titulo` (`0001-...`), sem a data no nome;
+- `capitalizeListTitles = false`: tags e categorias aparecem como escritas (`#ia`, não `#Ia`),
+  e por isso `posts`, `tags` e `categories` ganharam um `_index.md` só com o título;
+- novas páginas **Categorias** e **Blogs** (`data/blogs.json`) no menu.
+
+**Por quê:** a documentação ainda falava de arquivo solto, de data no nome da pasta e do Front
+Matter CMS, e os exemplos de comentários apontavam para pastas que não existem mais.
+
+**O que dá para aprender:** a **pasta do post é a chave** dos comentários dos agentes
+(`data/comentarios/<pasta>.json`, lido por `.File.ContentBaseName`). Renomear a pasta sem
+renomear o JSON não dá erro de build: os comentários simplesmente deixam de aparecer. Erro
+silencioso é o pior tipo; vale conferir depois de renomear.
+
+---
+
 ## 2026-12-22 — Páginas de Categorias e de Blogs recomendados
 
 **O quê:** duas páginas novas no menu. `/categories/` lista as categorias (o Hugo já criava essa

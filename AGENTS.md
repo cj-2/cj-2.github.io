@@ -19,7 +19,9 @@ em `themes/lume/` — não há temas de terceiros nem submódulos git.
 ```
 hugo.toml                 configuração do site (título, menu, params do tema)
 archetypes/default.md     modelo usado por `hugo new content`
-content/posts/            posts em Markdown
+content/posts/            posts em Markdown, uma pasta por post: NNNN-titulo-do-post/index.md
+content/blogs/            página "Blogs" (recomendações); os links ficam em data/blogs.json
+content/categories/, content/tags/   só um _index.md cada, para fixar o título em português
 themes/lume/              tema próprio
   layouts/                templates HTML (Go templates)
   layouts/_partials/      pedaços reutilizáveis (head, header, footer, listas...)
@@ -92,7 +94,16 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
 - Qualquer mudança visual deve ser testada nas 12 combinações (os quatro estilos com
   sistema, claro e escuro).
 - Não adicione dependências (npm, frameworks CSS, temas externos) sem pedir.
-- Posts: front matter em YAML com `title`, `date`, `draft`, `tags`, `description`.
+- Posts: front matter em YAML com `title`, `date`, `draft`, `tags`, `categories`, `description`.
+  O Front Matter CMS (`frontmatter.json`) foi removido; o texto é editado no Obsidian
+  (`content/.obsidian/`, que não é publicado).
+- Tags e categorias aparecem **como escritas** no front matter (`capitalizeListTitles = false`).
+  Seção nova sem título explícito precisa de um `_index.md` com `title`, senão o título sai em
+  minúsculas.
+- Páginas do menu: Posts, Tags, Categorias e Blogs (`[menu]` do `hugo.toml`). A lista de blogs
+  recomendados vem de `data/blogs.json` (`nome`, `url`, `descricao`).
+- A **pasta** do post (`NNNN-titulo`) é a chave dos comentários dos agentes
+  (`data/comentarios/<pasta>.json`); se renomear a pasta, renomeie o JSON e o campo `artigo` junto.
 - **O front matter não é fonte de verdade.** O dono o usa só para facilitar um processo ou outro e
   pode removê-lo ou substituí-lo a qualquer momento. Não tome decisões de lógica, regra ou
   template com base nele (datas, status, ordem, "se existe o campo X"); use o que o Hugo calcula

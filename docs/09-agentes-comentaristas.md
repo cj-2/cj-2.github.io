@@ -55,11 +55,12 @@ Formato que cada agente devolve (os campos que não se aplicam ficam como lista 
 
 Um arquivo JSON **por artigo**, que só cresce, em `data/comentarios/<pasta-do-artigo>.json`.
 A pasta `data/` é especial no Hugo: tudo que está nela vira dado disponível nos templates
-(`hugo.Data`). Exemplo (`data/comentarios/2026-11-20-como-ando-estudando.json`):
+(`hugo.Data`). O nome do arquivo é o nome da **pasta** do post (hoje no padrão `NNNN-titulo`), então
+renomear a pasta sem renomear o JSON (e o campo `artigo`) faz os comentários sumirem da página. Exemplo (`data/comentarios/0002-como-tento-me-manter-fiel-aos-estudos.json`):
 
 ```json
 {
-  "artigo": "2026-11-20-como-ando-estudando",
+  "artigo": "0002-como-tento-me-manter-fiel-aos-estudos",
   "comentarios": [
     {
       "id": "2026-11-21T15-30-00-corretor",

@@ -3,11 +3,11 @@
 ## Criando um post
 
 ```bash
-hugo new content posts/aprendendo-hugo.md
+hugo new content posts/0006-aprendendo-hugo
 ```
 
-O Hugo cria `content/posts/aprendendo-hugo.md` usando o modelo de
-`archetypes/default.md`:
+O Hugo cria a pasta `content/posts/0006-aprendendo-hugo/` com um `index.md` dentro, usando
+o modelo de `archetypes/posts/index.md` (`archetypes/default.md` serve para as outras seções):
 
 ```markdown
 ---
@@ -19,7 +19,8 @@ description: ""
 ---
 ```
 
-O título é gerado a partir do nome do arquivo: `aprendendo-hugo` → "Aprendendo Hugo".
+O título é gerado a partir do nome da pasta: `0006-aprendendo-hugo` → "0006 Aprendendo Hugo"
+(corrija o título depois; o número só serve para ordenar as pastas).
 
 ## Front matter
 
@@ -32,6 +33,7 @@ do arquivo é o conteúdo em Markdown.
 | `date` | Data de publicação (ordena a lista de posts) |
 | `draft` | `true` = rascunho, não é publicado em produção |
 | `tags` | Lista de tags, ex.: `["hugo", "go"]` — gera páginas em `/tags/...` |
+| `categories` | Lista de categorias, ex.: `["Estudos"]` — gera páginas em `/categories/...` |
 | `description` | Resumo curto: aparece na home e na meta description (SEO) |
 | `toc` | (opcional) `false` para esconder o sumário neste post |
 
@@ -159,10 +161,16 @@ gera `content/posts/meu-post/index.md` com o front matter padrão (inclui
 imagens na mesma pasta. Quem escolhe o archetype é o nome da seção (`posts`); as outras
 seções continuam usando `archetypes/default.md`.
 
-No VS Code, o Front Matter CMS segue o mesmo modelo: o tipo de conteúdo `default` em
-`frontmatter.json` tem `"pageBundle": true` e os mesmos campos do archetype. Ele é o
-único tipo definido, para o painel não oferecer um tipo que crie arquivo solto. (Os posts
-antigos, em arquivo solto, continuam funcionando.)
+O projeto **não usa mais o Front Matter CMS** (o `frontmatter.json` e a pasta `.frontmatter/`
+foram removidos): o front matter é escrito à mão, ou pelo `hugo new content`, e o texto é
+editado no Obsidian (a pasta `content/` é um *vault*; veja `content/.obsidian/`, que o Hugo
+ignora por começar com ponto).
+
+As pastas dos posts seguem o padrão `NNNN-titulo-do-post` (ex.: `0004-meu-maior-medo-era-sobre-mim`),
+numeradas na ordem de criação, e não mais com a data no nome. O endereço público (`/posts/...`)
+continua vindo do `slug` ou do título, não do número. Esse nome de pasta é o que liga o post
+aos comentários dos agentes (`data/comentarios/<pasta>.json`), então **renomear a pasta de um
+post faz os comentários antigos dele deixarem de aparecer** até que o JSON seja renomeado igual.
 
 ## Tags
 
@@ -173,6 +181,33 @@ tags: ["hugo", "tutorial"]
 Cada tag ganha uma página automática (`/tags/hugo/`) listando os posts, e `/tags/`
 lista todas com a contagem. Isso vem das **taxonomias** do Hugo — `tags` e `categories`
 existem por padrão.
+
+## Categorias
+
+```yaml
+categories: ["Estudos"]
+```
+
+Funcionam como as tags (`/categories/` e `/categories/estudos/`), mas pensadas para o
+assunto grande do post, com poucas opções; as tags são mais soltas. Aparecem no menu
+("Categorias") e no rodapé do post, antes das tags. Os templates `taxonomy.html` e
+`term.html` servem as duas taxonomias; `.Data.Singular` diz qual é (o `#` só aparece nas tags).
+
+### Maiúsculas e minúsculas
+
+Por padrão o Hugo coloca a primeira letra de cada palavra de tags, categorias e seções em
+maiúscula (`ia` viraria `#Ia`). O `hugo.toml` tem `capitalizeListTitles = false`, então o
+nome aparece **como foi escrito no front matter**. O efeito colateral é que as seções sem
+título explícito também ficam em minúsculas; por isso existem `content/posts/_index.md`,
+`content/tags/_index.md` e `content/categories/_index.md`, que só fixam o título
+("Posts", "Tags", "Categorias").
+
+## Blogs recomendados
+
+A página `/blogs/` (menu "Blogs") lista blogs que o autor indica. Os links ficam em
+`data/blogs.json` (`nome`, `url` e `descricao` de cada um) e o template é
+`themes/lume/layouts/blogs/list.html`. Para recomendar mais um blog, basta acrescentar um
+item no JSON. O dado é lido com `hugo.Data.blogs` (`site.Data` está depreciado).
 
 ## Archetypes
 
