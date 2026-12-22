@@ -8,5 +8,10 @@
     "nome": "Tecnologia e Classe",
     "url": "https://www.tecnologiaeclasse.com.br/",
     "descricao": "Newsletter e canal (TeClas) sobre tecnologia e luta de classes."
+  },
+  {
+    "nome": "Matheus Fidelis",
+    "url": "https://fidelissauro.dev/",
+    "descricao": "Blog técnico de engenharia de software de Matheus Fidelis."
   }
 ]
