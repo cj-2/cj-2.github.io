@@ -8,5 +8,15 @@
     "nome": "overreacted",
     "url": "https://overreacted.io/",
     "descricao": "Dan Abramov escrevendo sobre React e sobre como pensar em programação."
+  },
+  {
+    "nome": "Tecnologia e Classe",
+    "url": "https://www.tecnologiaeclasse.com.br/",
+    "descricao": "Newsletter e canal (TeClas) sobre tecnologia e luta de classes."
+  },
+  {
+    "nome": "AkitaOnRails",
+    "url": "https://akitaonrails.com/",
+    "descricao": "Blog do Fabio Akita sobre programação, Ruby on Rails e carreira."
   }
 ]
