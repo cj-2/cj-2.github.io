@@ -190,7 +190,7 @@ categories: ["Estudos"]
 
 Funcionam como as tags (`/categories/` e `/categories/estudos/`), mas pensadas para o
 assunto grande do post, com poucas opções; as tags são mais soltas. Aparecem no menu
-("Categorias") e no rodapé do post, antes das tags. Os templates `taxonomy.html` e
+("Categorias") e no rodapé do post, em duas linhas separadas e rotuladas ("Categorias" e "Tags", partial `tags.html`, CSS `.termos`). Os templates `taxonomy.html` e
 `term.html` servem as duas taxonomias; `.Data.Singular` diz qual é (o `#` só aparece nas tags).
 
 ### Maiúsculas e minúsculas

@@ -438,6 +438,22 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
 }
 .count { color: var(--muted); font-size: 0.8em; margin-left: 0.15rem; }
 
+/* Rodapé do post: categorias e tags, uma linha para cada, com rótulo. */
+.termos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.termos-rotulo {
+  min-width: 5.5rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
 /* ---- Blogs recomendados ---- */
 .blog-list { list-style: none; margin: 0; padding: 0; }
 .blog-link {
