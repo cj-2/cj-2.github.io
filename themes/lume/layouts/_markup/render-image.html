@@ -11,7 +11,9 @@
     ![Gráfico](grafico.png#200h)           -> exatamente 200px de altura (largura proporcional)
     ![Gráfico](grafico.png#300w,200h)      -> caixa de 300x200px; a imagem é recortada no centro
     ![Gráfico](grafico.png#sem-zoom)       -> não abre o visualizador ao clicar (vale junto com os outros)
-  O texto entre aspas vira a legenda.
+  O texto entre aspas vira a legenda. Aspas DENTRO dela fecham o título antes da hora e a imagem
+  vira texto cru: use aspas curvas (“assim”), delimite com aspas simples ('assim "ok"') ou escape
+  com barra (\"). O Hugo entrega o título cru; por isso o hook tira a barra dos escapes do Markdown.
 
   Visualizador (lightbox): a imagem fica dentro de um <a class="img-zoom"> que aponta para a
   versão ampliada (webp de até 1600px, nunca maior que o original; com #original, o próprio
@@ -23,6 +25,9 @@
   Medidas personalizadas nunca ampliam além do original.
 */ -}}
 {{- $u := urls.Parse .Destination -}}
+{{- /* Legenda sem as barras de escape do Markdown (\" \* \\ ...): barra + pontuação ASCII perde a
+       barra; barra + letra (C:\temp) fica como está, igual ao CommonMark. */ -}}
+{{- $legenda := .Title | replaceRE "\\\\([!-/:-@\\[-`{-~])" "$1" -}}
 {{- $tamanhos := dict "pequena" 400 "media" 700 "grande" 1000 "cheia" 1600 -}}
 
 {{- /* Lê o que vem depois do #: um nome (media...), "original", ou medidas como 300w / 200h */ -}}
@@ -63,7 +68,7 @@
 
 {{- /* span em vez de figure: o Markdown já envolve a imagem num <p>, onde figure é inválido */ -}}
 <span class="img {{ $classe }}">
-  {{- if $zoom }}<a class="img-zoom" href="{{ $ampliada }}"{{ with .Title }} data-legenda="{{ . }}"{{ end }}>{{ end -}}
+  {{- if $zoom }}<a class="img-zoom" href="{{ $ampliada }}"{{ with $legenda }} data-legenda="{{ . }}"{{ end }}>{{ end -}}
   {{- if and $img (in (slice "png" "jpeg" "webp") $img.MediaType.SubType) -}}
     {{- $ow := $img.Width -}}
     {{- $oh := $img.Height -}}
@@ -125,5 +130,5 @@
     <img src="{{ with $img }}{{ .RelPermalink }}{{ else }}{{ .Destination | replaceRE "#[^#]*$" "" | safeURL }}{{ end }}" alt="{{ .PlainText }}" loading="lazy" decoding="async">
   {{- end -}}
   {{- if $zoom }}</a>{{ end -}}
-  {{- with .Title }}<span class="img-legenda">{{ . }}</span>{{ end -}}
+  {{- with $legenda }}<span class="img-legenda">{{ . }}</span>{{ end -}}
 </span>
