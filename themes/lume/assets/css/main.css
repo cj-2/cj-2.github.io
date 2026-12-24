@@ -877,11 +877,15 @@ a.externo::after {
 }
 
 /* ---- Visualizador de imagens (lightbox; ver lightbox.html e lightbox.js) ----
-   O fundo escuro é o mesmo nos quatro estilos e nas duas cores; os botões usam as variáveis
-   (--bg, --text, --border, --accent) e por isso acompanham cada estilo. */
+   O fundo escuro é o mesmo nos quatro estilos e nas duas cores; botões, legenda e contador usam
+   as variáveis (--bg, --text, --border, --accent) e acompanham cada estilo. Os estilos terminal,
+   retrô e natal refinam o visual nos seus próprios arquivos (seção "Visualizador de imagens").
+   --lb-gap é a distância dos botões até a borda da tela (respeita o recorte do celular). */
 .prose a.img-zoom { display: block; width: fit-content; max-width: 100%; margin: 0 auto; border: 0; background: none; text-decoration: none; cursor: zoom-in; }
 .prose a.img-zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .lightbox {
+  --lb-gap: 1.5rem;
+  --lb-btn: 2.75rem;
   position: fixed;
   inset: 0;
   width: 100vw;
@@ -903,7 +907,8 @@ a.externo::after {
   margin: 0;
   max-width: 100%;
   max-height: 100%;
-  padding: 3.5rem 4.5rem;
+  /* laterais livres para os botões (largura + folga dos dois lados) */
+  padding: calc(var(--lb-btn) + var(--lb-gap) * 2) calc(var(--lb-btn) + var(--lb-gap) * 2);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -913,14 +918,15 @@ a.externo::after {
 .lightbox-img {
   display: block;
   max-width: 100%;
-  max-height: calc(100vh - 11rem);
-  max-height: calc(100dvh - 11rem);
+  max-height: calc(100vh - 13rem);
+  max-height: calc(100dvh - 13rem);
   object-fit: contain;
+  border-radius: var(--radius);
   cursor: default;
 }
 .lightbox-legenda {
   max-width: 60rem;
-  padding: 0.35rem 0.75rem;
+  padding: 0.4rem 0.9rem;
   border-radius: var(--radius);
   background: var(--bg);
   font-size: 0.9rem;
@@ -928,39 +934,58 @@ a.externo::after {
 }
 .lightbox-btn {
   position: absolute;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--lb-btn);
+  height: var(--lb-btn);
   display: grid;
-  place-items: center;
-  padding: 0 0 0.2rem;
+  place-items: center; /* o ícone (SVG) fica no centro exato, em qualquer fonte */
+  padding: 0;
   border: 1px solid var(--border);
   border-radius: 50%;
   background: var(--bg);
   color: var(--text);
   font: inherit;
-  font-size: 1.75rem;
-  line-height: 1;
+  line-height: 0;
   cursor: pointer;
+}
+.lightbox-icone {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .lightbox-btn:hover { border-color: var(--accent); color: var(--accent); }
 .lightbox-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.lightbox-fechar { top: 0.75rem; right: 0.75rem; }
-.lightbox-anterior { left: 0.75rem; top: 50%; transform: translateY(-50%); }
-.lightbox-proxima { right: 0.75rem; top: 50%; transform: translateY(-50%); }
+.lightbox-fechar {
+  top: max(var(--lb-gap), env(safe-area-inset-top));
+  right: max(var(--lb-gap), env(safe-area-inset-right));
+}
+.lightbox-anterior, .lightbox-proxima { top: 50%; margin-top: calc(var(--lb-btn) / -2); }
+.lightbox-anterior { left: max(var(--lb-gap), env(safe-area-inset-left)); }
+.lightbox-proxima { right: max(var(--lb-gap), env(safe-area-inset-right)); }
 .lightbox-contador {
   position: absolute;
-  top: 1rem;
-  left: 1rem;
+  top: max(var(--lb-gap), env(safe-area-inset-top));
+  left: max(var(--lb-gap), env(safe-area-inset-left));
   margin: 0;
-  padding: 0.15rem 0.6rem;
+  padding: 0.35rem 0.8rem;
   border-radius: var(--radius);
   background: var(--bg);
   font-size: 0.85rem;
+  line-height: 1.2;
   color: var(--muted);
 }
 @media (max-width: 600px) {
-  .lightbox-figura { padding: 3.5rem 0.5rem 4.5rem; }
-  .lightbox-anterior, .lightbox-proxima { top: auto; bottom: 0.75rem; transform: none; }
-  .lightbox-anterior { left: 0.75rem; }
-  .lightbox-proxima { right: 0.75rem; }
+  .lightbox { --lb-gap: 1rem; }
+  /* no celular os botões de navegar descem para o rodapé, um de cada lado */
+  .lightbox-figura { padding: calc(var(--lb-btn) + var(--lb-gap) * 2) var(--lb-gap); }
+  .lightbox-img { max-height: calc(100dvh - 15rem); }
+  .lightbox-anterior, .lightbox-proxima {
+    top: auto;
+    margin-top: 0;
+    bottom: max(var(--lb-gap), env(safe-area-inset-bottom));
+  }
 }

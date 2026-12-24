@@ -5,6 +5,23 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-24 — Lightbox: margem, ícones centralizados e visual por estilo
+
+**O quê:** os botões do visualizador ganharam folga da borda da tela (1.5rem, com
+`safe-area-inset`), os ícones viraram SVG e terminal, retrô e natal ganharam visual próprio
+(ver `docs/14`).
+
+**Por quê:** os botões encostavam na borda e `‹` `›` apareciam deslocados, de um jeito
+diferente em cada fonte dos estilos.
+
+**O que dá para aprender:** caracteres de texto usados como ícone dependem das métricas da
+fonte (altura da linha, espaço acima e abaixo do glifo), por isso nunca ficam no centro exato.
+Um SVG com `viewBox` simétrico, dentro de um `display: grid; place-items: center`, não depende
+de fonte nenhuma. Antes de ajustar o CSS, confira no navegador: o "padding de 0.2rem" que eu
+tinha posto para compensar só consertava numa fonte.
+
+---
+
 ## 2026-12-24 — Visualizador de imagens (lightbox)
 
 **O quê:** clicar numa imagem de um post abre um visualizador em tela cheia com a versão

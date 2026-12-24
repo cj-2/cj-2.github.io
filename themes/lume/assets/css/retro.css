@@ -356,3 +356,30 @@
 [data-style="retro"] .cw-modal { box-shadow: none; }
 [data-style="retro"] .cw-rodape-aviso { color: var(--retro-btn-text); }
 [data-style="retro"] .cw-ler-mais, [data-style="retro"] .cw-thread > summary, [data-style="retro"] .cw-correcoes summary { color: var(--retro-link); }
+
+/* ---- Visualizador de imagens (lightbox): janela do Windows 95, botões e painéis em relevo ---- */
+[data-style="retro"] .lightbox-btn {
+  border: 2px solid;
+  border-color: var(--retro-hi) var(--retro-lo) var(--retro-lo) var(--retro-hi);
+  border-radius: 0;
+  background: var(--retro-btn);
+  color: var(--retro-btn-text);
+}
+[data-style="retro"] .lightbox-btn:hover { color: var(--accent); border-color: var(--retro-hi) var(--retro-lo) var(--retro-lo) var(--retro-hi); }
+[data-style="retro"] .lightbox-btn:active { border-color: var(--retro-lo) var(--retro-hi) var(--retro-hi) var(--retro-lo); }
+[data-style="retro"] .lightbox-icone { stroke-linecap: square; stroke-linejoin: miter; stroke-width: 3; }
+[data-style="retro"] .lightbox-img {
+  border: 3px solid;
+  border-color: var(--retro-hi) var(--retro-lo) var(--retro-lo) var(--retro-hi);
+  border-radius: 0;
+  background: var(--retro-btn);
+}
+[data-style="retro"] .lightbox-legenda,
+[data-style="retro"] .lightbox-contador {
+  border: 2px solid;
+  border-color: var(--retro-lo) var(--retro-hi) var(--retro-hi) var(--retro-lo); /* "afundado", como a barra de status */
+  border-radius: 0;
+  background: var(--retro-btn);
+  color: var(--retro-btn-text);
+  font-family: var(--font-serif);
+}

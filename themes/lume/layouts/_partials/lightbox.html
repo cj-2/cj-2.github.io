@@ -9,9 +9,9 @@
       <img class="lightbox-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
       <figcaption class="lightbox-legenda" hidden></figcaption>
     </figure>
-    <button type="button" class="lightbox-btn lightbox-fechar" data-lightbox="fechar" aria-label="Fechar">&times;</button>
-    <button type="button" class="lightbox-btn lightbox-anterior" data-lightbox="anterior" aria-label="Imagem anterior">&lsaquo;</button>
-    <button type="button" class="lightbox-btn lightbox-proxima" data-lightbox="proxima" aria-label="Próxima imagem">&rsaquo;</button>
+    <button type="button" class="lightbox-btn lightbox-fechar" data-lightbox="fechar" aria-label="Fechar"><svg class="lightbox-icone" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button type="button" class="lightbox-btn lightbox-anterior" data-lightbox="anterior" aria-label="Imagem anterior"><svg class="lightbox-icone" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15.5 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="lightbox-btn lightbox-proxima" data-lightbox="proxima" aria-label="Próxima imagem"><svg class="lightbox-icone" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8.5 5l7 7-7 7"/></svg></button>
     <p class="lightbox-contador" aria-live="polite"></p>
   </dialog>
   {{ $js := resources.Get "js/lightbox.js" | js.Build (dict "minify" hugo.IsProduction) }}

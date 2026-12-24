@@ -53,6 +53,22 @@ com testes em `tests/unit`, como o resto do tema.
 `--text`, `--border`, `--accent`), então acompanham os quatro estilos e as duas cores sem
 nenhuma variável nova.
 
+## Visual em cada estilo
+
+- **Normal:** botões redondos, legenda e contador em painéis arredondados.
+- **Terminal:** cantos de 4px, painéis de console em fonte monoespaçada e a legenda com o `# `
+  na frente, como nos posts.
+- **Retrô:** botões e painéis em relevo, estilo Windows 95 (os painéis de legenda e contador
+  ficam "afundados", como uma barra de status), moldura em relevo na imagem.
+- **Natal:** botões pixel (verdes, com sombra dura que afunda ao clicar), moldura dourada na
+  imagem, fundo de céu noturno.
+
+Os ícones (fechar, anterior, próxima) são **SVG** e não caracteres como `‹` `›` `×`: cada fonte
+desenha esses caracteres com um desvio diferente, e o SVG é centralizado pela geometria, igual
+em qualquer estilo. Nos estilos "quadrados" (terminal, retrô, natal) o traço tem pontas retas.
+A distância dos botões até a borda da tela é `--lb-gap` (1.5rem; 1rem no celular) e respeita o
+recorte da tela de celulares (`env(safe-area-inset-*)`).
+
 ## Limitações conhecidas
 
 - Uma imagem **dentro de um link** (`[![alt](foto.png)](https://...)`) geraria um `<a>` dentro
