@@ -13,6 +13,7 @@ blog/
 │   │   └── 0001-meu-primeiro-post/index.md   ← um post = uma pasta (page bundle)
 │   ├── categories/_index.md, tags/_index.md  ← só fixam o título das páginas de taxonomia
 │   ├── blogs/_index.md     ← página de blogs recomendados (dados em data/blogs.json)
+│   ├── revisoes/           ← sugestões de escrita, uma pasta por revisão (criadas pela skill /revisar; ver 16)
 │   └── .obsidian/          ← configuração do Obsidian (o Hugo ignora pastas com ponto)
 ├── data/                   ← dados para os templates (agentes, comentários, blogs...)
 ├── i18n/                   ← (vazia) traduções de textos da interface

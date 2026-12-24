@@ -5,6 +5,123 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-24 — Revisão em seções por tipo, com negrito no que muda
+
+**O quê:** a página de revisão deixou de ser uma lista (`Trecho:`, `Sugestão:`, `Por quê:`...). Agora
+as sugestões são agrupadas por tipo (`## Crase (2)`), cada uma é uma seção `### Linha N` com a frase em
+citação ("como está" e "como poderia ficar") e **negrito só nas palavras que mudam**. O motivo e o
+comentário da segunda leitura viram parágrafos.
+
+**Por quê:** lista de campos cansa de ler e não mostra *onde*, dentro da frase, está o erro.
+
+**Aprendizado:** para achar o que mudou entre duas frases, o `difflib.SequenceMatcher` do Python
+compara listas; quebrar o texto em "tokens" (palavras, espaços, pontuação) dá um negrito por palavra
+em vez de por letra. E texto do dono dentro de Markdown precisa ser escapado: um `*` dele viraria
+negrito sem aviso (daí o teste `\***estrela**\*`).
+
+---
+
+## 2026-12-24 — Número da linha nas revisões
+
+**O quê:** cada sugestão da revisão agora mostra `Linha: N` (ou `N a M`, ou `6, 8` quando o trecho se
+repete). O `revisoes.py` calcula sozinho, a partir do arquivo original.
+
+**Por quê:** sugestão do dono: com o número da linha fica mais fácil achar o ponto no editor.
+
+**O que dá para aprender:**
+- *Não peça ao modelo o que o código calcula melhor:* contar linhas é determinístico, então o script
+  faz (e um teste cobre CRLF, trecho em várias linhas e trecho repetido); o agente só informa o trecho.
+- *Mapear posições:* a busca ignora diferenças de espaço (para tolerar quebras no meio da frase),
+  então o script guarda, para cada caractere do texto normalizado, a posição no texto original e só
+  depois converte posição em linha.
+- *Windows e quebras de linha:* o `write_text` do Python no Windows grava CRLF; um teste que "troca
+  `\n` por `\r\n`" dobrava o `\r`. Ao testar CRLF, normalize antes.
+
+---
+
+## 2026-12-24 — Segunda leitura comenta e ajusta, em vez de descartar
+
+**O quê:** o conferente deixou de descartar sugestões. Cada uma recebe um veredito (`confirmada`,
+`ajustada` com versão nova + original, ou `duvidosa`), sempre com comentário, e os erros novos que ele
+acha entram marcados como `nova`. Tudo aparece na página da revisão. No `criar`, o campo
+`segunda_leitura` virou `true/false` e cada sugestão aceita `conferencia`.
+
+**Por quê:** pedido do dono: descartar escondia o que era e tirava a decisão dele. Agora ele vê a
+sugestão, a opinião do segundo agente e decide.
+
+**O que dá para aprender:**
+- *Filtrar em silêncio tira poder de quem decide:* quando a decisão final é humana, o melhor
+  trabalho de uma "segunda opinião" é **anotar** (confirmar, ajustar, duvidar), não apagar.
+- *Guardar a original:* uma sugestão ajustada mantém a anterior ao lado, para comparar.
+- *Validar o que importa:* o script recusa `duvidosa`/`ajustada` sem comentário, para a dúvida nunca
+  chegar vazia ao dono.
+
+---
+
+## 2026-12-24 — Segunda leitura na revisão (dupla checagem)
+
+**O quê:** novo subagente `conferente-de-revisao` (`.claude/agents/`, só lê). A skill `/revisar`
+passou a chamá-lo antes de gravar: ele confere cada sugestão (`manter`/`descartar`) e pode propor
+`novas`. O `criar` aceita o campo opcional `segunda_leitura` e a página mostra o que foi
+descartado/adicionado.
+
+**Por quê:** pergunta do dono: a revisão fazia dupla checagem? Não fazia: só o script conferia que
+o trecho existia, não que a sugestão estava certa nem que preservava a voz.
+
+**O que dá para aprender:**
+- *Segunda opinião funciona melhor com contexto limpo:* o conferente recebe só o texto e a lista,
+  não o raciocínio do primeiro agente, então não concorda por inércia.
+- *Viés conservador onde o erro custa caro:* o custo de uma sugestão errada (irritar o dono, mexer
+  na voz) é maior que o de deixar passar um erro pequeno, então na dúvida o conferente descarta.
+- *Transparência:* o que foi descartado aparece no resumo do chat, para o dono poder discordar.
+
+---
+
+## 2026-12-24 — Revisão também dos textos do site
+
+**O quê:** a skill `/revisar` ganhou um segundo alvo, `site`: menu e `params` do `hugo.toml`,
+`data/*.json`, páginas fixas (`content/*/_index.md`), templates do tema e textos do JavaScript.
+Erros de escrita na interface passam a aparecer em **Revisões**, como os dos posts. O `listar`
+devolve um item `site` com `arquivos_mudados`; cada sugestão leva o campo `arquivo`. Template:
+`page.html` troca o aviso e some com o link do post quando a revisão é do site.
+
+**Por quê:** pedido do dono: texto errado na interface ou em qualquer outro lugar do blog também
+deve ser apontado.
+
+**O que dá para aprender:**
+- *Generalizar sem duplicar:* em vez de uma segunda skill, o "alvo" virou um parâmetro (pasta do
+  post ou `site`), e só o que muda de verdade (de onde vem o texto, como se detecta edição) tem
+  ramo próprio.
+- *Hash por arquivo:* para o site, um hash só não diz **o que** mudou. Guardar um mapa
+  arquivo → hash numa linha JSON do front matter permite ao agente ler só os arquivos editados.
+- *Texto de interface mora em código:* revisar templates exige separar o que o visitante lê do
+  que é código (classes, chaves, funções do Hugo); essa separação ficou nas regras do `SKILL.md`.
+
+---
+
+## 2026-12-24 — Seção Revisões e skill /revisar
+
+**O quê:** nova seção `/revisoes/` (menu "Revisões") com sugestões de correção de escrita para os
+posts, e a skill `/revisar`, que faz o agente de código ler os posts editados e gravar uma página
+de revisão por rodada. Peças: `.claude/skills/revisar/` (`SKILL.md` + `revisoes.py`),
+`content/revisoes/_index.md`, `layouts/revisoes/section.html` e `page.html`, item no `[menu]`,
+testes (`test_revisoes.py`, `revisoes.test.mjs`) e `docs/16-revisoes.md`.
+
+**Por quê:** pedido do dono: um revisor de escrita parecido com o Corretor, mas que **só sugira**.
+O texto e a voz são dele; ele escolhe o que mudar e corrige sozinho.
+
+**O que dá para aprender:**
+- *Regras importantes viram código, não só instrução:* "não altere os posts" está no `SKILL.md`, mas
+  o script também só sabe criar páginas novas, e recusa qualquer `trecho` que não exista no post.
+  Assim uma alucinação do agente não vira "citação falsa" publicada.
+- *Detectar edição sem depender de commit nem de front matter:* o hash do `index.md` guardado na
+  revisão (mesma ideia do `/comentar`) diz se o texto mudou desde a última rodada.
+- *Pasta com o nome da seção em `layouts/`* (`layouts/revisoes/`) dá templates só para ela.
+- *Escapar Markdown:* trechos do texto do dono passam por escape (`*`, `_`, `#`...) para aparecerem
+  literalmente na página.
+
+---
+
 ## 2026-12-24 — Legenda de imagem com aspas
 
 **O quê:** o render hook de imagens agora tira a barra dos escapes do Markdown na legenda

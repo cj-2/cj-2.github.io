@@ -76,3 +76,5 @@ terminal, em relevo no retrô, pixel no natal). As bolinhas viram quadradinhos n
 
 Referências: <https://developer.mozilla.org/pt-BR/docs/Web/CSS/CSS_scroll_snap> e
 <https://gohugo.io/methods/shortcode/inner/>.
+
+Próximo: [16-revisoes.md](16-revisoes.md) · Índice: [README.md](README.md)

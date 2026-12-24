@@ -1,0 +1,14 @@
+{{/* Lista de revisões (/revisoes/), agrupadas por ano como os posts. Cada revisão é uma página
+     criada pela skill /revisar (ver docs/16-revisoes.md). */}}
+{{ define "main" }}
+  {{ partial "prompt.html" (dict "page" . "cmd" "ls -l") }}
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </header>
+  {{ with .Pages }}
+    {{ partial "post-list.html" . }}
+  {{ else }}
+    <p>Nenhuma revisão ainda.</p>
+  {{ end }}
+{{ end }}
