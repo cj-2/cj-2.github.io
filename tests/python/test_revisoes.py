@@ -448,5 +448,55 @@ class TestSegundaLeitura(Base):
         self.assertEqual(item["sugestao"], "Eu fui à loja,")
 
 
+class TestLinhas(Base):
+    """A página mostra a linha (do arquivo, como o editor mostra) de cada trecho, calculada pelo script."""
+
+    def pagina(self):
+        return self.paginas()[0].read_text(encoding="utf-8")
+
+    def sug(self, trecho, sugestao="outra coisa", **extra):
+        return {"trecho": trecho, "sugestao": sugestao, **extra}
+
+    def test_mostra_a_linha_do_trecho_contando_o_front_matter(self):
+        self.criar_post("0001-a")  # linhas 1-4: front matter, 5: vazia, 6: "Eu fui na loja ontem."
+        self.criar("0001-a", {"resumo": "x", "sugestoes": [SUGESTAO]})
+        self.assertIn("- **Linha:** 6\n", self.pagina())
+
+    def test_trecho_que_atravessa_linhas_mostra_o_intervalo(self):
+        self.criar_post("0001-a", corpo="Uma frase que foi\nquebrada em duas linhas.\n")
+        self.criar("0001-a", {"resumo": "x", "sugestoes": [self.sug("frase que foi quebrada")]})
+        self.assertIn("- **Linha:** 6 a 7\n", self.pagina())
+
+    def test_trecho_repetido_lista_as_linhas_sem_repetir_a_mesma(self):
+        self.criar_post("0001-a", corpo="banana e banana\n\noutra banana aqui.\n")
+        self.criar("0001-a", {"resumo": "x", "sugestoes": [self.sug("banana")]})
+        self.assertIn("- **Linha:** 6, 8\n", self.pagina())
+
+    def test_muitas_ocorrencias_mostram_so_as_primeiras(self):
+        self.criar_post("0001-a", corpo="\n".join(["ponto"] * 8) + "\n")
+        self.criar("0001-a", {"resumo": "x", "sugestoes": [self.sug("ponto")]})
+        self.assertRegex(self.pagina(), r"- \*\*Linha:\*\* 6, 7, 8, 9, 10 \(e mais 3\)")
+
+    def test_arquivo_com_crlf_conta_certo(self):
+        caminho = self.criar_post("0001-a")
+        caminho.write_bytes(caminho.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))  # CRLF de verdade, sem dobrar
+        self.criar("0001-a", {"resumo": "x", "sugestoes": [SUGESTAO]})
+        self.assertIn("- **Linha:** 6\n", self.pagina())
+
+    def test_site_mostra_a_linha_dentro_do_arquivo_indicado(self):
+        self.criar_post("0001-a")
+        arq = self.tmp / "hugo.toml"
+        arq.write_text("title = 'Meu blog'\nname = 'Revisoes'\n", encoding="utf-8")
+        self.criar("site", {"resumo": "x", "sugestoes": [self.sug("Revisoes", "Revisões", arquivo="hugo.toml")]})
+        texto = self.pagina()
+        self.assertIn("- **Arquivo:** hugo.toml\n- **Linha:** 2\n", texto)
+
+    def test_anteriores_continua_lendo_trecho_e_sugestao(self):
+        self.criar_post("0001-a")
+        self.criar("0001-a", {"resumo": "x", "sugestoes": [SUGESTAO]})
+        (item,) = self.anteriores("0001-a")
+        self.assertEqual((item["trecho"], item["sugestao"]), ("Eu fui na loja", "Eu fui à loja"))
+
+
 if __name__ == "__main__":
     unittest.main()

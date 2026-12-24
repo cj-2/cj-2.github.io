@@ -5,6 +5,24 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-24 — Número da linha nas revisões
+
+**O quê:** cada sugestão da revisão agora mostra `Linha: N` (ou `N a M`, ou `6, 8` quando o trecho se
+repete). O `revisoes.py` calcula sozinho, a partir do arquivo original.
+
+**Por quê:** sugestão do dono: com o número da linha fica mais fácil achar o ponto no editor.
+
+**O que dá para aprender:**
+- *Não peça ao modelo o que o código calcula melhor:* contar linhas é determinístico, então o script
+  faz (e um teste cobre CRLF, trecho em várias linhas e trecho repetido); o agente só informa o trecho.
+- *Mapear posições:* a busca ignora diferenças de espaço (para tolerar quebras no meio da frase),
+  então o script guarda, para cada caractere do texto normalizado, a posição no texto original e só
+  depois converte posição em linha.
+- *Windows e quebras de linha:* o `write_text` do Python no Windows grava CRLF; um teste que "troca
+  `\n` por `\r\n`" dobrava o `\r`. Ao testar CRLF, normalize antes.
+
+---
+
 ## 2026-12-24 — Segunda leitura comenta e ajusta, em vez de descartar
 
 **O quê:** o conferente deixou de descartar sugestões. Cada uma recebe um veredito (`confirmada`,

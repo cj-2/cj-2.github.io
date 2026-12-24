@@ -140,6 +140,13 @@ Duas coisas pequenas.
   citaria trechos de um texto que ainda não é público; aparece no `hugo server -D`). Revisão de
   post publicado ou de rascunho público nasce publicada. Para publicar a de um rascunho, é só trocar
   para `draft: false`.
+- **Número da linha:** cada sugestão mostra `Linha: 24` (e, no site, o `Arquivo` logo acima). Quem
+  calcula é o script, não o agente (conta de linha é fácil de errar): ele procura o trecho no arquivo
+  original e conta as quebras de linha como o editor faz (a linha 1 é o `---` do front matter;
+  arquivos com CRLF contam igual). Trecho que atravessa linhas aparece como `24 a 25`; trecho que
+  se repete, como `6, 8` (até 5 ocorrências, depois "(e mais N)"). **É a linha no momento da
+  revisão:** se você editar o texto depois, os números antigos podem deslocar; use o `Trecho` para
+  achar o lugar.
 - O Markdown dos trechos é **escapado** pelo script (`*`, `_`, `#`... ganham barra) para o trecho
   aparecer literalmente, sem virar negrito ou lista.
 

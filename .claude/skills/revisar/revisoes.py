@@ -17,7 +17,7 @@ content/revisoes/. Comandos (rode a partir da raiz do projeto):
 
   python .claude/skills/revisar/revisoes.py criar <pasta-do-artigo | site>
       Lê da entrada padrão um JSON {"resumo": "...", "sugestoes": [{"trecho", "sugestao",
-      "motivo", "tipo"}]} (para "site", cada sugestão traz também "arquivo"; opcional:
+      "motivo", "tipo"}]} (a linha de cada trecho é calculada aqui, não informada) (para "site", cada sugestão traz também "arquivo"; opcional:
       "segunda_leitura": true, quando um segundo agente conferiu as sugestões, e então cada sugestão
       pode trazer "conferencia": {"veredito": confirmada|ajustada|duvidosa|nova, "comentario",
       "original"}; nada é descartado, tudo aparece na página), confere se cada trecho existe MESMO no artigo e cria a página
@@ -212,6 +212,36 @@ def anteriores(alvo):
     print(json.dumps(saida, ensure_ascii=False, indent=2))
 
 
+def linhas_do_trecho(bruto, trecho):
+    """Texto com a(s) linha(s) em que o trecho aparece no arquivo, como um editor numera (a partir de 1).
+
+    A busca ignora diferenças de espaço e quebra de linha (como a validação do trecho). Trecho que
+    atravessa linhas vira "6 a 7"; repetido, "6, 8" (até 5 ocorrências, depois "(e mais N)")."""
+    letras, posicoes, espaco_antes = [], [], True
+    for i, c in enumerate(bruto):
+        if c.isspace():
+            if not espaco_antes:
+                letras.append(" ")
+                posicoes.append(i)
+            espaco_antes = True
+        else:
+            letras.append(c)
+            posicoes.append(i)
+            espaco_antes = False
+    normal = "".join(letras)
+    achadas, inicio = [], normal.find(trecho)
+    while inicio != -1:
+        primeira = bruto.count("\n", 0, posicoes[inicio]) + 1
+        ultima = bruto.count("\n", 0, posicoes[inicio + len(trecho) - 1]) + 1
+        par = (primeira, ultima)
+        if par not in achadas:
+            achadas.append(par)
+        inicio = normal.find(trecho, inicio + len(trecho))
+    nomes = [str(a) if a == b else f"{a} a {b}" for a, b in achadas]
+    texto = ", ".join(nomes[:5])
+    return texto + (f" (e mais {len(nomes) - 5})" if len(nomes) > 5 else "")
+
+
 VEREDITOS = ("confirmada", "ajustada", "duvidosa", "nova")
 
 
@@ -331,6 +361,8 @@ def montar_pagina(titulo, alvo, rascunho, momento, hash_ou_hashes, resumo, suges
             corpo += [f"### {i}{etiqueta}", ""]
             if "arquivo" in sg:
                 corpo.append(f"- **Arquivo:** {escapar(sg['arquivo'])}")
+            if sg.get("linhas"):
+                corpo.append(f"- **Linha:** {sg['linhas']}")
             corpo += [f"- **Trecho:** {escapar(sg['trecho'])}", f"- **Sugestão:** {escapar(sg['sugestao'])}"]
             conf = sg.get("conferencia")
             if conf and conf["veredito"] == "ajustada":
@@ -353,6 +385,13 @@ def criar(alvo):
         sys.exit(f"JSON inválido: {erro}")
 
     resumo, sugestoes, segunda = validar(dados, textos, alvo == SITE)
+    brutos = {}  # texto original de cada arquivo (com as quebras de linha), para numerar as linhas
+    for sg in sugestoes:
+        arquivo = sg.get("arquivo")
+        if arquivo not in brutos:
+            caminho = RAIZ / arquivo if arquivo else POSTS / alvo / "index.md"
+            brutos[arquivo] = caminho.read_text(encoding="utf-8")
+        sg["linhas"] = linhas_do_trecho(brutos[arquivo], sg["trecho"])
     momento = agora()
     if alvo == SITE:
         # Texto do site já é público (está no repositório e no ar): a revisão nasce publicada.
