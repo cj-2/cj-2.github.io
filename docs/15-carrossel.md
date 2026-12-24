@@ -21,8 +21,15 @@ Envolva as imagens (escritas como sempre, com os mesmos sufixos e legendas) no s
 - `titulo` é opcional: dá nome ao carrossel para leitores de tela.
 - Cada foto aparece na **sua própria proporção** (a em pé fica em pé), com no máximo 70% da
   altura da tela. A faixa tem a altura da maior foto e as menores ficam centralizadas.
-- Use imagens grandes (o padrão, 1000px, já serve): no carrossel o slide ocupa a largura toda,
-  então `#pequena` ou `#media` não encolhem a foto, só limitam a resolução gerada.
+- **Os sufixos de tamanho valem no carrossel.** O slide ocupa a largura toda, mas a imagem
+  aparece no tamanho do arquivo gerado, centralizada: `#pequena` mostra a foto com 400px de
+  largura, `#media` com 700px, e o padrão (1000px) ocupa a faixa inteira em telas largas. Para
+  uma foto preencher o carrossel, deixe sem sufixo (ou `#cheia`).
+- **Dois limites** valem para todas: a imagem nunca passa da largura do slide e nunca passa de
+  70% da altura da tela (máximo de 40rem), sempre mantendo a proporção. Por isso uma foto em pé
+  fica menor do que o tamanho pedido, e um original grande (`#original`) é reduzido para caber.
+  O `#original` continua valendo para o arquivo (sem reduzir nem trocar o formato); para ver a
+  foto em tamanho cheio, é só clicar e usar o visualizador.
 - Com uma imagem só dentro do shortcode não há setas nem bolinhas.
 
 | Ação | Como |
