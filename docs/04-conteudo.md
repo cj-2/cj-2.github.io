@@ -147,6 +147,23 @@ build:
   publishResources: false   # não publica o arquivo original
 ```
 
+### Legenda com aspas dentro
+
+O texto entre aspas depois do caminho é a legenda. Se ela tiver aspas **duplas** soltas, o
+Markdown acha que o título acabou na segunda aspa e a imagem **não é reconhecida**: a página mostra
+o texto cru `![alt](foto.png ...)`. O mesmo acontece com espaço antes ou depois do `#`
+(`foto.png #media`, `foto.png# media`). Três jeitos de escrever aspas na legenda:
+
+```markdown
+![alt](foto.png "Está vazio de “pontinhos” hoje")      aspas curvas (recomendado)
+![alt](foto.png 'Está vazio de "pontinhos" hoje')      legenda entre aspas simples
+![alt](foto.png "Está vazio de \"pontinhos\" hoje")    aspas escapadas com barra
+```
+
+Errado: `"Está vazio de "pontinhos" hoje"`. Quem escapa com barra (`\"`, `\*`, `\\`) recebe o
+caractere sem a barra; barra antes de letra (`C:\temp`) fica como escrita. Dentro da legenda o
+Markdown **não** é interpretado (`*itálico*` aparece com os asteriscos).
+
 Sempre escreva a descrição (`alt`): ela é lida por leitores de tela. Detalhes técnicos em
 [05-tema-lume.md](05-tema-lume.md#imagens-render-hook).
 

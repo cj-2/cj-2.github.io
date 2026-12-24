@@ -5,6 +5,23 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-24 — Legenda de imagem com aspas
+
+**O quê:** o render hook de imagens agora tira a barra dos escapes do Markdown na legenda
+(`\"` vira `"`, `\*` vira `*`; `C:\temp` fica igual). `docs/04` explica como escrever aspas numa
+legenda.
+
+**Por quê:** uma legenda com aspas duplas soltas (`"Está vazio de "pontinhos" hoje"`) fazia a
+imagem aparecer como texto cru. O hook não tem como consertar isso (quem decide é o parser do
+Markdown, antes do tema), mas dava para melhorar a alternativa de escapar com barra, que mostrava
+a barra na legenda.
+
+**O que dá para aprender:** "a imagem quebrou" pode ser Markdown inválido, não bug do tema:
+confira primeiro se a página mostra `![...](...)` como texto. E o Hugo entrega o título da imagem
+**cru** ao render hook (com as barras de escape); quem quiser o texto final precisa tratá-lo.
+
+---
+
 ## 2026-12-24 — Carrossel de imagens
 
 **O quê:** shortcode `{{< carrossel titulo="..." >}}` com várias imagens numa faixa de rolagem
