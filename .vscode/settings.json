@@ -1,4 +1,26 @@
 {
     "[markdown]": {
-    }
+    },
+    "files.exclude": {
+        "**/*.test.{js,jsx,ts,tsx,mjs,cjs,mts,cts}": true,
+        "**/*.spec.{js,jsx,ts,tsx,mjs,cjs,mts,cts}": true,
+        "**/*Test.java": true,
+        "**/*Tests.java": true,
+        "**/*IT.java": true,
+        "**/*_test.go": true,
+        "**/test_*.py": true,
+        "**/*_test.py": true,
+        "**/__tests__": true,
+        ".github": true,
+        ".vscode": true,
+        ".claude": true,
+        "tests": true
+    },
+    "explorer.excludeGitIgnore": true,
+    "meuKit.esconder.items": [
+        ".claude",
+        ".github",
+        ".vscode",
+        "tests"
+    ]
 }
