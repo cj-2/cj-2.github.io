@@ -1,185 +1,106 @@
 ---
 title: Minha pequena obsessão
-description: O que contava nunca contou, e como redesenhar o seu passado.
+description: Que me persegue quase a vida inteira.
 date: 2026-11-29T14:48:29.064Z
 preview: ""
 draft: true
 publicDraft: false
 tags:
-    - github
-    - projetos
-    - ai
+    - pessoal
+    - pomodoro
 categories: 
-    - Projetos
+    - Pessoal
 slug: minha-pequena-obsessao
 build:
   publishResources: false
 ---
 
-# Minha pequena obsessão
+# A obsessão
 
-Quando decidi entrar na área de programação, eu experienciei um dos meus maiores surtos de hiperfoco depois de adulto. Agora não consigo lembrar de cabeça, mas pelo que me lembro foram mais ou menos 3 meses estudando mais de 12 horas por dia com cursos da internet sobre programação web, `javascript`, front-end e um framework chamado `vue.js`.
+Quando decidi entrar na área de programação, eu experienciei um dos meus maiores surtos de hiperfoco como adulto. 
 
-No início não sabia muito bem o que estava fazendo, segui alguns cursos da _Udemy_, mastiguei o que dava para mastigar daqueles cursos enormes que são bem comuns, que ganham muitas vezes na quantidade e não necessariamente na qualidade.
+Agora não consigo lembrar a conta de cabeça, mas pelo que me lembro foram mais ou menos três meses estudando mais de doze horas por dia com cursos da internet sobre: programação Web, JavaScript, _Front-End_ e um _framework_ chamado Vue.js.
 
-Tive sorte de pegar alguns cursos bons e aprendi bastante coisa. Não o suficiente para se declarar um profissional na área, mas mesmo assim no final desses 3 meses uma empresa confiou em mim e me contratou.
+No início não sabia muito bem o que estava fazendo, segui alguns cursos da Udemy, mastiguei o que dava para mastigar daqueles cursos enormes que ganham muitas vezes na quantidade e não necessariamente na qualidade.
 
-Uma puta sorte, vou te dizer. Mas era uma realidade da época, era pouco depois de que começou a pandemia e as empresas estavam contratando sem olhar muito experiência ou faculdade... Entrei nessa leva.
+Tive sorte de estudar com alguns cursos bons e aprendi bastante coisa, alguns PDFs também ajudaram. Não o suficiente para se declarar um profissional na área, mas mesmo assim no final desses três meses uma empresa confiou em mim e me contratou.
 
-Olhando para trás, eu fico satisfeito de ter tido a experiência de ter trabalhado como programador na perspectiva mais antiga, no estilo mecânico e escritor de código.
+Uma puta sorte, vou te dizer. Mas era uma realidade da época, foi um pouco depois do início da pandemia e as empresas estavam contratando sem olhar muito as experiências ou se você possuía alguma faculdade... Entrei nessa leva.
 
-Outra sorte minha é que eu sempre fui muito curioso (um pouco preguiçoso também) e me manti aprendendo durante os anos de carreira até aqui.
+Olhando para trás, eu fico satisfeito de ter tido a experiência de ter trabalhado como programador na perspectiva mais antiga, no estilo mecânico e escritor de código. Era o que o mercado precisava naquele momento e eu conseguia entregar.
+
+Outro detalhe importante é que sempre fui muito curioso (um pouco preguiçoso) e continuei estudando a medida que passava os anos, corri atrás de concluir um curso superior e consegui chegar até aqui. De certa forma, acredito que foi isso que me salvou, e nesse momento que escrevo o texto, ainda estou empregado. 
 
 ## O que andava junto
 
-Junto com a obsessão (você pode chamar de hiperfoco caso ache que obsessão é uma palavra muito pesada) veio uma necessidade pulsante de visualizar meu progresso e para isso me agarrei a mais de um "contador", indo tanto de caderninho registrando quantos Pomodoros fiz em cada matéria, até extensões de navegador e editor de códigos que me vigiava 100% do tempo.
+Embalado com minha obsessão (você pode chamar de hiperfoco caso ache que obsessão é uma palavra muito forte) veio também uma necessidade pulsante de visualizar meu progresso, e para conseguir fazer isso, me agarrei a uma forma de mensurar meu tempo, indo de um caderninho que registrava quantos _Pomodoros_ fiz em no dia a dia, até extensões de navegador e editor de códigos que me vigiava 100% do tempo.
 
 Se não me esquecer, irei anexar aqui uma foto desse caderninho!
 
-### O controle do meu tempo 
+{{< carrossel titulo="Agenda de 2021 com meus registros de estudos." >}}
+![Agenda de Pomodoros](./img/agenda-antiga.jpg "Minha agenda antiga, já castigada pelo tempo.")
+![30 de Abril](./img/30-abril.jpg "Conclusão do mês e cálculos.")
+![Dia 03 de Maio](./img/03-maio.jpg "E o próximo mês já começa...")
+{{< /carrossel >}}
 
-Todo o tempo que podia gastava programando me deixava empolgado e mais focado em continuar "pontuando" em minhas ferramentas de progresso imaginários.
+Tá aí, meu caderninho.
 
-A medida que fui melhorando minhas habilidades de desenvolvedor, até cheguei a criar alguns projetos que envolviam cronômetros, painéis gráficos e tabelas, tudo para conseguir visualizar meu "esforço". 
+## O controle do meu tempo 
+
+Todo o tempo que passava programando me deixava empolgado e mais focado em continuar "pontuando" em meus métodos de registrar progresso.
+
+A medida que fui melhorando minhas habilidades de desenvolvedor, até cheguei a criar alguns projetos que envolviam cronômetros, painéis gráficos e tabelas, tudo para conseguir visualizar meu esforço. 
 
 Nesse caminho houve um projeto que acabou se destacando mais e estou preparando alguns textos para falar sobre sua importância durante minha carreira.
 
-Essa obsessão acabou se tornando algo impactante durante um período da minha vida, e até fez sentido na época. 
+Essa obsessão acabou se tornando algo impactante durante um período da minha vida, e até fez sentido por um tempo, mas em algum momento acabou parando e fazer sentido.
 
-Algo parecido já havia acontecido antes, em menor escala, já que bem antes de tentar ganhar a vida na área de tecnologia, em uma de minhas tentativas sem sucesso de me manter focado nos estudos e passar em uma faculdade (não aconteceu naquela época), já vinha utilizando do _Pomodoro_ ao meu favor.
+Algo parecido já havia acontecido antes, em menor escala, já que bem antes de tentar ganhar a vida na área de tecnologia, em uma de minhas tentativas sem sucesso de me manter focado nos estudos e passar em uma faculdade (não aconteceu naquela época), já vinha utilizando a técnica do _Pomodoro_ ao meu favor.
 
-Acredito que se a pessoa que está lendo esse texto agora já tenha procurado técnicas de estudo para se manter focado em uma tarefa deva saber do que se trata a técnica do _Pomodoro_, mas caso não saiba, não tem problema, nesse [link aqui](https://pt.wikipedia.org/wiki/T%C3%A9cnica_pomodoro) do _Wikipedia_ tem um explicação melhor do que eu poderia dar.
+Presumo que caso a pessoa que está lendo esse texto já tenha procurado técnicas de estudo para se manter focado deva saber do que se trata a técnica do _Pomodoro_, mas caso não saiba, não tem problema, nesse [link aqui](https://pt.wikipedia.org/wiki/T%C3%A9cnica_pomodoro) do _Wikipedia_ tem uma explicação melhor do que eu poderia dar.
 
-É engraçado, e um pouco louco pensar sobre isso, já que essa tentativa de "guardar" o meu tempo gasto em atividade produtivas é algo que vem me acompanhando a um bom tempo, muito antes de começar a me aventurar na arte dos computadores.
+É engraçado, e um pouco louco pensar sobre isso, já que essa tentativa de trancafiar o meu tempo gasto em atividades produtivas é algo que vem me acompanhando a um bom tempo, muito antes de começar a me aventurar na arte dos computadores.
 
-<!-- Reconstrução do texto parou aqui -->
+Posso dizer também que essa obsessão tenha berado à um gerenciamento tóxico de mim mesmo.
 
-## Recuperando o fio da meada
+## Meu micro gerenciamento
 
-Retornando ao assunto, antes que eu te leve para um outro lugar bem longe do intuito desse texto... A forma que eu "gravava" meu tempo no início da carreira estava aqui: [\@caarlos](https://wakatime.com/@caarlos). Essa ferramenta chamada [WakaTime](https://wakatime.com/).
+Em uma parte do texto acima, havia mencionado sobre extensões que utilizei para registrar meu tempo programando, e essa menção aqui pode ser um pouco controversa dependendo da experiência do leitor.
 
-> Nota: Conversando com colegas de trabalhado sobre essa ferramenta, descobri que algumas pessoas têm uma péssima memória dessa ferramenta, já que em algumas empresas já foi utilizada para fazer micro gestão dos funcionários... Deus me livre!
+A ferramenta se trata do [WakaTime](https://wakatime.com/), que acompanhado de extensões para editores de código e navegadores, conseguia gravar quanto tempo estava sendo utilizado em cada linguagem de programação, no debug e utilizando os editores de código.
 
-Irei incluir um print da minha página pois não sei quanto tempo essa ferramenta deve ficar de pé:
+Meu progresso era registrado nesse perfil: [\@caarlos](https://wakatime.com/@caarlos). Os _status_ do último ano estão todos zerados, já que em algum momento simplesmente parei de utilizar já que não fazia mais questão.
 
-![Painel do WakaTime, está vazio de "pontinhos" por que parei de usar a um bom tempo.](./img/wakatime.png#original)
+O engraçado é que, conversando com alguns colegas de trabalhado sobre o site, descobri que algumas profissionais possuem uma péssima memória dessa ferramenta, já que em algumas empresas já foi utilizada para fazer micro gestão dos funcionários... 
 
-> Não mudei nada, nem foto, urls e o nick de usuário por "respeito" ao meu passado.
+Irei incluir um _print_ da minha página, pois não sei quanto tempo essa ferramenta deve ficar de pé:
 
-Todo esse tempo com toda certeza me trazia um sentimento enorme de conquista no meu início de carreira... Fui bobo, mas fui feliz. Meus colegas que foram micro-gerenciados nem tanto.
+![Minha página no WakaTime](./img/wakatime.png#original "Está vazio de \"pontinhos\" por que parei de usar a um bom tempo.")
 
-## A noção do passado
+> Não mudei nada por respeito e preservação do meu passado.
 
-Com quase toda certeza, uma boa parte das pessoas que estão nesse mundo já sentiram vontade de mudar alguma coisa do passado… Eu pessoalmente não interpretaria várias bobagens se tivesse a cabeça de hoje.
+Esses gráficos e números me traziam um sentimento de conquista no início da minha carreira.
 
-> _Mas e se pudéssemos mudar alguma coisa do passado?_
+## Meu querido Github
 
-Infelizmente viagens no tempo não parecem muito viáveis já que ninguém voltou para levar de arrasta o "bigodinho", e se voltou ficou com preguiça de mudar as coisas.
+Alheio a isso, os _status_ do _Github_ também serviram de insumo para massagear meu ego e contribuir com minha sensação de conquista: 
 
-Mas existem algumas formas de "re-escrever" o passado.
+![Meu 2024 no Github.](./img/github-2024.png#original "Meu 2024 estava até bem \"desenhadinho\".")
 
-## O que foi tratado como verdade
+Link do gráfico [aqui](https://github.com/cj-2?tab=overview&from=2024-12-01&to=2024-12-31).
 
-Por um bom tempo, um detalhe apesar de um pouco óbvio me passou despercebido, um dos indicativos que utilizava para visualizar meu "sucesso", e que desenhava um belo jardim de pontinhos verdes sempre dependeu de uma honestidade do seu autor.  
+Aqui pode ser um gancho para falar um pouco sobre desapego, já que nesse ano (2026) cheguei a um ponto de bagunçar as coisas da seguinte forma:
 
-![Meu progresso de 2024, estava até bem "desenhadinho".](./img/github-2024.png#original)
+{{< carrossel titulo="Desenhos nos históricos do GitHub." >}}
+![2019](./img/we-are.png#original "Essa é uma referência de One Piece.")
+![2019](./img/gnomo.png#original "Um gnomo para deixar a vida de todo mundo mais mágica.")
+![2018](./img/no-pc.png#original "Auto retrato em pixel art da minha vida agitada.")
+{{< /carrossel >}}
 
-Link do meu gráfico de 2024 [aqui](https://github.com/cj-2?tab=overview&from=2024-12-01&to=2024-12-31).
+Como eu fiz isso deve render um tutorial, estou desenvolvendo também uma ferramenta para desenhar… O conteúdo "original" desse artigo aqui era sobre como fazer isso, mas o texto não tinha ficado bom e quebrei no que está lendo agora e um próximo ensinando a fazer essa bobagem.
 
-Os `commits` sempre foram modificáveis e nunca refletiram o momento exato em que cada modificação foi feita em um projeto. Essa liberdade sempre existiu e caso queira desenhar um pequeno pontinho em qualquer dia do ano em seu github, você só precisa modificar a data de um commit que já existe.
+## O "quase" desapego
 
-Isso pode se desenrolar em algumas reflexões sobre seu dia a dia, como no caso daquele dia que você teve de descobrir quando um dos seus colegas de trabalho subiu aquela atualização catastrófica no projeto e o que sobrou foi apenas as datas dos `commits` feitos... Pode haver a chance de alguém ter tentado limpar a própria barra e mudado algumas datas...
+Essa obsessão ainda não acabou, de certa forma só ficou um pouco mais saudável, a minha primeira ferramenta de estudos que também tinha o papel de registrar meu tempo morreu e voltou e agora com o auxilio das novas ferramentas eu consegui extender para uma ferramenta bem mais útil que consuia fazer com meu tempo curto no passado.
 
-## Brincando com o passado
-
-Considerando que esses pontinhos são registros modificáveis, e que o progresso e o que está descrito nesses gráficos depende puramente do honestidade do dono do perfil, pode ser bem fácil fazer o que bem entendermos com isso.
-
-Minha ideia aqui não é sujar seu histórico imaculado, não mais do que a IA já deve estar fazendo adicionando uma quantidade gigantesca de commits diários nos seus repositórios. É algo mais sutil e agradável.
-
-Já que, apesar da minha inocência latente sobre esses fatos, esses gráficos de ceta forma sempre me pareceu algo como um tipo de pixelart monocromática, e é bem provável que alguém já tenha tido a mesma conclusão que eu e tentou desenhar algo engraçado em seu perfil.
-
-<!-- Parei aqui -->
-
-Como nesse ponto você já deve ter entendido o que vamos fazer, vamos para a brincadeira! 
-
->Os agentes de codificação facilitaram bastante a implantação de ideias inúteis e extremamente desnecessárias.
-
-### Meus desenhos
-
-Começamos já com o resultado e depois com o como:
-
-![We Are, barquinho.](./img/we-are.png#original)
-
-O ano de 2020 aparentemente foi um ano com muita pirataria e buscas do One Piece.
-
-![O gnomo.](./img/gnomo.png#original)
-
-Já em 2019 parece insinuar que fiz uma viagem para [São Tomé das Letras](https://pt.wikipedia.org/wiki/S%C3%A3o_Thom%C3%A9_das_Letras) e acabei visitando gnomos nas florestas... Ao contrário do que aconteceu em 2018, em que representa uma realidade mais perto da minha vida:
-
-![Um garoto em seu computador.](./img/no-pc.png#original)
-
-Uma gracinha não é mesmo? Antes tinha uma baleia meio esquisita em 2018, resolvi trocar, não estava representando fielmente minha personalidade semi criativa.
-
-## O B a bá
-
-Antes de entregar o ouro, tenho alguns comentários sobre como fiz isso ~~no caso o claude~~. É muito importante ficar atento na geração desses agentes! >! Eu estou atento a menos tempo por que acabei evitando o máximo cair de cabeça nessa bolha. !<
-
-O primeiro script que fazia a geração dos desenhos estava demorando cerca de 5 minutos para montar cada  resultado (desenho por ano). 
-
-Eu que meio que liguei o ~~foda-se~~ "não ma afeta tanto" início, até ter que fazer uma revisão para essa publicação e tentar mudar um desenho que não tinha gostado tanto (o da baleia que citei como feio alí pra cima no texto).
-
-Minha primeira "solução" foi modificar a skill do agente para criar um repositório por desenho, o que faria "sentido", já que se quisesse modificar algum era só apagar um dos repositórios e dale mineração de pontinhos verdes...
-
-Mas até que por achar que tava demorando a criação do exemplo (outro detalhe), pedi isso aqui:
-
-![Otimização de milhões.](./img/3s.png#original)
-
-Na real, sem piadinhas com meu prompt, nem eu sei o que eu falei, a IA entendeu outra coisa e deu a maior otimização de todos os meus scripts escritos... De 5 minutos para 3,6 segundos. Ela que tinha escrito e bolado como ia fazer a geração dos commits desde o início... Me ajuda aí!
-
-> Aviso a todos e a mim, sempre questione a implementação dos malditos agentes, se esquecer, lembrar de novo!
-
-Tá vendo? Até quando a gente inventa algo sem necessidade se aprende algo. Nunca tinha visto na minha frente esse tal de `git fast-import`.
-
-### O repositório
-
-Não tem magia aqui, IA fazendo coisas e a gente olhando. O repositório é esse: https://github.com/cj-2/repo-drawing
-
-Dentro do repositório tem alguns exemplos de desenhos (os meus) e uma skill de desenhar. Não vou explicar tudinho, você já deve saber como usar uma skill de IA... Se não souber pesquise.
-
-Mas o resumo do resumo é que, você chama a skill `/desenho` dizendo o ano e o que quer que desenhe e o agente vai te trazer um desenho do resultado junto com um html mais proximo do final.
-
-Aceitando o desenho final, que pode ter gasto (na minha experiência) várias rodadas até um resultado legal, o agente roda um script que vai criar commits em datas específicas do ano que escolheu com quantidades "supostamente aproximadas" do necessário para cada cor. 
-
-E tá pronto o sorvetinho.
-
-Se quiser saber como funciona mais a fundo, nesse repositório tem uma pasta de documentação que explica como que funciona por de trás dos panos, está em `/docs`. 
-
-O repositório gerado ficará assim: https://github.com/cj-2/repo-drawing-result
-
-## Como fazer na "mão"
-
-Se derem uma leve passada na documentação do projeto em [docs](https://github.com/cj-2/repo-drawing/blob/main/docs), irão encontrar em "[04-script-gerar-commits.md](https://github.com/cj-2/repo-drawing/blob/main/docs/04-script-gerar-commits.md)" o script responsável pela geração das datas dos commits. A lógica está baseada no uso do `git fast-import` que é utilizado ma migração de repositórios vindos de outros sistemas, o que torna muito mais rápido a criação de cada commit. 
-
-Pessoalmente eu ainda não estudei profundamente o script que faz isso, então não posso ter a falta de responsabilidade de tentar explicar aqui algo que eu mesmo não sei. Mas fiquem a vontade para utilizar como referência caso queiram se aprofundar no funcionamento dessa ferramenta do git.
-
-## Conclusão
-
-Mesmo esse artigo não sendo um texto sério e explicativo contendo conceitos profundos da engenharia de software, minha tentativa aqui é tentar demonstrar possibilidades da utilização da IA na exploração de conceito e ferramentas que envolvem nossa área de tecnologia.
-
-Esses artifícios também podem ser replicados para diferentes áreas de conhecimento que te interessa.
-
-Eu comecei o texto questionando um pouco a forma que estávamos acostumados a lidar com nossas conquistas pessoais, mas acredito que isso continua sendo um costume importante para manter a motivação e ajudar no resgate do interesse pela área.
-
-Ainda há espaço para treinar sua criatividade e ainda há meios de explorar conhecimentos que antes dependiam de um uso diário e contínuo dos programas e ferramentas que nos cercam no trabalho e que hoje, bem... Os seus usos diretos vão acabar sendo cada vez mais raros.
-
-A construção de "coisas inúteis" a partir de agora pode acabar sendo uma ferramenta muito útil na sua trilha de aprendizado. 
-
-Gastar tokens tentando se divertir com "projetos idiotas" como esse está se tornando um hobby valioso para mim. 
-
-No artigo "[Como "tento" me manter fiel aos estudos](/posts/como-tento-me-manter-fiel-aos-estudos)" eu citei algo parecido quando disse que sempre procuro achar uma oportunidade de criar "documentações" do funcionamento do que estou fazendo para estudar em um momento oportuno. Isso talvez isso te ajude também!
-
-Agora sem delongas, retorno ao final original do texto: 
-
-> Sua vida era uma mentira e seus pontinhos verdes uma mentira colorida maior ainda.
-
-Muito obrigado pela atenção.
+<!-- Continuar texto aqui. -->
