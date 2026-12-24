@@ -125,12 +125,27 @@ description: "2 sugestões de escrita para o post."
 
 Duas coisas pequenas.
 
-### 1 (crase)
+## Crase (1)
 
-- **Trecho:** Eu fui na loja
-- **Sugestão:** Eu fui à loja
-- **Por quê:** ir a + a loja
+### Linha 24
+
+Como está:
+
+> Eu fui **na** loja ontem.
+
+Como poderia ficar:
+
+> Eu fui **à** loja ontem.
+
+**Por quê:** ir a + a loja
 ```
+
+- **Layout (não é uma lista):** as sugestões são agrupadas por **tipo** (`## Crase (2)`, os tipos
+  mais frequentes primeiro; "Outros" por último). Cada uma vira uma seção `### Linha N` com a **frase
+  inteira** em citação, uma vez "como está" e outra "como poderia ficar", com **negrito só nas
+  palavras que mudam** (o script compara os dois lados com `difflib`). A frase vem do arquivo
+  original, cortada com `…` se for longa. O front matter guarda as sugestões em `sugestoes:` (JSON
+  numa linha), que é de onde o `anteriores` lê; páginas antigas, em lista, ainda são entendidas.
 
 - `post` é o nome da **pasta** do post (a mesma chave dos comentários dos agentes). O template
   usa isso para mostrar "Revisão do post ...", com link. Se renomear a pasta do post, as revisões
@@ -140,12 +155,12 @@ Duas coisas pequenas.
   citaria trechos de um texto que ainda não é público; aparece no `hugo server -D`). Revisão de
   post publicado ou de rascunho público nasce publicada. Para publicar a de um rascunho, é só trocar
   para `draft: false`.
-- **Número da linha:** cada sugestão mostra `Linha: 24` (e, no site, o `Arquivo` logo acima). Quem
+- **Número da linha:** cada sugestão tem `Linha 24` no título (e, no site, `Linha 24 em \`arquivo\``). Quem
   calcula é o script, não o agente (conta de linha é fácil de errar): ele procura o trecho no arquivo
   original e conta as quebras de linha como o editor faz (a linha 1 é o `---` do front matter;
   arquivos com CRLF contam igual). Trecho que atravessa linhas aparece como `24 a 25`; trecho que
   se repete, como `6, 8` (até 5 ocorrências, depois "(e mais N)"). **É a linha no momento da
-  revisão:** se você editar o texto depois, os números antigos podem deslocar; use o `Trecho` para
+  revisão:** se você editar o texto depois, os números antigos podem deslocar; use a frase em citação para
   achar o lugar.
 - O Markdown dos trechos é **escapado** pelo script (`*`, `_`, `#`... ganham barra) para o trecho
   aparecer literalmente, sem virar negrito ou lista.

@@ -9,8 +9,16 @@ description: "1 sugestão de escrita para os textos do site."
 
 Um erro de digitação no rodapé.
 
-### 1 (digitação)
+## Digitação (1)
 
-- **Arquivo:** themes/lume/layouts/\_partials/footer.html
-- **Trecho:** Feito com carrinho
-- **Sugestão:** Feito com carinho
+### Linha 1 em `themes/lume/layouts/_partials/footer.html`
+
+Como está:
+
+> \<footer\>Feito com **carrinho**\</footer\>
+
+Como poderia ficar:
+
+> \<footer\>Feito com **carinho**\</footer\>
+
+**Por quê:** digitação

@@ -185,7 +185,7 @@ class TestCriar(Base):
         s = {"trecho": "a_b_c e *estrela*", "sugestao": "a_b_c e *estrelas*", "motivo": "plural"}
         self.criar("0001-a", {"resumo": "x", "sugestoes": [s]})
         texto = self.paginas()[0].read_text(encoding="utf-8")
-        self.assertIn(r"a\_b\_c e \*estrela\*", texto)
+        self.assertIn(r"a\_b\_c e \***estrela**\*", texto)
 
     def test_tipo_e_motivo_sao_opcionais(self):
         self.criar_post("0001-a")
@@ -280,7 +280,7 @@ class TestSite(Base):
         self.assertIn('alvo: "site"', texto)
         self.assertNotIn("post:", texto)
         self.assertIn("draft: false", texto)
-        self.assertIn("**Arquivo:** data/blogs.json", texto)
+        self.assertIn("### Linha 1 em `data/blogs.json`", texto)
         self.assertIn("muito legal", texto)
 
     def test_arquivo_com_caracteres_especiais_e_escapado(self):
@@ -288,7 +288,7 @@ class TestSite(Base):
         s = {"arquivo": "themes/lume/layouts/_partials/footer.html", "trecho": "Feito com carinho e hugo",
              "sugestao": "Feito com carinho e Hugo"}
         self.criar("site", {"resumo": "x", "sugestoes": [s]})
-        self.assertIn(r"themes/lume/layouts/\_partials/footer.html", self.paginas()[0].read_text(encoding="utf-8"))
+        self.assertIn("em `themes/lume/layouts/_partials/footer.html`", self.paginas()[0].read_text(encoding="utf-8"))
 
     def test_so_mudou_o_que_foi_editado_depois_da_revisao(self):
         self.montar_site()
@@ -381,8 +381,8 @@ class TestSegundaLeitura(Base):
                     "conferencia": {"veredito": "ajustada", "original": "Eu fui à loja", "comentario": "faltava a vírgula"}}
         self.revisar([ajustada])
         texto = self.texto_da_pagina()
-        self.assertIn("- **Sugestão:** Eu fui à loja,", texto)
-        self.assertIn("- **Sugestão original:** Eu fui à loja", texto)
+        self.assertIn("> Eu fui **à** loja**,** ontem.", texto)
+        self.assertIn("Sugestão original do primeiro agente:", texto)
         self.assertIn("Segunda leitura (ajustada):** faltava a vírgula", texto)
         self.assertIn("1 ajustada", texto)
 
@@ -390,7 +390,7 @@ class TestSegundaLeitura(Base):
         self.criar_post("0001-a")
         self.revisar([self.com({"veredito": "duvidosa", "comentario": "pode ser a sua voz; decida você"})])
         texto = self.texto_da_pagina()
-        self.assertIn("- **Sugestão:** Eu fui à loja", texto)
+        self.assertIn("> Eu fui **à** loja ontem.", texto)
         self.assertIn("Segunda leitura (duvidosa):** pode ser a sua voz; decida você", texto)
         self.assertIn("1 duvidosa", texto)
 
@@ -460,28 +460,28 @@ class TestLinhas(Base):
     def test_mostra_a_linha_do_trecho_contando_o_front_matter(self):
         self.criar_post("0001-a")  # linhas 1-4: front matter, 5: vazia, 6: "Eu fui na loja ontem."
         self.criar("0001-a", {"resumo": "x", "sugestoes": [SUGESTAO]})
-        self.assertIn("- **Linha:** 6\n", self.pagina())
+        self.assertIn("### Linha 6\n", self.pagina())
 
     def test_trecho_que_atravessa_linhas_mostra_o_intervalo(self):
         self.criar_post("0001-a", corpo="Uma frase que foi\nquebrada em duas linhas.\n")
         self.criar("0001-a", {"resumo": "x", "sugestoes": [self.sug("frase que foi quebrada")]})
-        self.assertIn("- **Linha:** 6 a 7\n", self.pagina())
+        self.assertIn("### Linhas 6 a 7\n", self.pagina())
 
     def test_trecho_repetido_lista_as_linhas_sem_repetir_a_mesma(self):
         self.criar_post("0001-a", corpo="banana e banana\n\noutra banana aqui.\n")
         self.criar("0001-a", {"resumo": "x", "sugestoes": [self.sug("banana")]})
-        self.assertIn("- **Linha:** 6, 8\n", self.pagina())
+        self.assertIn("### Linhas 6, 8\n", self.pagina())
 
     def test_muitas_ocorrencias_mostram_so_as_primeiras(self):
         self.criar_post("0001-a", corpo="\n".join(["ponto"] * 8) + "\n")
         self.criar("0001-a", {"resumo": "x", "sugestoes": [self.sug("ponto")]})
-        self.assertRegex(self.pagina(), r"- \*\*Linha:\*\* 6, 7, 8, 9, 10 \(e mais 3\)")
+        self.assertIn("### Linhas 6, 7, 8, 9, 10 (e mais 3)", self.pagina())
 
     def test_arquivo_com_crlf_conta_certo(self):
         caminho = self.criar_post("0001-a")
         caminho.write_bytes(caminho.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))  # CRLF de verdade, sem dobrar
         self.criar("0001-a", {"resumo": "x", "sugestoes": [SUGESTAO]})
-        self.assertIn("- **Linha:** 6\n", self.pagina())
+        self.assertIn("### Linha 6\n", self.pagina())
 
     def test_site_mostra_a_linha_dentro_do_arquivo_indicado(self):
         self.criar_post("0001-a")
@@ -489,11 +489,124 @@ class TestLinhas(Base):
         arq.write_text("title = 'Meu blog'\nname = 'Revisoes'\n", encoding="utf-8")
         self.criar("site", {"resumo": "x", "sugestoes": [self.sug("Revisoes", "Revisões", arquivo="hugo.toml")]})
         texto = self.pagina()
-        self.assertIn("- **Arquivo:** hugo.toml\n- **Linha:** 2\n", texto)
+        self.assertIn("### Linha 2 em `hugo.toml`", texto)
 
     def test_anteriores_continua_lendo_trecho_e_sugestao(self):
         self.criar_post("0001-a")
         self.criar("0001-a", {"resumo": "x", "sugestoes": [SUGESTAO]})
+        (item,) = self.anteriores("0001-a")
+        self.assertEqual((item["trecho"], item["sugestao"]), ("Eu fui na loja", "Eu fui à loja"))
+
+
+class TestLayout(Base):
+    """A página não é uma lista: agrupa por tipo, mostra a frase em citação e põe em negrito só o que muda."""
+
+    def pagina(self):
+        return self.paginas()[0].read_text(encoding="utf-8")
+
+    def rev(self, corpo, sugestoes, pasta="0001-a"):
+        self.criar_post(pasta, corpo=corpo)
+        self.criar(pasta, {"resumo": "x", "sugestoes": sugestoes})
+        return self.pagina()
+
+    def test_agrupa_por_tipo_com_contagem_e_deixa_sem_tipo_por_ultimo(self):
+        corpo = "Eu fui na loja ontem.\n\nVoce sabe disso.\n\nEla chegou ontem a noite.\n\nMais um parágrafo.\n"
+        sugs = [
+            {"trecho": "Mais um parágrafo", "sugestao": "Mais um trecho"},
+            {"trecho": "Eu fui na loja", "sugestao": "Eu fui à loja", "tipo": "crase"},
+            {"trecho": "Voce sabe", "sugestao": "Você sabe", "tipo": "acentuação"},
+            {"trecho": "ontem a noite", "sugestao": "ontem à noite", "tipo": "Crase"},
+        ]
+        t = self.rev(corpo, sugs)
+        ordem = [t.index(x) for x in ("## Crase (2)", "## Acentuação (1)", "## Outros (1)")]
+        self.assertEqual(ordem, sorted(ordem))
+        self.assertLess(t.index("Eu fui **na** loja"), t.index("ontem **a** noite"))  # linha crescente no grupo
+
+    def test_titulo_da_sugestao_e_a_linha(self):
+        t = self.rev(TEXTO, [{**SUGESTAO}])
+        self.assertIn("### Linha 6\n", t)
+
+    def test_nao_usa_mais_lista_trecho_sugestao(self):
+        t = self.rev(TEXTO, [{**SUGESTAO}])
+        self.assertNotIn("- **Trecho:**", t)
+        self.assertNotIn("- **Sugestão:**", t)
+
+    def test_negrito_so_na_parte_que_muda_antes_e_depois(self):
+        t = self.rev(TEXTO, [{**SUGESTAO}])
+        self.assertIn("> Eu fui **na** loja ontem.\n", t)
+        self.assertIn("> Eu fui **à** loja ontem.\n", t)
+
+    def test_contexto_e_so_a_frase_do_trecho(self):
+        corpo = "Primeira frase longa. Eu fui na loja ontem. Terceira frase.\n"
+        t = self.rev(corpo, [{**SUGESTAO}])
+        self.assertIn("> Eu fui **na** loja ontem.\n", t)
+        self.assertNotIn("Primeira frase", t)
+        self.assertNotIn("Terceira frase", t)
+
+    def test_contexto_longo_e_cortado_com_reticencias(self):
+        antes = "palavra " * 30
+        depois = " outra" * 30
+        t = self.rev(f"{antes}Eu fui na loja{depois}.\n", [{**SUGESTAO}])
+        self.assertIn("> …", t)
+        self.assertIn("…\n", t)
+        self.assertIn("**na**", t)
+
+    def test_so_apagar_uma_palavra_marca_so_o_original(self):
+        corpo = "Ele conta como funciona por de trás dos panos hoje.\n"
+        s = {"trecho": "por de trás dos panos", "sugestao": "por trás dos panos", "tipo": "ortografia"}
+        t = self.rev(corpo, [s])
+        self.assertIn("funciona por **de** trás dos panos hoje.", t)
+        self.assertIn("> Ele conta como funciona por trás dos panos hoje.", t)
+
+    def test_motivo_vira_paragrafo(self):
+        t = self.rev(TEXTO, [{**SUGESTAO}])
+        self.assertIn("\n**Por quê:** crase\n", t)
+
+    def test_markdown_do_texto_do_dono_e_escapado_na_citacao(self):
+        corpo = "Use a_b_c e *estrela* aqui.\n"
+        s = {"trecho": "a_b_c e *estrela*", "sugestao": "a_b_c e *estrelas*"}
+        t = self.rev(corpo, [s])
+        self.assertIn(r"a\_b\_c", t)
+        self.assertIn(r"\***estrela**\*", t)  # asteriscos do dono escapados; negrito só no que muda
+
+    def test_inicio_de_lista_dentro_da_citacao_e_protegido(self):
+        corpo = "1. Eu fui na loja ontem.\n"
+        t = self.rev(corpo, [{**SUGESTAO}])
+        self.assertIn("> 1\\. Eu fui **na** loja", t)
+
+    def test_site_mostra_arquivo_no_titulo(self):
+        self.criar_post("0001-a")
+        (self.tmp / "hugo.toml").write_text("title = 'Meu blog'\nname = 'Revisoes'\n", encoding="utf-8")
+        s = {"arquivo": "hugo.toml", "trecho": "Revisoes", "sugestao": "Revisões", "tipo": "acentuação"}
+        self.criar("site", {"resumo": "x", "sugestoes": [s]})
+        t = self.pagina()
+        self.assertIn("### Linha 2 em `hugo.toml`", t)
+        self.assertIn("name = '**Revisoes**'", t.replace("\\", ""))
+
+    def test_ajustada_mostra_a_sugestao_do_primeiro_agente_em_citacao(self):
+        ajustada = {**SUGESTAO, "sugestao": "Eu fui à loja,",
+                    "conferencia": {"veredito": "ajustada", "original": "Eu fui na loja!", "comentario": "mais simples"}}
+        self.criar_post("0001-a")
+        self.criar("0001-a", {"resumo": "x", "sugestoes": [ajustada], "segunda_leitura": True})
+        t = self.pagina()
+        self.assertIn("Sugestão original do primeiro agente:", t)
+        self.assertIn("> Eu fui na loja**!** ontem.", t)
+        self.assertIn("**Segunda leitura (ajustada):** mais simples", t)
+
+    def test_dados_estruturados_ficam_no_front_matter_e_anteriores_le_de_la(self):
+        t = self.rev(TEXTO, [{**SUGESTAO}])
+        self.assertIn('sugestoes: [{"trecho": "Eu fui na loja"', t)
+        (item,) = self.anteriores("0001-a")
+        self.assertEqual((item["trecho"], item["sugestao"], item["ainda_no_texto"]), ("Eu fui na loja", "Eu fui à loja", True))
+
+    def test_anteriores_ainda_le_paginas_no_formato_antigo(self):
+        self.criar_post("0001-a")
+        antiga = self.m.REVISOES / "2026-12-01-100000-0001-a"
+        antiga.mkdir(parents=True)
+        (antiga / "index.md").write_text(
+            '---\ntitle: "Revisão: Meu post"\ndate: 2026-12-01T10:00:00-03:00\ndraft: false\n'
+            'post: "0001-a"\nhash: "abc"\n---\n\nresumo\n\n### 1 (crase)\n\n'
+            '- **Trecho:** Eu fui na loja\n- **Sugestão:** Eu fui à loja\n', encoding="utf-8")
         (item,) = self.anteriores("0001-a")
         self.assertEqual((item["trecho"], item["sugestao"]), ("Eu fui na loja", "Eu fui à loja"))
 

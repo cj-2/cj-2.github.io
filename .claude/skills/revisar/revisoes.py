@@ -25,6 +25,7 @@ content/revisoes/. Comandos (rode a partir da raiz do projeto):
       Se algo estiver errado, não grava nada.
 """
 import argparse
+import difflib
 import hashlib
 import json
 import re
@@ -177,46 +178,11 @@ def desescapar(texto):
     return re.sub(r"\\(.)", r"\1", texto).strip()
 
 
-def textos_do_alvo(alvo):
-    """{arquivo: texto normalizado} do alvo. Artigo: uma chave só (None). Site: um por arquivo."""
-    if alvo == SITE:
-        return {a: normalizar((RAIZ / a).read_text(encoding="utf-8")) for a in arquivos_do_site()}
-    caminho = POSTS / alvo / "index.md"
-    if not caminho.exists():
-        sys.exit(f"artigo não encontrado: {caminho}")
-    return {None: normalizar(caminho.read_text(encoding="utf-8"))}
+def ocorrencias(bruto, trecho):
+    """Onde o trecho aparece no texto original: lista de (inicio, fim_inclusivo, linha_ini, linha_fim).
 
-
-def anteriores(alvo):
-    textos = textos_do_alvo(alvo)
-    saida = []
-    for caminho, fm in revisoes_do_post(alvo):
-        blocos = re.split(r"^### ", caminho.read_text(encoding="utf-8"), flags=re.M)[1:]
-        for bloco in blocos:
-            trecho = re.search(r"^- \*\*Trecho:\*\* (.+)$", bloco, re.M)
-            sugestao = re.search(r"^- \*\*Sugestão:\*\* (.+)$", bloco, re.M)
-            arquivo = re.search(r"^- \*\*Arquivo:\*\* (.+)$", bloco, re.M)
-            if not trecho:
-                continue
-            t = desescapar(trecho.group(1))
-            item = {"revisao": caminho.parent.name}
-            if alvo == SITE:
-                nome = desescapar(arquivo.group(1)) if arquivo else ""
-                item["arquivo"] = nome
-                ainda = t in textos.get(nome, "")
-            else:
-                ainda = t in textos[None]
-            item.update({"trecho": t, "sugestao": desescapar(sugestao.group(1)) if sugestao else "",
-                         "ainda_no_texto": ainda})
-            saida.append(item)
-    print(json.dumps(saida, ensure_ascii=False, indent=2))
-
-
-def linhas_do_trecho(bruto, trecho):
-    """Texto com a(s) linha(s) em que o trecho aparece no arquivo, como um editor numera (a partir de 1).
-
-    A busca ignora diferenças de espaço e quebra de linha (como a validação do trecho). Trecho que
-    atravessa linhas vira "6 a 7"; repetido, "6, 8" (até 5 ocorrências, depois "(e mais N)")."""
+    A busca ignora diferenças de espaço e quebra de linha (como a validação do trecho). As linhas são
+    numeradas como um editor numera (a partir de 1, contando o front matter)."""
     letras, posicoes, espaco_antes = [], [], True
     for i, c in enumerate(bruto):
         if c.isspace():
@@ -230,16 +196,132 @@ def linhas_do_trecho(bruto, trecho):
             espaco_antes = False
     normal = "".join(letras)
     achadas, inicio = [], normal.find(trecho)
-    while inicio != -1:
-        primeira = bruto.count("\n", 0, posicoes[inicio]) + 1
-        ultima = bruto.count("\n", 0, posicoes[inicio + len(trecho) - 1]) + 1
-        par = (primeira, ultima)
-        if par not in achadas:
-            achadas.append(par)
+    while inicio != -1 and trecho:
+        ini, fim = posicoes[inicio], posicoes[inicio + len(trecho) - 1]
+        achadas.append((ini, fim, bruto.count("\n", 0, ini) + 1, bruto.count("\n", 0, fim) + 1))
         inicio = normal.find(trecho, inicio + len(trecho))
-    nomes = [str(a) if a == b else f"{a} a {b}" for a, b in achadas]
+    return achadas
+
+
+def texto_das_linhas(achadas):
+    """"6", "6 a 7" ou "6, 8" (até 5 ocorrências, depois "(e mais N)"), sem repetir a mesma linha."""
+    pares = []
+    for _, _, a, b in achadas:
+        if (a, b) not in pares:
+            pares.append((a, b))
+    nomes = [str(a) if a == b else f"{a} a {b}" for a, b in pares]
     texto = ", ".join(nomes[:5])
     return texto + (f" (e mais {len(nomes) - 5})" if len(nomes) > 5 else "")
+
+
+def contexto_da_frase(bruto, ini, fim, limite=90):
+    """(antes, depois): o pedaço da frase em volta do trecho, com "…" onde foi cortado por ser longo."""
+    colapsa = lambda t: re.sub(r"\s+", " ", t)
+    inicio_linha = bruto.rfind("\n", 0, ini) + 1
+    fim_linha = bruto.find("\n", fim)
+    fim_linha = len(bruto) if fim_linha == -1 else fim_linha
+    antes, depois = colapsa(bruto[inicio_linha:ini]).lstrip(), colapsa(bruto[fim + 1:fim_linha]).rstrip()
+    fins = list(re.finditer(r"(?<!\b\d)[.!?…]\s+", antes))  # "1. " de lista não termina frase
+    if fins:
+        antes = antes[fins[-1].end():]
+    m = re.search(r"(?<!\b\d)[.!?…](\s|$)", depois)
+    if m:
+        depois = depois[:m.start() + 1]
+    if len(antes) > limite:
+        corte = antes[-limite:]
+        antes = "…" + (corte.split(" ", 1)[1] if " " in corte else corte)  # começa numa palavra inteira
+    if len(depois) > limite:
+        depois = depois[:limite].rsplit(" ", 1)[0] + "…"
+    return antes, depois
+
+
+TOKENS = re.compile(r"\s+|\w+|[^\w\s]")
+
+
+def escapar_literal(texto):
+    """Como escapar(), mas sem mexer nos espaços (usado em pedaços de uma frase)."""
+    return "".join("\\" + c if c in _ESPECIAIS else c for c in texto)
+
+
+def em_negrito(texto):
+    """**texto** sem deixar espaço colado nos asteriscos (o Markdown não aceitaria)."""
+    miolo = texto.strip()
+    if not miolo:
+        return escapar_literal(texto)
+    esq, dir_ = texto[:len(texto) - len(texto.lstrip())], texto[len(texto.rstrip()):]
+    return f"{escapar_literal(esq)}**{escapar_literal(miolo)}**{escapar_literal(dir_)}"
+
+
+def marcar_diferencas(a, b):
+    """(a, b) em Markdown, com **negrito** só nas palavras que mudam de um para o outro."""
+    ta, tb = TOKENS.findall(a), TOKENS.findall(b)
+    saida_a, saida_b = [], []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, ta, tb, autojunk=False).get_opcodes():
+        pa, pb = "".join(ta[i1:i2]), "".join(tb[j1:j2])
+        if op == "equal":
+            saida_a.append(escapar_literal(pa))
+            saida_b.append(escapar_literal(pb))
+        else:
+            saida_a.append(em_negrito(pa))
+            saida_b.append(em_negrito(pb))
+    return "".join(saida_a), "".join(saida_b)
+
+
+def citacao(antes, marcado, depois):
+    """Uma citação (>) com o trecho no meio da frase. Protege começo que viraria lista."""
+    texto = escapar_literal(antes) + marcado + escapar_literal(depois)
+    texto = re.sub(r"^(\d+)([.)])", lambda m: m.group(1) + "\\" + m.group(2), texto)
+    texto = re.sub(r"^([-:])", lambda m: "\\" + m.group(1), texto)
+    return "> " + texto
+
+
+def textos_do_alvo(alvo):
+    """{arquivo: texto normalizado} do alvo. Artigo: uma chave só (None). Site: um por arquivo."""
+    if alvo == SITE:
+        return {a: normalizar((RAIZ / a).read_text(encoding="utf-8")) for a in arquivos_do_site()}
+    caminho = POSTS / alvo / "index.md"
+    if not caminho.exists():
+        sys.exit(f"artigo não encontrado: {caminho}")
+    return {None: normalizar(caminho.read_text(encoding="utf-8"))}
+
+
+def sugestoes_da_pagina(caminho, fm):
+    """As sugestões de uma revisão já gravada. Páginas novas guardam tudo no front matter
+    (`sugestoes:`, JSON); as primeiras revisões, que usavam lista no corpo, ainda são lidas."""
+    bruto = valor_texto(fm, "sugestoes")
+    if bruto:
+        try:
+            return json.loads(bruto)
+        except json.JSONDecodeError:
+            pass
+    saida = []
+    for bloco in re.split(r"^### ", caminho.read_text(encoding="utf-8"), flags=re.M)[1:]:
+        trecho = re.search(r"^- \*\*Trecho:\*\* (.+)$", bloco, re.M)
+        if not trecho:
+            continue
+        sugestao = re.search(r"^- \*\*Sugestão:\*\* (.+)$", bloco, re.M)
+        arquivo = re.search(r"^- \*\*Arquivo:\*\* (.+)$", bloco, re.M)
+        item = {"trecho": desescapar(trecho.group(1)), "sugestao": desescapar(sugestao.group(1)) if sugestao else ""}
+        if arquivo:
+            item["arquivo"] = desescapar(arquivo.group(1))
+        saida.append(item)
+    return saida
+
+
+def anteriores(alvo):
+    textos = textos_do_alvo(alvo)
+    saida = []
+    for caminho, fm in revisoes_do_post(alvo):
+        for sg in sugestoes_da_pagina(caminho, fm):
+            item = {"revisao": caminho.parent.name}
+            if alvo == SITE:
+                item["arquivo"] = sg.get("arquivo", "")
+                ainda = sg["trecho"] in textos.get(item["arquivo"], "")
+            else:
+                ainda = sg["trecho"] in textos[None]
+            item.update({"trecho": sg["trecho"], "sugestao": sg.get("sugestao", ""), "ainda_no_texto": ainda})
+            saida.append(item)
+    print(json.dumps(saida, ensure_ascii=False, indent=2))
 
 
 VEREDITOS = ("confirmada", "ajustada", "duvidosa", "nova")
@@ -336,10 +418,53 @@ def texto_da_segunda_leitura(sugestoes):
             ". Nada foi descartado: cada comentário dele aparece abaixo, e a decisão é sua.")
 
 
+# Ordem em que os tipos aparecem na página; o que não está aqui vem depois, em ordem alfabética,
+# e as sugestões sem tipo (ou "outro") ficam por último, em "Outros".
+ORDEM_DOS_TIPOS = ["ortografia", "acentuação", "crase", "concordância", "regência", "pontuação",
+                   "digitação", "repetição", "clareza"]
+
+
+def nome_do_tipo(tipo):
+    t = normalizar(tipo).lower()
+    return "Outros" if t in ("", "outro", "outros") else t[:1].upper() + t[1:]
+
+
+def chave_do_tipo(nome):
+    t = nome.lower()
+    if nome == "Outros":
+        return (2, 0, "")
+    return (0, ORDEM_DOS_TIPOS.index(t), "") if t in ORDEM_DOS_TIPOS else (1, 0, t)
+
+
+def bloco_da_sugestao(sg):
+    """O trecho da sugestão como seção: título com a linha, a frase em citação (antes e depois, com
+    negrito no que muda), o motivo e, se houver, a segunda leitura."""
+    achadas, ctx = sg.get("_ocorrencias") or [], ("", "")
+    if achadas:
+        ctx = contexto_da_frase(sg["_bruto"], achadas[0][0], achadas[0][1])
+    antes, depois = ctx
+    em_a, em_b = marcar_diferencas(sg["trecho"], sg["sugestao"])
+    linhas = sg.get("linhas", "")
+    rotulo = ("Linhas " if ("," in linhas or " a " in linhas) else "Linha ") + linhas if linhas else "Trecho"
+    titulo = f"### {rotulo}" + (f" em `{sg['arquivo']}`" if sg.get("arquivo") else "")
+    conf = sg.get("conferencia")
+    bloco = [titulo, "", "Como está:", "", citacao(antes, em_a, depois), "", "Como poderia ficar:", "",
+             citacao(antes, em_b, depois), ""]
+    if conf and conf["veredito"] == "ajustada":
+        original_a, original_b = marcar_diferencas(sg["trecho"], conf["original"])
+        bloco += ["Sugestão original do primeiro agente:", "", citacao(antes, original_b, depois), ""]
+    if sg.get("motivo"):
+        bloco += [f"**Por quê:** {escapar(sg['motivo'])}", ""]
+    if conf and conf["veredito"] != "confirmada":
+        bloco += [f"**Segunda leitura ({conf['veredito']}):** {escapar(conf['comentario'])}", ""]
+    return bloco
+
+
 def montar_pagina(titulo, alvo, rascunho, momento, hash_ou_hashes, resumo, sugestoes, segunda=False):
     n = len(sugestoes)
     de_que = "para os textos do site" if alvo == SITE else "para o post"
     descricao = f"{n} sugestões de escrita {de_que}." if n != 1 else f"1 sugestão de escrita {de_que}."
+    dados = [{k: v for k, v in sg.items() if not k.startswith("_")} for sg in sugestoes]
     cabecalho = [
         "---",
         f"title: {json.dumps('Revisão: ' + titulo, ensure_ascii=False)}",
@@ -351,27 +476,21 @@ def montar_pagina(titulo, alvo, rascunho, momento, hash_ou_hashes, resumo, suges
         cabecalho += [f'alvo: "{SITE}"', f"hashes: {json.dumps(hash_ou_hashes, ensure_ascii=False, sort_keys=True)}"]
     else:
         cabecalho += [f"post: {json.dumps(alvo)}", f"hash: {json.dumps(hash_ou_hashes)}"]
-    cabecalho += [f"description: {json.dumps(descricao, ensure_ascii=False)}", "---", ""]
+    cabecalho += [f"description: {json.dumps(descricao, ensure_ascii=False)}",
+                  f"sugestoes: {json.dumps(dados, ensure_ascii=False)}", "---", ""]
     corpo = [escapar(resumo), ""]
     if segunda:
         corpo += [f"_{texto_da_segunda_leitura(sugestoes)}_", ""]
     if sugestoes:
-        for i, sg in enumerate(sugestoes, 1):
-            etiqueta = f" ({escapar(sg['tipo'])})" if sg["tipo"] else ""
-            corpo += [f"### {i}{etiqueta}", ""]
-            if "arquivo" in sg:
-                corpo.append(f"- **Arquivo:** {escapar(sg['arquivo'])}")
-            if sg.get("linhas"):
-                corpo.append(f"- **Linha:** {sg['linhas']}")
-            corpo += [f"- **Trecho:** {escapar(sg['trecho'])}", f"- **Sugestão:** {escapar(sg['sugestao'])}"]
-            conf = sg.get("conferencia")
-            if conf and conf["veredito"] == "ajustada":
-                corpo.append(f"- **Sugestão original:** {escapar(conf['original'])}")
-            if sg["motivo"]:
-                corpo.append(f"- **Por quê:** {escapar(sg['motivo'])}")
-            if conf and conf["veredito"] != "confirmada":
-                corpo.append(f"- **Segunda leitura ({conf['veredito']}):** {escapar(conf['comentario'])}")
-            corpo.append("")
+        grupos = {}
+        for sg in sugestoes:
+            grupos.setdefault(nome_do_tipo(sg.get("tipo", "")), []).append(sg)
+        # os tipos com mais sugestões primeiro; empate pela ordem fixa; "Outros" sempre por último
+        for nome in sorted(grupos, key=lambda n: (n == "Outros", -len(grupos[n]), chave_do_tipo(n))):
+            itens = sorted(grupos[nome], key=lambda x: (x.get("arquivo", ""), (x.get("_ocorrencias") or [(0, 0, 0, 0)])[0][2]))
+            corpo += [f"## {escapar(nome)} ({len(itens)})", ""]
+            for sg in itens:
+                corpo += bloco_da_sugestao(sg)
     else:
         corpo += ["Nenhuma sugestão desta vez.", ""]
     return "\n".join(cabecalho + corpo)
@@ -391,7 +510,9 @@ def criar(alvo):
         if arquivo not in brutos:
             caminho = RAIZ / arquivo if arquivo else POSTS / alvo / "index.md"
             brutos[arquivo] = caminho.read_text(encoding="utf-8")
-        sg["linhas"] = linhas_do_trecho(brutos[arquivo], sg["trecho"])
+        sg["_bruto"] = brutos[arquivo]
+        sg["_ocorrencias"] = ocorrencias(brutos[arquivo], sg["trecho"])
+        sg["linhas"] = texto_das_linhas(sg["_ocorrencias"])
     momento = agora()
     if alvo == SITE:
         # Texto do site já é público (está no repositório e no ar): a revisão nasce publicada.

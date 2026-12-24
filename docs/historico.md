@@ -5,6 +5,22 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-24 — Revisão em seções por tipo, com negrito no que muda
+
+**O quê:** a página de revisão deixou de ser uma lista (`Trecho:`, `Sugestão:`, `Por quê:`...). Agora
+as sugestões são agrupadas por tipo (`## Crase (2)`), cada uma é uma seção `### Linha N` com a frase em
+citação ("como está" e "como poderia ficar") e **negrito só nas palavras que mudam**. O motivo e o
+comentário da segunda leitura viram parágrafos.
+
+**Por quê:** lista de campos cansa de ler e não mostra *onde*, dentro da frase, está o erro.
+
+**Aprendizado:** para achar o que mudou entre duas frases, o `difflib.SequenceMatcher` do Python
+compara listas; quebrar o texto em "tokens" (palavras, espaços, pontuação) dá um negrito por palavra
+em vez de por letra. E texto do dono dentro de Markdown precisa ser escapado: um `*` dele viraria
+negrito sem aviso (daí o teste `\***estrela**\*`).
+
+---
+
 ## 2026-12-24 — Número da linha nas revisões
 
 **O quê:** cada sugestão da revisão agora mostra `Linha: N` (ou `N a M`, ou `6, 8` quando o trecho se

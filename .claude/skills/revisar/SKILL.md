@@ -106,10 +106,10 @@ Argumentos opcionais (`$ARGUMENTS`):
      atravessar quebra de linha). Não inclua sintaxe de Markdown que não precise (`**`, `#`).
    - `sugestao`: o mesmo trecho já corrigido, com a **menor mudança possível**.
    - **Não informe a linha:** o script descobre sozinho em que linha do arquivo cada `trecho` está
-     (como o editor numera, contando o front matter) e escreve `Linha: 24` na página (`24 a 25` se o
+     (como o editor numera, contando o front matter) e escreve `Linha 24` no título da sugestão (`24 a 25` se o
      trecho atravessa linhas; `6, 8` se aparece mais de uma vez). Por isso o `trecho` deve ser
      **curto e específico o bastante** para achar o lugar certo: evite uma palavra comum sozinha.
-   - `motivo`: uma frase curta, sem sermão. `tipo`: uma palavra (ortografia, acentuação, crase,
+   - `motivo`: uma frase curta, sem sermão. `tipo`: uma palavra, que também **agrupa** as sugestões na página (ortografia, acentuação, crase,
      concordância, regência, pontuação, repetição, digitação, clareza). Os dois são opcionais.
    - **Sem nada a corrigir, grave mesmo assim** (`"sugestoes": []` e um `resumo` simpático): isso
      marca o texto como revisado e evita revisá-lo de novo sem necessidade.

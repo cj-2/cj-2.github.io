@@ -45,7 +45,7 @@ test("a revisão dos textos do site não tem link para post e diz que nada foi a
   assert.match(html, /Nada foi alterado no site/);
   assert.doesNotMatch(html, /Revisão do post/);
   assert.doesNotMatch(html, /Nada foi alterado no post/);
-  assert.match(html, /Arquivo:<\/strong> themes\/lume\/layouts\/_partials\/footer\.html/);
+  assert.match(html, /Linha 1 em <code>themes\/lume\/layouts\/_partials\/footer\.html<\/code>/);
 });
 
 test("o menu principal tem o item Revisões", () => {
