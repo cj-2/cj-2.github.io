@@ -7,15 +7,19 @@ import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { criarSite, construir, lerPagina, limpar } from "../helpers/site-temporario.mjs";
 
-let dir, saida, log, saidaSemRascunhos;
+let dir, saida, log, saidaSemRascunhos, saidaDevSemD;
 const REV = "revisoes/2026-12-01-100000-publicado";
 
 before(() => {
   dir = criarSite();
-  ({ saida, log } = construir(dir)); // com rascunhos (como o `hugo server -D`)
-  // build como o do deploy: SEM -D, então draft: true fica de fora
+  ({ saida, log } = construir(dir, ["--environment", "development"])); // como o `hugo server -D`
+  // build como o do deploy: ambiente de produção e SEM -D (a seção Revisões não deve existir)
   saidaSemRascunhos = path.join(dir, "public-sem-rascunhos");
-  const r = spawnSync("hugo", ["--source", dir, "--destination", saidaSemRascunhos], { encoding: "utf8" });
+  let r = spawnSync("hugo", ["--source", dir, "--destination", saidaSemRascunhos], { encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  // `hugo server` sem -D: desenvolvimento, mas rascunho de fora
+  saidaDevSemD = path.join(dir, "public-dev-sem-d");
+  r = spawnSync("hugo", ["--source", dir, "--destination", saidaDevSemD, "--environment", "development"], { encoding: "utf8" });
   assert.equal(r.status, 0, r.stderr);
 });
 after(() => limpar(dir));
@@ -53,9 +57,24 @@ test("o menu principal tem o item Revisões", () => {
   assert.match(home, /<a[^>]*href="\/revisoes\/"[^>]*>\s*Revisões/);
 });
 
-test("sem -D (deploy), revisão de rascunho comum não é publicada, mas a do post publicado é", () => {
+test("em desenvolvimento sem -D, revisão de rascunho comum não aparece, mas a do post publicado sim", () => {
   assert.ok(fs.existsSync(path.join(saida, "revisoes/2026-12-02-100000-rascunho-comum/index.html")));
-  assert.ok(!fs.existsSync(path.join(saidaSemRascunhos, "revisoes/2026-12-02-100000-rascunho-comum")));
-  assert.ok(fs.existsSync(path.join(saidaSemRascunhos, REV, "index.html")));
-  assert.doesNotMatch(lerPagina(saidaSemRascunhos, "revisoes"), /rascunho-comum/);
+  assert.ok(!fs.existsSync(path.join(saidaDevSemD, "revisoes/2026-12-02-100000-rascunho-comum")));
+  assert.ok(fs.existsSync(path.join(saidaDevSemD, REV, "index.html")));
+  assert.doesNotMatch(lerPagina(saidaDevSemD, "revisoes"), /rascunho-comum/);
+});
+
+test("no build de produção (deploy) a seção Revisões não existe: nem páginas, nem menu, nem sitemap", () => {
+  assert.ok(!fs.existsSync(path.join(saidaSemRascunhos, "revisoes")));
+  const home = fs.readFileSync(path.join(saidaSemRascunhos, "index.html"), "utf8");
+  assert.doesNotMatch(home, /href="\/revisoes/);
+  const mapa = fs.readFileSync(path.join(saidaSemRascunhos, "sitemap.xml"), "utf8");
+  assert.doesNotMatch(mapa, /revisoes/);
+});
+
+test("com -D em produção a seção continua fora (quem decide é o ambiente, não o rascunho)", () => {
+  const saida = path.join(dir, "public-producao-com-d");
+  const r = spawnSync("hugo", ["--source", dir, "--destination", saida, "-D", "--environment", "production"], { encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(!fs.existsSync(path.join(saida, "revisoes")));
 });

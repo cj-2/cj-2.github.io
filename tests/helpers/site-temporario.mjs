@@ -16,6 +16,7 @@ export function criarSite(ajustar) {
   const dir = fs.mkdtempSync(path.join(base, "site-"));
   fs.copyFileSync(path.join(RAIZ, "hugo.toml"), path.join(dir, "hugo.toml"));
   fs.cpSync(path.join(RAIZ, "themes"), path.join(dir, "themes"), { recursive: true });
+  fs.cpSync(path.join(RAIZ, "config"), path.join(dir, "config"), { recursive: true }); // config/production etc.
   fs.cpSync(path.join(TESTES, "fixtures", "content"), path.join(dir, "content"), { recursive: true });
   fs.cpSync(path.join(TESTES, "fixtures", "data"), path.join(dir, "data"), { recursive: true });
   // Os testes não dependem do que o dono configurou em [params.estilos] (nem do dia de hoje).
@@ -40,7 +41,7 @@ export function definirEstilos(dir, bloco) {
   fs.writeFileSync(arq, novo);
 }
 
-/** Roda o Hugo (com rascunhos, como no `hugo server -D`) e devolve a pasta gerada e o que ele escreveu. */
+/** Roda o Hugo com rascunhos (-D). O ambiente é o padrão do `hugo` (production); passe `["--environment", "development"]` para simular o `hugo server`. Devolve a pasta gerada e o que o Hugo escreveu. */
 export function construir(dir, extra = []) {
   const saida = path.join(dir, "public");
   const r = spawnSync("hugo", ["--source", dir, "--destination", saida, "-D", ...extra], { encoding: "utf8" });

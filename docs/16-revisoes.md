@@ -165,6 +165,21 @@ Como poderia ficar:
 - O Markdown dos trechos é **escapado** pelo script (`*`, `_`, `#`... ganham barra) para o trecho
   aparecer literalmente, sem virar negrito ou lista.
 
+## Só no ambiente de desenvolvimento
+
+As revisões **não vão para o site publicado**: só aparecem no `hugo server` (ambiente
+`development`). O arquivo `config/production/hugo.toml` aplica, só no build de produção (o do
+deploy, `hugo --gc --minify`), um `cascade` com `build.render = 'never'` e `list = 'never'` nas páginas
+de `/revisoes`. Resultado: nenhuma página gerada, e o item "Revisões" some do menu e do sitemap.
+
+- Por que um arquivo em `config/production/` e não o `draft`? O `draft` é decisão do dono, por texto, e
+  o `hugo -D` o ignora. O **ambiente** é a coisa certa: o Hugo usa `development` no `hugo server` e
+  `production` em `hugo` (mesmo com `-D`). Os arquivos de `config/<ambiente>/` se juntam ao `hugo.toml`.
+- Para voltar a publicar as revisões, é só apagar `config/production/hugo.toml`.
+- Para ver o build de produção no local: `hugo --gc --minify --destination <pasta>`; para simular o
+  servidor: `hugo --environment development -D`.
+- O `draft: true` das revisões de rascunho comum continua valendo no `hugo server` sem `-D`.
+
 ## Os templates
 
 - `themes/lume/layouts/revisoes/section.html`: a lista, agrupada por ano (reaproveita o
