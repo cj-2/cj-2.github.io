@@ -347,5 +347,39 @@ class TestSite(Base):
         self.assertTrue(self.listar()[0]["mudou"])
 
 
+class TestSegundaLeitura(Base):
+    """A skill pede a um segundo agente para conferir as sugestões; a página registra que isso foi feito."""
+
+    def texto_da_pagina(self):
+        return self.paginas()[0].read_text(encoding="utf-8")
+
+    def test_sem_segunda_leitura_a_pagina_nao_menciona(self):
+        self.criar_post("0001-a")
+        self.criar("0001-a", {"resumo": "x", "sugestoes": [SUGESTAO]})
+        self.assertNotIn("segunda leitura", self.texto_da_pagina())
+
+    def test_com_segunda_leitura_a_pagina_conta_o_que_ela_fez(self):
+        self.criar_post("0001-a")
+        self.criar("0001-a", {"resumo": "x", "sugestoes": [SUGESTAO],
+                              "segunda_leitura": {"descartadas": 2, "adicionadas": 1}})
+        texto = self.texto_da_pagina()
+        self.assertIn("segunda leitura", texto)
+        self.assertIn("2 sugestões descartadas", texto)
+        self.assertIn("1 adicionada", texto)
+
+    def test_segunda_leitura_sem_alteracoes_diz_que_confirmou_tudo(self):
+        self.criar_post("0001-a")
+        self.criar("0001-a", {"resumo": "x", "sugestoes": [SUGESTAO],
+                              "segunda_leitura": {"descartadas": 0, "adicionadas": 0}})
+        self.assertIn("confirmou todas", self.texto_da_pagina())
+
+    def test_segunda_leitura_invalida_e_recusada(self):
+        self.criar_post("0001-a")
+        for ruim in ({"descartadas": -1, "adicionadas": 0}, {"descartadas": "x", "adicionadas": 0}, "sim"):
+            with self.assertRaises(SystemExit):
+                self.criar("0001-a", {"resumo": "x", "sugestoes": [], "segunda_leitura": ruim})
+        self.assertEqual(self.paginas(), [])
+
+
 if __name__ == "__main__":
     unittest.main()

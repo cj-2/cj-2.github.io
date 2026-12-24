@@ -5,6 +5,25 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-24 — Segunda leitura na revisão (dupla checagem)
+
+**O quê:** novo subagente `conferente-de-revisao` (`.claude/agents/`, só lê). A skill `/revisar`
+passou a chamá-lo antes de gravar: ele confere cada sugestão (`manter`/`descartar`) e pode propor
+`novas`. O `criar` aceita o campo opcional `segunda_leitura` e a página mostra o que foi
+descartado/adicionado.
+
+**Por quê:** pergunta do dono: a revisão fazia dupla checagem? Não fazia: só o script conferia que
+o trecho existia, não que a sugestão estava certa nem que preservava a voz.
+
+**O que dá para aprender:**
+- *Segunda opinião funciona melhor com contexto limpo:* o conferente recebe só o texto e a lista,
+  não o raciocínio do primeiro agente, então não concorda por inércia.
+- *Viés conservador onde o erro custa caro:* o custo de uma sugestão errada (irritar o dono, mexer
+  na voz) é maior que o de deixar passar um erro pequeno, então na dúvida o conferente descarta.
+- *Transparência:* o que foi descartado aparece no resumo do chat, para o dono poder discordar.
+
+---
+
 ## 2026-12-24 — Revisão também dos textos do site
 
 **O quê:** a skill `/revisar` ganhou um segundo alvo, `site`: menu e `params` do `hugo.toml`,

@@ -17,7 +17,8 @@ content/revisoes/. Comandos (rode a partir da raiz do projeto):
 
   python .claude/skills/revisar/revisoes.py criar <pasta-do-artigo | site>
       Lê da entrada padrão um JSON {"resumo": "...", "sugestoes": [{"trecho", "sugestao",
-      "motivo", "tipo"}]} (para "site", cada sugestão traz também "arquivo"), confere se cada trecho existe MESMO no artigo e cria a página
+      "motivo", "tipo"}]} (para "site", cada sugestão traz também "arquivo"; opcional:
+      "segunda_leitura": {"descartadas": N, "adicionadas": N}, o que o segundo agente conferiu), confere se cada trecho existe MESMO no artigo e cria a página
       content/revisoes/<data>-<pasta-do-artigo>/index.md. A data é a do relógio (nunca inventada).
       Se algo estiver errado, não grava nada.
 """
@@ -219,6 +220,12 @@ def validar(dados, textos, site):
     brutas = dados.get("sugestoes", [])
     if not isinstance(brutas, list):
         sys.exit("'sugestoes' precisa ser uma lista")
+    segunda = dados.get("segunda_leitura")
+    if segunda is not None:
+        conta = lambda k: segunda.get(k) if isinstance(segunda, dict) else None
+        if not all(isinstance(conta(k), int) and not isinstance(conta(k), bool) and conta(k) >= 0
+                   for k in ("descartadas", "adicionadas")):
+            sys.exit("'segunda_leitura' precisa ser {\"descartadas\": N, \"adicionadas\": N} com números inteiros >= 0")
     limpas, erros = [], []
     for i, s in enumerate(brutas, 1):
         ok = isinstance(s, dict)
@@ -251,10 +258,23 @@ def validar(dados, textos, site):
             limpas.append(item)
     if erros:
         sys.exit("nada foi gravado:\n- " + "\n- ".join(erros))
-    return resumo, limpas
+    return resumo, limpas, segunda
 
 
-def montar_pagina(titulo, alvo, rascunho, momento, hash_ou_hashes, resumo, sugestoes):
+def texto_da_segunda_leitura(segunda):
+    """Frase que a página mostra quando um segundo agente conferiu as sugestões."""
+    d, a = segunda["descartadas"], segunda["adicionadas"]
+    if not d and not a:
+        return "Um segundo agente releu o texto e a lista e confirmou todas as sugestões (segunda leitura)."
+    partes = []
+    if d:
+        partes.append(f"{d} {'sugestão descartada' if d == 1 else 'sugestões descartadas'} por estar{'em' if d != 1 else ''} duvidosa{'s' if d != 1 else ''}")
+    if a:
+        partes.append(f"{a} {'adicionada' if a == 1 else 'adicionadas'}")
+    return "Passou por uma segunda leitura de outro agente: " + " e ".join(partes) + "."
+
+
+def montar_pagina(titulo, alvo, rascunho, momento, hash_ou_hashes, resumo, sugestoes, segunda=None):
     n = len(sugestoes)
     de_que = "para os textos do site" if alvo == SITE else "para o post"
     descricao = f"{n} sugestões de escrita {de_que}." if n != 1 else f"1 sugestão de escrita {de_que}."
@@ -271,6 +291,8 @@ def montar_pagina(titulo, alvo, rascunho, momento, hash_ou_hashes, resumo, suges
         cabecalho += [f"post: {json.dumps(alvo)}", f"hash: {json.dumps(hash_ou_hashes)}"]
     cabecalho += [f"description: {json.dumps(descricao, ensure_ascii=False)}", "---", ""]
     corpo = [escapar(resumo), ""]
+    if segunda is not None:
+        corpo += [f"_{texto_da_segunda_leitura(segunda)}_", ""]
     if sugestoes:
         for i, sg in enumerate(sugestoes, 1):
             etiqueta = f" ({escapar(sg['tipo'])})" if sg["tipo"] else ""
@@ -293,7 +315,7 @@ def criar(alvo):
     except json.JSONDecodeError as erro:
         sys.exit(f"JSON inválido: {erro}")
 
-    resumo, sugestoes = validar(dados, textos, alvo == SITE)
+    resumo, sugestoes, segunda = validar(dados, textos, alvo == SITE)
     momento = agora()
     if alvo == SITE:
         # Texto do site já é público (está no repositório e no ar): a revisão nasce publicada.
@@ -306,7 +328,7 @@ def criar(alvo):
         # que o dono ainda não decidiu publicar.
         rascunho = tipo_do_post(fm) == "rascunho"
 
-    pagina = montar_pagina(titulo, alvo, rascunho, momento, marca, resumo, sugestoes)
+    pagina = montar_pagina(titulo, alvo, rascunho, momento, marca, resumo, sugestoes, segunda)
     base = f"{momento.strftime('%Y-%m-%d-%H%M%S')}-{alvo}"
     destino, n = REVISOES / base, 2
     while destino.exists():  # duas revisões no mesmo segundo: nunca sobrescreve

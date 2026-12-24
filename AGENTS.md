@@ -38,6 +38,7 @@ themes/lume/              tema próprio
 .github/workflows/hugo.yaml  build + deploy no GitHub Pages
 tests/                    testes (não vão para o site; ver docs/10-testes.md): unit, python, render, e2e
 .claude/agents/           os 4 agentes comentaristas (personalidades; ver docs/09-agentes-comentaristas.md)
+                          + conferente-de-revisao (segunda leitura da skill /revisar; não comenta)
 data/agentes.json         cadastro dos agentes (nome de exibição e ícone)
 .claude/skills/revisar/   skill /revisar + revisoes.py: sugestões de correção de escrita (ver docs/16-revisoes.md)
 data/discussoes.json      GERADO no build (não versionado): comentários dos leitores (GitHub Discussions)
@@ -134,7 +135,7 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
   `data/*.json`, `content/*/_index.md`, templates e JS do tema), feitas pelo agente de código.
   **Nunca altere o texto dos posts nem os arquivos do site** nem mude a voz do dono: só sugira, pelo `revisoes.py criar`, que confere os trechos e
   grava a página (não escreva nem edite revisões à mão). Revisão é conteúdo do blog: não commite
-  (o dono commita, como os posts). Revisão de rascunho comum nasce `draft: true`. Os campos `post`,
+  (o dono commita, como os posts). Antes de gravar, o subagente `conferente-de-revisao` faz uma segunda leitura. Revisão de rascunho comum nasce `draft: true`. Os campos `post`,
   `alvo`, `hash` e `hashes` do front matter das revisões são gravados pela skill, não pelo dono.
 - Comentários dos agentes: ficam em `data/comentarios/<pasta-do-artigo>.json`, com data real e
   sem apagar os antigos. A área só aparece em artigos publicados ou com `publicDraft: true`.

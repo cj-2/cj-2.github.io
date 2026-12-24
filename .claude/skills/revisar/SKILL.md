@@ -55,7 +55,32 @@ Argumentos opcionais (`$ARGUMENTS`):
 4. **Levantar as sugestões** seguindo as regras de voz abaixo. Em geral entre 0 e 15; se houver mais,
    priorize os erros claros e diga no `resumo` que há mais.
 
-5. **Gravar.** Passe o JSON pela entrada padrão do script (heredoc com aspas simples, para o shell
+5. **Segunda leitura (dupla checagem).** Antes de gravar, chame **uma vez por alvo** o subagente
+   `conferente-de-revisao` (ferramenta Agent, `subagent_type: conferente-de-revisao`), que lê o
+   texto com contexto limpo e desconfia da sua lista. Pule este passo só se a lista estiver vazia
+   (e ainda assim, se o texto for grande, vale pedir a ele que procure o que passou batido).
+   O prompt deve conter só:
+
+   ```
+   Texto: <caminho do index.md, ou, para o site, os arquivos mudados>
+   Sugestões (n: trecho -> sugestão [motivo] [arquivo, só no site]):
+   1: ...
+   2: ...
+   Responda apenas com o JSON do seu formato.
+   ```
+
+   Com a resposta (`avaliacoes` e `novas`):
+   - **Descarte** as sugestões com `veredito: "descartar"`. Elas **não** vão para a página, mas
+     conte-as e cite cada uma (trecho e motivo) no resumo final para o dono.
+   - **Aceite** as `novas` só se você concordar com elas depois de reler o contexto; inclua-as na
+     lista (o script ainda confere se o trecho existe) e conte as aceitas.
+   - Se a resposta vier inválida, chame o conferente **mais uma vez**; se falhar de novo, grave sem
+     o campo `segunda_leitura` e avise o dono de que não houve segunda leitura. Não invente o
+     veredito no lugar dele.
+   - Você tem a palavra final, mas **não reverta um descarte só porque discorda de leve**: na
+     dúvida, vale o mais conservador (não incomodar o dono).
+
+6. **Gravar.** Passe o JSON pela entrada padrão do script (heredoc com aspas simples, para o shell
    não interpretar nada):
 
    ```
@@ -77,9 +102,12 @@ Argumentos opcionais (`$ARGUMENTS`):
    - Se o script reclamar, leia a mensagem, corrija o JSON (quase sempre é um `trecho` que não está
      como no artigo) e rode de novo. Nada é gravado enquanto houver erro.
    - Uma chamada por artigo.
+   - Depois de uma segunda leitura, acrescente no JSON
+     `"segunda_leitura": {"descartadas": N, "adicionadas": N}` (N = quantas sugestões o conferente
+     descartou e quantas das `novas` você aceitou); a página mostra isso ao dono.
 
-6. **Resumo final** para o dono, em português: por artigo, quantas sugestões e os 2 ou 3 destaques;
-   onde a página ficou (`content/revisoes/...`); quais artigos foram pulados; se a revisão ficou como
+7. **Resumo final** para o dono, em português: por artigo, quantas sugestões e os 2 ou 3 destaques;
+   o que a segunda leitura descartou (trecho e motivo) e adicionou; onde a página ficou (`content/revisoes/...`); quais artigos foram pulados; se a revisão ficou como
    rascunho (post em rascunho comum: a revisão também nasce `draft: true`, e só vai ao ar se ele
    mudar isso). Lembre que **nada foi alterado nos textos e nada foi commitado**.
 
@@ -155,5 +183,7 @@ O blog é pessoal e informal, e **o jeito de escrever faz parte do texto**.
   de sugestões. O dono lê e corrige os textos sozinho.
 - Quando o dono editar o texto de novo, o `listar` mostra `mudou: true` e uma nova revisão pode ser
   feita; as anteriores ficam como histórico.
+- A segunda leitura usa o subagente `.claude/agents/conferente-de-revisao.md` (só lê arquivos).
+  Ele **não é** um dos agentes comentaristas: não está em `data/agentes.json` e não comenta nada.
 - A skill `/comentar` (os 4 agentes comentaristas) é outra coisa: lá os agentes são personagens
   que comentam. Aqui é o próprio agente de código, sem personagem, só com sugestões úteis.

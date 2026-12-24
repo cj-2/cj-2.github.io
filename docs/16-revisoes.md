@@ -26,6 +26,7 @@ Isso está garantido em três camadas:
 ```
 dono edita o post  →  /revisar  →  listar (quais mudaram?)  →  anteriores (o que já foi sugerido?)
                                 →  o agente lê o post e monta o JSON de sugestões
+                                →  conferente-de-revisao (segunda leitura) descarta/adiciona
                                 →  criar  →  content/revisoes/2026-12-24-153045-0003-.../index.md
 ```
 
@@ -62,6 +63,29 @@ Exemplo do front matter de uma revisão do site (note `alvo` e `hashes` no lugar
 alvo: "site"
 hashes: {"hugo.toml": "a1b2c3d4e5f6", "data/blogs.json": "0f9e8d7c6b5a"}
 ```
+
+## Dupla checagem: a segunda leitura
+
+Uma leitura só pode errar: uma crase mal sugerida, um "erro" que na verdade é a voz do autor, algo
+que passou batido. Por isso, **antes de gravar**, a skill chama um segundo agente, o
+`conferente-de-revisao` (`.claude/agents/conferente-de-revisao.md`):
+
+- **Contexto limpo:** ele não vê o raciocínio do primeiro agente. Recebe só o caminho do texto e a
+  lista de sugestões, e lê o texto por conta própria. Isso evita que ele "concorde por inércia".
+- **Veredito por sugestão:** `manter` (é erro de verdade e a correção preserva a voz) ou `descartar`
+  (não é erro, a sugestão está errada ou mexe no estilo). Na dúvida, descarta: é melhor deixar passar
+  do que incomodar o dono.
+- **Erros que passaram batido:** pode propor até 5 `novas` sugestões inequívocas. O agente principal
+  só as aceita se concordar, e o script ainda confere se o trecho existe.
+- **Registro na página:** o descartado **não** vai para a revisão; a página mostra uma linha como
+  "Passou por uma segunda leitura de outro agente: 2 sugestões descartadas por estarem duvidosas e
+  1 adicionada." (campo opcional `segunda_leitura` no JSON do `criar`). O resumo que o agente dá a
+  você no chat lista cada descarte, com o motivo, para você poder discordar.
+- **Ele só lê:** como os comentaristas, não tem permissão de escrever. E não é um deles: não está em
+  `data/agentes.json` e não comenta artigos.
+
+Limite honesto: são dois modelos lendo, não uma verificação formal. A segunda leitura reduz erros e
+estilo indevido, mas quem decide continua sendo você.
 
 ## O que o agente sugere (e o que não)
 
