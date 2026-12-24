@@ -1,0 +1,20 @@
+{{/* Visualizador de imagens (lightbox): um <dialog> nativo, fechado por padrão, e o script que o
+     abre ao clicar numa imagem do post (o render hook de imagens envolve cada uma num
+     <a class="img-zoom">; ver _markup/render-image.html). Só entra em páginas que têm pelo menos
+     uma imagem com zoom: as demais não carregam nem o <dialog> nem o JavaScript.
+     Sem JavaScript o <a> abre a imagem ampliada normalmente. Ver docs/14-visualizador-de-imagens.md. */}}
+{{ if and .IsPage (strings.Contains (string .Content) `class="img-zoom"`) }}
+  <dialog id="lightbox" class="lightbox" aria-label="Visualizador de imagens">
+    <figure class="lightbox-figura">
+      <img class="lightbox-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+      <figcaption class="lightbox-legenda" hidden></figcaption>
+    </figure>
+    <button type="button" class="lightbox-btn lightbox-fechar" data-lightbox="fechar" aria-label="Fechar">&times;</button>
+    <button type="button" class="lightbox-btn lightbox-anterior" data-lightbox="anterior" aria-label="Imagem anterior">&lsaquo;</button>
+    <button type="button" class="lightbox-btn lightbox-proxima" data-lightbox="proxima" aria-label="Próxima imagem">&rsaquo;</button>
+    <p class="lightbox-contador" aria-live="polite"></p>
+  </dialog>
+  {{ $js := resources.Get "js/lightbox.js" | js.Build (dict "minify" hugo.IsProduction) }}
+  {{ if hugo.IsProduction }}{{ $js = $js | fingerprint }}{{ end }}
+  <script src="{{ $js.RelPermalink }}" defer{{ with $js.Data.Integrity }} integrity="{{ . }}"{{ end }}></script>
+{{ end }}

@@ -10,7 +10,13 @@
     ![Gráfico](grafico.png#300w)           -> exatamente 300px de largura (altura proporcional)
     ![Gráfico](grafico.png#200h)           -> exatamente 200px de altura (largura proporcional)
     ![Gráfico](grafico.png#300w,200h)      -> caixa de 300x200px; a imagem é recortada no centro
+    ![Gráfico](grafico.png#sem-zoom)       -> não abre o visualizador ao clicar (vale junto com os outros)
   O texto entre aspas vira a legenda.
+
+  Visualizador (lightbox): a imagem fica dentro de um <a class="img-zoom"> que aponta para a
+  versão ampliada (webp de até 1600px, nunca maior que o original; com #original, o próprio
+  original). Sem JavaScript o clique simplesmente abre essa imagem; com JavaScript, o
+  lightbox.js abre o visualizador (ver _partials/lightbox.html e docs/14-visualizador-de-imagens.md).
 
   A imagem é procurada nos arquivos da própria página (page bundle) e depois em assets/.
   Se não for encontrada (URL externa, static/), é exibida sem processamento.
@@ -21,6 +27,7 @@
 
 {{- /* Lê o que vem depois do #: um nome (media...), "original", ou medidas como 300w / 200h */ -}}
 {{- $nome := "grande" -}}
+{{- $zoom := true -}}
 {{- $w := 0 -}}
 {{- $h := 0 -}}
 {{- range split ($u.Fragment | lower) "," -}}
@@ -30,6 +37,7 @@
   {{- if $mw }}{{ $w = int (index $mw 0 1) }}
   {{- else if $mh }}{{ $h = int (index $mh 0 1) }}
   {{- else if or (isset $tamanhos $t) (eq $t "original") }}{{ $nome = $t }}
+  {{- else if eq $t "sem-zoom" }}{{ $zoom = false }}
   {{- end -}}
 {{- end -}}
 {{- $medido := or (gt $w 0) (gt $h 0) -}}
@@ -44,8 +52,18 @@
   {{- end -}}
 {{- end -}}
 
+{{- /* Versão que o visualizador mostra. Só png/jpeg/webp são processados; gif, svg e imagens
+       fora do projeto (URL externa, static/) são usadas como estão. */ -}}
+{{- $processavel := and $img (in (slice "png" "jpeg" "webp") $img.MediaType.SubType) -}}
+{{- $ampliada := .Destination | replaceRE "#[^#]*$" "" | safeURL -}}
+{{- if $img }}{{ $ampliada = $img.RelPermalink }}{{ end -}}
+{{- if and $processavel (not (and (eq $nome "original") (not $medido))) -}}
+  {{- $ampliada = ($img.Resize (printf "%dx webp q80" (cond (lt $img.Width 1600) $img.Width 1600))).RelPermalink -}}
+{{- end -}}
+
 {{- /* span em vez de figure: o Markdown já envolve a imagem num <p>, onde figure é inválido */ -}}
 <span class="img {{ $classe }}">
+  {{- if $zoom }}<a class="img-zoom" href="{{ $ampliada }}"{{ with .Title }} data-legenda="{{ . }}"{{ end }}>{{ end -}}
   {{- if and $img (in (slice "png" "jpeg" "webp") $img.MediaType.SubType) -}}
     {{- $ow := $img.Width -}}
     {{- $oh := $img.Height -}}
@@ -106,5 +124,6 @@
   {{- else -}}
     <img src="{{ with $img }}{{ .RelPermalink }}{{ else }}{{ .Destination | replaceRE "#[^#]*$" "" | safeURL }}{{ end }}" alt="{{ .PlainText }}" loading="lazy" decoding="async">
   {{- end -}}
+  {{- if $zoom }}</a>{{ end -}}
   {{- with .Title }}<span class="img-legenda">{{ . }}</span>{{ end -}}
 </span>

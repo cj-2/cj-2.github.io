@@ -93,3 +93,19 @@ test("estilosAtivos: ignora nomes desconhecidos e, sem nenhum válido, não deix
   assert.deepEqual(estilosAtivos(ESTILOS, []), ESTILOS);
   assert.deepEqual(estilosAtivos(ESTILOS, undefined), ESTILOS);
 });
+
+// ---------- Visualizador de imagens (lightbox) ----------
+import { indiceVizinho } from "../../themes/lume/assets/js/logica.js";
+
+test("indiceVizinho: avança e volta pela galeria dando a volta nas pontas", () => {
+  assert.equal(indiceVizinho(3, 0, 1), 1);
+  assert.equal(indiceVizinho(3, 2, 1), 0); // depois da última, a primeira
+  assert.equal(indiceVizinho(3, 0, -1), 2); // antes da primeira, a última
+  assert.equal(indiceVizinho(3, 1, -1), 0);
+});
+
+test("indiceVizinho: com uma imagem só (ou nenhuma) fica no lugar", () => {
+  assert.equal(indiceVizinho(1, 0, 1), 0);
+  assert.equal(indiceVizinho(1, 0, -1), 0);
+  assert.equal(indiceVizinho(0, 0, 1), 0);
+});

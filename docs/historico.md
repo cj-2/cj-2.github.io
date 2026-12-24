@@ -5,6 +5,31 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-24 — Visualizador de imagens (lightbox)
+
+**O quê:** clicar numa imagem de um post abre um visualizador em tela cheia com a versão
+ampliada (webp de até 1600px, ou o original com `#original`), legenda, contador e navegação
+entre as imagens do post (setas, botões, `Esc`, clique no fundo). `#sem-zoom` desliga numa
+imagem. Peças: `render-image.html` (envolve a imagem num `<a class="img-zoom">`),
+`_partials/lightbox.html` (`<dialog>` + script, só em páginas com imagem), `lightbox.js`,
+`indiceVizinho` em `logica.js` e CSS no fim do `main.css`. Doc nova: `docs/14`.
+
+**Por quê:** os prints e fotos ficavam limitados ao tamanho de leitura; agora a página segue
+leve e quem quer ver o detalhe clica. É também o primeiro passo para um carrossel, que vai
+reaproveitar a mesma galeria.
+
+**O que dá para aprender:**
+- *Degradação graciosa:* o link já funciona sozinho (abre a imagem grande); o JavaScript só
+  melhora. Se o script falhar, ninguém fica sem a imagem.
+- O `<dialog>` nativo entrega fechar com `Esc`, fundo escurecido e foco preso sem biblioteca.
+  É o mesmo recurso do seletor de estilo.
+- Num teste de e2e, o clique "no fundo" caiu sobre a imagem porque ela ocupa quase a tela:
+  o bug era do teste, não do código. Confira o que há embaixo do ponto clicado.
+- Hugo nomeia as imagens processadas com um *hash*, então o teste de renderização lê o
+  cabeçalho do `webp` para conferir a largura real (1600px, e nunca mais que o original).
+
+---
+
 ## 2026-12-22 — Documentação em dia: sem Front Matter CMS, pastas numeradas, tags sem capitalização
 
 **O quê:** atualizei `AGENTS.md`, `docs/02`, `03`, `04`, `09` e a skill `/comentar` para refletir

@@ -58,3 +58,13 @@ export function posicaoNaFaixa(i, qtd, x0, x1, sorteio) {
   const dentro = 0.1 + 0.8 * sorteio;
   return x0 + ((i + dentro) / qtd) * (x1 - x0);
 }
+
+/**
+ * Índice da imagem vizinha numa galeria circular (visualizador de imagens): `passo` 1 avança,
+ * -1 volta. Depois da última vem a primeira e antes da primeira vem a última. Com `total` 0 ou 1
+ * não há para onde ir e devolve 0.
+ */
+export function indiceVizinho(total, atual, passo) {
+  if (total <= 1) return 0;
+  return (((atual + passo) % total) + total) % total;
+}

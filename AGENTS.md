@@ -31,7 +31,8 @@ themes/lume/              tema próprio
   assets/css/natal.css    estilo natal, pixel art (concatenado depois do retro.css)
   assets/css/chroma.css   cores de destaque de código (gerado, ver docs/05-tema-lume.md)
   assets/js/tema.js       botões de estilo (natal/terminal/normal/retrô) e cor (sistema/claro/escuro)
-  assets/js/logica.js     funções puras (sem DOM) usadas pelo tema.js; testadas em tests/unit
+  assets/js/logica.js     funções puras (sem DOM) usadas pelo tema.js e pelo lightbox.js; testadas em tests/unit
+  assets/js/lightbox.js   visualizador de imagens (clicar na imagem do post; ver docs/14-visualizador-de-imagens.md)
 .github/workflows/hugo.yaml  build + deploy no GitHub Pages
 tests/                    testes (não vão para o site; ver docs/10-testes.md): unit, python, render, e2e
 .claude/agents/           os 4 agentes comentaristas (personalidades; ver docs/09-agentes-comentaristas.md)
@@ -91,6 +92,8 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
   dela some do botão e do seletor, quem o usava volta ao padrão, e ele não pode ser o
   `padrao`). A URL não escolhe estilo: o antigo `?v=` foi removido (a pessoa escolhe no seletor ou
   na barra de controles; a escolha fica no `localStorage`). Ao criar um estilo novo, adicione nome e descrição nele. Ver `docs/13-seletor-de-estilo.md`.
+- Imagens dos posts: o render hook (`_markup/render-image.html`) envolve cada uma num
+  `<a class="img-zoom">` que abre o visualizador; `#sem-zoom` desliga. Ver `docs/14-visualizador-de-imagens.md`.
 - Qualquer mudança visual deve ser testada nas 12 combinações (os quatro estilos com
   sistema, claro e escuro).
 - Não adicione dependências (npm, frameworks CSS, temas externos) sem pedir.
