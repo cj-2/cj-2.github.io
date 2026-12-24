@@ -69,16 +69,26 @@ Argumentos opcionais (`$ARGUMENTS`):
    Responda apenas com o JSON do seu formato.
    ```
 
-   Com a resposta (`avaliacoes` e `novas`):
-   - **Descarte** as sugestões com `veredito: "descartar"`. Elas **não** vão para a página, mas
-     conte-as e cite cada uma (trecho e motivo) no resumo final para o dono.
-   - **Aceite** as `novas` só se você concordar com elas depois de reler o contexto; inclua-as na
-     lista (o script ainda confere se o trecho existe) e conte as aceitas.
+   **Nada é descartado.** O dono decide tudo, então ele precisa ver o que o conferente achou. Com a
+   resposta (`avaliacoes` e `novas`), monte cada sugestão com o campo `conferencia`:
+   - `confirmada` → `"conferencia": {"veredito": "confirmada"}` (comentário opcional).
+   - `ajustada` → use a **`sugestao_ajustada`** dele como `sugestao` e guarde a sua em `original`:
+     `"conferencia": {"veredito": "ajustada", "original": "<sua sugestão>", "comentario": "<dele>"}`.
+     Se você achar que o ajuste piora o texto, mantenha a sua como `sugestao`, use o veredito
+     `duvidosa` e escreva no comentário o que ele propôs e por que você não adotou.
+   - `duvidosa` → mantenha a sugestão e passe o comentário dele:
+     `"conferencia": {"veredito": "duvidosa", "comentario": "<dele>"}`.
+   - Cada item de `novas` entra como sugestão nova, com
+     `"conferencia": {"veredito": "nova", "comentario": "<dele>"}` (o script ainda confere se o
+     trecho existe). Se você achar a nova claramente errada, entre mesmo assim, mas como
+     `duvidosa` com o seu comentário.
+   - Não reescreva o comentário dele; pode encurtar. A sua opinião, se diferir, vai no comentário
+     (começando por "Primeiro agente:").
    - Se a resposta vier inválida, chame o conferente **mais uma vez**; se falhar de novo, grave sem
-     o campo `segunda_leitura` e avise o dono de que não houve segunda leitura. Não invente o
-     veredito no lugar dele.
-   - Você tem a palavra final, mas **não reverta um descarte só porque discorda de leve**: na
-     dúvida, vale o mais conservador (não incomodar o dono).
+     `segunda_leitura` e avise o dono de que não houve segunda leitura. Não invente o veredito.
+   - No JSON final, acrescente `"segunda_leitura": true` (o script exige isso quando há
+     `conferencia`). A página mostra o resumo ("1 ajustada, 2 duvidosas...") e, em cada sugestão
+     ajustada ou duvidosa, o comentário da segunda leitura e a sugestão original.
 
 6. **Gravar.** Passe o JSON pela entrada padrão do script (heredoc com aspas simples, para o shell
    não interpretar nada):
@@ -102,12 +112,12 @@ Argumentos opcionais (`$ARGUMENTS`):
    - Se o script reclamar, leia a mensagem, corrija o JSON (quase sempre é um `trecho` que não está
      como no artigo) e rode de novo. Nada é gravado enquanto houver erro.
    - Uma chamada por artigo.
-   - Depois de uma segunda leitura, acrescente no JSON
-     `"segunda_leitura": {"descartadas": N, "adicionadas": N}` (N = quantas sugestões o conferente
-     descartou e quantas das `novas` você aceitou); a página mostra isso ao dono.
+   - Depois de uma segunda leitura, acrescente `"segunda_leitura": true` e o `conferencia` de cada
+     sugestão (passo 5). Exemplo:
+     `{"tipo": "crase", "trecho": "...", "sugestao": "...", "conferencia": {"veredito": "duvidosa", "comentario": "pode ser a voz dele"}}`.
 
 7. **Resumo final** para o dono, em português: por artigo, quantas sugestões e os 2 ou 3 destaques;
-   o que a segunda leitura descartou (trecho e motivo) e adicionou; onde a página ficou (`content/revisoes/...`); quais artigos foram pulados; se a revisão ficou como
+   o que a segunda leitura ajustou, marcou como duvidoso ou acrescentou (1 linha cada, com o comentário dela); onde a página ficou (`content/revisoes/...`); quais artigos foram pulados; se a revisão ficou como
    rascunho (post em rascunho comum: a revisão também nasce `draft: true`, e só vai ao ar se ele
    mudar isso). Lembre que **nada foi alterado nos textos e nada foi commitado**.
 

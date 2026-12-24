@@ -26,7 +26,7 @@ Isso está garantido em três camadas:
 ```
 dono edita o post  →  /revisar  →  listar (quais mudaram?)  →  anteriores (o que já foi sugerido?)
                                 →  o agente lê o post e monta o JSON de sugestões
-                                →  conferente-de-revisao (segunda leitura) descarta/adiciona
+                                →  conferente-de-revisao (segunda leitura) confirma, ajusta ou comenta
                                 →  criar  →  content/revisoes/2026-12-24-153045-0003-.../index.md
 ```
 
@@ -72,20 +72,30 @@ que passou batido. Por isso, **antes de gravar**, a skill chama um segundo agent
 
 - **Contexto limpo:** ele não vê o raciocínio do primeiro agente. Recebe só o caminho do texto e a
   lista de sugestões, e lê o texto por conta própria. Isso evita que ele "concorde por inércia".
-- **Veredito por sugestão:** `manter` (é erro de verdade e a correção preserva a voz) ou `descartar`
-  (não é erro, a sugestão está errada ou mexe no estilo). Na dúvida, descarta: é melhor deixar passar
-  do que incomodar o dono.
-- **Erros que passaram batido:** pode propor até 5 `novas` sugestões inequívocas. O agente principal
-  só as aceita se concordar, e o script ainda confere se o trecho existe.
-- **Registro na página:** o descartado **não** vai para a revisão; a página mostra uma linha como
-  "Passou por uma segunda leitura de outro agente: 2 sugestões descartadas por estarem duvidosas e
-  1 adicionada." (campo opcional `segunda_leitura` no JSON do `criar`). O resumo que o agente dá a
-  você no chat lista cada descarte, com o motivo, para você poder discordar.
+- **Nada é descartado.** Se ele achar uma sugestão ruim, ela **continua na página**, com o
+  comentário dele. Assim você nunca fica sem saber o que era: quem decide é você.
+- **Veredito por sugestão:**
+  - `confirmada`: é erro de verdade e a correção preserva a voz. Entra como está.
+  - `ajustada`: há erro, mas a sugestão pode melhorar. Ele propõe uma versão nova e explica a
+    mudança. A página mostra a **sugestão ajustada** e a **sugestão original** (as duas), com o
+    comentário.
+  - `duvidosa`: talvez não seja erro (voz do autor, variação aceita, ambiguidade) ou ele não sabe
+    como melhorar. A sugestão fica como veio, com o aviso e o motivo da dúvida.
+  - Na dúvida real, ele usa `duvidosa`, não `confirmada`.
+- **Erros que passaram batido:** pode propor até 5 `nova`s sugestões inequívocas. Entram na lista
+  marcadas como "nova", com o comentário dele; o script ainda confere se o trecho existe.
+- **Se o primeiro agente discordar** do ajuste, não apaga nada: mantém a sua sugestão, marca como
+  `duvidosa` e escreve no comentário o que o conferente propôs e por que não adotou.
+- **Registro na página:** uma linha no topo ("Passou por uma segunda leitura de outro agente: 1
+  ajustada, 2 duvidosas. Nada foi descartado...") e, em cada sugestão ajustada, duvidosa ou nova,
+  a linha `Segunda leitura (veredito): comentário`. No JSON do `criar`: `"segunda_leitura": true` e,
+  em cada sugestão, `"conferencia": {"veredito", "comentario", "original"}` (o script valida: sem
+  comentário não há `duvidosa`/`ajustada`/`nova`, e `ajustada` exige a original).
 - **Ele só lê:** como os comentaristas, não tem permissão de escrever. E não é um deles: não está em
   `data/agentes.json` e não comenta artigos.
 
-Limite honesto: são dois modelos lendo, não uma verificação formal. A segunda leitura reduz erros e
-estilo indevido, mas quem decide continua sendo você.
+Limite honesto: são dois modelos lendo, não uma verificação formal. A segunda leitura deixa as dúvidas
+à vista, mas quem decide continua sendo você.
 
 ## O que o agente sugere (e o que não)
 

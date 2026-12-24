@@ -348,37 +348,104 @@ class TestSite(Base):
 
 
 class TestSegundaLeitura(Base):
-    """A skill pede a um segundo agente para conferir as sugestões; a página registra que isso foi feito."""
+    """Um segundo agente confere as sugestões, mas NÃO descarta nada: confirma, ajusta ou marca como
+    duvidosa, sempre com comentário, e tudo aparece na página para o dono decidir."""
 
     def texto_da_pagina(self):
         return self.paginas()[0].read_text(encoding="utf-8")
 
+    def revisar(self, sugestoes, segunda=True):
+        dados = {"resumo": "x", "sugestoes": sugestoes}
+        if segunda is not None:
+            dados["segunda_leitura"] = segunda
+        self.criar("0001-a", dados)
+
+    def com(self, conferencia):
+        return {**SUGESTAO, "conferencia": conferencia}
+
     def test_sem_segunda_leitura_a_pagina_nao_menciona(self):
         self.criar_post("0001-a")
-        self.criar("0001-a", {"resumo": "x", "sugestoes": [SUGESTAO]})
+        self.revisar([SUGESTAO], segunda=None)
         self.assertNotIn("segunda leitura", self.texto_da_pagina())
 
-    def test_com_segunda_leitura_a_pagina_conta_o_que_ela_fez(self):
+    def test_confirmada_entra_como_esta_e_a_pagina_diz_que_confirmou_tudo(self):
         self.criar_post("0001-a")
-        self.criar("0001-a", {"resumo": "x", "sugestoes": [SUGESTAO],
-                              "segunda_leitura": {"descartadas": 2, "adicionadas": 1}})
+        self.revisar([self.com({"veredito": "confirmada"})])
         texto = self.texto_da_pagina()
-        self.assertIn("segunda leitura", texto)
-        self.assertIn("2 sugestões descartadas", texto)
-        self.assertIn("1 adicionada", texto)
+        self.assertIn("confirmou todas", texto)
+        self.assertIn("Eu fui à loja", texto)
 
-    def test_segunda_leitura_sem_alteracoes_diz_que_confirmou_tudo(self):
+    def test_ajustada_mostra_a_sugestao_nova_a_original_e_o_comentario(self):
         self.criar_post("0001-a")
-        self.criar("0001-a", {"resumo": "x", "sugestoes": [SUGESTAO],
-                              "segunda_leitura": {"descartadas": 0, "adicionadas": 0}})
-        self.assertIn("confirmou todas", self.texto_da_pagina())
+        ajustada = {**SUGESTAO, "sugestao": "Eu fui à loja,",
+                    "conferencia": {"veredito": "ajustada", "original": "Eu fui à loja", "comentario": "faltava a vírgula"}}
+        self.revisar([ajustada])
+        texto = self.texto_da_pagina()
+        self.assertIn("- **Sugestão:** Eu fui à loja,", texto)
+        self.assertIn("- **Sugestão original:** Eu fui à loja", texto)
+        self.assertIn("Segunda leitura (ajustada):** faltava a vírgula", texto)
+        self.assertIn("1 ajustada", texto)
 
-    def test_segunda_leitura_invalida_e_recusada(self):
+    def test_duvidosa_continua_na_pagina_com_o_aviso_e_o_comentario(self):
         self.criar_post("0001-a")
-        for ruim in ({"descartadas": -1, "adicionadas": 0}, {"descartadas": "x", "adicionadas": 0}, "sim"):
-            with self.assertRaises(SystemExit):
-                self.criar("0001-a", {"resumo": "x", "sugestoes": [], "segunda_leitura": ruim})
+        self.revisar([self.com({"veredito": "duvidosa", "comentario": "pode ser a sua voz; decida você"})])
+        texto = self.texto_da_pagina()
+        self.assertIn("- **Sugestão:** Eu fui à loja", texto)
+        self.assertIn("Segunda leitura (duvidosa):** pode ser a sua voz; decida você", texto)
+        self.assertIn("1 duvidosa", texto)
+
+    def test_nova_sugestao_do_conferente_fica_marcada_como_tal(self):
+        self.criar_post("0001-a")
+        self.revisar([SUGESTAO, {"trecho": "Mais um parágrafo", "sugestao": "Mais um trecho", "motivo": "x",
+                                  "conferencia": {"veredito": "nova", "comentario": "passou batido na primeira leitura"}}])
+        texto = self.texto_da_pagina()
+        self.assertIn("Segunda leitura (nova):** passou batido na primeira leitura", texto)
+        self.assertIn("1 nova", texto)
+
+    def test_resumo_conta_cada_tipo(self):
+        self.criar_post("0001-a")
+        a = {"veredito": "duvidosa", "comentario": "c"}
+        self.revisar([self.com(a), self.com(a), self.com({"veredito": "confirmada"})])
+        self.assertIn("2 duvidosas", self.texto_da_pagina())
+
+    def test_comentario_com_markdown_e_escapado(self):
+        self.criar_post("0001-a")
+        self.revisar([self.com({"veredito": "duvidosa", "comentario": "talvez *ênfase* de propósito"})])
+        self.assertIn(r"talvez \*ênfase\* de propósito", self.texto_da_pagina())
+
+    def test_vereditos_invalidos_derrubam_tudo_e_nao_gravam_nada(self):
+        self.criar_post("0001-a")
+        ruins = [
+            {"veredito": "descartada", "comentario": "x"},                       # não existe: nada é descartado
+            {"veredito": "duvidosa"},                                            # exige comentário
+            {"veredito": "ajustada", "comentario": "x"},                         # exige a original
+            {"veredito": "ajustada", "original": SUGESTAO["sugestao"], "comentario": "x"},  # igual à atual
+            {"veredito": "ajustada", "original": "outra", "comentario": ""},     # exige comentário
+            "confirmada",                                                        # precisa ser objeto
+        ]
+        for ruim in ruins:
+            with self.assertRaises(SystemExit, msg=str(ruim)):
+                self.revisar([self.com(ruim)])
         self.assertEqual(self.paginas(), [])
+
+    def test_segunda_leitura_precisa_ser_verdadeiro_ou_falso(self):
+        self.criar_post("0001-a")
+        with self.assertRaises(SystemExit):
+            self.revisar([SUGESTAO], segunda={"descartadas": 1})
+        self.assertEqual(self.paginas(), [])
+
+    def test_conferencia_sem_segunda_leitura_declarada_e_recusada(self):
+        self.criar_post("0001-a")
+        with self.assertRaises(SystemExit):
+            self.revisar([self.com({"veredito": "confirmada"})], segunda=None)
+
+    def test_anteriores_ainda_le_a_sugestao_ajustada_e_nao_a_original(self):
+        self.criar_post("0001-a")
+        ajustada = {**SUGESTAO, "sugestao": "Eu fui à loja,",
+                    "conferencia": {"veredito": "ajustada", "original": "Eu fui à loja", "comentario": "vírgula"}}
+        self.revisar([ajustada])
+        (item,) = self.anteriores("0001-a")
+        self.assertEqual(item["sugestao"], "Eu fui à loja,")
 
 
 if __name__ == "__main__":

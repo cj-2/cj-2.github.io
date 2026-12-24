@@ -5,6 +5,25 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-24 — Segunda leitura comenta e ajusta, em vez de descartar
+
+**O quê:** o conferente deixou de descartar sugestões. Cada uma recebe um veredito (`confirmada`,
+`ajustada` com versão nova + original, ou `duvidosa`), sempre com comentário, e os erros novos que ele
+acha entram marcados como `nova`. Tudo aparece na página da revisão. No `criar`, o campo
+`segunda_leitura` virou `true/false` e cada sugestão aceita `conferencia`.
+
+**Por quê:** pedido do dono: descartar escondia o que era e tirava a decisão dele. Agora ele vê a
+sugestão, a opinião do segundo agente e decide.
+
+**O que dá para aprender:**
+- *Filtrar em silêncio tira poder de quem decide:* quando a decisão final é humana, o melhor
+  trabalho de uma "segunda opinião" é **anotar** (confirmar, ajustar, duvidar), não apagar.
+- *Guardar a original:* uma sugestão ajustada mantém a anterior ao lado, para comparar.
+- *Validar o que importa:* o script recusa `duvidosa`/`ajustada` sem comentário, para a dúvida nunca
+  chegar vazia ao dono.
+
+---
+
 ## 2026-12-24 — Segunda leitura na revisão (dupla checagem)
 
 **O quê:** novo subagente `conferente-de-revisao` (`.claude/agents/`, só lê). A skill `/revisar`

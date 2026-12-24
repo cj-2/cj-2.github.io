@@ -135,7 +135,7 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
   `data/*.json`, `content/*/_index.md`, templates e JS do tema), feitas pelo agente de código.
   **Nunca altere o texto dos posts nem os arquivos do site** nem mude a voz do dono: só sugira, pelo `revisoes.py criar`, que confere os trechos e
   grava a página (não escreva nem edite revisões à mão). Revisão é conteúdo do blog: não commite
-  (o dono commita, como os posts). Antes de gravar, o subagente `conferente-de-revisao` faz uma segunda leitura. Revisão de rascunho comum nasce `draft: true`. Os campos `post`,
+  (o dono commita, como os posts). Antes de gravar, o subagente `conferente-de-revisao` faz uma segunda leitura que **nunca descarta** sugestão: confirma, ajusta ou marca como duvidosa, sempre com comentário visível na página. Revisão de rascunho comum nasce `draft: true`. Os campos `post`,
   `alvo`, `hash` e `hashes` do front matter das revisões são gravados pela skill, não pelo dono.
 - Comentários dos agentes: ficam em `data/comentarios/<pasta-do-artigo>.json`, com data real e
   sem apagar os antigos. A área só aparece em artigos publicados ou com `publicDraft: true`.

@@ -18,7 +18,9 @@ content/revisoes/. Comandos (rode a partir da raiz do projeto):
   python .claude/skills/revisar/revisoes.py criar <pasta-do-artigo | site>
       Lê da entrada padrão um JSON {"resumo": "...", "sugestoes": [{"trecho", "sugestao",
       "motivo", "tipo"}]} (para "site", cada sugestão traz também "arquivo"; opcional:
-      "segunda_leitura": {"descartadas": N, "adicionadas": N}, o que o segundo agente conferiu), confere se cada trecho existe MESMO no artigo e cria a página
+      "segunda_leitura": true, quando um segundo agente conferiu as sugestões, e então cada sugestão
+      pode trazer "conferencia": {"veredito": confirmada|ajustada|duvidosa|nova, "comentario",
+      "original"}; nada é descartado, tudo aparece na página), confere se cada trecho existe MESMO no artigo e cria a página
       content/revisoes/<data>-<pasta-do-artigo>/index.md. A data é a do relógio (nunca inventada).
       Se algo estiver errado, não grava nada.
 """
@@ -210,6 +212,34 @@ def anteriores(alvo):
     print(json.dumps(saida, ensure_ascii=False, indent=2))
 
 
+VEREDITOS = ("confirmada", "ajustada", "duvidosa", "nova")
+
+
+def validar_conferencia(c, sugestao_atual, segunda):
+    """Devolve a mensagem do problema, ou None se a conferência da segunda leitura está certa."""
+    if not segunda:
+        return "'conferencia' só vale com \"segunda_leitura\": true"
+    if not isinstance(c, dict) or c.get("veredito") not in VEREDITOS:
+        return f"'conferencia' precisa ser {{\"veredito\": {'|'.join(VEREDITOS)}, ...}} (nada é descartado)"
+    comentario = normalizar(str(c.get("comentario", "")))
+    if c["veredito"] in ("ajustada", "duvidosa", "nova") and not comentario:
+        return f"veredito '{c['veredito']}' exige um 'comentario' explicando"
+    if c["veredito"] == "ajustada":
+        original = normalizar(str(c.get("original", "")))
+        if not original:
+            return "veredito 'ajustada' exige a sugestão 'original' do primeiro agente"
+        if original == sugestao_atual:
+            return "a sugestão 'ajustada' é igual à 'original'"
+    return None
+
+
+def limpar_conferencia(c):
+    saida = {"veredito": c["veredito"], "comentario": normalizar(str(c.get("comentario", "")))}
+    if c["veredito"] == "ajustada":
+        saida["original"] = normalizar(str(c["original"]))
+    return saida
+
+
 def validar(dados, textos, site):
     """Devolve (resumo, sugestoes limpas). Qualquer problema vira SystemExit (nada é gravado)."""
     if not isinstance(dados, dict):
@@ -220,12 +250,9 @@ def validar(dados, textos, site):
     brutas = dados.get("sugestoes", [])
     if not isinstance(brutas, list):
         sys.exit("'sugestoes' precisa ser uma lista")
-    segunda = dados.get("segunda_leitura")
-    if segunda is not None:
-        conta = lambda k: segunda.get(k) if isinstance(segunda, dict) else None
-        if not all(isinstance(conta(k), int) and not isinstance(conta(k), bool) and conta(k) >= 0
-                   for k in ("descartadas", "adicionadas")):
-            sys.exit("'segunda_leitura' precisa ser {\"descartadas\": N, \"adicionadas\": N} com números inteiros >= 0")
+    segunda = dados.get("segunda_leitura", False)
+    if not isinstance(segunda, bool):
+        sys.exit("'segunda_leitura' precisa ser true ou false")
     limpas, erros = [], []
     for i, s in enumerate(brutas, 1):
         ok = isinstance(s, dict)
@@ -255,26 +282,31 @@ def validar(dados, textos, site):
             }
             if site:
                 item["arquivo"] = arquivo
+            if "conferencia" in s:
+                problema = validar_conferencia(s["conferencia"], item["sugestao"], segunda)
+                if problema:
+                    erros.append(f"sugestão {i}: {problema}")
+                    continue
+                item["conferencia"] = limpar_conferencia(s["conferencia"])
             limpas.append(item)
     if erros:
         sys.exit("nada foi gravado:\n- " + "\n- ".join(erros))
     return resumo, limpas, segunda
 
 
-def texto_da_segunda_leitura(segunda):
+def texto_da_segunda_leitura(sugestoes):
     """Frase que a página mostra quando um segundo agente conferiu as sugestões."""
-    d, a = segunda["descartadas"], segunda["adicionadas"]
-    if not d and not a:
+    contagem = {v: sum(1 for x in sugestoes if x.get("conferencia", {}).get("veredito") == v)
+                for v in ("ajustada", "duvidosa", "nova")}
+    plural = {"ajustada": "ajustadas", "duvidosa": "duvidosas", "nova": "novas"}
+    partes = [f"{n} {v if n == 1 else plural[v]}" for v, n in contagem.items() if n]
+    if not partes:
         return "Um segundo agente releu o texto e a lista e confirmou todas as sugestões (segunda leitura)."
-    partes = []
-    if d:
-        partes.append(f"{d} {'sugestão descartada' if d == 1 else 'sugestões descartadas'} por estar{'em' if d != 1 else ''} duvidosa{'s' if d != 1 else ''}")
-    if a:
-        partes.append(f"{a} {'adicionada' if a == 1 else 'adicionadas'}")
-    return "Passou por uma segunda leitura de outro agente: " + " e ".join(partes) + "."
+    return ("Passou por uma segunda leitura de outro agente: " + ", ".join(partes) +
+            ". Nada foi descartado: cada comentário dele aparece abaixo, e a decisão é sua.")
 
 
-def montar_pagina(titulo, alvo, rascunho, momento, hash_ou_hashes, resumo, sugestoes, segunda=None):
+def montar_pagina(titulo, alvo, rascunho, momento, hash_ou_hashes, resumo, sugestoes, segunda=False):
     n = len(sugestoes)
     de_que = "para os textos do site" if alvo == SITE else "para o post"
     descricao = f"{n} sugestões de escrita {de_que}." if n != 1 else f"1 sugestão de escrita {de_que}."
@@ -291,8 +323,8 @@ def montar_pagina(titulo, alvo, rascunho, momento, hash_ou_hashes, resumo, suges
         cabecalho += [f"post: {json.dumps(alvo)}", f"hash: {json.dumps(hash_ou_hashes)}"]
     cabecalho += [f"description: {json.dumps(descricao, ensure_ascii=False)}", "---", ""]
     corpo = [escapar(resumo), ""]
-    if segunda is not None:
-        corpo += [f"_{texto_da_segunda_leitura(segunda)}_", ""]
+    if segunda:
+        corpo += [f"_{texto_da_segunda_leitura(sugestoes)}_", ""]
     if sugestoes:
         for i, sg in enumerate(sugestoes, 1):
             etiqueta = f" ({escapar(sg['tipo'])})" if sg["tipo"] else ""
@@ -300,8 +332,13 @@ def montar_pagina(titulo, alvo, rascunho, momento, hash_ou_hashes, resumo, suges
             if "arquivo" in sg:
                 corpo.append(f"- **Arquivo:** {escapar(sg['arquivo'])}")
             corpo += [f"- **Trecho:** {escapar(sg['trecho'])}", f"- **Sugestão:** {escapar(sg['sugestao'])}"]
+            conf = sg.get("conferencia")
+            if conf and conf["veredito"] == "ajustada":
+                corpo.append(f"- **Sugestão original:** {escapar(conf['original'])}")
             if sg["motivo"]:
                 corpo.append(f"- **Por quê:** {escapar(sg['motivo'])}")
+            if conf and conf["veredito"] != "confirmada":
+                corpo.append(f"- **Segunda leitura ({conf['veredito']}):** {escapar(conf['comentario'])}")
             corpo.append("")
     else:
         corpo += ["Nenhuma sugestão desta vez.", ""]
