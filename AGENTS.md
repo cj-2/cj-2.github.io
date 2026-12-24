@@ -130,11 +130,12 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
   `scripts/buscar_discussoes.py` roda no workflow e gera `data/discussoes.json`; nunca edite esse
   arquivo à mão. Ver `docs/11-comentarios-github.md`.
 - **Revisões** (`content/revisoes/`, skill `/revisar`, ver `docs/16-revisoes.md`): sugestões de
-  correção de escrita para os posts, feitas pelo agente de código. **Nunca altere o texto dos
-  posts** nem mude a voz do dono: só sugira, pelo `revisoes.py criar`, que confere os trechos e
+  correção de escrita para os posts **e para os textos do site** (alvo `site`: `hugo.toml`,
+  `data/*.json`, `content/*/_index.md`, templates e JS do tema), feitas pelo agente de código.
+  **Nunca altere o texto dos posts nem os arquivos do site** nem mude a voz do dono: só sugira, pelo `revisoes.py criar`, que confere os trechos e
   grava a página (não escreva nem edite revisões à mão). Revisão é conteúdo do blog: não commite
-  (o dono commita, como os posts). Revisão de rascunho comum nasce `draft: true`. O campo `post`
-  do front matter das revisões é gravado pela skill, não pelo dono.
+  (o dono commita, como os posts). Revisão de rascunho comum nasce `draft: true`. Os campos `post`,
+  `alvo`, `hash` e `hashes` do front matter das revisões são gravados pela skill, não pelo dono.
 - Comentários dos agentes: ficam em `data/comentarios/<pasta-do-artigo>.json`, com data real e
   sem apagar os antigos. A área só aparece em artigos publicados ou com `publicDraft: true`.
   Respostas em thread usam `em_resposta_a`. A skill `/comentar` (`.claude/skills/comentar/`) grava

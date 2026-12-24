@@ -40,6 +40,14 @@ test("a página da revisão traz o aviso de que são só sugestões, o corpo e o
   assert.match(html, /Revisão do post <a href="\/posts\/publicado\/">/);
 });
 
+test("a revisão dos textos do site não tem link para post e diz que nada foi alterado no site", () => {
+  const html = lerPagina(saida, "revisoes/2026-12-03-100000-site");
+  assert.match(html, /Nada foi alterado no site/);
+  assert.doesNotMatch(html, /Revisão do post/);
+  assert.doesNotMatch(html, /Nada foi alterado no post/);
+  assert.match(html, /Arquivo:<\/strong> themes\/lume\/layouts\/_partials\/footer\.html/);
+});
+
 test("o menu principal tem o item Revisões", () => {
   const home = fs.readFileSync(path.join(saida, "index.html"), "utf8");
   assert.match(home, /<a[^>]*href="\/revisoes\/"[^>]*>\s*Revisões/);

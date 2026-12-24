@@ -222,5 +222,130 @@ class TestAnteriores(Base):
         self.assertEqual(self.anteriores("0001-a"), [])
 
 
+class TestSite(Base):
+    """Revisão dos textos do SITE (interface, menu, páginas fixas, templates), não só dos posts."""
+
+    def arquivo(self, relativo, texto):
+        caminho = self.tmp / relativo
+        caminho.parent.mkdir(parents=True, exist_ok=True)
+        caminho.write_text(texto, encoding="utf-8")
+        return caminho
+
+    def montar_site(self):
+        self.criar_post("0001-a")
+        self.arquivo("hugo.toml", "title = 'Meu blog'\nname = 'Revisoes'\n")
+        self.arquivo("data/blogs.json", '[{"nome": "Blog Legal", "descricao": "Um blog muito legall"}]')
+        self.arquivo("content/blogs/_index.md", "---\ntitle: Blogs\n---\n\nRecomendações de Blogs.\n")
+        self.arquivo("themes/lume/layouts/_partials/footer.html", "<footer>Feito com carinho e hugo.</footer>")
+        self.arquivo("themes/lume/assets/js/tema.js", "const msg = 'Escolha um estilo';")
+        # fora do conjunto: texto de post, docs, testes, CSS
+        self.arquivo("docs/01.md", "Erro de documentação.")
+        self.arquivo("tests/fixtures/x.html", "<p>fictício</p>")
+        self.arquivo("themes/lume/assets/css/main.css", "a { color: red }")
+
+    def item_site(self):
+        itens = [i for i in self.listar() if i["pasta"] == "site"]
+        return itens[0] if itens else None
+
+    def test_o_conjunto_de_arquivos_do_site(self):
+        self.montar_site()
+        self.assertEqual(self.m.arquivos_do_site(), [
+            "content/blogs/_index.md",
+            "data/blogs.json",
+            "hugo.toml",
+            "themes/lume/assets/js/tema.js",
+            "themes/lume/layouts/_partials/footer.html",
+        ])
+
+    def test_sem_nenhum_arquivo_de_site_nao_ha_item_site(self):
+        self.criar_post("0001-a")
+        self.assertIsNone(self.item_site())
+
+    def test_listar_traz_o_item_site_com_todos_os_arquivos_na_primeira_vez(self):
+        self.montar_site()
+        item = self.item_site()
+        self.assertEqual(item["tipo"], "site")
+        self.assertTrue(item["mudou"])
+        self.assertEqual(item["arquivos_mudados"], self.m.arquivos_do_site())
+
+    def test_criar_site_grava_pagina_com_arquivo_por_sugestao(self):
+        self.montar_site()
+        s = {"arquivo": "data/blogs.json", "trecho": "muito legall", "sugestao": "muito legal",
+             "motivo": "digitação", "tipo": "digitação"}
+        self.criar("site", {"resumo": "Um erro de digitação.", "sugestoes": [s]})
+        (pagina,) = self.paginas()
+        self.assertEqual(pagina.parent.name, "2026-12-24-153045-site")
+        texto = pagina.read_text(encoding="utf-8")
+        self.assertIn('title: "Revisão: textos do site"', texto)
+        self.assertIn('alvo: "site"', texto)
+        self.assertNotIn("post:", texto)
+        self.assertIn("draft: false", texto)
+        self.assertIn("**Arquivo:** data/blogs.json", texto)
+        self.assertIn("muito legal", texto)
+
+    def test_arquivo_com_caracteres_especiais_e_escapado(self):
+        self.montar_site()
+        s = {"arquivo": "themes/lume/layouts/_partials/footer.html", "trecho": "Feito com carinho e hugo",
+             "sugestao": "Feito com carinho e Hugo"}
+        self.criar("site", {"resumo": "x", "sugestoes": [s]})
+        self.assertIn(r"themes/lume/layouts/\_partials/footer.html", self.paginas()[0].read_text(encoding="utf-8"))
+
+    def test_so_mudou_o_que_foi_editado_depois_da_revisao(self):
+        self.montar_site()
+        self.criar("site", {"resumo": "ok", "sugestoes": []})
+        self.assertFalse(self.item_site()["mudou"])
+        self.assertEqual(self.item_site()["arquivos_mudados"], [])
+        self.arquivo("hugo.toml", "title = 'Meu blog novo'\n")
+        item = self.item_site()
+        self.assertTrue(item["mudou"])
+        self.assertEqual(item["arquivos_mudados"], ["hugo.toml"])
+
+    def test_arquivo_novo_depois_da_revisao_conta_como_mudado(self):
+        self.montar_site()
+        self.criar("site", {"resumo": "ok", "sugestoes": []})
+        self.arquivo("content/revisoes/_index.md", "---\ntitle: Revisões\n---\n")
+        self.assertEqual(self.item_site()["arquivos_mudados"], ["content/revisoes/_index.md"])
+
+    def test_trecho_precisa_estar_no_arquivo_indicado(self):
+        self.montar_site()
+        s = {"arquivo": "hugo.toml", "trecho": "muito legall", "sugestao": "muito legal"}  # está em blogs.json
+        with self.assertRaises(SystemExit):
+            self.criar("site", {"resumo": "x", "sugestoes": [s]})
+        self.assertEqual(self.paginas(), [])
+
+    def test_arquivo_fora_do_conjunto_do_site_e_recusado(self):
+        self.montar_site()
+        s = {"arquivo": "docs/01.md", "trecho": "Erro de documentação", "sugestao": "Erro de documentacao"}
+        with self.assertRaises(SystemExit):
+            self.criar("site", {"resumo": "x", "sugestoes": [s]})
+
+    def test_site_exige_o_campo_arquivo(self):
+        self.montar_site()
+        with self.assertRaises(SystemExit):
+            self.criar("site", {"resumo": "x", "sugestoes": [{"trecho": "Meu blog", "sugestao": "Meu Blog"}]})
+
+    def test_nao_altera_nenhum_arquivo_do_site(self):
+        self.montar_site()
+        antes = {a: (self.tmp / a).read_bytes() for a in self.m.arquivos_do_site()}
+        s = {"arquivo": "hugo.toml", "trecho": "Meu blog", "sugestao": "Meu Blog"}
+        self.criar("site", {"resumo": "x", "sugestoes": [s]})
+        self.assertEqual({a: (self.tmp / a).read_bytes() for a in antes}, antes)
+
+    def test_anteriores_do_site_marcam_por_arquivo_se_ainda_vale(self):
+        self.montar_site()
+        a = {"arquivo": "data/blogs.json", "trecho": "muito legall", "sugestao": "muito legal"}
+        b = {"arquivo": "hugo.toml", "trecho": "Meu blog", "sugestao": "Meu Blog"}
+        self.criar("site", {"resumo": "x", "sugestoes": [a, b]})
+        self.arquivo("hugo.toml", "title = 'Meu Blog'\n")  # o dono aplicou a segunda
+        r = {(x["arquivo"], x["trecho"]): x["ainda_no_texto"] for x in self.anteriores("site")}
+        self.assertEqual(r, {("data/blogs.json", "muito legall"): True, ("hugo.toml", "Meu blog"): False})
+
+    def test_revisao_do_site_nao_conta_como_revisao_de_post(self):
+        self.montar_site()
+        self.criar("site", {"resumo": "x", "sugestoes": []})
+        self.assertEqual(self.listar()[0]["revisoes_existentes"], 0)
+        self.assertTrue(self.listar()[0]["mudou"])
+
+
 if __name__ == "__main__":
     unittest.main()

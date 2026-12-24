@@ -5,6 +5,28 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-24 — Revisão também dos textos do site
+
+**O quê:** a skill `/revisar` ganhou um segundo alvo, `site`: menu e `params` do `hugo.toml`,
+`data/*.json`, páginas fixas (`content/*/_index.md`), templates do tema e textos do JavaScript.
+Erros de escrita na interface passam a aparecer em **Revisões**, como os dos posts. O `listar`
+devolve um item `site` com `arquivos_mudados`; cada sugestão leva o campo `arquivo`. Template:
+`page.html` troca o aviso e some com o link do post quando a revisão é do site.
+
+**Por quê:** pedido do dono: texto errado na interface ou em qualquer outro lugar do blog também
+deve ser apontado.
+
+**O que dá para aprender:**
+- *Generalizar sem duplicar:* em vez de uma segunda skill, o "alvo" virou um parâmetro (pasta do
+  post ou `site`), e só o que muda de verdade (de onde vem o texto, como se detecta edição) tem
+  ramo próprio.
+- *Hash por arquivo:* para o site, um hash só não diz **o que** mudou. Guardar um mapa
+  arquivo → hash numa linha JSON do front matter permite ao agente ler só os arquivos editados.
+- *Texto de interface mora em código:* revisar templates exige separar o que o visitante lê do
+  que é código (classes, chaves, funções do Hugo); essa separação ficou nas regras do `SKILL.md`.
+
+---
+
 ## 2026-12-24 — Seção Revisões e skill /revisar
 
 **O quê:** nova seção `/revisoes/` (menu "Revisões") com sugestões de correção de escrita para os

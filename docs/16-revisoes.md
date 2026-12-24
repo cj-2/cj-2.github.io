@@ -1,7 +1,7 @@
 # 16. Revisões
 
 A seção **Revisões** (menu do blog, `/revisoes/`) guarda **sugestões de correção de escrita** para
-os posts. Quem levanta as sugestões é o **agente de código** (o Claude Code), pela skill
+os posts **e para os textos do próprio site** (menu, páginas fixas, interface). Quem levanta as sugestões é o **agente de código** (o Claude Code), pela skill
 `/revisar` (`.claude/skills/revisar/`). É parecida com os comentários do Corretor (ver
 [09](09-agentes-comentaristas.md)), mas com uma diferença de propósito: aqui não há personagem,
 só uma lista de sugestões, e **a voz do autor é intocável**.
@@ -36,6 +36,32 @@ dono edita o post  →  /revisar  →  listar (quais mudaram?)  →  anteriores 
   está no texto. Se está, o dono já viu e preferiu manter; o agente **não repete**.
 - **Texto sem nada a corrigir** também gera uma revisão (vazia, "Nenhuma sugestão desta vez"):
   assim o post fica marcado como revisado e não é relido à toa.
+
+## Revisão dos textos do site
+
+Erro de escrita também pode estar fora dos posts: no menu, no rodapé, num aviso do tema. Por isso
+existe um segundo alvo, chamado `site`, ao lado de cada post no `listar`.
+
+- **Quais arquivos entram** (lista em `SITE_PADROES`, no `revisoes.py`): `hugo.toml`, `data/*.json`
+  (menos os gerados), `content/*/_index.md`, `themes/lume/layouts/**/*.html` e
+  `themes/lume/assets/js/*.js`. Ficam de fora posts (têm revisão própria), docs, testes, CSS e
+  comentários dos agentes. Para incluir outro lugar, é só acrescentar um padrão na lista.
+- **Detecção de edição:** a revisão do site guarda o hash de **cada arquivo** (`hashes`, numa linha
+  JSON no front matter). O `listar` devolve `arquivos_mudados`: os que diferem da última revisão
+  (na primeira vez, todos; arquivo novo também conta). O agente lê só esses.
+- **Cada sugestão traz `arquivo`**, e o trecho é conferido **dentro desse arquivo**. Um trecho que
+  só existe em outro arquivo é recusado. Arquivo fora da lista também.
+- **O agente só olha o texto que o visitante vê** (rótulos, avisos, descrições). Código, classes,
+  chaves e comentários internos dos templates não entram.
+- **Publicação:** a revisão do site nasce publicada (o texto do site já é público). A página não
+  tem link para um post e o aviso diz "Nada foi alterado no site".
+
+Exemplo do front matter de uma revisão do site (note `alvo` e `hashes` no lugar de `post` e `hash`):
+
+```yaml
+alvo: "site"
+hashes: {"hugo.toml": "a1b2c3d4e5f6", "data/blogs.json": "0f9e8d7c6b5a"}
+```
 
 ## O que o agente sugere (e o que não)
 
@@ -92,6 +118,8 @@ Duas coisas pequenas.
 - `content/revisoes/_index.md`: título e introdução da lista (e fixa o título "Revisões").
 - `hugo.toml`: item "Revisões" no `[menu]`.
 
+(O `page.html` mostra o link "Revisão do post" só quando a revisão tem o campo `post`.)
+
 No Hugo, uma pasta com o nome da seção dentro de `layouts/` (`revisoes/`) vale só para ela. Por
 isso a seção tem templates próprios sem mexer no `page.html` dos posts.
 Ver [Lookup order](https://gohugo.io/templates/lookup-order/).
@@ -99,11 +127,12 @@ Ver [Lookup order](https://gohugo.io/templates/lookup-order/).
 ## Comandos do script
 
 ```bash
-python .claude/skills/revisar/revisoes.py listar              # o que dá para revisar e o que mudou
-python .claude/skills/revisar/revisoes.py anteriores <pasta>   # sugestões antigas e se ainda valem
+python .claude/skills/revisar/revisoes.py listar              # o que dá para revisar (posts + "site") e o que mudou
+python .claude/skills/revisar/revisoes.py anteriores <pasta>   # sugestões antigas e se ainda valem (use "site" para o site)
 python .claude/skills/revisar/revisoes.py criar <pasta> <<'JSON'  # grava a revisão (JSON na entrada)
 {"resumo": "...", "sugestoes": [{"tipo": "crase", "trecho": "...", "sugestao": "...", "motivo": "..."}]}
 JSON
+# para o site, <pasta> vira "site" e cada sugestão leva também "arquivo": "hugo.toml"
 ```
 
 Os testes ficam em `tests/python/test_revisoes.py` (o script) e `tests/render/revisoes.test.mjs`

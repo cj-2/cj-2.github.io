@@ -1,6 +1,6 @@
 ---
 name: revisar
-description: Lê os textos do blog que foram editados desde a última revisão e levanta SUGESTÕES de correção de escrita (ortografia, acentuação, crase, concordância, pontuação, frases truncadas ou confusas), sem mexer no texto do dono nem mudar a voz dele. Grava o resultado como uma página em content/revisoes/, que aparece na seção "Revisões" do blog. Use quando o dono pedir "/revisar", "revisa meu texto" ou "tem algo para corrigir?" depois de editar um post.
+description: Lê os textos do blog (posts e também os textos do site: menu, páginas fixas, interface) que foram editados desde a última revisão e levanta SUGESTÕES de correção de escrita (ortografia, acentuação, crase, concordância, pontuação, frases truncadas ou confusas), sem mexer no texto do dono nem mudar a voz dele. Grava o resultado como uma página em content/revisoes/, que aparece na seção "Revisões" do blog. Use quando o dono pedir "/revisar", "revisa meu texto" ou "tem algo para corrigir?" depois de editar um post.
 argument-hint: "[pasta-do-artigo] [--forcar]"
 ---
 
@@ -13,12 +13,14 @@ Explicação completa: `docs/16-revisoes.md`.
 
 Argumentos opcionais (`$ARGUMENTS`):
 - uma **pasta de artigo** (ex.: `0003-minha-pequena-obsessao`) para revisar só ela;
+- `site` para revisar só os **textos do site** (veja a seção "Textos do site" abaixo);
 - `--forcar` para revisar mesmo artigos que não mudaram desde a última revisão.
 
 ## Regras que não podem ser quebradas
 
-1. **Nunca altere nada em `content/posts/`** (nem um espaço). Não use Edit, Write, `sed` ou qualquer
-   coisa que escreva nos artigos. As correções vão **só** na revisão, como sugestão.
+1. **Nunca altere nada em `content/posts/`** nem nos arquivos de texto do site (nem um espaço). Não
+   use Edit, Write, `sed` ou qualquer coisa que escreva neles. As correções vão **só** na revisão,
+   como sugestão.
 2. **A única escrita permitida** é o comando `criar` do script desta skill, que cria uma página nova
    em `content/revisoes/`. Nunca escreva nem edite esses arquivos à mão (o script confere os trechos,
    põe a data real e o hash do texto). Revisões antigas não se editam nem se apagam.
@@ -32,19 +34,20 @@ Argumentos opcionais (`$ARGUMENTS`):
 ## Passo a passo
 
 1. **Listar.** Da raiz do projeto: `python .claude/skills/revisar/revisoes.py listar`.
-   Cada item traz `pasta`, `titulo`, `caminho`, `tipo` (`publicado`, `rascunho público` ou
-   `rascunho`), `mudou` e `revisoes_existentes`.
+   Cada item traz `pasta`, `titulo`, `caminho`, `tipo` (`publicado`, `rascunho público`,
+   `rascunho` ou `site`), `mudou` e `revisoes_existentes`. O item `site` (pasta `site`) vem por
+   último e traz também `arquivos` e `arquivos_mudados` (veja "Textos do site").
    - Se `$ARGUMENTS` trouxer uma pasta, fique só com ela.
    - Sem `--forcar`, **pule os artigos com `mudou: false`** e avise o dono quais foram pulados.
    - Se não sobrar nenhum, diga isso e termine.
 
-2. **Saber o que já foi sugerido.** Para cada artigo, rode
+2. **Saber o que já foi sugerido.** Para cada alvo (artigo ou `site`), rode
    `python .claude/skills/revisar/revisoes.py anteriores <pasta>`. Cada item traz `trecho`,
-   `sugestao` e `ainda_no_texto`.
+   `sugestao` e `ainda_no_texto` (no `site`, também o `arquivo`).
    - `ainda_no_texto: true` → o dono já viu essa sugestão e escolheu não aplicar. **Não repita.**
    - `ainda_no_texto: false` → ele mudou o trecho. Ótimo, nada a fazer.
 
-3. **Ler o artigo inteiro** (`caminho`) com a ferramenta de leitura. Se já existir revisão anterior,
+3. **Ler o artigo inteiro** (`caminho`; no `site`, cada um dos `arquivos_mudados`) com a ferramenta de leitura. Se já existir revisão anterior,
    dá para olhar o que mudou com `git diff` / `git log -p -- <caminho>` (só leitura; as edições podem
    nem estar commitadas) e prestar mais atenção nos trechos novos, mas **leia o texto todo**: um erro
    num parágrafo antigo também vale, se ainda não foi apontado.
@@ -79,6 +82,40 @@ Argumentos opcionais (`$ARGUMENTS`):
    onde a página ficou (`content/revisoes/...`); quais artigos foram pulados; se a revisão ficou como
    rascunho (post em rascunho comum: a revisão também nasce `draft: true`, e só vai ao ar se ele
    mudar isso). Lembre que **nada foi alterado nos textos e nada foi commitado**.
+
+## Textos do site
+
+Além dos posts, o item `site` cobre o texto que o visitante lê **fora dos posts**: o `hugo.toml`
+(título, descrição, menu, textos de `params`), `data/*.json` (blogs recomendados, agentes), as
+páginas fixas `content/*/_index.md`, os templates `themes/lume/layouts/**/*.html` e os textos do
+JavaScript do tema (`themes/lume/assets/js/*.js`). A lista exata vem do `listar`
+(`arquivos`); o que não está nela (docs, testes, CSS, posts, comentários) não se revisa por aqui.
+
+- Revise **só os `arquivos_mudados`**: o script compara o hash de cada arquivo com o da última
+  revisão do site (na primeira vez, todos).
+- Leia cada arquivo e olhe **somente o texto que aparece para o visitante** (mensagens, rótulos,
+  botões, avisos, `aria-label`, `title`, `alt`, descrições, nomes de menu). **Nunca** sugira mudar
+  código, nomes de classe, ids, chaves, caminhos, variáveis, funções do Hugo/Go, comentários
+  internos (`{{/* ... */}}`, `//`) nem texto em inglês que seja termo técnico.
+- Cuidado com **texto montado por pedaços** (`{{ if }}`, plural calculado): confira se a sugestão
+  continua gramatical em todas as variações. Na dúvida, não sugira.
+- Em `data/*.json`, sugira só o valor dos campos de texto (`nome`, `descricao`), nunca as chaves.
+- Na hora de gravar, **cada sugestão leva o campo `arquivo`** (caminho como veio no `listar`), e o
+  `trecho` precisa estar nesse arquivo. O script recusa arquivo fora da lista.
+- As mesmas regras de voz valem: a interface também é do dono. Só erro de escrita, nunca estilo.
+- Sem nada a corrigir, grave a revisão vazia do mesmo jeito (marca esses arquivos como revisados).
+- A revisão do site nasce **publicada** (o texto do site já é público).
+- Exemplo de gravação:
+
+  ```
+  python .claude/skills/revisar/revisoes.py criar site <<'REVISAO_JSON'
+  {"resumo": "Um erro de digitação no rodapé.",
+   "sugestoes": [
+     {"arquivo": "themes/lume/layouts/_partials/footer.html", "tipo": "digitação",
+      "trecho": "Feito com carrinho", "sugestao": "Feito com carinho"}
+   ]}
+  REVISAO_JSON
+  ```
 
 ## O que sugerir
 

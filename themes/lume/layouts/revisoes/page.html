@@ -1,5 +1,5 @@
-{{/* Uma revisão: sugestões de escrita para UM post. A ligação com o post vem do campo `post`
-     (nome da pasta do post), que a skill /revisar grava. O corpo é Markdown comum: resumo +
+{{/* Uma revisão: sugestões de escrita para UM post (campo `post`, nome da pasta do post) ou para
+     os textos do SITE (sem `post`; cada sugestão diz o `Arquivo`). Quem grava é a skill /revisar. O corpo é Markdown comum: resumo +
      uma lista de sugestões (trecho, sugestão, por quê). Nada aqui altera o post. */}}
 {{ define "main" }}
   <article class="post">
@@ -19,7 +19,11 @@
 
     <aside class="aviso" role="note">
       <strong class="aviso-titulo">Só sugestões</strong>
-      <p>Um agente de código leu o texto e apontou possíveis correções de escrita. Nada foi alterado no post: quem decide o que muda é o autor.</p>
+      {{ if .Params.post }}
+        <p>Um agente de código leu o texto e apontou possíveis correções de escrita. Nada foi alterado no post: quem decide o que muda é o autor.</p>
+      {{ else }}
+        <p>Um agente de código leu os textos do site (menu, páginas fixas, interface) e apontou possíveis correções de escrita. Nada foi alterado no site: quem decide o que muda é o autor.</p>
+      {{ end }}
     </aside>
 
     <div class="prose">
