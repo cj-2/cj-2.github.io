@@ -1,5 +1,5 @@
 ---
-title: Redesenhando seu passado
+title: Minha pequena obsessão
 description: O que contava nunca contou, e como redesenhar o seu passado.
 date: 2026-11-29T14:48:29.064Z
 preview: ""
@@ -11,32 +11,48 @@ tags:
     - ai
 categories: 
     - Projetos
-slug: redesenhando-seu-passado
+slug: minha-pequena-obsessao
 build:
   publishResources: false
 ---
 
-> Esse artigo será revisado e quebro em dois, por isso está sendo jogado para rascunho novamente.
+# Minha pequena obsessão
 
-# O desenho do seu "progresso"
+Quando decidi entrar na área de programação, eu experienciei um dos meus maiores surtos de hiperfoco depois de adulto. Agora não consigo lembrar de cabeça, mas pelo que me lembro foram mais ou menos 3 meses estudando mais de 12 horas por dia com cursos da internet sobre programação web, `javascript`, front-end e um framework chamado `vue.js`.
 
-Quando comecei a programar e tive um dos meus últimos surtos de hiperfoco que me trouxeram algo de positivo, eu me apeguei a algo específico.
+No início não sabia muito bem o que estava fazendo, segui alguns cursos da _Udemy_, mastiguei o que dava para mastigar daqueles cursos enormes que são bem comuns, que ganham muitas vezes na quantidade e não necessariamente na qualidade.
 
-> **O controle do meu tempo.** 
+Tive sorte de pegar alguns cursos bons e aprendi bastante coisa. Não o suficiente para se declarar um profissional na área, mas mesmo assim no final desses 3 meses uma empresa confiou em mim e me contratou.
 
-Todo o tempo que eu gastava programando me deixava empolgado e focado em continuar "pontuando" no meu progresso imaginário.
+Uma puta sorte, vou te dizer. Mas era uma realidade da época, era pouco depois de que começou a pandemia e as empresas estavam contratando sem olhar muito experiência ou faculdade... Entrei nessa leva.
 
-A medida que fui aprendendo a programar melhor, até desenvolvi alguns projetos que envolviam cronômetros, painéis gráficos e tabelas, tudo para conseguir visualizar meu "esforço". Esse projeto antigo e o que ele se tornou hoje com o auxílio do desenvolvimento acelerado utilizando IA vai ser papo para outro artigo.
+Olhando para trás, eu fico satisfeito de ter tido a experiência de ter trabalhado como programador na perspectiva mais antiga, no estilo mecânico e escritor de código.
 
-Essa obsessão foi algo importante para mim, e fez muito sentido na época. Já que bem antes de entrar nessa vida de tecnologia, em uma de minhas tentativas sem sucesso de me manter focado nos estudos para passar em uma faculdade (não aconteceu naquela época), havia aprendido uma técnica chamada _Pomodoro_.
+Outra sorte minha é que eu sempre fui muito curioso (um pouco preguiçoso também) e me manti aprendendo durante os anos de carreira até aqui.
 
-Acredito que a maioria das pessoas saiba do que se trata, porém, caso alguém não saiba, vou deixar esse [link aqui](https://pt.wikipedia.org/wiki/T%C3%A9cnica_pomodoro) explicando do que se trata.
+## O que andava junto
 
-É engraçado, e um pouco louco pensar sobre isso, já que essa tentativa de "capturar" o tempo é algo que vem me acompanhando a um bom tempo, muito antes de estar fazendo o que faço hoje.
+Junto com a obsessão (você pode chamar de hiperfoco caso ache que obsessão é uma palavra muito pesada) veio uma necessidade pulsante de visualizar meu progresso e para isso me agarrei a mais de um "contador", indo tanto de caderninho registrando quantos Pomodoros fiz em cada matéria, até extensões de navegador e editor de códigos que me vigiava 100% do tempo.
 
-Algo positivo em todo essa revolução das IA é que, com essas ferramentas em mãos sendo usadas de forma inteligente conseguimos evitar muito trabalho repetitivo.
+Se não me esquecer, irei anexar aqui uma foto desse caderninho!
 
-> Não é mais necessário perder tanto tempo em dezenas de tarefas repetitivas.
+### O controle do meu tempo 
+
+Todo o tempo que podia gastava programando me deixava empolgado e mais focado em continuar "pontuando" em minhas ferramentas de progresso imaginários.
+
+A medida que fui melhorando minhas habilidades de desenvolvedor, até cheguei a criar alguns projetos que envolviam cronômetros, painéis gráficos e tabelas, tudo para conseguir visualizar meu "esforço". 
+
+Nesse caminho houve um projeto que acabou se destacando mais e estou preparando alguns textos para falar sobre sua importância durante minha carreira.
+
+Essa obsessão acabou se tornando algo impactante durante um período da minha vida, e até fez sentido na época. 
+
+Algo parecido já havia acontecido antes, em menor escala, já que bem antes de tentar ganhar a vida na área de tecnologia, em uma de minhas tentativas sem sucesso de me manter focado nos estudos e passar em uma faculdade (não aconteceu naquela época), já vinha utilizando do _Pomodoro_ ao meu favor.
+
+Acredito que se a pessoa que está lendo esse texto agora já tenha procurado técnicas de estudo para se manter focado em uma tarefa deva saber do que se trata a técnica do _Pomodoro_, mas caso não saiba, não tem problema, nesse [link aqui](https://pt.wikipedia.org/wiki/T%C3%A9cnica_pomodoro) do _Wikipedia_ tem um explicação melhor do que eu poderia dar.
+
+É engraçado, e um pouco louco pensar sobre isso, já que essa tentativa de "guardar" o meu tempo gasto em atividade produtivas é algo que vem me acompanhando a um bom tempo, muito antes de começar a me aventurar na arte dos computadores.
+
+<!-- Reconstrução do texto parou aqui -->
 
 ## Recuperando o fio da meada
 
