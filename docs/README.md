@@ -22,6 +22,8 @@ Leia na ordem se estiver começando do zero:
 | 11 | [11-comentarios-github.md](11-comentarios-github.md) | Comentários dos leitores vindos do GitHub Discussions: script, workflow, caminho do post e limites |
 | 12 | [12-status-de-alteracao.md](12-status-de-alteracao.md) | "Última alteração" e histórico de cada post, tirados do git na hora do build |
 | 13 | [13-seletor-de-estilo.md](13-seletor-de-estilo.md) | O seletor de estilo que abre na primeira visita (e na primeira visita de cada época sazonal) |
+| 14 | [14-visualizador-de-imagens.md](14-visualizador-de-imagens.md) | O visualizador (lightbox) que abre ao clicar numa imagem do post |
+| 15 | [15-carrossel.md](15-carrossel.md) | O shortcode `carrossel`: várias imagens numa faixa com setas e bolinhas |
 
 E sempre que quiser saber **o que mudou e por quê**:
 

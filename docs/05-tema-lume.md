@@ -231,6 +231,9 @@ O que ele faz:
    `loading="lazy"` (só baixa quando chega perto).
 5. O CSS (`.img-pequena`, `.img-media`...) limita a largura de exibição. SVG, GIF e URLs
    externas não são processados, só exibidos.
+6. Envolve a imagem num `<a class="img-zoom">` que aponta para uma versão ampliada (webp de até
+   1600px); o `lightbox.js` abre o visualizador. `#sem-zoom` desliga. Ver
+   [14-visualizador-de-imagens.md](14-visualizador-de-imagens.md).
 
 Usamos `<span>` e não `<figure>` porque o Markdown já coloca a imagem dentro de um `<p>`,
 e `<figure>` ali é HTML inválido. No terminal a legenda ganha um `# ` na frente.

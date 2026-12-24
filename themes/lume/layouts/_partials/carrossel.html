@@ -1,0 +1,8 @@
+{{/* Script do carrossel (setas, bolinhas e aviso). Só entra em páginas que usam o shortcode
+     `carrossel` (o Hugo confere o HTML do conteúdo); sem ele o carrossel ainda rola de lado.
+     Ver layouts/_shortcodes/carrossel.html e docs/15-carrossel.md. */}}
+{{ if and .IsPage (strings.Contains (string .Content) `class="carrossel"`) }}
+  {{ $js := resources.Get "js/carrossel.js" | js.Build (dict "minify" hugo.IsProduction) }}
+  {{ if hugo.IsProduction }}{{ $js = $js | fingerprint }}{{ end }}
+  <script src="{{ $js.RelPermalink }}" defer{{ with $js.Data.Integrity }} integrity="{{ . }}"{{ end }}></script>
+{{ end }}

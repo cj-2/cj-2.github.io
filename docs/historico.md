@@ -5,6 +5,73 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-24 — Carrossel de imagens
+
+**O quê:** shortcode `{{< carrossel titulo="..." >}}` com várias imagens numa faixa de rolagem
+lateral, com setas, bolinhas e aviso para leitores de tela. As imagens passam pelo render hook
+(webp, `srcset`) e abrem o visualizador. Ao fechar o visualizador, o carrossel vai até a imagem
+em que o leitor parou. Peças: `_shortcodes/carrossel.html`, `_partials/carrossel.html`,
+`carrossel.js`, `indiceVisivel`/`limitarIndice` em `logica.js` e CSS nos quatro arquivos de
+estilo. Doc nova: `docs/15`.
+
+**Por quê:** pedido do dono, depois do lightbox. Reaproveita a galeria dele.
+
+**O que dá para aprender:**
+- *CSS faz o essencial:* `overflow-x: auto` + `scroll-snap` já dão um carrossel que funciona
+  com dedo, roda do mouse e teclado, sem JavaScript. O JS só enfeita (setas, bolinhas), e lê a
+  posição da rolagem em vez de mandar nela: assim nada sai de sincronia.
+- *Shortcode com Markdown dentro:* `.Page.RenderString` roda o Markdown pelo mesmo caminho do
+  post, então os render hooks (imagens) funcionam. A notação `{{% %}}` exigiria liberar HTML
+  (`unsafe`).
+- *`display: contents`* faz um elemento "sumir" do layout sem sumir do HTML: o `<p>` que o
+  Markdown põe em volta de cada imagem deixa de atrapalhar o flexbox.
+- *Imagens `loading="lazy"` em testes:* uma imagem fora da tela não carrega e mede 8x8px. O
+  primeiro teste da foto em pé falhou por isso, não por bug; o teste agora rola até o slide.
+
+---
+
+## 2026-12-24 — Lightbox: margem, ícones centralizados e visual por estilo
+
+**O quê:** os botões do visualizador ganharam folga da borda da tela (1.5rem, com
+`safe-area-inset`), os ícones viraram SVG e terminal, retrô e natal ganharam visual próprio
+(ver `docs/14`).
+
+**Por quê:** os botões encostavam na borda e `‹` `›` apareciam deslocados, de um jeito
+diferente em cada fonte dos estilos.
+
+**O que dá para aprender:** caracteres de texto usados como ícone dependem das métricas da
+fonte (altura da linha, espaço acima e abaixo do glifo), por isso nunca ficam no centro exato.
+Um SVG com `viewBox` simétrico, dentro de um `display: grid; place-items: center`, não depende
+de fonte nenhuma. Antes de ajustar o CSS, confira no navegador: o "padding de 0.2rem" que eu
+tinha posto para compensar só consertava numa fonte.
+
+---
+
+## 2026-12-24 — Visualizador de imagens (lightbox)
+
+**O quê:** clicar numa imagem de um post abre um visualizador em tela cheia com a versão
+ampliada (webp de até 1600px, ou o original com `#original`), legenda, contador e navegação
+entre as imagens do post (setas, botões, `Esc`, clique no fundo). `#sem-zoom` desliga numa
+imagem. Peças: `render-image.html` (envolve a imagem num `<a class="img-zoom">`),
+`_partials/lightbox.html` (`<dialog>` + script, só em páginas com imagem), `lightbox.js`,
+`indiceVizinho` em `logica.js` e CSS no fim do `main.css`. Doc nova: `docs/14`.
+
+**Por quê:** os prints e fotos ficavam limitados ao tamanho de leitura; agora a página segue
+leve e quem quer ver o detalhe clica. É também o primeiro passo para um carrossel, que vai
+reaproveitar a mesma galeria.
+
+**O que dá para aprender:**
+- *Degradação graciosa:* o link já funciona sozinho (abre a imagem grande); o JavaScript só
+  melhora. Se o script falhar, ninguém fica sem a imagem.
+- O `<dialog>` nativo entrega fechar com `Esc`, fundo escurecido e foco preso sem biblioteca.
+  É o mesmo recurso do seletor de estilo.
+- Num teste de e2e, o clique "no fundo" caiu sobre a imagem porque ela ocupa quase a tela:
+  o bug era do teste, não do código. Confira o que há embaixo do ponto clicado.
+- Hugo nomeia as imagens processadas com um *hash*, então o teste de renderização lê o
+  cabeçalho do `webp` para conferir a largura real (1600px, e nunca mais que o original).
+
+---
+
 ## 2026-12-22 — Documentação em dia: sem Front Matter CMS, pastas numeradas, tags sem capitalização
 
 **O quê:** atualizei `AGENTS.md`, `docs/02`, `03`, `04`, `09` e a skill `/comentar` para refletir

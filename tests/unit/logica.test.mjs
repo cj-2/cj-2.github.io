@@ -93,3 +93,43 @@ test("estilosAtivos: ignora nomes desconhecidos e, sem nenhum válido, não deix
   assert.deepEqual(estilosAtivos(ESTILOS, []), ESTILOS);
   assert.deepEqual(estilosAtivos(ESTILOS, undefined), ESTILOS);
 });
+
+// ---------- Visualizador de imagens (lightbox) ----------
+import { indiceVizinho } from "../../themes/lume/assets/js/logica.js";
+
+test("indiceVizinho: avança e volta pela galeria dando a volta nas pontas", () => {
+  assert.equal(indiceVizinho(3, 0, 1), 1);
+  assert.equal(indiceVizinho(3, 2, 1), 0); // depois da última, a primeira
+  assert.equal(indiceVizinho(3, 0, -1), 2); // antes da primeira, a última
+  assert.equal(indiceVizinho(3, 1, -1), 0);
+});
+
+test("indiceVizinho: com uma imagem só (ou nenhuma) fica no lugar", () => {
+  assert.equal(indiceVizinho(1, 0, 1), 0);
+  assert.equal(indiceVizinho(1, 0, -1), 0);
+  assert.equal(indiceVizinho(0, 0, 1), 0);
+});
+
+// ---------- Carrossel ----------
+import { indiceVisivel, limitarIndice } from "../../themes/lume/assets/js/logica.js";
+
+test("indiceVisivel: o slide que ocupa a maior parte da faixa, pela posição da rolagem", () => {
+  assert.equal(indiceVisivel(0, 400, 4), 0);
+  assert.equal(indiceVisivel(150, 400, 4), 0); // menos da metade do caminho
+  assert.equal(indiceVisivel(210, 400, 4), 1); // passou da metade
+  assert.equal(indiceVisivel(1200, 400, 4), 3);
+});
+
+test("indiceVisivel: nunca sai da lista (rolagem elástica, largura zero)", () => {
+  assert.equal(indiceVisivel(-30, 400, 4), 0);
+  assert.equal(indiceVisivel(5000, 400, 4), 3);
+  assert.equal(indiceVisivel(300, 0, 4), 0); // faixa escondida: largura 0 não pode dar NaN
+  assert.equal(indiceVisivel(300, 400, 0), 0);
+});
+
+test("limitarIndice: trava nas pontas, sem dar a volta (setas ficam desabilitadas)", () => {
+  assert.equal(limitarIndice(4, 2), 2);
+  assert.equal(limitarIndice(4, -1), 0);
+  assert.equal(limitarIndice(4, 4), 3);
+  assert.equal(limitarIndice(0, 2), 0);
+});

@@ -58,3 +58,29 @@ export function posicaoNaFaixa(i, qtd, x0, x1, sorteio) {
   const dentro = 0.1 + 0.8 * sorteio;
   return x0 + ((i + dentro) / qtd) * (x1 - x0);
 }
+
+/**
+ * Índice da imagem vizinha numa galeria circular (visualizador de imagens): `passo` 1 avança,
+ * -1 volta. Depois da última vem a primeira e antes da primeira vem a última. Com `total` 0 ou 1
+ * não há para onde ir e devolve 0.
+ */
+export function indiceVizinho(total, atual, passo) {
+  if (total <= 1) return 0;
+  return (((atual + passo) % total) + total) % total;
+}
+
+/** Trava um índice entre 0 e total-1 (sem dar a volta). Lista vazia devolve 0. */
+export function limitarIndice(total, i) {
+  if (total <= 0) return 0;
+  return Math.min(Math.max(i, 0), total - 1);
+}
+
+/**
+ * Carrossel: qual slide está à vista, dada a posição da rolagem horizontal (`scrollLeft`) e a
+ * largura de um slide (todos têm a largura da faixa). É o slide mais perto do começo da faixa, ou
+ * seja, o que passou da metade do caminho. Largura 0 (faixa escondida) não pode virar NaN.
+ */
+export function indiceVisivel(scrollLeft, largura, total) {
+  if (!(largura > 0)) return 0;
+  return limitarIndice(total, Math.round(scrollLeft / largura));
+}
