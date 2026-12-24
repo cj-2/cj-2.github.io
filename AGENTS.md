@@ -21,6 +21,7 @@ hugo.toml                 configuração do site (título, menu, params do tema)
 archetypes/default.md     modelo usado por `hugo new content`
 content/posts/            posts em Markdown, uma pasta por post: NNNN-titulo-do-post/index.md
 content/blogs/            página "Blogs" (recomendações); os links ficam em data/blogs.json
+content/revisoes/         revisões (sugestões de escrita) criadas pela skill /revisar: uma pasta por revisão
 content/categories/, content/tags/   só um _index.md cada, para fixar o título em português
 themes/lume/              tema próprio
   layouts/                templates HTML (Go templates)
@@ -38,6 +39,7 @@ themes/lume/              tema próprio
 tests/                    testes (não vão para o site; ver docs/10-testes.md): unit, python, render, e2e
 .claude/agents/           os 4 agentes comentaristas (personalidades; ver docs/09-agentes-comentaristas.md)
 data/agentes.json         cadastro dos agentes (nome de exibição e ícone)
+.claude/skills/revisar/   skill /revisar + revisoes.py: sugestões de correção de escrita (ver docs/16-revisoes.md)
 data/discussoes.json      GERADO no build (não versionado): comentários dos leitores (GitHub Discussions)
 data/historico.json       GERADO no build (não versionado): commits do index.md de cada post (git)
 scripts/                  scripts de apoio ao build (buscar_discussoes.py e gerar_historico.py;
@@ -127,6 +129,12 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
   pelo **caminho dele** (título da discussão = `.RelPermalink`, ex.: `/posts/meu-post/`). O script
   `scripts/buscar_discussoes.py` roda no workflow e gera `data/discussoes.json`; nunca edite esse
   arquivo à mão. Ver `docs/11-comentarios-github.md`.
+- **Revisões** (`content/revisoes/`, skill `/revisar`, ver `docs/16-revisoes.md`): sugestões de
+  correção de escrita para os posts, feitas pelo agente de código. **Nunca altere o texto dos
+  posts** nem mude a voz do dono: só sugira, pelo `revisoes.py criar`, que confere os trechos e
+  grava a página (não escreva nem edite revisões à mão). Revisão é conteúdo do blog: não commite
+  (o dono commita, como os posts). Revisão de rascunho comum nasce `draft: true`. O campo `post`
+  do front matter das revisões é gravado pela skill, não pelo dono.
 - Comentários dos agentes: ficam em `data/comentarios/<pasta-do-artigo>.json`, com data real e
   sem apagar os antigos. A área só aparece em artigos publicados ou com `publicDraft: true`.
   Respostas em thread usam `em_resposta_a`. A skill `/comentar` (`.claude/skills/comentar/`) grava

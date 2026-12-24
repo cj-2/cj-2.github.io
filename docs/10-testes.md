@@ -28,8 +28,8 @@ parecido com o uso real:
 | Camada | O que testa | Ferramenta | Comando (dentro de `tests/`) | Nº de testes |
 |---|---|---|---|---|
 | 1. **Lógica pura** (`tests/unit/`) | funções sem tela: ciclo de estilos, debounce, posição do gnomo, galeria do visualizador de imagens, carrossel, e o script do `<head>` | `node:test` (já vem no Node) | `npm run unit` | 51 |
-| 2. **Python** (`tests/python/`) | o script da skill `/comentar` (datas, threads, validações) e o `scripts/buscar_discussoes.py` (comentários do GitHub) | `unittest` (já vem no Python) | `npm run python` | 50 |
-| 3. **Renderização** (`tests/render/`) | o HTML que o Hugo gera: quando as áreas de comentários aparecem, threads, "Ler mais", nomes, comentários dos leitores, o visualizador de imagens, o carrossel, as legendas | Hugo de verdade + conferência do HTML | `npm run render` | 85 |
+| 2. **Python** (`tests/python/`) | os scripts das skills `/comentar` (datas, threads, validações) e `/revisar` (trechos conferidos, rascunhos), e o `scripts/buscar_discussoes.py` (comentários do GitHub) | `unittest` (já vem no Python) | `npm run python` | 70 |
+| 3. **Renderização** (`tests/render/`) | o HTML que o Hugo gera: quando as áreas de comentários aparecem, threads, "Ler mais", nomes, comentários dos leitores, o visualizador de imagens, o carrossel, as legendas, a seção Revisões | Hugo de verdade + conferência do HTML | `npm run render` | 90 |
 | 4. **Navegador** (`tests/e2e/`) | cliques, rolagem, `localStorage`, URL, layout, o tema de Natal, o visualizador de imagens, o carrossel | Playwright (abre o Edge) | `npm run e2e` | 69 |
 
 `npm test` roda as quatro em sequência.
@@ -72,7 +72,7 @@ tests/
   package.json            scripts (unit, python, render, e2e) e o Playwright
   playwright.config.js    configuração dos testes de navegador
   unit/                   camada 1: lógica pura e script do <head>
-  python/                 camada 2: script da skill /comentar e o buscar_discussoes.py
+  python/                 camada 2: scripts das skills /comentar e /revisar e o buscar_discussoes.py
   render/                 camada 3: HTML gerado pelo Hugo
   e2e/                    camada 4: Playwright
   helpers/                site-temporario.mjs (monta o site de teste), servidor-e2e.mjs

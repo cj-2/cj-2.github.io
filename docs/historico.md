@@ -5,6 +5,29 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-24 — Seção Revisões e skill /revisar
+
+**O quê:** nova seção `/revisoes/` (menu "Revisões") com sugestões de correção de escrita para os
+posts, e a skill `/revisar`, que faz o agente de código ler os posts editados e gravar uma página
+de revisão por rodada. Peças: `.claude/skills/revisar/` (`SKILL.md` + `revisoes.py`),
+`content/revisoes/_index.md`, `layouts/revisoes/section.html` e `page.html`, item no `[menu]`,
+testes (`test_revisoes.py`, `revisoes.test.mjs`) e `docs/16-revisoes.md`.
+
+**Por quê:** pedido do dono: um revisor de escrita parecido com o Corretor, mas que **só sugira**.
+O texto e a voz são dele; ele escolhe o que mudar e corrige sozinho.
+
+**O que dá para aprender:**
+- *Regras importantes viram código, não só instrução:* "não altere os posts" está no `SKILL.md`, mas
+  o script também só sabe criar páginas novas, e recusa qualquer `trecho` que não exista no post.
+  Assim uma alucinação do agente não vira "citação falsa" publicada.
+- *Detectar edição sem depender de commit nem de front matter:* o hash do `index.md` guardado na
+  revisão (mesma ideia do `/comentar`) diz se o texto mudou desde a última rodada.
+- *Pasta com o nome da seção em `layouts/`* (`layouts/revisoes/`) dá templates só para ela.
+- *Escapar Markdown:* trechos do texto do dono passam por escape (`*`, `_`, `#`...) para aparecerem
+  literalmente na página.
+
+---
+
 ## 2026-12-24 — Legenda de imagem com aspas
 
 **O quê:** o render hook de imagens agora tira a barra dos escapes do Markdown na legenda
