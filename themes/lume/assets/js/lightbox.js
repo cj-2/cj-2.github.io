@@ -16,6 +16,7 @@ if (dialogo && typeof dialogo.showModal === "function") {
   };
   const galeria = () => [...document.querySelectorAll("a.img-zoom")];
   let indice = 0;
+  let abertoEm = 0; // imagem em que o visualizador abriu (para saber se o leitor navegou)
 
   function mostrar(i) {
     const links = galeria();
@@ -42,7 +43,8 @@ if (dialogo && typeof dialogo.showModal === "function") {
     const link = e.target.closest?.("a.img-zoom");
     if (!link || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    mostrar(galeria().indexOf(link));
+    abertoEm = galeria().indexOf(link);
+    mostrar(abertoEm);
     dialogo.showModal();
   });
 
@@ -62,8 +64,10 @@ if (dialogo && typeof dialogo.showModal === "function") {
     e.preventDefault();
   });
 
-  // Ao fechar, solta a imagem grande da memória.
+  // Ao fechar, solta a imagem grande da memória e, se o leitor passou para outra imagem, leva a
+  // página (e o carrossel, se a imagem estiver num) até ela: ele volta ao texto onde parou.
   dialogo.addEventListener("close", () => {
     img.removeAttribute("src");
+    if (indice !== abertoEm) galeria()[indice]?.scrollIntoView({ block: "center", inline: "center" });
   });
 }

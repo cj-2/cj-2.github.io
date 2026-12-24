@@ -131,6 +131,9 @@ Ao clicar numa imagem, abre um visualizador com a versão ampliada (até 1600px)
 imagem não abrir, acrescente `sem-zoom` (ex.: `foto.jpg#pequena,sem-zoom`). Ver
 [14-visualizador-de-imagens.md](14-visualizador-de-imagens.md).
 
+Para várias imagens numa faixa de rolagem lateral, use o shortcode `carrossel` (ver
+[15-carrossel.md](15-carrossel.md)).
+
 As medidas (`300w`, `200h`) nunca ampliam: se pedir mais que o original, usa o tamanho
 dele. Com `#original` o arquivo é publicado como está (bom para prints com texto), e
 ainda sai uma versão com metade da largura no `srcset` para telas pequenas.

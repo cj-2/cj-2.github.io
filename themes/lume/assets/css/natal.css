@@ -612,16 +612,20 @@ html[data-style="natal"] { background: var(--bg); }
 
 /* ---- Visualizador de imagens (lightbox): pixel art, moldura dourada e botões com sombra dura ---- */
 [data-style="natal"] .lightbox::backdrop { background: rgba(12, 24, 44, 0.92); } /* céu de noite */
-[data-style="natal"] .lightbox-btn {
+[data-style="natal"] .lightbox-btn,
+[data-style="natal"] .carrossel-btn {
   border: 3px solid var(--natal-outline);
   border-radius: 0;
   background: var(--natal-green);
   color: #ffffff;
   box-shadow: 0 4px 0 var(--natal-outline);
 }
-[data-style="natal"] .lightbox-btn:hover { background: var(--natal-gold); color: var(--natal-on-gold); border-color: var(--natal-outline); }
-[data-style="natal"] .lightbox-btn:active { transform: translateY(4px); box-shadow: none; }
-[data-style="natal"] .lightbox-icone { stroke-linecap: square; stroke-linejoin: miter; stroke-width: 3; shape-rendering: crispEdges; }
+[data-style="natal"] .lightbox-btn:hover,
+[data-style="natal"] .carrossel-btn:hover:not(:disabled) { background: var(--natal-gold); color: var(--natal-on-gold); border-color: var(--natal-outline); }
+[data-style="natal"] .lightbox-btn:active,
+[data-style="natal"] .carrossel-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: none; }
+[data-style="natal"] .lightbox-icone,
+[data-style="natal"] .carrossel-icone { stroke-linecap: square; stroke-linejoin: miter; stroke-width: 3; shape-rendering: crispEdges; }
 [data-style="natal"] .lightbox-img {
   border: 4px solid var(--natal-gold);
   border-radius: 0;
@@ -635,3 +639,16 @@ html[data-style="natal"] { background: var(--bg); }
   color: var(--text);
   box-shadow: 3px 3px 0 var(--natal-outline);
 }
+
+/* ---- Carrossel: bolinhas pixel com contorno; a atual fica dourada ---- */
+[data-style="natal"] .carrossel-faixa { border-radius: 0; }
+[data-style="natal"] .carrossel-bolinha::before {
+  box-sizing: border-box;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--natal-outline);
+  border-radius: 0;
+  background: var(--natal-green);
+  opacity: 1;
+}
+[data-style="natal"] .carrossel-bolinha[aria-current="true"]::before { background: var(--natal-gold); transform: none; }

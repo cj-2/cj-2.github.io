@@ -74,7 +74,7 @@ recorte da tela de celulares (`env(safe-area-inset-*)`).
 - Uma imagem **dentro de um link** (`[![alt](foto.png)](https://...)`) geraria um `<a>` dentro
   de outro `<a>`, que é HTML inválido. Nesse caso use `#sem-zoom` na imagem.
 - Não há gesto de deslizar (*swipe*) no celular: a navegação é por botões e teclado.
-- A galeria é "todas as imagens com zoom da página, na ordem do texto".
+- A galeria é "todas as imagens com zoom da página, na ordem do texto" (as do [carrossel](15-carrossel.md) entram nela).
 
 ## Testes
 

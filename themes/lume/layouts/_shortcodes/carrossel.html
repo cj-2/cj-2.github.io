@@ -1,0 +1,33 @@
+{{- /*
+  Carrossel de imagens. Uso no post (as imagens são as de sempre, com os mesmos sufixos e legendas):
+
+    {{< carrossel titulo="Fotos da viagem" >}}
+    ![Praia ao amanhecer](praia.jpg "Legenda opcional")
+
+    ![Rua da cidade](rua.jpg)
+    {{< /carrossel >}}
+
+  `titulo` é opcional: dá nome à região para leitores de tela.
+  Sem JavaScript a faixa rola de lado (dedo, roda do mouse ou setas do teclado) e já funciona; o
+  carrossel.js só acrescenta setas, bolinhas e o aviso "Imagem 2 de 4". Cada imagem passa pelo
+  render hook de imagens e continua abrindo o visualizador (lightbox). Ver docs/15-carrossel.md.
+  `.Page.RenderString` transforma o Markdown de dentro em HTML pelo mesmo caminho do post, então o
+  render hook enxerga as imagens da pasta do post.
+*/ -}}
+<div class="carrossel" role="region" aria-roledescription="carrossel" aria-label="{{ .Get "titulo" | default "Carrossel de imagens" }}">
+  <div class="carrossel-cena">
+    <div class="carrossel-faixa" tabindex="0">
+      {{ .Inner | strings.TrimSpace | .Page.RenderString }}
+    </div>
+    <button type="button" class="carrossel-btn carrossel-anterior" aria-label="Imagem anterior" hidden>
+      <svg class="carrossel-icone" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15.5 5l-7 7 7 7"/></svg>
+    </button>
+    <button type="button" class="carrossel-btn carrossel-proxima" aria-label="Próxima imagem" hidden>
+      <svg class="carrossel-icone" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8.5 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <div class="carrossel-rodape">
+    <div class="carrossel-bolinhas"></div>
+    <p class="carrossel-aviso sr-only" aria-live="polite"></p>
+  </div>
+</div>

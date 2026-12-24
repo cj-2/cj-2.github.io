@@ -5,6 +5,31 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-24 — Carrossel de imagens
+
+**O quê:** shortcode `{{< carrossel titulo="..." >}}` com várias imagens numa faixa de rolagem
+lateral, com setas, bolinhas e aviso para leitores de tela. As imagens passam pelo render hook
+(webp, `srcset`) e abrem o visualizador. Ao fechar o visualizador, o carrossel vai até a imagem
+em que o leitor parou. Peças: `_shortcodes/carrossel.html`, `_partials/carrossel.html`,
+`carrossel.js`, `indiceVisivel`/`limitarIndice` em `logica.js` e CSS nos quatro arquivos de
+estilo. Doc nova: `docs/15`.
+
+**Por quê:** pedido do dono, depois do lightbox. Reaproveita a galeria dele.
+
+**O que dá para aprender:**
+- *CSS faz o essencial:* `overflow-x: auto` + `scroll-snap` já dão um carrossel que funciona
+  com dedo, roda do mouse e teclado, sem JavaScript. O JS só enfeita (setas, bolinhas), e lê a
+  posição da rolagem em vez de mandar nela: assim nada sai de sincronia.
+- *Shortcode com Markdown dentro:* `.Page.RenderString` roda o Markdown pelo mesmo caminho do
+  post, então os render hooks (imagens) funcionam. A notação `{{% %}}` exigiria liberar HTML
+  (`unsafe`).
+- *`display: contents`* faz um elemento "sumir" do layout sem sumir do HTML: o `<p>` que o
+  Markdown põe em volta de cada imagem deixa de atrapalhar o flexbox.
+- *Imagens `loading="lazy"` em testes:* uma imagem fora da tela não carrega e mede 8x8px. O
+  primeiro teste da foto em pé falhou por isso, não por bug; o teste agora rola até o slide.
+
+---
+
 ## 2026-12-24 — Lightbox: margem, ícones centralizados e visual por estilo
 
 **O quê:** os botões do visualizador ganharam folga da borda da tela (1.5rem, com

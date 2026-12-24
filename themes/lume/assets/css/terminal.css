@@ -223,8 +223,10 @@
 [data-style="terminal"] .cw-modal .cw { border-style: solid; }
 
 /* ---- Visualizador de imagens (lightbox): cantos de terminal, painéis de console, legenda "# " ---- */
-[data-style="terminal"] .lightbox-btn { border-radius: 4px; background: var(--surface); }
-[data-style="terminal"] .lightbox-icone { stroke-linecap: square; stroke-linejoin: miter; stroke-width: 2; }
+[data-style="terminal"] .lightbox-btn,
+[data-style="terminal"] .carrossel-btn { border-radius: 4px; background: var(--surface); }
+[data-style="terminal"] .lightbox-icone,
+[data-style="terminal"] .carrossel-icone { stroke-linecap: square; stroke-linejoin: miter; stroke-width: 2; }
 [data-style="terminal"] .lightbox-img { border: 1px solid var(--border); border-radius: 4px; }
 [data-style="terminal"] .lightbox-legenda,
 [data-style="terminal"] .lightbox-contador {
@@ -234,3 +236,7 @@
   font-family: var(--font-mono);
 }
 [data-style="terminal"] .lightbox-legenda::before { content: "# "; color: var(--accent); }
+
+/* ---- Carrossel: bolinhas quadradas, como cursores de console ---- */
+[data-style="terminal"] .carrossel-faixa { border-radius: 4px; }
+[data-style="terminal"] .carrossel-bolinha::before { border-radius: 1px; }
