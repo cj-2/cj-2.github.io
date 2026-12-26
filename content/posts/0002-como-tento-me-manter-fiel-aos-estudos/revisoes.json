@@ -1,0 +1,227 @@
+{
+  "versao": 1,
+  "sugestoes": [
+    {
+      "id": "s1",
+      "trecho": "que são já mantido por agentes revisarem",
+      "sugestao": "que já são mantidos por agentes a revisarem",
+      "motivo": "concordância e ordem de 'já são mantidos'",
+      "tipo": "concordância",
+      "conferencia": {
+        "veredito": "ajustada",
+        "comentario": "Acrescentei o 'a' antes de 'revisarem' (obriga ... a revisarem).",
+        "original": "que já são mantidos por agentes revisarem"
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:32-03:00"
+    },
+    {
+      "id": "s2",
+      "trecho": "obriga aos programadores que mexerem",
+      "sugestao": "obriga os programadores que mexerem",
+      "motivo": "obrigar pede objeto direto",
+      "tipo": "regência",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:32-03:00"
+    },
+    {
+      "id": "s3",
+      "trecho": "Isso não era totalmente verdade, apesar da simplicidade dos códigos, afirmar",
+      "sugestao": "Isso não era totalmente verdade: apesar da simplicidade dos códigos, afirmar",
+      "motivo": "duas orações ligadas só por vírgula",
+      "tipo": "pontuação",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:32-03:00"
+    },
+    {
+      "id": "s4",
+      "trecho": "roubar um pouco processo",
+      "sugestao": "roubar um pouco do processo",
+      "motivo": "falta a preposição",
+      "tipo": "digitação",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:32-03:00"
+    },
+    {
+      "id": "s5",
+      "trecho": "com gerações passiva só criamos",
+      "sugestao": "com gerações passivas só criamos",
+      "motivo": "concordância",
+      "tipo": "concordância",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:32-03:00"
+    },
+    {
+      "id": "s6",
+      "trecho": "estou me refiro aqui à apenas",
+      "sugestao": "estou me referindo aqui a apenas",
+      "motivo": "digitação; referir-se pede 'a', sem crase antes de 'apenas'",
+      "tipo": "digitação",
+      "conferencia": {
+        "veredito": "ajustada",
+        "comentario": "'Referir-se' pede a preposição 'a'; mantive sem crase.",
+        "original": "estou me referindo aqui apenas"
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:32-03:00"
+    },
+    {
+      "id": "s7",
+      "trecho": "logo após de ter feito",
+      "sugestao": "logo após ter feito",
+      "motivo": "após + infinitivo dispensa 'de'",
+      "tipo": "regência",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:32-03:00"
+    },
+    {
+      "id": "s8",
+      "trecho": "concretizar esse pedi em alguma",
+      "sugestao": "concretizar esse pedido em alguma",
+      "motivo": "digitação",
+      "tipo": "digitação",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:32-03:00"
+    },
+    {
+      "id": "s9",
+      "trecho": "O lado bom disso tudo, é que",
+      "sugestao": "O lado bom disso tudo é que",
+      "motivo": "vírgula entre sujeito e verbo",
+      "tipo": "pontuação",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:32-03:00"
+    },
+    {
+      "id": "s10",
+      "trecho": "espécie de documentações pessoal",
+      "sugestao": "espécie de documentação pessoal",
+      "motivo": "concordância",
+      "tipo": "concordância",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:32-03:00"
+    },
+    {
+      "id": "s11",
+      "trecho": "se gerando o",
+      "sugestao": "gerando o",
+      "motivo": "construção truncada",
+      "tipo": "clareza",
+      "conferencia": {
+        "veredito": "duvidosa",
+        "comentario": "Parece truncado, mas pode ser 'só gerando' ou 'ao gerar'. Vale conferir o que você quis dizer."
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:32-03:00"
+    },
+    {
+      "id": "s12",
+      "trecho": "pois a medida que avançamos",
+      "sugestao": "pois à medida que avançamos",
+      "motivo": "crase em 'à medida que'",
+      "tipo": "crase",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:32-03:00"
+    },
+    {
+      "id": "s13",
+      "trecho": "é bem provável de não esteja mesmo",
+      "sugestao": "é bem provável que não esteja mesmo",
+      "motivo": "regência",
+      "tipo": "regência",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:32-03:00"
+    },
+    {
+      "id": "s14",
+      "trecho": "que te ajude a aprender",
+      "sugestao": "que te ajudem a aprender",
+      "motivo": "o sujeito (âncoras e artefatos) é plural",
+      "tipo": "concordância",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:32-03:00"
+    },
+    {
+      "id": "s15",
+      "trecho": "se necessário peça sempre que as suas documentações venham",
+      "sugestao": "se necessário peçam sempre que as suas documentações venham",
+      "motivo": "o texto fala com o leitor no plural",
+      "tipo": "concordância",
+      "conferencia": {
+        "veredito": "nova",
+        "comentario": "Destoa do plural das frases vizinhas ('questionem', 'comparem')."
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:32-03:00"
+    }
+  ],
+  "rodadas": [
+    {
+      "em": "2026-12-26T17:42:32-03:00",
+      "hash": "cad4ae82afdb",
+      "resumo": "Erros de digitação, concordância e regência espalhados; a voz informal foi preservada.",
+      "segunda_leitura": true,
+      "ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ]
+    }
+  ]
+}

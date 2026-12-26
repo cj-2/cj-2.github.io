@@ -1,0 +1,169 @@
+{
+  "versao": 1,
+  "sugestoes": [
+    {
+      "id": "s1",
+      "trecho": "fiz em no dia a dia",
+      "sugestao": "fiz no dia a dia",
+      "motivo": "palavra sobrando",
+      "tipo": "digitação",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:39-03:00"
+    },
+    {
+      "id": "s2",
+      "trecho": "que me vigiava 100% do tempo",
+      "sugestao": "que me vigiavam 100% do tempo",
+      "motivo": "o sujeito são as extensões",
+      "tipo": "concordância",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:39-03:00"
+    },
+    {
+      "id": "s3",
+      "trecho": "a medida que passava os anos",
+      "sugestao": "à medida que passavam os anos",
+      "motivo": "crase e concordância com 'os anos'",
+      "tipo": "crase",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:39-03:00"
+    },
+    {
+      "id": "s4",
+      "trecho": "A medida que fui melhorando",
+      "sugestao": "À medida que fui melhorando",
+      "motivo": "crase",
+      "tipo": "crase",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:39-03:00"
+    },
+    {
+      "id": "s5",
+      "trecho": "parando e fazer sentido",
+      "sugestao": "parando de fazer sentido",
+      "motivo": "regência",
+      "tipo": "regência",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:39-03:00"
+    },
+    {
+      "id": "s6",
+      "trecho": "acompanhando a um bom tempo",
+      "sugestao": "acompanhando há um bom tempo",
+      "motivo": "'há' indica tempo decorrido",
+      "tipo": "ortografia",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:39-03:00"
+    },
+    {
+      "id": "s7",
+      "trecho": "tenha berado à um",
+      "sugestao": "tenha beirado um",
+      "motivo": "digitação; beirar pede objeto direto",
+      "tipo": "digitação",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": "Se a ideia era 'chegado a um', você pode preferir essa forma."
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:39-03:00"
+    },
+    {
+      "id": "s8",
+      "trecho": "colegas de trabalhado",
+      "sugestao": "colegas de trabalho",
+      "motivo": "digitação",
+      "tipo": "digitação",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:39-03:00"
+    },
+    {
+      "id": "s9",
+      "trecho": "auxilio das novas",
+      "sugestao": "auxílio das novas",
+      "motivo": "acentuação",
+      "tipo": "acentuação",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:39-03:00"
+    },
+    {
+      "id": "s10",
+      "trecho": "extender para",
+      "sugestao": "estender para",
+      "motivo": "ortografia",
+      "tipo": "ortografia",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:39-03:00"
+    },
+    {
+      "id": "s11",
+      "trecho": "consuia fazer",
+      "sugestao": "conseguia fazer",
+      "motivo": "digitação",
+      "tipo": "digitação",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:39-03:00"
+    }
+  ],
+  "rodadas": [
+    {
+      "em": "2026-12-26T17:42:39-03:00",
+      "hash": "75aa414bb339",
+      "resumo": "Sobretudo digitação, crase e uns 'há' que ficaram 'a'.",
+      "segunda_leitura": true,
+      "ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ]
+    }
+  ]
+}

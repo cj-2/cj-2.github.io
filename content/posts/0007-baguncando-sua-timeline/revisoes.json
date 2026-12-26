@@ -1,0 +1,211 @@
+{
+  "versao": 1,
+  "sugestoes": [
+    {
+      "id": "s1",
+      "trecho": "A medida que fui aprendendo",
+      "sugestao": "À medida que fui aprendendo",
+      "motivo": "crase",
+      "tipo": "crase",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s2",
+      "trecho": "colegas de trabalhado",
+      "sugestao": "colegas de trabalho",
+      "motivo": "digitação",
+      "tipo": "digitação",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s3",
+      "trecho": "todo essa revolução",
+      "sugestao": "toda essa revolução",
+      "motivo": "concordância",
+      "tipo": "concordância",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s4",
+      "trecho": "do honestidade do dono",
+      "sugestao": "da honestidade do dono",
+      "motivo": "'honestidade' é feminino",
+      "tipo": "concordância",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s5",
+      "trecho": "de ceta forma",
+      "sugestao": "de certa forma",
+      "motivo": "digitação",
+      "tipo": "digitação",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s6",
+      "trecho": "sempre me pareceu algo como um tipo de pixelart",
+      "sugestao": "sempre me pareceram algo como um tipo de pixelart",
+      "motivo": "o sujeito são 'esses gráficos'",
+      "tipo": "concordância",
+      "conferencia": {
+        "veredito": "duvidosa",
+        "comentario": "Plural gramaticalmente defensável, mas soa pesado na fala informal; a frase também tem estrutura solta. Você decide."
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s7",
+      "trecho": "não ma afeta tanto",
+      "sugestao": "não me afeta tanto",
+      "motivo": "digitação",
+      "tipo": "digitação",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": "A frase ainda soa truncada ('não me afeta tanto início'); isso é estrutura, você decide."
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s8",
+      "trecho": "alí pra cima",
+      "sugestao": "ali pra cima",
+      "motivo": "acentuação",
+      "tipo": "acentuação",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s9",
+      "trecho": "html mais proximo do final",
+      "sugestao": "html mais próximo do final",
+      "motivo": "acentuação",
+      "tipo": "acentuação",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s10",
+      "trecho": "utilizado ma migração",
+      "sugestao": "utilizado na migração",
+      "motivo": "digitação",
+      "tipo": "digitação",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s11",
+      "trecho": "fiquem a vontade para utilizar",
+      "sugestao": "fiquem à vontade para utilizar",
+      "motivo": "crase",
+      "tipo": "crase",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s12",
+      "trecho": "por de trás dos panos",
+      "sugestao": "por trás dos panos",
+      "motivo": "a expressão é 'por trás'",
+      "tipo": "ortografia",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s13",
+      "trecho": "Isso talvez isso te ajude",
+      "sugestao": "Isso talvez te ajude",
+      "motivo": "repetição",
+      "tipo": "repetição",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s14",
+      "trecho": "o que sobrou foi apenas as datas",
+      "sugestao": "o que sobrou foram apenas as datas",
+      "motivo": "o sujeito é 'as datas'",
+      "tipo": "concordância",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    }
+  ],
+  "rodadas": [
+    {
+      "em": "2026-12-26T17:42:34-03:00",
+      "hash": "f11a92e04c5c",
+      "resumo": "Digitação e crase na maioria; só uma concordância discutível.",
+      "segunda_leitura": true,
+      "ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ]
+    }
+  ]
+}
