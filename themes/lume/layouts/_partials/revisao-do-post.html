@@ -1,0 +1,58 @@
+{{/* Revisão no texto: só em DESENVOLVIMENTO (hugo server), só em post que tenha um revisoes.json
+     na própria pasta. Mostra o botão "Modo de revisão" e a lista de TODAS as sugestões (abertas,
+     aplicadas e descartadas: é o histórico). O revisao.js marca o trecho no texto quando o botão
+     é ligado. No build de produção este partial não escreve nada (e o config/production/hugo.toml
+     ainda faz o Hugo ignorar o JSON). Formato do arquivo e como usar: docs/16-revisoes.md. */}}
+{{ if and (not hugo.IsProduction) .IsPage (eq .Section "posts") }}
+  {{ with .Resources.Get "revisoes.json" }}
+    {{ $dados := . | transform.Unmarshal }}
+    {{ $nomes := dict "aberta" "Aberta" "aplicada" "Aplicada" "descartada" "Descartada" }}
+    {{ $abertas := 0 }}{{ $aplicadas := 0 }}{{ $descartadas := 0 }}
+    {{/* o build falha com uma mensagem clara se o JSON estiver errado: melhor que sumir sugestão */}}
+    {{ range $dados.sugestoes }}
+      {{ $id := .id | default "(sem id)" }}
+      {{ if not .id }}{{ errorf "revisoes.json de %s: toda sugestão precisa de 'id'" $.File.Path }}{{ end }}
+      {{ if not .trecho }}{{ errorf "revisoes.json de %s: a sugestão %s não tem 'trecho'" $.File.Path $id }}{{ end }}
+      {{ if not .sugestao }}{{ errorf "revisoes.json de %s: a sugestão %s não tem 'sugestao'" $.File.Path $id }}{{ end }}
+      {{ $status := .status | default "aberta" }}
+      {{ if not (isset $nomes $status) }}{{ errorf "revisoes.json de %s: a sugestão %s tem status %q; use aberta, aplicada ou descartada" $.File.Path $id $status }}{{ end }}
+      {{ if eq $status "aberta" }}{{ $abertas = add $abertas 1 }}{{ else if eq $status "aplicada" }}{{ $aplicadas = add $aplicadas 1 }}{{ else }}{{ $descartadas = add $descartadas 1 }}{{ end }}
+    {{ end }}
+
+    <div class="rev" id="revisao">
+      <button type="button" class="rev-botao" aria-pressed="false" aria-controls="revisao-painel">Modo de revisão</button>
+      <aside id="revisao-painel" class="rev-painel" aria-label="Sugestões de correção deste texto" hidden>
+        <p class="rev-resumo">
+          <strong>Sugestões de correção</strong>:
+          {{ $abertas }} {{ cond (eq $abertas 1) "aberta" "abertas" }},
+          {{ $aplicadas }} {{ cond (eq $aplicadas 1) "aplicada" "aplicadas" }},
+          {{ $descartadas }} {{ cond (eq $descartadas 1) "descartada" "descartadas" }}.
+          <span class="rev-so-dev">Só aparece no ambiente de desenvolvimento.</span>
+        </p>
+        <ol class="rev-lista">
+          {{ range $dados.sugestoes }}
+            {{ $status := .status | default "aberta" }}
+            <li class="rev-item" data-id="{{ .id }}" data-status="{{ $status }}">
+              <p class="rev-linha1">
+                <span class="rev-selo">{{ index $nomes $status }}</span>
+                {{ with .tipo }}<span class="rev-tipo">{{ . }}</span>{{ end }}
+                <button type="button" class="rev-ir" hidden>Ver no texto</button>
+              </p>
+              <p class="rev-frase"><del>{{ .trecho }}</del> → <ins>{{ .sugestao }}</ins></p>
+              {{ with .motivo }}<p class="rev-motivo">{{ . }}</p>{{ end }}
+              <p class="rev-aviso" hidden></p>
+              <p class="rev-datas">
+                {{ with .criada_em }}criada em {{ time.Format "02/01/2006" . }}{{ end }}
+                {{ with .atualizada_em }}· atualizada em {{ time.Format "02/01/2006" . }}{{ end }}
+              </p>
+            </li>
+          {{ end }}
+        </ol>
+      </aside>
+    </div>
+
+    <script type="application/json" id="revisao-dados">{{ $dados | jsonify | safeJS }}</script>
+    {{ $js := resources.Get "js/revisao.js" | js.Build (dict "minify" false) }}
+    <script src="{{ $js.RelPermalink }}" defer></script>
+  {{ end }}
+{{ end }}

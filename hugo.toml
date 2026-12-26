@@ -54,11 +54,6 @@ capitalizeListTitles = false
     pageRef = '/categories'
     weight = 30
   [[menu.main]]
-    identifier = 'revisoes'
-    name = 'Revisões'
-    pageRef = '/revisoes'
-    weight = 35
-  [[menu.main]]
     identifier = 'blogs'
     name = 'Blogs'
     pageRef = '/blogs'

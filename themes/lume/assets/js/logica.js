@@ -84,3 +84,58 @@ export function indiceVisivel(scrollLeft, largura, total) {
   if (!(largura > 0)) return 0;
   return limitarIndice(total, Math.round(scrollLeft / largura));
 }
+
+// ---- Revisão no texto (revisao.js; ver docs/16-revisoes.md) ----
+
+/**
+ * Troca cada sequência de espaços e quebras de linha por UM espaço, e devolve também `mapa`:
+ * mapa[i] é a posição, no texto ORIGINAL, da letra i do texto normalizado. É o que permite achar
+ * o trecho ignorando quebras de linha e voltar para o lugar certo no texto de verdade.
+ */
+export function textoComMapa(original) {
+  let texto = "";
+  const mapa = [];
+  let emEspaco = false;
+  for (let i = 0; i < original.length; i++) {
+    if (/\s/.test(original[i])) {
+      if (!emEspaco) { texto += " "; mapa.push(i); }
+      emEspaco = true;
+    } else {
+      texto += original[i];
+      mapa.push(i);
+      emEspaco = false;
+    }
+  }
+  return { texto, mapa };
+}
+
+/**
+ * Onde está o `trecho` dentro de `texto`: { inicio, fim } (fim exclusivo, posições do texto
+ * original) ou null. Espaços e quebras de linha não contam como diferença; maiúsculas, acentos e
+ * pontuação contam (o trecho é o que o autor escreveu). `ocorrencia` (1, 2, 3...) escolhe qual das
+ * repetições do trecho vale.
+ */
+export function localizarTrecho(texto, trecho, ocorrencia = 1) {
+  const procurado = textoComMapa(String(trecho ?? "")).texto.trim();
+  if (!procurado) return null;
+  const { texto: normal, mapa } = textoComMapa(texto);
+  let de = 0;
+  let inicio = -1;
+  for (let n = 0; n < ocorrencia; n++) {
+    inicio = normal.indexOf(procurado, de);
+    if (inicio === -1) return null;
+    de = inicio + procurado.length;
+  }
+  return { inicio: mapa[inicio], fim: mapa[inicio + procurado.length - 1] + 1 };
+}
+
+/**
+ * Em que pé está uma sugestão do revisoes.json, olhando o texto de agora:
+ * "marcada" (aberta e o trecho está no texto), "sem-lugar" (aberta, mas o texto mudou e o trecho
+ * não existe mais), "aplicada" ou "descartada" (já resolvidas; seguem no histórico).
+ */
+export function situacaoDaSugestao(sugestao, trechoAchado) {
+  if (sugestao.status === "aplicada") return "aplicada";
+  if (sugestao.status === "descartada") return "descartada";
+  return trechoAchado ? "marcada" : "sem-lugar";
+}

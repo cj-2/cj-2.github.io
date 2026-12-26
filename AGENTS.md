@@ -21,9 +21,8 @@ hugo.toml                 configuração do site (título, menu, params do tema)
 archetypes/default.md     modelo usado por `hugo new content`
 content/posts/            posts em Markdown, uma pasta por post: NNNN-titulo-do-post/index.md
 content/blogs/            página "Blogs" (recomendações); os links ficam em data/blogs.json
-content/revisoes/         revisões (sugestões de escrita) criadas pela skill /revisar: uma pasta por revisão
-                          (só no `hugo server`: config/production/hugo.toml as tira do site publicado)
-config/production/        configuração que só vale no build de produção (deploy)
+content/posts/NNNN-titulo/revisoes.json   sugestões de correção do post (só no `hugo server`; ver docs/16-revisoes.md)
+config/production/        configuração que só vale no build de produção (deploy; ignora os revisoes.json)
 content/categories/, content/tags/   só um _index.md cada, para fixar o título em português
 themes/lume/              tema próprio
   layouts/                templates HTML (Go templates)
@@ -132,13 +131,12 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
   pelo **caminho dele** (título da discussão = `.RelPermalink`, ex.: `/posts/meu-post/`). O script
   `scripts/buscar_discussoes.py` roda no workflow e gera `data/discussoes.json`; nunca edite esse
   arquivo à mão. Ver `docs/11-comentarios-github.md`.
-- **Revisões** (`content/revisoes/`, skill `/revisar`, ver `docs/16-revisoes.md`): sugestões de
-  correção de escrita para os posts **e para os textos do site** (alvo `site`: `hugo.toml`,
-  `data/*.json`, `content/*/_index.md`, templates e JS do tema), feitas pelo agente de código.
-  **Nunca altere o texto dos posts nem os arquivos do site** nem mude a voz do dono: só sugira, pelo `revisoes.py criar`, que confere os trechos e
-  grava a página (não escreva nem edite revisões à mão). Revisão é conteúdo do blog: não commite
-  (o dono commita, como os posts). Antes de gravar, o subagente `conferente-de-revisao` faz uma segunda leitura que **nunca descarta** sugestão: confirma, ajusta ou marca como duvidosa, sempre com comentário visível na página. Revisão de rascunho comum nasce `draft: true`. Os campos `post`,
-  `alvo`, `hash` e `hashes` do front matter das revisões são gravados pela skill, não pelo dono.
+- **Revisão no texto** (ver `docs/16-revisoes.md`): sugestões de correção de escrita de um post ficam
+  em `revisoes.json` na pasta dele e só aparecem no `hugo server`, no botão "Modo de revisão" (marca o
+  trecho dentro do texto; a lista guarda também as aplicadas e descartadas). **Nunca altere o texto dos
+  posts** nem mude a voz do dono: só sugira. Sugestão resolvida não se apaga, muda de `status`. O
+  `revisoes.json` nunca vai para o site (`config/production/hugo.toml`). A skill `/revisar` ainda está
+  no formato antigo (páginas em `content/revisoes/`, removidas) e vai ser refeita para gerar o JSON.
 - Comentários dos agentes: ficam em `data/comentarios/<pasta-do-artigo>.json`, com data real e
   sem apagar os antigos. A área só aparece em artigos publicados ou com `publicDraft: true`.
   Respostas em thread usam `em_resposta_a`. A skill `/comentar` (`.claude/skills/comentar/`) grava

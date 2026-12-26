@@ -8,6 +8,8 @@
       {{ if eq .Section "posts" }}{{ partial "post-meta.html" . }}{{ partial "historico-alteracoes.html" . }}{{ end }}
     </header>
 
+    {{ partial "revisao-do-post.html" . }}
+
     {{ if .Params.publicDraft }}
       <aside class="aviso aviso-rascunho" role="note">
         <strong class="aviso-titulo">Rascunho público</strong>

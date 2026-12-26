@@ -133,3 +133,55 @@ test("limitarIndice: trava nas pontas, sem dar a volta (setas ficam desabilitada
   assert.equal(limitarIndice(4, 4), 3);
   assert.equal(limitarIndice(0, 2), 0);
 });
+
+// ---- Revisão no texto (revisao.js): achar o trecho no texto da página e classificar a sugestão ----
+import { textoComMapa, localizarTrecho, situacaoDaSugestao } from "../../themes/lume/assets/js/logica.js";
+
+test("textoComMapa junta sequências de espaço e lembra a posição original de cada letra", () => {
+  const { texto, mapa } = textoComMapa("a  b\n\tc");
+  assert.equal(texto, "a b c");
+  assert.deepEqual(mapa, [0, 1, 3, 4, 6]);
+});
+
+test("localizarTrecho devolve início e fim (exclusivo) no texto ORIGINAL", () => {
+  assert.deepEqual(localizarTrecho("Eu fui na loja ontem.", "na loja"), { inicio: 7, fim: 14 });
+});
+
+test("localizarTrecho ignora diferença de espaço e quebra de linha", () => {
+  const texto = "Eu fui\n  na   loja ontem.";
+  const r = localizarTrecho(texto, "fui na loja");
+  assert.equal(texto.slice(r.inicio, r.fim), "fui\n  na   loja");
+});
+
+test("localizarTrecho acha a n-ésima ocorrência e devolve null se ela não existe", () => {
+  const texto = "ana e ana e ana";
+  assert.equal(localizarTrecho(texto, "ana", 2).inicio, 6);
+  assert.equal(localizarTrecho(texto, "ana", 3).inicio, 12);
+  assert.equal(localizarTrecho(texto, "ana", 4), null);
+});
+
+test("localizarTrecho: trecho que não está no texto, vazio ou só espaços dá null", () => {
+  assert.equal(localizarTrecho("um texto", "outro"), null);
+  assert.equal(localizarTrecho("um texto", ""), null);
+  assert.equal(localizarTrecho("um texto", "   "), null);
+});
+
+test("localizarTrecho diferencia maiúsculas e acentos (é o trecho exato que o autor escreveu)", () => {
+  assert.equal(localizarTrecho("Voce sabe", "você"), null);
+  assert.equal(localizarTrecho("Voce sabe", "voce"), null);
+});
+
+test("situacaoDaSugestao: aberta com trecho no texto é 'marcada'; sem o trecho é 'sem-lugar'", () => {
+  assert.equal(situacaoDaSugestao({ status: "aberta" }, true), "marcada");
+  assert.equal(situacaoDaSugestao({ status: "aberta" }, false), "sem-lugar");
+});
+
+test("situacaoDaSugestao: aplicada e descartada ficam como estão, ache-se o trecho ou não", () => {
+  assert.equal(situacaoDaSugestao({ status: "aplicada" }, true), "aplicada");
+  assert.equal(situacaoDaSugestao({ status: "descartada" }, false), "descartada");
+});
+
+test("situacaoDaSugestao: sem status ou com status desconhecido conta como aberta", () => {
+  assert.equal(situacaoDaSugestao({}, true), "marcada");
+  assert.equal(situacaoDaSugestao({ status: "talvez" }, false), "sem-lugar");
+});

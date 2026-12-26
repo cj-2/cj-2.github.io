@@ -1,0 +1,67 @@
+{
+  "versao": 1,
+  "sugestoes": [
+    {
+      "id": "s1",
+      "trecho": "Eu fui na loja",
+      "sugestao": "Eu fui à loja",
+      "tipo": "crase",
+      "motivo": "ir a + a loja",
+      "status": "aberta",
+      "criada_em": "2026-11-02T10:00:00-03:00"
+    },
+    {
+      "id": "s2",
+      "trecho": "Voce sabe",
+      "sugestao": "Você sabe",
+      "tipo": "acentuação",
+      "motivo": "acento em você",
+      "status": "aberta",
+      "criada_em": "2026-11-02T10:00:00-03:00"
+    },
+    {
+      "id": "s3",
+      "trecho": "o trecho quebra de linha",
+      "sugestao": "o trecho quebra a linha",
+      "tipo": "outro",
+      "status": "aberta",
+      "criada_em": "2026-11-02T10:00:00-03:00"
+    },
+    {
+      "id": "s4",
+      "trecho": "banana",
+      "sugestao": "bananas",
+      "tipo": "concordância",
+      "ocorrencia": 2,
+      "status": "aberta",
+      "criada_em": "2026-11-02T10:00:00-03:00"
+    },
+    {
+      "id": "s5",
+      "trecho": "frase que já foi corrigida",
+      "sugestao": "frase corrigida",
+      "tipo": "digitação",
+      "motivo": "o autor aplicou",
+      "status": "aplicada",
+      "criada_em": "2026-10-30T09:00:00-03:00",
+      "atualizada_em": "2026-10-31T09:00:00-03:00"
+    },
+    {
+      "id": "s6",
+      "trecho": "pão",
+      "sugestao": "pães",
+      "tipo": "concordância",
+      "motivo": "o autor preferiu manter",
+      "status": "descartada",
+      "criada_em": "2026-10-30T09:00:00-03:00",
+      "atualizada_em": "2026-10-31T09:30:00-03:00"
+    },
+    {
+      "id": "s7",
+      "trecho": "um trecho que o autor reescreveu",
+      "sugestao": "outro",
+      "status": "aberta",
+      "criada_em": "2026-10-30T09:00:00-03:00"
+    }
+  ]
+}

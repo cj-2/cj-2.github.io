@@ -1,0 +1,77 @@
+{
+  "versao": 1,
+  "sugestoes": [
+    {
+      "id": "s1",
+      "trecho": "eu fui na loja",
+      "sugestao": "eu fui à loja",
+      "tipo": "crase",
+      "motivo": "ir a + a loja: \"ir\" pede a preposição \"a\", e \"loja\" pede o artigo \"a\".",
+      "status": "aberta",
+      "criada_em": "2026-12-26T10:00:00-03:00"
+    },
+    {
+      "id": "s2",
+      "trecho": "voltei à pé",
+      "sugestao": "voltei a pé",
+      "tipo": "crase",
+      "motivo": "não há crase antes de palavra masculina (\"a pé\").",
+      "status": "aberta",
+      "criada_em": "2026-12-26T10:00:00-03:00"
+    },
+    {
+      "id": "s3",
+      "trecho": "Voce acredita",
+      "sugestao": "Você acredita",
+      "tipo": "acentuação",
+      "status": "aberta",
+      "criada_em": "2026-12-26T10:00:00-03:00"
+    },
+    {
+      "id": "s4",
+      "trecho": "a medida que o dia esquentava",
+      "sugestao": "à medida que o dia esquentava",
+      "tipo": "crase",
+      "motivo": "a locução é \"à medida que\".",
+      "status": "aberta",
+      "criada_em": "2026-12-26T10:00:00-03:00"
+    },
+    {
+      "id": "s5",
+      "trecho": "Depois de que cheguei em casa",
+      "sugestao": "Depois que cheguei em casa",
+      "tipo": "regência",
+      "motivo": "na norma-padrão não se usa \"de\" aqui. Pode ser a sua voz: decida você.",
+      "status": "aberta",
+      "criada_em": "2026-12-26T10:00:00-03:00"
+    },
+    {
+      "id": "s6",
+      "trecho": "Esta ultima frase",
+      "sugestao": "Esta última frase",
+      "tipo": "acentuação",
+      "status": "aplicada",
+      "criada_em": "2026-12-25T09:00:00-03:00",
+      "atualizada_em": "2026-12-25T18:00:00-03:00"
+    },
+    {
+      "id": "s7",
+      "trecho": "mexer no blog",
+      "sugestao": "mexer em meu blog",
+      "tipo": "outro",
+      "motivo": "troca de estilo, não de erro: o autor preferiu manter.",
+      "status": "descartada",
+      "criada_em": "2026-12-25T09:00:00-03:00",
+      "atualizada_em": "2026-12-25T18:05:00-03:00"
+    },
+    {
+      "id": "s8",
+      "trecho": "a frase ficou cortada",
+      "sugestao": "a frase ficou truncada",
+      "tipo": "outro",
+      "motivo": "o autor reescreveu a frase depois: o trecho já não existe no texto.",
+      "status": "aberta",
+      "criada_em": "2026-12-25T09:00:00-03:00"
+    }
+  ]
+}

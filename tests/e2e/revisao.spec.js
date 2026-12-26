@@ -1,0 +1,93 @@
+// Revisão no texto (só em desenvolvimento): o botão "Modo de revisão" marca, dentro do artigo, os
+// trechos das sugestões abertas; a lista mostra todas (até as aplicadas e descartadas). O post
+// fictício `com-revisao` tem 7 sugestões: 5 abertas (uma com o trecho quebrado em duas linhas, uma
+// que escolhe a 2ª ocorrência de "banana" e uma cujo trecho não existe mais), 1 aplicada e 1 descartada.
+import { test, expect } from "./base.js";
+
+const POST = "/posts/com-revisao/";
+const botao = (page) => page.getByRole("button", { name: "Modo de revisão" });
+const painel = (page) => page.locator("#revisao-painel");
+const marcas = (page) => page.locator(".prose mark.rev-marca");
+
+test("sem ligar o modo de revisão o texto fica limpo e a lista escondida", async ({ page }) => {
+  await page.goto(POST);
+  await expect(botao(page)).toHaveAttribute("aria-pressed", "false");
+  await expect(painel(page)).toBeHidden();
+  await expect(marcas(page)).toHaveCount(0);
+});
+
+test("ligar marca no texto o trecho de cada sugestão aberta que existe no artigo", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  await expect(botao(page)).toHaveAttribute("aria-pressed", "true");
+  await expect(painel(page)).toBeVisible();
+  await expect(page.locator('mark.rev-marca[data-id="s1"]')).toHaveText("Eu fui na loja");
+  await expect(page.locator('mark.rev-marca[data-id="s2"]')).toHaveText("Voce sabe");
+});
+
+test("trecho que atravessa uma quebra de linha do texto também é marcado", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  const texto = await page.locator('mark.rev-marca[data-id="s3"]').allInnerTexts();
+  expect(texto.join("").replace(/\s+/g, " ")).toBe("o trecho quebra de linha");
+});
+
+test("'ocorrencia' escolhe qual repetição marcar (a 2ª banana)", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  const marca = page.locator('mark.rev-marca[data-id="s4"]');
+  await expect(marca).toHaveCount(1);
+  // quantas letras do parágrafo vêm antes da marca: tem de ser DEPOIS da 1ª banana
+  const { antesDaMarca, primeira } = await marca.evaluate((m) => {
+    const p = m.closest("p");
+    const r = document.createRange();
+    r.setStart(p, 0);
+    r.setEndBefore(m);
+    return { antesDaMarca: r.toString().length, primeira: p.textContent.indexOf("banana") };
+  });
+  expect(antesDaMarca).toBeGreaterThan(primeira);
+});
+
+test("aplicadas, descartadas e sugestão sem lugar não são marcadas, mas continuam na lista", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  await expect(page.locator(".rev-item")).toHaveCount(7);
+  for (const id of ["s5", "s6", "s7"]) await expect(page.locator(`mark.rev-marca[data-id="${id}"]`)).toHaveCount(0);
+  await expect(page.locator('.rev-item[data-id="s5"]')).toContainText("Aplicada");
+  await expect(page.locator('.rev-item[data-id="s6"]')).toContainText("Descartada");
+  await expect(page.locator('.rev-item[data-id="s7"] .rev-aviso')).toBeVisible();
+  await expect(page.locator('.rev-item[data-id="s7"] .rev-aviso')).toContainText("não está mais no texto");
+});
+
+test("desligar tira as marcas e devolve o texto exatamente como era", async ({ page }) => {
+  await page.goto(POST);
+  const original = await page.locator(".prose").innerHTML();
+  await botao(page).click();
+  await expect(marcas(page).first()).toBeVisible();
+  await botao(page).click();
+  await expect(marcas(page)).toHaveCount(0);
+  await expect(painel(page)).toBeHidden();
+  expect(await page.locator(".prose").innerHTML()).toBe(original);
+});
+
+test("'Ver no texto' destaca a marca e clicar na marca destaca a sugestão na lista", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  await page.locator('.rev-item[data-id="s2"] .rev-ir').click();
+  await expect(page.locator('mark.rev-marca[data-id="s2"]')).toHaveClass(/rev-foco/);
+  await page.locator('mark.rev-marca[data-id="s1"]').click();
+  await expect(page.locator('.rev-item[data-id="s1"]')).toHaveClass(/rev-foco/);
+});
+
+test("só quem tem trecho no texto ganha o 'Ver no texto'", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  await expect(page.locator('.rev-item[data-id="s1"] .rev-ir')).toBeVisible();
+  await expect(page.locator('.rev-item[data-id="s5"] .rev-ir')).toBeHidden();
+  await expect(page.locator('.rev-item[data-id="s7"] .rev-ir')).toBeHidden();
+});
+
+test("post sem revisoes.json não tem botão de revisão", async ({ page }) => {
+  await page.goto("/posts/publicado/");
+  await expect(botao(page)).toHaveCount(0);
+});

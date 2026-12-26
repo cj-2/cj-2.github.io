@@ -24,7 +24,7 @@ Leia na ordem se estiver começando do zero:
 | 13 | [13-seletor-de-estilo.md](13-seletor-de-estilo.md) | O seletor de estilo que abre na primeira visita (e na primeira visita de cada época sazonal) |
 | 14 | [14-visualizador-de-imagens.md](14-visualizador-de-imagens.md) | O visualizador (lightbox) que abre ao clicar numa imagem do post |
 | 15 | [15-carrossel.md](15-carrossel.md) | O shortcode `carrossel`: várias imagens numa faixa com setas e bolinhas |
-| 16 | [16-revisoes.md](16-revisoes.md) | A seção Revisões e a skill `/revisar`: sugestões de escrita feitas pelo agente de código, sem mexer no texto nem na voz do autor |
+| 16 | [16-revisoes.md](16-revisoes.md) | Revisão no texto: sugestões de correção num `revisoes.json` ao lado do post, marcadas dentro do artigo só no ambiente de desenvolvimento |
 
 E sempre que quiser saber **o que mudou e por quê**:
 

@@ -5,6 +5,28 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-26 — Revisão dentro do post (revisoes.json), só em desenvolvimento
+
+**O quê:** em vez de uma página de revisão por rodada (`content/revisoes/`), cada post pode ter um
+`revisoes.json` na própria pasta. No `hugo server` o post ganha o botão **Modo de revisão**: a lista
+mostra todas as sugestões (até as aplicadas e descartadas, que são o histórico) e o trecho de cada
+sugestão aberta fica marcado no texto. No site publicado não existe nada disso, nem o JSON. Removi a
+seção `/revisoes/`, o item do menu, os templates e as 8 revisões geradas. Criei o post de exemplo
+`9990-exemplo-de-revisao`. A skill `/revisar` não foi tocada (ainda escreve no formato antigo).
+
+**Por quê:** ver a sugestão *no lugar do erro* é muito mais útil do que ler uma lista numa página
+separada, e um JSON por post guarda o histórico sem criar conteúdo novo.
+
+**Aprendizado:**
+- Arquivos soltos na pasta de um post (page bundle) são **publicados** com ele. Para o `revisoes.json`
+  ficar de fora usamos `ignoreFiles` no `config/production/hugo.toml` (config por ambiente).
+- Achar um trecho no texto da página é lógica pura, então foi para `logica.js` com testes rápidos de
+  Node; o `revisao.js` só liga à tela. Um trecho pode atravessar vários elementos (negrito, link),
+  por isso a marca é feita nó de texto por nó de texto.
+- Template que valida dados (`errorf`) derruba o build com uma mensagem clara em vez de esconder o erro.
+
+---
+
 ## 2026-12-24 — Revisões só no ambiente de desenvolvimento
 
 **O quê:** as revisões deixaram de ir para o site publicado. O novo `config/production/hugo.toml`

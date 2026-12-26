@@ -1,8 +1,6 @@
 # Só vale no build de produção (`hugo --gc --minify`, o do deploy). No `hugo server` (ambiente
-# "development") este arquivo é ignorado, então as revisões continuam aparecendo localmente.
-[[cascade]]
-  [cascade.build]
-    render = 'never'
-    list = 'never'
-  [cascade.target]
-    path = '{/revisoes,/revisoes/**}'
+# "development") este arquivo é ignorado.
+#
+# revisoes.json (as sugestões de correção de cada post, ver docs/16-revisoes.md) fica na pasta do
+# post, mas é ferramenta de trabalho do dono: o Hugo o ignora aqui, então ele nunca vai para o site.
+ignoreFiles = ['revisoes\.json$']
