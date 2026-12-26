@@ -204,3 +204,25 @@ test("rotuloDaContagem põe no singular só quando é 1", () => {
   assert.equal(rotuloDaContagem("aplicada", 2), "2 aplicadas");
   assert.equal(rotuloDaContagem("descartada", 1), "1 descartada");
 });
+
+// ---- Não recarregar a página por causa da nossa própria gravação (hugo server + livereload) ----
+import { deveIgnorarRecarga } from "../../themes/lume/assets/js/logica.js";
+
+const RECARGA = JSON.stringify({ command: "reload", path: "/posts/x/", liveCSS: true });
+
+test("deveIgnorarRecarga: dentro da janela de silêncio o aviso de 'reload' é ignorado", () => {
+  assert.equal(deveIgnorarRecarga(1000, 4000, RECARGA), true);
+});
+
+test("deveIgnorarRecarga: passada a janela, o reload vale (o autor editou o texto, por exemplo)", () => {
+  assert.equal(deveIgnorarRecarga(4000, 4000, RECARGA), false);
+  assert.equal(deveIgnorarRecarga(9000, 4000, RECARGA), false);
+});
+
+test("deveIgnorarRecarga: só 'reload' é ignorado; o aperto de mão e outras mensagens passam", () => {
+  const hello = JSON.stringify({ command: "hello", protocols: ["http://livereload.com/protocols/official-7"] });
+  assert.equal(deveIgnorarRecarga(1000, 4000, hello), false);
+  assert.equal(deveIgnorarRecarga(1000, 4000, "isto não é json"), false);
+  assert.equal(deveIgnorarRecarga(1000, 4000, undefined), false);
+  assert.equal(deveIgnorarRecarga(1000, 4000, JSON.stringify({ command: "alert", message: "oi" })), false);
+});

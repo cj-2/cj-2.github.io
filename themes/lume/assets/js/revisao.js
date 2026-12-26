@@ -142,6 +142,7 @@ if (raiz && caixa && dadosEl) {
   }
 
   async function mudarStatus(id, status) {
+    window.revisaoSilenciarRecarga?.(); // ver revisao-recarga.js: evita a página piscar
     try {
       const r = await fetch(`${servidor}/status`, {
         method: "POST",
@@ -149,6 +150,7 @@ if (raiz && caixa && dadosEl) {
         body: JSON.stringify({ post: caixa.dataset.post, id, status }),
       });
       const resposta = await r.json();
+      window.revisaoSilenciarRecarga?.(); // o Hugo só recarrega depois de reconstruir o post
       if (!r.ok || !resposta.ok) return avisar(`Não consegui gravar: ${resposta.erro ?? r.status}`);
       Object.assign(porId.get(id), resposta.sugestao); // o servidor devolve o status e a data gravados
       remarcar();

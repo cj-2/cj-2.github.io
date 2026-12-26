@@ -132,3 +132,12 @@ test("[params.revisao] servidor no hugo.toml troca o endereço do servidor local
     limpar(d);
   }
 });
+
+test("o revisao-recarga.js entra SEM defer e antes do revisao.js (precisa rodar antes do livereload do Hugo)", () => {
+  const html = lerPagina(dev, POST);
+  const tags = html.match(/<script src="[^"]*"[^>]*>/g);
+  const i = tags.findIndex((t) => /revisao-recarga/.test(t));
+  const j = tags.findIndex((t) => /\/revisao[^-]*\.js/.test(t));
+  assert.ok(i >= 0 && j > i, tags.join("\n"));
+  assert.doesNotMatch(tags[i], /defer/);
+});

@@ -5,6 +5,21 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-26 — A tela não pisca mais ao gravar uma revisão
+
+**O quê:** depois de mudar o status de uma sugestão a tela piscava. Agora o aviso de recarga do
+`hugo server` é descartado por 4 segundos depois de cada gravação (`revisao-recarga.js`).
+
+**Por quê:** gravar o `revisoes.json` faz o Hugo reconstruir o post e mandar o navegador recarregar,
+mas o `revisao.js` já tinha atualizado a tela.
+
+**Aprendizado:** medi antes de mexer (um `hugo server` de verdade e um marcador em `window` que some se
+a página recarrega): a causa era mesmo o livereload. A primeira tentativa não funcionou porque o
+`livereload.js` que o Hugo põe na página (`defer`) executa **antes** dos nossos scripts `defer`: o
+filtro precisava de um script sem `defer`. Moral: a ordem de scripts `defer` segue a ordem no HTML.
+
+---
+
 ## 2026-12-26 — Marcar sugestões como aplicadas ou descartadas pelo navegador
 
 **O quê:** `scripts/revisao_servidor.py`, um servidor local (biblioteca padrão do Python) que muda o

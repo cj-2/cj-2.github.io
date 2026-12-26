@@ -60,6 +60,9 @@
     </div>
 
     <script type="application/json" id="revisao-dados">{{ $dados | jsonify | safeJS }}</script>
+    {{/* SEM defer: precisa rodar antes do livereload.js do Hugo (ver o comentário em revisao-recarga.js) */}}
+    {{ $recarga := resources.Get "js/revisao-recarga.js" | js.Build (dict "minify" false) }}
+    <script src="{{ $recarga.RelPermalink }}"></script>
     {{ $js := resources.Get "js/revisao.js" | js.Build (dict "minify" false) }}
     <script src="{{ $js.RelPermalink }}" defer></script>
   {{ end }}

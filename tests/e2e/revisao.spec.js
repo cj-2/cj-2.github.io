@@ -120,3 +120,28 @@ test("o botão de fechar da janela desliga o modo de revisão", async ({ page })
   await expect(botao(page)).toHaveAttribute("aria-pressed", "false");
   await expect(marcas(page)).toHaveCount(0);
 });
+
+// O `hugo server` manda "reload" quando o revisoes.json muda; o revisao-recarga.js descarta esse aviso
+// por alguns segundos depois de uma gravação (senão a tela pisca). O livereload.js de verdade não roda
+// nos testes (o servidor sobe com --disableLiveReload), então aqui um WebSocket falso faz o papel dele.
+test("o aviso de reload do livereload é descartado logo depois de uma gravação, e só ele", async ({ page }) => {
+  let servidor;
+  await page.routeWebSocket(/livereload/, (ws) => { servidor = ws; });
+  await page.goto(POST);
+  await page.evaluate(() => {
+    window.__recebidas = [];
+    const s = new WebSocket("ws://127.0.0.1:1399/livereload");
+    s.onmessage = (e) => window.__recebidas.push(JSON.parse(e.data).command);
+  });
+  await expect.poll(() => !!servidor).toBe(true);
+  const reload = JSON.stringify({ command: "reload", path: "/posts/x/" });
+  const hello = JSON.stringify({ command: "hello", protocols: [] });
+
+  servidor.send(reload); // sem gravação recente: o reload passa (o autor editou o texto, por exemplo)
+  await expect.poll(() => page.evaluate(() => window.__recebidas)).toEqual(["reload"]);
+
+  await page.evaluate(() => window.revisaoSilenciarRecarga());
+  servidor.send(reload); // logo depois de gravar: descartado
+  servidor.send(hello); // outras mensagens passam
+  await expect.poll(() => page.evaluate(() => window.__recebidas)).toEqual(["reload", "hello"]);
+});

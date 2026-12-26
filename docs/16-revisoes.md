@@ -41,6 +41,11 @@ python scripts/revisao_servidor.py            # porta 1314 (mude com --porta)
   daquela sugestão, regrava o arquivo e devolve a sugestão. A tela se atualiza sozinha (selo,
   marca no texto, contagem, data) e o `hugo server` recarrega a página; o modo de revisão
   **continua ligado** depois do recarregamento (o `sessionStorage` guarda isso).
+- **A tela não pisca ao gravar.** O `hugo server` costuma recarregar a página quando um arquivo muda, e o
+  `revisoes.json` é um deles. Como o `revisao.js` já atualizou a tela, o aviso de recarga (livereload) é
+  descartado por 4 segundos depois de cada gravação (`revisao-recarga.js`). Editar o texto do post
+  continua recarregando normalmente. Detalhe importante: esse script roda **sem `defer`**, porque o
+  `livereload.js` do Hugo guarda o `window.WebSocket` quando executa e precisamos embrulhá-lo antes.
 - Desligado, a janela explica como ligar e não mostra os botões. O resto (marcar o texto, ver a
   lista) funciona igual.
 - Mudar para o status que a sugestão já tem não mexe em nada (a data não é atualizada à toa).

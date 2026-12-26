@@ -151,3 +151,18 @@ export function contagemPorStatus(sugestoes) {
 export function rotuloDaContagem(status, n) {
   return `${n} ${n === 1 ? status : `${status}s`}`;
 }
+
+/**
+ * O `hugo server` recarrega a página quando um arquivo muda, inclusive quando é o nosso próprio
+ * revisoes.json (gravado pelo servidor da revisão): a tela piscava a cada clique. Durante uma janela
+ * curta depois da gravação, o aviso "reload" do livereload é descartado (a tela já foi atualizada
+ * pelo revisao.js). `dados` é o texto da mensagem; só o comando "reload" é ignorado.
+ */
+export function deveIgnorarRecarga(agora, silenciarAte, dados) {
+  if (agora >= silenciarAte) return false;
+  try {
+    return JSON.parse(dados).command === "reload";
+  } catch {
+    return false;
+  }
+}
