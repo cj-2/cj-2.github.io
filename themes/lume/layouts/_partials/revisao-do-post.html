@@ -37,6 +37,7 @@
           <button type="button" class="rev-filtro" data-status="aberta" aria-pressed="true">Abertas</button>
           <button type="button" class="rev-filtro" data-status="aplicada" aria-pressed="true">Aplicadas</button>
           <button type="button" class="rev-filtro" data-status="descartada" aria-pressed="true">Descartadas</button>
+          <button type="button" class="rev-filtro-extra rev-filtro-sumiu" aria-pressed="false" title="Só as abertas cujo trecho não está mais no texto">Trecho sumiu</button>
           <select class="rev-filtro-tipo" aria-label="Filtrar por tipo">
             <option value="todos" selected>Todos os tipos</option>
             {{ range $tipos | uniq | sort }}<option value="{{ . }}">{{ . }}</option>{{ end }}

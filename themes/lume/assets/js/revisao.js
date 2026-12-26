@@ -21,6 +21,10 @@ if (raiz && caixa && dadosEl) {
   const itens = new Map([...painel.querySelectorAll(".rev-item")].map((li) => [li.dataset.id, li]));
   const porId = new Map(dados.sugestoes.map((s) => [s.id, s]));
   const ROTULOS = { aberta: "Aberta", aplicada: "Aplicada", descartada: "Descartada" };
+  const AVISOS = {
+    "sem-lugar": "O trecho não está mais no texto (talvez ele já tenha sido reescrito).",
+    "parece-corrigida": "Parece já corrigida: o trecho sumiu e o texto da sugestão aparece no artigo. Confirme marcando como aplicada.",
+  };
   const GUARDA = "revisaoLigada"; // sessionStorage: o hugo server recarrega a página quando o JSON muda
   const GUARDA_FILTROS = "revisaoFiltros"; // sessionStorage: os filtros sobrevivem ao recarregamento
   const servidor = caixa.dataset.servidor;
@@ -65,9 +69,10 @@ if (raiz && caixa && dadosEl) {
   const ligado = () => botao.getAttribute("aria-pressed") === "true";
 
   // ---- filtros (status e tipo): valem para a lista e para as marcas no texto ----
-  const FILTRO_LIVRE = { status: [...TODOS_OS_STATUS], tipo: "todos" };
+  const FILTRO_LIVRE = { status: [...TODOS_OS_STATUS], tipo: "todos", sumiu: false };
   const seletorTipo = painel.querySelector(".rev-filtro-tipo");
   const botoesStatus = [...painel.querySelectorAll(".rev-filtro")];
+  const botaoSumiu = painel.querySelector(".rev-filtro-sumiu");
   const tiposExistentes = new Set([...seletorTipo.options].map((o) => o.value));
   let filtro = lerFiltro();
 
@@ -75,24 +80,25 @@ if (raiz && caixa && dadosEl) {
     try {
       const guardado = JSON.parse(sessionStorage.getItem(GUARDA_FILTROS));
       const status = guardado.status.filter((st) => TODOS_OS_STATUS.includes(st));
-      return { status, tipo: tiposExistentes.has(guardado.tipo) ? guardado.tipo : "todos" };
+      return { status, tipo: tiposExistentes.has(guardado.tipo) ? guardado.tipo : "todos", sumiu: guardado.sumiu === true };
     } catch {
       return { ...FILTRO_LIVRE, status: [...FILTRO_LIVRE.status] };
     }
   }
 
-  const filtroLivre = () => filtro.tipo === "todos" && filtro.status.length === TODOS_OS_STATUS.length;
+  const filtroLivre = () => filtro.tipo === "todos" && !filtro.sumiu && filtro.status.length === TODOS_OS_STATUS.length;
 
   /** Mostra na lista só o que passa no filtro (e põe os botões no estado certo). */
   function aplicarFiltro() {
     let algum = false;
     for (const s of dados.sugestoes) {
-      const passa = passaNoFiltro(s, filtro);
+      const passa = passaNoFiltro(s, filtro, itens.get(s.id).dataset.situacao);
       itens.get(s.id).hidden = !passa;
       algum ||= passa;
     }
     painel.querySelector(".rev-vazio").hidden = algum;
     for (const b of botoesStatus) b.setAttribute("aria-pressed", String(filtro.status.includes(b.dataset.status)));
+    botaoSumiu.setAttribute("aria-pressed", String(filtro.sumiu));
     seletorTipo.value = filtro.tipo;
     painel.querySelector(".rev-limpar").hidden = filtroLivre();
     sessionStorage.setItem(GUARDA_FILTROS, JSON.stringify(filtro));
@@ -103,7 +109,7 @@ if (raiz && caixa && dadosEl) {
   function remarcar() {
     desmarcar();
     for (const s of dados.sugestoes) {
-      if (!passaNoFiltro(s, filtro)) continue;
+      if (!passaNoFiltro(s, filtro, itens.get(s.id).dataset.situacao)) continue;
       if (situacaoDaSugestao(s, true) !== "marcada") continue;
       const lugar = lugarDe(s);
       if (lugar) marcar(lugar.inicio, lugar.fim, s.id, `Sugestão: ${s.sugestao}`);
@@ -114,14 +120,16 @@ if (raiz && caixa && dadosEl) {
   function atualizarItem(s) {
     const li = itens.get(s.id);
     const status = s.status in ROTULOS ? s.status : "aberta";
-    const situacao = situacaoDaSugestao(s, lugarDe(s) !== null);
+    // trecho sumiu: o texto da sugestão está no artigo? Então o autor provavelmente já corrigiu.
+    const achouTrecho = lugarDe(s) !== null;
+    const situacao = situacaoDaSugestao(s, achouTrecho, !achouTrecho && lugarDe({ trecho: s.sugestao }) !== null);
     li.dataset.status = status;
     li.dataset.situacao = situacao;
     li.querySelector(".rev-selo").textContent = ROTULOS[status];
     li.querySelector(".rev-ir").hidden = situacao !== "marcada";
     const aviso = li.querySelector(".rev-aviso");
-    aviso.hidden = situacao !== "sem-lugar";
-    aviso.textContent = aviso.hidden ? "" : "O trecho não está mais no texto (talvez ele já tenha sido reescrito).";
+    aviso.hidden = situacao !== "sem-lugar" && situacao !== "parece-corrigida";
+    aviso.textContent = AVISOS[situacao] ?? "";
     const acoes = li.querySelector(".rev-acoes");
     acoes.hidden = !servidorLigado;
     for (const b of acoes.querySelectorAll("button")) b.hidden = b.dataset.acao === status; // só ações que mudam algo
@@ -210,6 +218,10 @@ if (raiz && caixa && dadosEl) {
       aplicarFiltro();
     });
   }
+  botaoSumiu.addEventListener("click", () => {
+    filtro.sumiu = !filtro.sumiu;
+    aplicarFiltro();
+  });
   seletorTipo.addEventListener("change", () => {
     filtro.tipo = seletorTipo.value;
     aplicarFiltro();

@@ -23,7 +23,8 @@
 4. A janela tem **filtros**: botões de status (**Abertas**, **Aplicadas**, **Descartadas**, ligados/desligados)
    e um seletor de **tipo** (os tipos que existem no arquivo, mais "Sem tipo"). O filtro vale para a lista
    **e para as marcas no texto** (filtrar por `crase` deixa só as marcas de crase). O resumo do topo
-   continua contando todas. "Limpar filtros" aparece quando algo está filtrado, e os filtros sobrevivem
+   continua contando todas. Um quarto botão, **Trecho sumiu**, deixa só as abertas cujo trecho não está
+   mais no texto (veja abaixo). "Limpar filtros" aparece quando algo está filtrado, e os filtros sobrevivem
    ao recarregamento da página (`sessionStorage`).
 5. Com o **servidor local** ligado (próxima seção), cada sugestão ganha botões **Marcar como aplicada**,
    **Descartar** e **Reabrir**, que mudam o `status` direto no `revisoes.json`.
@@ -98,8 +99,15 @@ python scripts/revisao_servidor.py            # porta 1314 (mude com --porta)
 
 **O histórico é o próprio arquivo:** sugestão resolvida **não se apaga**, muda de `status`. Assim a
 lista mostra tudo o que já foi levantado e o que aconteceu com cada coisa. Se o dono reescrever um
-trecho de uma sugestão aberta, ela continua na lista com o aviso *"o trecho não está mais no texto"*
-(em vez de sumir sem explicação).
+trecho de uma sugestão aberta, ela continua na lista (em vez de sumir sem explicação), com um destes avisos:
+
+- **"Parece já corrigida"**: o trecho sumiu **e** o texto da `sugestao` aparece no artigo, ou seja, você
+  provavelmente já corrigiu. É só um palpite: o status não muda sozinho. Com o servidor local ligado,
+  "Marcar como aplicada" confirma num clique.
+- **"O trecho não está mais no texto"**: o trecho sumiu e a sugestão também não aparece (a frase foi
+  reescrita de outro jeito). Decida se aplicou ou descarta.
+
+O filtro **Trecho sumiu** mostra só essas duas situações, para você resolver tudo de uma vez.
 
 O build **falha com uma mensagem clara** (dizendo o post e a sugestão) se faltar `id`, `trecho` ou
 `sugestao`, ou se o `status` não for um dos três. É melhor errar alto do que esconder uma sugestão.

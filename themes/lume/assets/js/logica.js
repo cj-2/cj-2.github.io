@@ -131,13 +131,16 @@ export function localizarTrecho(texto, trecho, ocorrencia = 1) {
 
 /**
  * Em que pé está uma sugestão do revisoes.json, olhando o texto de agora:
- * "marcada" (aberta e o trecho está no texto), "sem-lugar" (aberta, mas o texto mudou e o trecho
- * não existe mais), "aplicada" ou "descartada" (já resolvidas; seguem no histórico).
+ * "marcada" (aberta e o trecho está no texto), "parece-corrigida" (aberta, o trecho sumiu mas o texto
+ * da sugestão apareceu no artigo: o autor provavelmente já corrigiu), "sem-lugar" (aberta, o trecho
+ * sumiu e o texto da sugestão também não está lá: foi reescrito), "aplicada" ou "descartada" (já
+ * resolvidas; seguem no histórico). `sugestaoAchada` só importa quando o trecho não foi achado.
  */
-export function situacaoDaSugestao(sugestao, trechoAchado) {
+export function situacaoDaSugestao(sugestao, trechoAchado, sugestaoAchada = false) {
   if (sugestao.status === "aplicada") return "aplicada";
   if (sugestao.status === "descartada") return "descartada";
-  return trechoAchado ? "marcada" : "sem-lugar";
+  if (trechoAchado) return "marcada";
+  return sugestaoAchada ? "parece-corrigida" : "sem-lugar";
 }
 
 /** Quantas sugestões há em cada status. Sem status, ou com um desconhecido, vale "aberta". */
@@ -173,13 +176,16 @@ export function deveIgnorarRecarga(agora, silenciarAte, dados) {
 export const TODOS_OS_STATUS = ["aberta", "aplicada", "descartada"];
 
 /**
- * A sugestão aparece com este filtro? `filtro` = { status: [os status marcados], tipo }, onde `tipo`
- * é "todos", "sem-tipo" (sugestões sem o campo `tipo`) ou o nome de um tipo. Sem `status` (ou com um
+ * A sugestão aparece com este filtro? `filtro` = { status: [os status marcados], tipo, sumiu }, onde
+ * `tipo` é "todos", "sem-tipo" (sugestões sem o campo `tipo`) ou o nome de um tipo, e `sumiu` (opcional)
+ * deixa só as abertas cujo trecho não está mais no texto (precisa da `situacao` da sugestão, calculada
+ * por situacaoDaSugestao). Sem `status` (ou com um
  * desconhecido) a sugestão conta como "aberta", igual ao resto do sistema.
  */
-export function passaNoFiltro(sugestao, filtro) {
+export function passaNoFiltro(sugestao, filtro, situacao) {
   const status = TODOS_OS_STATUS.includes(sugestao.status) ? sugestao.status : "aberta";
   if (!filtro.status.includes(status)) return false;
+  if (filtro.sumiu && situacao !== "sem-lugar" && situacao !== "parece-corrigida") return false;
   if (filtro.tipo === "todos") return true;
   const tipo = sugestao.tipo || "";
   return filtro.tipo === "sem-tipo" ? tipo === "" : tipo === filtro.tipo;

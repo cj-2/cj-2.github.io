@@ -141,3 +141,8 @@ test("o revisao-recarga.js entra SEM defer e antes do revisao.js (precisa rodar 
   assert.ok(i >= 0 && j > i, tags.join("\n"));
   assert.doesNotMatch(tags[i], /defer/);
 });
+
+test("a janela tem o filtro 'Trecho sumiu' (desligado de início)", () => {
+  const html = lerPagina(dev, POST);
+  assert.match(html, /<button[^>]*class="rev-filtro-extra rev-filtro-sumiu"[^>]*aria-pressed="false"[^>]*>Trecho sumiu<\/button>/);
+});

@@ -5,6 +5,20 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-26 — "Parece já corrigida" e o filtro "Trecho sumiu"
+
+**O quê:** quando o trecho de uma sugestão aberta some do texto, a janela agora distingue dois casos:
+"Parece já corrigida" (o texto da `sugestao` apareceu no artigo) e "o trecho não está mais no texto" (foi
+reescrito de outro jeito). Há também o filtro **Trecho sumiu**, que mostra só esses dois casos.
+
+**Por quê:** corrigir o texto é a forma normal de resolver uma sugestão; sem isso o dono teria de
+lembrar quais "abertas" já estavam resolvidas.
+
+**Aprendizado:** o sistema só **sugere**: não muda o `status` sozinho (a palavra final é do autor, e o
+texto da sugestão pode aparecer no artigo por coincidência). Por isso é "parece".
+
+---
+
 ## 2026-12-26 — Filtros na janela de revisão
 
 **O quê:** a janela flutuante ganhou filtros por **status** (Abertas, Aplicadas, Descartadas) e por **tipo**

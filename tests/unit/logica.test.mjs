@@ -274,3 +274,34 @@ test("tiposDasSugestoes lista cada tipo uma vez, em ordem alfabética (acentos r
 test("TODOS_OS_STATUS é a lista dos três status, na ordem da tela", () => {
   assert.deepEqual(TODOS_OS_STATUS, ["aberta", "aplicada", "descartada"]);
 });
+
+// ---- "Parece já corrigida" e o filtro "Trecho sumiu" ----
+test("situacaoDaSugestao: aberta sem o trecho, mas com o texto da sugestão no artigo, 'parece-corrigida'", () => {
+  assert.equal(situacaoDaSugestao({ status: "aberta" }, false, true), "parece-corrigida");
+  assert.equal(situacaoDaSugestao({ status: "aberta" }, false, false), "sem-lugar");
+  assert.equal(situacaoDaSugestao({}, false, true), "parece-corrigida");
+});
+
+test("situacaoDaSugestao: se o trecho ainda está no texto, o texto da sugestão não importa", () => {
+  assert.equal(situacaoDaSugestao({ status: "aberta" }, true, true), "marcada");
+});
+
+test("situacaoDaSugestao: aplicada e descartada seguem como estão, mesmo com o texto da sugestão presente", () => {
+  assert.equal(situacaoDaSugestao({ status: "aplicada" }, false, true), "aplicada");
+  assert.equal(situacaoDaSugestao({ status: "descartada" }, false, true), "descartada");
+});
+
+test("passaNoFiltro: 'sumiu' deixa só as abertas sem lugar no texto (sem lugar ou parece corrigida)", () => {
+  const f = { ...FILTRO_LIVRE, sumiu: true };
+  assert.equal(passaNoFiltro({ status: "aberta" }, f, "sem-lugar"), true);
+  assert.equal(passaNoFiltro({ status: "aberta" }, f, "parece-corrigida"), true);
+  assert.equal(passaNoFiltro({ status: "aberta" }, f, "marcada"), false);
+  assert.equal(passaNoFiltro({ status: "aplicada" }, f, "aplicada"), false);
+});
+
+test("passaNoFiltro: sem 'sumiu' a situação não importa, e 'sumiu' junto com tipo e status vale tudo junto", () => {
+  assert.equal(passaNoFiltro({ status: "aberta" }, FILTRO_LIVRE, "marcada"), true);
+  const f = { status: ["aberta"], tipo: "crase", sumiu: true };
+  assert.equal(passaNoFiltro({ status: "aberta", tipo: "crase" }, f, "sem-lugar"), true);
+  assert.equal(passaNoFiltro({ status: "aberta", tipo: "outro" }, f, "sem-lugar"), false);
+});
