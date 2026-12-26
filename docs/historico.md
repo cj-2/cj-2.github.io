@@ -5,6 +5,20 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-24 — Revisões só no ambiente de desenvolvimento
+
+**O quê:** as revisões deixaram de ir para o site publicado. O novo `config/production/hugo.toml`
+manda o Hugo não gerar (`build.render = 'never'`) as páginas de `/revisoes` no build de produção; o item do
+menu e o sitemap também ficam sem elas. No `hugo server` tudo continua igual.
+
+**Por quê:** revisões citam trechos de textos, inclusive de rascunhos, e são uma ferramenta de trabalho do dono.
+
+**Aprendizado:** o Hugo tem *ambientes* (`development` no `hugo server`, `production` no `hugo`) e junta
+`config/<ambiente>/` à configuração base. O `-D` só liga os rascunhos; não muda o ambiente. Os testes de
+Revisões constroem o site de teste nos dois ambientes (`development` e `production`) e comparam.
+
+---
+
 ## 2026-12-24 — Revisão em seções por tipo, com negrito no que muda
 
 **O quê:** a página de revisão deixou de ser uma lista (`Trecho:`, `Sugestão:`, `Por quê:`...). Agora

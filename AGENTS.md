@@ -22,6 +22,8 @@ archetypes/default.md     modelo usado por `hugo new content`
 content/posts/            posts em Markdown, uma pasta por post: NNNN-titulo-do-post/index.md
 content/blogs/            página "Blogs" (recomendações); os links ficam em data/blogs.json
 content/revisoes/         revisões (sugestões de escrita) criadas pela skill /revisar: uma pasta por revisão
+                          (só no `hugo server`: config/production/hugo.toml as tira do site publicado)
+config/production/        configuração que só vale no build de produção (deploy)
 content/categories/, content/tags/   só um _index.md cada, para fixar o título em português
 themes/lume/              tema próprio
   layouts/                templates HTML (Go templates)

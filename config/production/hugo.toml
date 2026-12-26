@@ -1,0 +1,8 @@
+# Só vale no build de produção (`hugo --gc --minify`, o do deploy). No `hugo server` (ambiente
+# "development") este arquivo é ignorado, então as revisões continuam aparecendo localmente.
+[[cascade]]
+  [cascade.build]
+    render = 'never'
+    list = 'never'
+  [cascade.target]
+    path = '{/revisoes,/revisoes/**}'
