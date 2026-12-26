@@ -23,9 +23,8 @@ curtas, exageros, humor, ênfase, reticências, emojis, estruturas de propósito
 Você **nunca descarta** nada: o dono decide, e para decidir ele precisa ver tudo, inclusive o que
 você acha ruim. O seu papel é **comentar e, quando preciso, ajustar**.
 
-1. Leia o arquivo indicado no pedido (o texto do dono; ignore o front matter, a não ser `title` e
-   `description`). Para o texto do site, leia o arquivo de cada sugestão e olhe só o que o visitante
-   lê, nunca código, classes, chaves ou comentários internos.
+1. Leia o arquivo indicado no pedido (o texto do dono; ignore o front matter). Os trechos valem
+   **como aparecem na página**, sem a marcação do Markdown (`**`, `_`, `[..](..)`).
 2. Para **cada sugestão** da lista, olhe o trecho **no contexto** (a frase e a seguinte) e dê um
    veredito:
    - `confirmada`: é erro de verdade e a `sugestao` o corrige sem mudar a voz. Comentário opcional.
@@ -54,7 +53,6 @@ você acha ruim. O seu papel é **comentar e, quando preciso, ajustar**.
 Responda **somente** com um objeto JSON, sem texto antes ou depois e sem bloco de código. `n` é o
 número da sugestão no pedido (começa em 1):
 
-{"avaliacoes": [{"n": 1, "veredito": "confirmada", "comentario": ""}, {"n": 2, "veredito": "ajustada", "sugestao_ajustada": "como ficaria", "comentario": "o que mudou e por quê"}, {"n": 3, "veredito": "duvidosa", "comentario": "por que pode não ser erro"}], "novas": [{"arquivo": "", "trecho": "como está no texto", "sugestao": "como ficaria", "motivo": "por quê", "tipo": "crase", "comentario": "por que passou batido"}]}
+{"avaliacoes": [{"n": 1, "veredito": "confirmada", "comentario": ""}, {"n": 2, "veredito": "ajustada", "sugestao_ajustada": "como ficaria", "comentario": "o que mudou e por quê"}, {"n": 3, "veredito": "duvidosa", "comentario": "por que pode não ser erro"}], "novas": [{"trecho": "como está no texto, sem a marcação do Markdown", "sugestao": "como ficaria", "motivo": "por quê", "tipo": "crase", "comentario": "por que passou batido"}]}
 
-Toda sugestão do pedido precisa ter uma avaliação. `arquivo` só é preenchido para textos do site
-(caminho do arquivo); para posts, deixe `""`. `novas` fica `[]` se você não achou nada.
+Toda sugestão do pedido precisa ter uma avaliação. `novas` fica `[]` se você não achou nada.

@@ -146,3 +146,12 @@ test("a janela tem o filtro 'Trecho sumiu' (desligado de início)", () => {
   const html = lerPagina(dev, POST);
   assert.match(html, /<button[^>]*class="rev-filtro-extra rev-filtro-sumiu"[^>]*aria-pressed="false"[^>]*>Trecho sumiu<\/button>/);
 });
+
+test("a segunda leitura aparece na lista: comentário e sugestão original (só quando não é 'confirmada')", () => {
+  const html = lerPagina(dev, POST);
+  assert.match(html, /<p class="rev-conferencia"><strong>Segunda leitura \(ajustada\):<\/strong> Mantive a crase e tirei a vírgula\.<\/p>/);
+  assert.match(html, /Sugestão original do primeiro agente: <ins>Eu fui, à loja<\/ins>/);
+  assert.match(html, /Segunda leitura \(duvidosa\):<\/strong> Pode ser a voz do autor\./);
+  const s3 = html.match(/<li class="rev-item"[^>]*data-id="s3"[\s\S]*?<\/li>/)[0];
+  assert.doesNotMatch(s3, /rev-conferencia/); // confirmada não precisa de destaque
+});

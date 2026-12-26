@@ -57,6 +57,11 @@
               </p>
               <p class="rev-frase"><del>{{ .trecho }}</del> → <ins>{{ .sugestao }}</ins></p>
               {{ with .motivo }}<p class="rev-motivo">{{ . }}</p>{{ end }}
+              {{/* segunda leitura (outro agente conferiu a sugestão): nada é descartado, o dono vê o que ele achou */}}
+              {{ with .conferencia }}{{ if ne .veredito "confirmada" }}
+                <p class="rev-conferencia"><strong>Segunda leitura ({{ .veredito }}):</strong> {{ .comentario }}</p>
+                {{ with .original }}<p class="rev-original">Sugestão original do primeiro agente: <ins>{{ . }}</ins></p>{{ end }}
+              {{ end }}{{ end }}
               <p class="rev-aviso" hidden></p>
               <p class="rev-datas">
                 {{ with .criada_em }}criada em {{ time.Format "02/01/2006" . }}{{ end }}

@@ -8,7 +8,12 @@
       "tipo": "crase",
       "motivo": "ir a + a loja",
       "status": "aberta",
-      "criada_em": "2026-11-02T10:00:00-03:00"
+      "criada_em": "2026-11-02T10:00:00-03:00",
+      "conferencia": {
+        "veredito": "ajustada",
+        "comentario": "Mantive a crase e tirei a vírgula.",
+        "original": "Eu fui, à loja"
+      }
     },
     {
       "id": "s2",
@@ -17,7 +22,11 @@
       "tipo": "acentuação",
       "motivo": "acento em você",
       "status": "aberta",
-      "criada_em": "2026-11-02T10:00:00-03:00"
+      "criada_em": "2026-11-02T10:00:00-03:00",
+      "conferencia": {
+        "veredito": "duvidosa",
+        "comentario": "Pode ser a voz do autor."
+      }
     },
     {
       "id": "s3",
@@ -25,7 +34,11 @@
       "sugestao": "o trecho quebra a linha",
       "tipo": "outro",
       "status": "aberta",
-      "criada_em": "2026-11-02T10:00:00-03:00"
+      "criada_em": "2026-11-02T10:00:00-03:00",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      }
     },
     {
       "id": "s4",

@@ -1,12 +1,11 @@
 # 16. Revisão no texto
 
-> **Em transição.** A primeira versão das revisões (uma *página* por rodada, na seção `/revisoes/`,
-> feita pela skill `/revisar`) foi **removida**. A ideia nova é guardar as sugestões de correção
-> **num JSON ao lado de cada post** e mostrá-las **dentro do próprio post**, só para o dono, só no
-> ambiente de desenvolvimento. Esta etapa fez só a **estrutura** (o formato do JSON e a tela). A
-> skill `/revisar` e o subagente `conferente-de-revisao` continuam na pasta `.claude/`, mas ainda
-> escrevem no formato antigo (`content/revisoes/`, que não existe mais): serão refeitos para gerar o
-> `revisoes.json`. Até lá, o arquivo é escrito à mão.
+As sugestões de correção de escrita de um post ficam num **JSON ao lado dele** e aparecem **dentro do
+próprio post**, só para o dono e só no ambiente de desenvolvimento. Quem levanta as sugestões é o
+agente de código, pela skill `/revisar` (veja "A skill /revisar" mais abaixo). A voz do autor é
+intocável: o agente só sugere.
+
+(A primeira versão, que criava uma *página* de revisão por rodada em `/revisoes/`, foi removida.)
 
 ## Como funciona
 
@@ -133,6 +132,52 @@ O build **falha com uma mensagem clara** (dizendo o post e a sugestão) se falta
 - **CSS** (`.rev*` e `mark.rev-marca` no `main.css`): só usa as variáveis de cor que já existem,
   então vale para os 4 estilos nas 3 cores sem blocos novos.
 
+## A skill `/revisar`
+
+A skill (`.claude/skills/revisar/SKILL.md`) e o script `revisoes.py` (só biblioteca padrão) gravam o
+`revisoes.json`. O script tem três comandos:
+
+- `listar`: os posts, com o `hash` do texto atual, se ele **mudou** desde a última revisão e quantas
+  sugestões há. A "última revisão" é a última entrada de `rodadas` no próprio JSON.
+- `anteriores <pasta>`: **todas** as sugestões do post (abertas, aplicadas e descartadas) e se o trecho
+  ainda está no texto, para o agente não repetir nada.
+- `gravar <pasta>`: recebe um JSON pela entrada padrão e **acrescenta** as sugestões ao arquivo.
+
+Travas do `gravar`:
+- só **acrescenta**: nunca apaga nem muda o que já existe (o `status` é do dono) e nunca toca no `index.md`;
+- cria `id` (`s1`, `s2`...), `status: "aberta"` e `criada_em`; e registra uma **rodada** em `rodadas`
+  (data, hash do texto, resumo, ids novos, se houve segunda leitura);
+- o `trecho` precisa existir no texto **como aparece na página**: o script tira a marcação do Markdown
+  do artigo (`**`, `_`, links, títulos, listas...) antes de procurar. É uma aproximação (não roda o
+  Hugo); a tela é quem decide. Trecho copiado com `**` é recusado com uma dica;
+- trecho que se repete exige um trecho mais longo ou o campo `ocorrencia`;
+- ignora (e avisa) a sugestão que **já existe** e qualquer trecho que o dono **descartou** antes;
+- se o `revisoes.json` existente estiver inválido, não o sobrescreve;
+- grava de forma atômica (arquivo temporário + troca).
+
+**Segunda leitura:** o subagente `conferente-de-revisao` confere cada sugestão e **nunca descarta**: o
+veredito (`confirmada`, `ajustada`, `duvidosa` ou `nova`) vira o campo `conferencia` da sugestão, e a
+janela do modo de revisão mostra o comentário dele e, nas ajustadas, a sugestão original. O dono vê
+tudo e decide.
+
+Exemplo de uma sugestão gravada pelo script:
+
+```json
+{
+  "id": "s3",
+  "trecho": "Depois de que cheguei",
+  "sugestao": "Depois que cheguei",
+  "motivo": "na norma-padrão não se usa \"de\" aqui",
+  "tipo": "regência",
+  "status": "aberta",
+  "criada_em": "2026-12-26T21:00:00-03:00",
+  "conferencia": { "veredito": "duvidosa", "comentario": "Pode ser a voz do autor." }
+}
+```
+
+A revisão dos **textos do site** (`hugo.toml`, `data/*.json`, templates) que existia na versão antiga
+**não foi migrada**: o modo de revisão só mostra sugestões dentro de posts.
+
 ## Post de exemplo
 
 `content/posts/9990-exemplo-de-revisao/` (é rascunho, só aparece no `hugo server -D`) tem um texto
@@ -149,11 +194,11 @@ uma descartada e uma aberta cujo trecho já não existe. Serve para desenvolver 
   permitidas e o servidor de verdade (porta livre, post fictício).
 - `tests/e2e/revisao-gravar.spec.js`: os botões com o servidor ligado (gravam o JSON), desligado e com erro.
   O `helpers/servidor-e2e.mjs` sobe o `revisao_servidor.py` na porta 1397 junto com o Hugo de teste.
-- Dados fictícios em `tests/fixtures/content/posts/com-revisao/`.
+- `tests/python/test_revisoes.py`: o script da skill (`listar`, `anteriores`, `gravar`, o texto plano, a segunda leitura).
+- Dados fictícios em `tests/fixtures/content/posts/com-revisao/` (e `-gravar`, `-corrigida`).
 
 ## Próximos passos (ainda não feitos)
 
-- A skill `/revisar` passar a **gravar o `revisoes.json`** (e a atualizar os `status`), mantendo o
-  histórico.
 - Revisão dos textos do site (a ideia anterior de revisar `hugo.toml`, `data/*.json` e templates) não
   foi migrada.
+- Mostrar na janela o `resumo` da última rodada.

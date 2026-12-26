@@ -1110,6 +1110,8 @@ a.externo::after {
 .rev-frase del { text-decoration: line-through; opacity: 0.8; }
 .rev-frase ins { text-decoration: none; font-weight: 600; }
 .rev-aviso { color: var(--accent); font-size: 0.8rem; }
+.rev-conferencia, .rev-original { font-size: 0.85rem; }
+.rev-original ins { text-decoration: none; font-weight: 600; }
 .rev-datas, .rev-motivo { color: var(--muted); font-size: 0.8rem; }
 mark.rev-marca {
   background: var(--accent-soft); color: inherit; cursor: pointer;

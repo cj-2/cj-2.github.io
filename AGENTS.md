@@ -137,8 +137,10 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
   trecho dentro do texto; a lista guarda também as aplicadas e descartadas). **Nunca altere o texto dos
   posts** nem mude a voz do dono: só sugira. Sugestão resolvida não se apaga, muda de `status`. O
   `revisoes.json` nunca vai para o site (`config/production/hugo.toml`). Os botões da janela mudam o
-  `status` pelo servidor local `scripts/revisao_servidor.py` (só desenvolvimento, só mexe no `revisoes.json`). A skill `/revisar` ainda está
-  no formato antigo (páginas em `content/revisoes/`, removidas) e vai ser refeita para gerar o JSON.
+  `status` pelo servidor local `scripts/revisao_servidor.py` (só desenvolvimento, só mexe no `revisoes.json`). A skill `/revisar`
+  (`.claude/skills/revisar/`) é quem **grava** o `revisoes.json`, só pelo `revisoes.py gravar` (só acrescenta
+  sugestões; nunca edite o arquivo à mão nem apague sugestões). O subagente `conferente-de-revisao` faz a
+  segunda leitura e **nunca descarta**: comenta e ajusta, e o dono decide na tela.
 - Comentários dos agentes: ficam em `data/comentarios/<pasta-do-artigo>.json`, com data real e
   sem apagar os antigos. A área só aparece em artigos publicados ou com `publicDraft: true`.
   Respostas em thread usam `em_resposta_a`. A skill `/comentar` (`.claude/skills/comentar/`) grava

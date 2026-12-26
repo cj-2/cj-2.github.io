@@ -5,6 +5,28 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-26 — A skill /revisar passa a gravar o revisoes.json
+
+**O quê:** a skill `/revisar` e o `revisoes.py` foram refeitos para o formato novo. `listar` e
+`anteriores` leem o `revisoes.json` do post; `gravar` (antes `criar`) **acrescenta** sugestões a ele e
+registra uma "rodada" (data, hash do texto, resumo) para saber o que mudou desde a última revisão. A
+segunda leitura vira o campo `conferencia` de cada sugestão e aparece na janela do modo de revisão.
+Saíram: a geração de páginas, o agrupamento por tipo e o diff em negrito (a tela faz isso agora), o número
+da linha e a revisão dos textos do site (não migrada).
+
+**Por quê:** a skill ainda escrevia páginas em `content/revisoes/`, que deixaram de existir.
+
+**Aprendizado:**
+- O trecho tem de bater com o texto **renderizado**, não com o Markdown: por isso o script tira a
+  marcação do Markdown (`texto_plano`) antes de conferir. Se o script e a tela discordarem, a tela
+  manda: a sugestão aparece como "sem lugar".
+- Um script que mexe num arquivo que outra ferramenta também edita (o servidor da revisão muda os
+  `status`) precisa **só acrescentar** e preservar o resto: campos desconhecidos e o que já existe ficam
+  intactos.
+- Teste primeiro: reescrevi os 44 testes antes do script e vi todos falharem.
+
+---
+
 ## 2026-12-26 — "Parece já corrigida" e o filtro "Trecho sumiu"
 
 **O quê:** quando o trecho de uma sugestão aberta some do texto, a janela agora distingue dois casos:
