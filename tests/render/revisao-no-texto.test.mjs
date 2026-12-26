@@ -6,7 +6,7 @@ import test, { before, after } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { criarSite, construir, lerPagina, limpar } from "../helpers/site-temporario.mjs";
+import { criarSite, construir, definirServidorRevisao, lerPagina, limpar } from "../helpers/site-temporario.mjs";
 
 const POST = "posts/com-revisao";
 let dir, dev, prod, logDev;
@@ -112,6 +112,22 @@ test("sugestão sem 'trecho' ou sem 'sugestao' derruba o build", () => {
   });
   try {
     assert.throws(() => construir(d, ["--environment", "development"]), /s2/);
+  } finally {
+    limpar(d);
+  }
+});
+
+test("o partial diz ao revisao.js onde está o servidor local e qual é a pasta do post", () => {
+  const html = lerPagina(dev, POST);
+  assert.match(html, /<div class="rev" id="revisao" data-servidor="http:\/\/127\.0\.0\.1:1314" data-post="com-revisao">/);
+  assert.match(html, /<p class="rev-acoes" hidden>/);
+});
+
+test("[params.revisao] servidor no hugo.toml troca o endereço do servidor local", () => {
+  const d = criarSite((raiz) => definirServidorRevisao(raiz, "http://127.0.0.1:1400"));
+  try {
+    const { saida } = construir(d, ["--environment", "development"]);
+    assert.match(lerPagina(saida, POST), /data-servidor="http:\/\/127\.0\.0\.1:1400"/);
   } finally {
     limpar(d);
   }

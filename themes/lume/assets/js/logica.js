@@ -139,3 +139,15 @@ export function situacaoDaSugestao(sugestao, trechoAchado) {
   if (sugestao.status === "descartada") return "descartada";
   return trechoAchado ? "marcada" : "sem-lugar";
 }
+
+/** Quantas sugestões há em cada status. Sem status, ou com um desconhecido, vale "aberta". */
+export function contagemPorStatus(sugestoes) {
+  const contagem = { aberta: 0, aplicada: 0, descartada: 0 };
+  for (const s of sugestoes) contagem[s.status in contagem ? s.status : "aberta"]++;
+  return contagem;
+}
+
+/** "1 aberta", "3 abertas"... (o mesmo texto que o partial revisao-do-post.html escreve no HTML). */
+export function rotuloDaContagem(status, n) {
+  return `${n} ${n === 1 ? status : `${status}s`}`;
+}

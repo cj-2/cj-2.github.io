@@ -19,17 +19,18 @@
       {{ if eq $status "aberta" }}{{ $abertas = add $abertas 1 }}{{ else if eq $status "aplicada" }}{{ $aplicadas = add $aplicadas 1 }}{{ else }}{{ $descartadas = add $descartadas 1 }}{{ end }}
     {{ end }}
 
-    <div class="rev" id="revisao">
+    {{/* servidor: onde está o scripts/revisao_servidor.py (muda em [params.revisao] servidor no hugo.toml) */}}
+    {{ $servidor := (site.Params.revisao).servidor | default "http://127.0.0.1:1314" }}
+    <div class="rev" id="revisao" data-servidor="{{ $servidor }}" data-post="{{ $.File.ContentBaseName }}">
       <button type="button" class="rev-botao" aria-pressed="false" aria-controls="revisao-painel">Modo de revisão</button>
       <aside id="revisao-painel" class="rev-painel" aria-label="Sugestões de correção deste texto" hidden>
         <button type="button" class="rev-fechar" aria-label="Fechar revisão">×</button>
         <p class="rev-resumo">
           <strong>Sugestões de correção</strong>:
-          {{ $abertas }} {{ cond (eq $abertas 1) "aberta" "abertas" }},
-          {{ $aplicadas }} {{ cond (eq $aplicadas 1) "aplicada" "aplicadas" }},
-          {{ $descartadas }} {{ cond (eq $descartadas 1) "descartada" "descartadas" }}.
+          <span class="rev-contagens">{{ $abertas }} {{ cond (eq $abertas 1) "aberta" "abertas" }}, {{ $aplicadas }} {{ cond (eq $aplicadas 1) "aplicada" "aplicadas" }}, {{ $descartadas }} {{ cond (eq $descartadas 1) "descartada" "descartadas" }}</span>.
           <span class="rev-so-dev">Só aparece no ambiente de desenvolvimento.</span>
         </p>
+        <p class="rev-servidor" role="status"></p>
         <ol class="rev-lista">
           {{ range $dados.sugestoes }}
             {{ $status := .status | default "aberta" }}
@@ -44,7 +45,13 @@
               <p class="rev-aviso" hidden></p>
               <p class="rev-datas">
                 {{ with .criada_em }}criada em {{ time.Format "02/01/2006" . }}{{ end }}
-                {{ with .atualizada_em }}· atualizada em {{ time.Format "02/01/2006" . }}{{ end }}
+                <span class="rev-atualizada">{{ with .atualizada_em }}· atualizada em {{ time.Format "02/01/2006" . }}{{ end }}</span>
+              </p>
+              {{/* botões que falam com o servidor local; o revisao.js só os mostra se ele estiver ligado */}}
+              <p class="rev-acoes" hidden>
+                <button type="button" class="rev-acao" data-acao="aplicada">Marcar como aplicada</button>
+                <button type="button" class="rev-acao" data-acao="descartada">Descartar</button>
+                <button type="button" class="rev-acao" data-acao="aberta">Reabrir</button>
               </p>
             </li>
           {{ end }}

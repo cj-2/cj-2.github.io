@@ -1,10 +1,13 @@
 // Revisão no texto (só em desenvolvimento; ver _partials/revisao-do-post.html e docs/16-revisoes.md).
-// O partial escreve o botão, a lista de sugestões e os dados em JSON (#revisao-dados). Aqui:
+// O partial escreve o botão, a janela com a lista de sugestões e os dados em JSON (#revisao-dados). Aqui:
 //  - ao ligar o "Modo de revisão", cada sugestão ABERTA tem o trecho marcado dentro do texto;
-//  - clicar no "Ver no texto" leva até a marca, e clicar na marca destaca a sugestão na lista;
-//  - ao desligar, o texto volta ao que era (as marcas são só enfeite, nada é gravado).
-// A conta de "onde está o trecho" fica em logica.js (testada em tests/unit).
-import { localizarTrecho, situacaoDaSugestao } from "./logica.js";
+//  - "Ver no texto" leva até a marca, e clicar na marca destaca a sugestão na lista;
+//  - ao desligar, o texto volta ao que era (as marcas são só enfeite);
+//  - se o servidor local (scripts/revisao_servidor.py) estiver ligado, cada sugestão ganha botões para
+//    marcá-la como aplicada, descartá-la ou reabri-la, e o servidor grava isso no revisoes.json.
+// O navegador não grava arquivos: quem escreve em disco é o servidor. A conta de "onde está o
+// trecho" e as contagens ficam em logica.js (testadas em tests/unit).
+import { localizarTrecho, situacaoDaSugestao, contagemPorStatus, rotuloDaContagem } from "./logica.js";
 
 const raiz = document.querySelector(".prose");
 const caixa = document.getElementById("revisao");
@@ -14,7 +17,13 @@ if (raiz && caixa && dadosEl) {
   const dados = JSON.parse(dadosEl.textContent);
   const botao = caixa.querySelector(".rev-botao");
   const painel = document.getElementById("revisao-painel");
+  const linhaServidor = painel.querySelector(".rev-servidor");
   const itens = new Map([...painel.querySelectorAll(".rev-item")].map((li) => [li.dataset.id, li]));
+  const porId = new Map(dados.sugestoes.map((s) => [s.id, s]));
+  const ROTULOS = { aberta: "Aberta", aplicada: "Aplicada", descartada: "Descartada" };
+  const GUARDA = "revisaoLigada"; // sessionStorage: o hugo server recarrega a página quando o JSON muda
+  const servidor = caixa.dataset.servidor;
+  let servidorLigado = false;
 
   /** Os pedaços de texto do artigo, na ordem, e o texto todo (é nele que o trecho é procurado). */
   function textos() {
@@ -23,6 +32,8 @@ if (raiz && caixa && dadosEl) {
     for (let no = andador.nextNode(); no; no = andador.nextNode()) nos.push(no);
     return { nos, texto: nos.map((n) => n.data).join("") };
   }
+
+  const lugarDe = (s) => localizarTrecho(textos().texto, s.trecho, s.ocorrencia ?? 1);
 
   /** Embrulha numa <mark> o intervalo [inicio, fim) do texto todo (pode atravessar vários nós). */
   function marcar(inicio, fim, id, dica) {
@@ -50,20 +61,46 @@ if (raiz && caixa && dadosEl) {
     raiz.normalize();
   }
 
-  // Situação de cada sugestão com o texto de agora (o autor pode ter mudado o trecho depois).
-  const situacoes = new Map();
-  for (const s of dados.sugestoes) {
-    const li = itens.get(s.id);
-    const lugar = localizarTrecho(textos().texto, s.trecho, s.ocorrencia ?? 1);
-    const situacao = situacaoDaSugestao(s, lugar !== null);
-    situacoes.set(s.id, situacao);
-    li.dataset.situacao = situacao;
-    if (situacao === "marcada") li.querySelector(".rev-ir").hidden = false;
-    if (situacao === "sem-lugar") {
-      const aviso = li.querySelector(".rev-aviso");
-      aviso.textContent = "O trecho não está mais no texto (talvez ele já tenha sido reescrito).";
-      aviso.hidden = false;
+  const ligado = () => botao.getAttribute("aria-pressed") === "true";
+
+  /** (Re)coloca as marcas de todas as sugestões abertas cujo trecho está no texto. */
+  function remarcar() {
+    desmarcar();
+    for (const s of dados.sugestoes) {
+      if (situacaoDaSugestao(s, true) !== "marcada") continue;
+      const lugar = lugarDe(s);
+      if (lugar) marcar(lugar.inicio, lugar.fim, s.id, `Sugestão: ${s.sugestao}`);
     }
+  }
+
+  /** Põe na lista o que a sugestão é agora: selo, situação, botões e aviso de trecho sumido. */
+  function atualizarItem(s) {
+    const li = itens.get(s.id);
+    const status = s.status in ROTULOS ? s.status : "aberta";
+    const situacao = situacaoDaSugestao(s, lugarDe(s) !== null);
+    li.dataset.status = status;
+    li.dataset.situacao = situacao;
+    li.querySelector(".rev-selo").textContent = ROTULOS[status];
+    li.querySelector(".rev-ir").hidden = situacao !== "marcada";
+    const aviso = li.querySelector(".rev-aviso");
+    aviso.hidden = situacao !== "sem-lugar";
+    aviso.textContent = aviso.hidden ? "" : "O trecho não está mais no texto (talvez ele já tenha sido reescrito).";
+    const acoes = li.querySelector(".rev-acoes");
+    acoes.hidden = !servidorLigado;
+    for (const b of acoes.querySelectorAll("button")) b.hidden = b.dataset.acao === status; // só ações que mudam algo
+    if (s.atualizada_em) {
+      const data = s.atualizada_em.slice(0, 10).split("-").reverse().join("/");
+      li.querySelector(".rev-atualizada").textContent = `· atualizada em ${data}`;
+    }
+  }
+
+  function atualizarContagens() {
+    const c = contagemPorStatus(dados.sugestoes);
+    painel.querySelector(".rev-contagens").textContent = ["aberta", "aplicada", "descartada"].map((st) => rotuloDaContagem(st, c[st])).join(", ");
+  }
+
+  function avisar(texto) {
+    linhaServidor.textContent = texto;
   }
 
   function destacar(el) {
@@ -72,14 +109,12 @@ if (raiz && caixa && dadosEl) {
   }
 
   function ligar() {
-    for (const s of dados.sugestoes) {
-      if (situacoes.get(s.id) !== "marcada") continue;
-      const lugar = localizarTrecho(textos().texto, s.trecho, s.ocorrencia ?? 1);
-      if (lugar) marcar(lugar.inicio, lugar.fim, s.id, `Sugestão: ${s.sugestao}`);
-    }
+    remarcar();
     painel.hidden = false;
     botao.setAttribute("aria-pressed", "true");
     document.documentElement.dataset.revisao = "ligada";
+    sessionStorage.setItem(GUARDA, "1");
+    verificarServidor();
   }
 
   function desligar() {
@@ -87,28 +122,70 @@ if (raiz && caixa && dadosEl) {
     painel.hidden = true;
     botao.setAttribute("aria-pressed", "false");
     delete document.documentElement.dataset.revisao;
+    sessionStorage.removeItem(GUARDA);
   }
 
-  painel.querySelector(".rev-fechar").addEventListener("click", desligar);
+  // ---- servidor local (scripts/revisao_servidor.py) ----
+  async function verificarServidor() {
+    try {
+      const r = await fetch(`${servidor}/ping`, { signal: AbortSignal.timeout(2000) });
+      servidorLigado = r.ok;
+    } catch {
+      servidorLigado = false;
+    }
+    avisar(
+      servidorLigado
+        ? "Servidor da revisão ligado: os botões gravam no revisoes.json."
+        : "Servidor da revisão desligado. Para marcar como aplicada ou descartada por aqui, rode: python scripts/revisao_servidor.py",
+    );
+    dados.sugestoes.forEach(atualizarItem);
+  }
 
-  botao.addEventListener("click", () => (botao.getAttribute("aria-pressed") === "true" ? desligar() : ligar()));
+  async function mudarStatus(id, status) {
+    try {
+      const r = await fetch(`${servidor}/status`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ post: caixa.dataset.post, id, status }),
+      });
+      const resposta = await r.json();
+      if (!r.ok || !resposta.ok) return avisar(`Não consegui gravar: ${resposta.erro ?? r.status}`);
+      Object.assign(porId.get(id), resposta.sugestao); // o servidor devolve o status e a data gravados
+      remarcar();
+      dados.sugestoes.forEach(atualizarItem);
+      atualizarContagens();
+      avisar(`Gravado: ${id} agora está ${ROTULOS[status].toLowerCase()}.`);
+    } catch {
+      avisar("Não consegui falar com o servidor da revisão (ele foi desligado?).");
+    }
+  }
+
+  // ---- ligações com a tela ----
+  dados.sugestoes.forEach(atualizarItem);
+
+  painel.querySelector(".rev-fechar").addEventListener("click", desligar);
+  botao.addEventListener("click", () => (ligado() ? desligar() : ligar()));
 
   painel.addEventListener("click", (e) => {
-    const ir = e.target.closest(".rev-ir");
-    if (!ir) return;
-    const marcas = raiz.querySelectorAll(`mark.rev-marca[data-id="${CSS.escape(ir.closest(".rev-item").dataset.id)}"]`);
+    const li = e.target.closest(".rev-item");
+    if (!li) return;
+    const acao = e.target.closest(".rev-acao");
+    if (acao) return mudarStatus(li.dataset.id, acao.dataset.acao);
+    if (!e.target.closest(".rev-ir")) return;
+    const marcas = [...raiz.querySelectorAll(`mark.rev-marca[data-id="${CSS.escape(li.dataset.id)}"]`)];
     if (!marcas.length) return;
+    document.querySelectorAll(".rev-foco").forEach((x) => x.classList.remove("rev-foco"));
     marcas.forEach((m) => m.classList.add("rev-foco"));
-    document.querySelectorAll(".rev-foco").forEach((x) => { if (![...marcas].includes(x)) x.classList.remove("rev-foco"); });
     marcas[0].scrollIntoView({ block: "center", behavior: "smooth" });
   });
 
   raiz.addEventListener("click", (e) => {
     const marca = e.target.closest("mark.rev-marca");
-    if (!marca) return;
-    const li = itens.get(marca.dataset.id);
+    const li = marca && itens.get(marca.dataset.id);
     if (!li) return;
     destacar(li);
     li.scrollIntoView({ block: "nearest", behavior: "smooth" });
   });
+
+  if (sessionStorage.getItem(GUARDA)) ligar();
 }

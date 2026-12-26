@@ -185,3 +185,22 @@ test("situacaoDaSugestao: sem status ou com status desconhecido conta como abert
   assert.equal(situacaoDaSugestao({}, true), "marcada");
   assert.equal(situacaoDaSugestao({ status: "talvez" }, false), "sem-lugar");
 });
+
+// ---- Contagem das sugestões por status (resumo da janela de revisão) ----
+import { contagemPorStatus, rotuloDaContagem } from "../../themes/lume/assets/js/logica.js";
+
+test("contagemPorStatus conta cada status (sem status vale aberta; desconhecido também)", () => {
+  const sugestoes = [{ status: "aberta" }, {}, { status: "aplicada" }, { status: "descartada" }, { status: "descartada" }, { status: "talvez" }];
+  assert.deepEqual(contagemPorStatus(sugestoes), { aberta: 3, aplicada: 1, descartada: 2 });
+});
+
+test("contagemPorStatus sem sugestões zera tudo", () => {
+  assert.deepEqual(contagemPorStatus([]), { aberta: 0, aplicada: 0, descartada: 0 });
+});
+
+test("rotuloDaContagem põe no singular só quando é 1", () => {
+  assert.equal(rotuloDaContagem("aberta", 1), "1 aberta");
+  assert.equal(rotuloDaContagem("aberta", 0), "0 abertas");
+  assert.equal(rotuloDaContagem("aplicada", 2), "2 aplicadas");
+  assert.equal(rotuloDaContagem("descartada", 1), "1 descartada");
+});

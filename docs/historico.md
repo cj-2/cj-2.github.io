@@ -5,6 +5,25 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-26 — Marcar sugestões como aplicadas ou descartadas pelo navegador
+
+**O quê:** `scripts/revisao_servidor.py`, um servidor local (biblioteca padrão do Python) que muda o
+`status` de uma sugestão no `revisoes.json`. Com ele ligado, a janela da revisão ganha os botões
+"Marcar como aplicada", "Descartar" e "Reabrir". A lista, o texto marcado e a contagem se atualizam
+na hora e o modo de revisão sobrevive ao recarregamento do `hugo server`.
+
+**Por quê:** a página não escreve em arquivos; sem isso o dono teria de editar o JSON à mão a cada decisão.
+
+**Aprendizado:**
+- Um servidor que escreve em disco, mesmo local, precisa de cuidados: só `127.0.0.1`, checar `Origin`
+  (CORS) e `Host` (DNS rebinding), validar o nome da pasta (nada de `../`) e gravar de forma atômica.
+- O `fetch` com `Content-Type: application/json` entre portas diferentes dispara um *preflight*
+  (`OPTIONS`) que o servidor precisa responder.
+- A lógica (`mudar_status`, `caminho_do_json`, `origem_permitida`) é função pura e foi testada sem
+  subir nada; o servidor foi testado de verdade numa porta livre.
+
+---
+
 ## 2026-12-26 — Revisão dentro do post (revisoes.json), só em desenvolvimento
 
 **O quê:** em vez de uma página de revisão por rodada (`content/revisoes/`), cada post pode ter um

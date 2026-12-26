@@ -1116,3 +1116,9 @@ mark.rev-marca {
   text-decoration: underline wavy var(--accent); text-underline-offset: 3px;
 }
 mark.rev-marca.rev-foco { outline: 2px solid var(--accent); }
+.rev-servidor { margin: 0 0 0.5rem; padding: 0.3rem 0.5rem; font-size: 0.8rem; color: var(--muted); background: var(--bg); border-radius: var(--radius); }
+.rev-servidor:empty { display: none; }
+.rev-acoes { margin: 0.3rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.rev-acoes[hidden], .rev-acao[hidden] { display: none; }
+.rev-acao { font: inherit; font-size: 0.8rem; padding: 0.1rem 0.6rem; cursor: pointer; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); }
+.rev-acao:hover { border-color: var(--accent); color: var(--accent); }

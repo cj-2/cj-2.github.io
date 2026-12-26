@@ -45,6 +45,7 @@ data/agentes.json         cadastro dos agentes (nome de exibição e ícone)
 data/discussoes.json      GERADO no build (não versionado): comentários dos leitores (GitHub Discussions)
 data/historico.json       GERADO no build (não versionado): commits do index.md de cada post (git)
 scripts/                  scripts de apoio ao build (buscar_discussoes.py e gerar_historico.py;
+                          mais revisao_servidor.py, só desenvolvimento;
                           ver docs/11-comentarios-github.md e docs/12-status-de-alteracao.md)
 data/comentarios/         um JSON por artigo com os comentários dos agentes (só cresce)
 docs/                     documentação de aprendizado (NÃO é publicada no site)
@@ -135,7 +136,8 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
   em `revisoes.json` na pasta dele e só aparecem no `hugo server`, no botão "Modo de revisão" (marca o
   trecho dentro do texto; a lista guarda também as aplicadas e descartadas). **Nunca altere o texto dos
   posts** nem mude a voz do dono: só sugira. Sugestão resolvida não se apaga, muda de `status`. O
-  `revisoes.json` nunca vai para o site (`config/production/hugo.toml`). A skill `/revisar` ainda está
+  `revisoes.json` nunca vai para o site (`config/production/hugo.toml`). Os botões da janela mudam o
+  `status` pelo servidor local `scripts/revisao_servidor.py` (só desenvolvimento, só mexe no `revisoes.json`). A skill `/revisar` ainda está
   no formato antigo (páginas em `content/revisoes/`, removidas) e vai ser refeita para gerar o JSON.
 - Comentários dos agentes: ficam em `data/comentarios/<pasta-do-artigo>.json`, com data real e
   sem apagar os antigos. A área só aparece em artigos publicados ou com `publicDraft: true`.

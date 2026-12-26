@@ -20,9 +20,39 @@
    - o **trecho** de cada sugestão aberta fica **marcado dentro do texto** (sublinhado ondulado);
    - "Ver no texto" leva até a marca; clicar numa marca destaca a sugestão na lista;
    - ao desligar, o texto volta ao que era (nada é gravado, as marcas são só enfeite).
-4. **No site publicado nada disso existe**: nem o botão, nem a lista, nem o arquivo.
+4. Com o **servidor local** ligado (próxima seção), cada sugestão ganha botões **Marcar como aplicada**,
+   **Descartar** e **Reabrir**, que mudam o `status` direto no `revisoes.json`.
+5. **No site publicado nada disso existe**: nem o botão, nem a lista, nem o arquivo.
 
 O modo de revisão **não altera o texto do post**: quem corrige é o dono, no `index.md`.
+
+## Marcar como aplicada ou descartada pelo navegador
+
+O navegador **não consegue gravar arquivos**, e o `hugo server` só serve páginas. Por isso existe um
+servidorzinho à parte, `scripts/revisao_servidor.py` (só a biblioteca padrão do Python). Rode-o
+**ao lado** do `hugo server`, em outro terminal:
+
+```bash
+python scripts/revisao_servidor.py            # porta 1314 (mude com --porta)
+```
+
+- Com ele ligado, a janela da revisão diz "Servidor da revisão ligado" e mostra os botões. Clicar
+  manda `POST /status` com `{post, id, status}`; o servidor muda o `status` e o `atualizada_em`
+  daquela sugestão, regrava o arquivo e devolve a sugestão. A tela se atualiza sozinha (selo,
+  marca no texto, contagem, data) e o `hugo server` recarrega a página; o modo de revisão
+  **continua ligado** depois do recarregamento (o `sessionStorage` guarda isso).
+- Desligado, a janela explica como ligar e não mostra os botões. O resto (marcar o texto, ver a
+  lista) funciona igual.
+- Mudar para o status que a sugestão já tem não mexe em nada (a data não é atualizada à toa).
+  Reabrir é só mudar para `aberta`. Nada é apagado: o histórico continua no arquivo.
+- Se o servidor estiver em outra porta: `[params.revisao] servidor = "http://127.0.0.1:1400"` no `hugo.toml`.
+- **Segurança** (é um servidor que escreve em disco): escuta só em `127.0.0.1`; só atende páginas
+  de `localhost` (cabeçalho `Origin`) com `Host` de localhost (contra *DNS rebinding*); só mexe em
+  `content/posts/<pasta>/revisoes.json`, nunca no texto dos posts nem em outro caminho (o nome da pasta
+  é validado); e grava de forma atômica (arquivo temporário + troca), então uma falha não deixa o
+  JSON pela metade. O deploy não o chama: ele só existe no seu computador.
+- Por que um servidor em vez da API de arquivos do navegador? Funciona em qualquer navegador, não
+  pede permissão a cada sessão e a regra de validação fica num lugar só, testada em Python.
 
 ## O formato do `revisoes.json`
 
@@ -96,13 +126,16 @@ uma descartada e uma aberta cujo trecho já não existe. Serve para desenvolver 
 - `tests/unit/logica.test.mjs`: as funções puras (achar trecho, ignorar quebra de linha, `ocorrencia`).
 - `tests/render/revisao-no-texto.test.mjs`: botão e lista só em desenvolvimento; nada (nem o JSON) em
   produção; build que falha com JSON errado.
-- `tests/e2e/revisao.spec.js`: ligar, marcar, desligar sem deixar rastro, "Ver no texto", sugestão sem lugar.
+- `tests/e2e/revisao.spec.js`: ligar, marcar, desligar sem deixar rastro, "Ver no texto", sugestão sem lugar, janela flutuante.
+- `tests/python/test_revisao_servidor.py`: a regra de mudar o status, a validação do nome do post, as origens
+  permitidas e o servidor de verdade (porta livre, post fictício).
+- `tests/e2e/revisao-gravar.spec.js`: os botões com o servidor ligado (gravam o JSON), desligado e com erro.
+  O `helpers/servidor-e2e.mjs` sobe o `revisao_servidor.py` na porta 1397 junto com o Hugo de teste.
 - Dados fictícios em `tests/fixtures/content/posts/com-revisao/`.
 
 ## Próximos passos (ainda não feitos)
 
 - A skill `/revisar` passar a **gravar o `revisoes.json`** (e a atualizar os `status`), mantendo o
   histórico.
-- Um jeito de mudar o `status` pela própria tela (hoje é editando o JSON).
 - Revisão dos textos do site (a ideia anterior de revisar `hugo.toml`, `data/*.json` e templates) não
   foi migrada.
