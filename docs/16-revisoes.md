@@ -20,9 +20,14 @@
    - o **trecho** de cada sugestão aberta fica **marcado dentro do texto** (sublinhado ondulado);
    - "Ver no texto" leva até a marca; clicar numa marca destaca a sugestão na lista;
    - ao desligar, o texto volta ao que era (nada é gravado, as marcas são só enfeite).
-4. Com o **servidor local** ligado (próxima seção), cada sugestão ganha botões **Marcar como aplicada**,
+4. A janela tem **filtros**: botões de status (**Abertas**, **Aplicadas**, **Descartadas**, ligados/desligados)
+   e um seletor de **tipo** (os tipos que existem no arquivo, mais "Sem tipo"). O filtro vale para a lista
+   **e para as marcas no texto** (filtrar por `crase` deixa só as marcas de crase). O resumo do topo
+   continua contando todas. "Limpar filtros" aparece quando algo está filtrado, e os filtros sobrevivem
+   ao recarregamento da página (`sessionStorage`).
+5. Com o **servidor local** ligado (próxima seção), cada sugestão ganha botões **Marcar como aplicada**,
    **Descartar** e **Reabrir**, que mudam o `status` direto no `revisoes.json`.
-5. **No site publicado nada disso existe**: nem o botão, nem a lista, nem o arquivo.
+6. **No site publicado nada disso existe**: nem o botão, nem a lista, nem o arquivo.
 
 O modo de revisão **não altera o texto do post**: quem corrige é o dono, no `index.md`.
 
@@ -128,7 +133,7 @@ uma descartada e uma aberta cujo trecho já não existe. Serve para desenvolver 
 
 ## Testes
 
-- `tests/unit/logica.test.mjs`: as funções puras (achar trecho, ignorar quebra de linha, `ocorrencia`).
+- `tests/unit/logica.test.mjs`: as funções puras (achar trecho, ignorar quebra de linha, `ocorrencia`, filtros).
 - `tests/render/revisao-no-texto.test.mjs`: botão e lista só em desenvolvimento; nada (nem o JSON) em
   produção; build que falha com JSON errado.
 - `tests/e2e/revisao.spec.js`: ligar, marcar, desligar sem deixar rastro, "Ver no texto", sugestão sem lugar, janela flutuante.

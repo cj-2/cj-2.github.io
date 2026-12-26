@@ -7,7 +7,7 @@
 //    marcá-la como aplicada, descartá-la ou reabri-la, e o servidor grava isso no revisoes.json.
 // O navegador não grava arquivos: quem escreve em disco é o servidor. A conta de "onde está o
 // trecho" e as contagens ficam em logica.js (testadas em tests/unit).
-import { localizarTrecho, situacaoDaSugestao, contagemPorStatus, rotuloDaContagem } from "./logica.js";
+import { localizarTrecho, situacaoDaSugestao, contagemPorStatus, rotuloDaContagem, passaNoFiltro, TODOS_OS_STATUS } from "./logica.js";
 
 const raiz = document.querySelector(".prose");
 const caixa = document.getElementById("revisao");
@@ -22,6 +22,7 @@ if (raiz && caixa && dadosEl) {
   const porId = new Map(dados.sugestoes.map((s) => [s.id, s]));
   const ROTULOS = { aberta: "Aberta", aplicada: "Aplicada", descartada: "Descartada" };
   const GUARDA = "revisaoLigada"; // sessionStorage: o hugo server recarrega a página quando o JSON muda
+  const GUARDA_FILTROS = "revisaoFiltros"; // sessionStorage: os filtros sobrevivem ao recarregamento
   const servidor = caixa.dataset.servidor;
   let servidorLigado = false;
 
@@ -63,10 +64,46 @@ if (raiz && caixa && dadosEl) {
 
   const ligado = () => botao.getAttribute("aria-pressed") === "true";
 
-  /** (Re)coloca as marcas de todas as sugestões abertas cujo trecho está no texto. */
+  // ---- filtros (status e tipo): valem para a lista e para as marcas no texto ----
+  const FILTRO_LIVRE = { status: [...TODOS_OS_STATUS], tipo: "todos" };
+  const seletorTipo = painel.querySelector(".rev-filtro-tipo");
+  const botoesStatus = [...painel.querySelectorAll(".rev-filtro")];
+  const tiposExistentes = new Set([...seletorTipo.options].map((o) => o.value));
+  let filtro = lerFiltro();
+
+  function lerFiltro() {
+    try {
+      const guardado = JSON.parse(sessionStorage.getItem(GUARDA_FILTROS));
+      const status = guardado.status.filter((st) => TODOS_OS_STATUS.includes(st));
+      return { status, tipo: tiposExistentes.has(guardado.tipo) ? guardado.tipo : "todos" };
+    } catch {
+      return { ...FILTRO_LIVRE, status: [...FILTRO_LIVRE.status] };
+    }
+  }
+
+  const filtroLivre = () => filtro.tipo === "todos" && filtro.status.length === TODOS_OS_STATUS.length;
+
+  /** Mostra na lista só o que passa no filtro (e põe os botões no estado certo). */
+  function aplicarFiltro() {
+    let algum = false;
+    for (const s of dados.sugestoes) {
+      const passa = passaNoFiltro(s, filtro);
+      itens.get(s.id).hidden = !passa;
+      algum ||= passa;
+    }
+    painel.querySelector(".rev-vazio").hidden = algum;
+    for (const b of botoesStatus) b.setAttribute("aria-pressed", String(filtro.status.includes(b.dataset.status)));
+    seletorTipo.value = filtro.tipo;
+    painel.querySelector(".rev-limpar").hidden = filtroLivre();
+    sessionStorage.setItem(GUARDA_FILTROS, JSON.stringify(filtro));
+    if (ligado()) remarcar();
+  }
+
+  /** (Re)coloca as marcas das sugestões abertas, que passam no filtro e cujo trecho está no texto. */
   function remarcar() {
     desmarcar();
     for (const s of dados.sugestoes) {
+      if (!passaNoFiltro(s, filtro)) continue;
       if (situacaoDaSugestao(s, true) !== "marcada") continue;
       const lugar = lugarDe(s);
       if (lugar) marcar(lugar.inicio, lugar.fim, s.id, `Sugestão: ${s.sugestao}`);
@@ -153,9 +190,9 @@ if (raiz && caixa && dadosEl) {
       window.revisaoSilenciarRecarga?.(); // o Hugo só recarrega depois de reconstruir o post
       if (!r.ok || !resposta.ok) return avisar(`Não consegui gravar: ${resposta.erro ?? r.status}`);
       Object.assign(porId.get(id), resposta.sugestao); // o servidor devolve o status e a data gravados
-      remarcar();
       dados.sugestoes.forEach(atualizarItem);
       atualizarContagens();
+      aplicarFiltro(); // a sugestão pode ter saído do filtro (ex.: só "Abertas" à vista); também remarca o texto
       avisar(`Gravado: ${id} agora está ${ROTULOS[status].toLowerCase()}.`);
     } catch {
       avisar("Não consegui falar com o servidor da revisão (ele foi desligado?).");
@@ -166,6 +203,22 @@ if (raiz && caixa && dadosEl) {
   dados.sugestoes.forEach(atualizarItem);
 
   painel.querySelector(".rev-fechar").addEventListener("click", desligar);
+  for (const b of botoesStatus) {
+    b.addEventListener("click", () => {
+      const st = b.dataset.status;
+      filtro.status = filtro.status.includes(st) ? filtro.status.filter((x) => x !== st) : [...filtro.status, st];
+      aplicarFiltro();
+    });
+  }
+  seletorTipo.addEventListener("change", () => {
+    filtro.tipo = seletorTipo.value;
+    aplicarFiltro();
+  });
+  painel.querySelector(".rev-limpar").addEventListener("click", () => {
+    filtro = { ...FILTRO_LIVRE, status: [...FILTRO_LIVRE.status] };
+    aplicarFiltro();
+  });
+  aplicarFiltro();
   botao.addEventListener("click", () => (ligado() ? desligar() : ligar()));
 
   painel.addEventListener("click", (e) => {

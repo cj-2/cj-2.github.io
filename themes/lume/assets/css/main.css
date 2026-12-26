@@ -1122,3 +1122,13 @@ mark.rev-marca.rev-foco { outline: 2px solid var(--accent); }
 .rev-acoes[hidden], .rev-acao[hidden] { display: none; }
 .rev-acao { font: inherit; font-size: 0.8rem; padding: 0.1rem 0.6rem; cursor: pointer; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); }
 .rev-acao:hover { border-color: var(--accent); color: var(--accent); }
+.rev-filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0 0 0.6rem; }
+.rev-filtros-rotulo { color: var(--muted); font-size: 0.8rem; }
+.rev-filtro, .rev-limpar { font: inherit; font-size: 0.8rem; padding: 0.1rem 0.6rem; cursor: pointer; color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 999px; }
+.rev-filtro[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
+.rev-limpar { border-style: dashed; }
+.rev-limpar[hidden] { display: none; }
+.rev-filtro-tipo { font: inherit; font-size: 0.8rem; padding: 0.1rem 0.4rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); }
+.rev-item[hidden] { display: none; }
+.rev-vazio { color: var(--muted); font-size: 0.85rem; }
+.rev-vazio[hidden] { display: none; }

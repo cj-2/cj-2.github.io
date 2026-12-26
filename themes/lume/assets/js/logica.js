@@ -166,3 +166,26 @@ export function deveIgnorarRecarga(agora, silenciarAte, dados) {
     return false;
   }
 }
+
+// ---- Filtros da janela de revisão ----
+
+/** Os três status possíveis de uma sugestão, na ordem em que aparecem na tela. */
+export const TODOS_OS_STATUS = ["aberta", "aplicada", "descartada"];
+
+/**
+ * A sugestão aparece com este filtro? `filtro` = { status: [os status marcados], tipo }, onde `tipo`
+ * é "todos", "sem-tipo" (sugestões sem o campo `tipo`) ou o nome de um tipo. Sem `status` (ou com um
+ * desconhecido) a sugestão conta como "aberta", igual ao resto do sistema.
+ */
+export function passaNoFiltro(sugestao, filtro) {
+  const status = TODOS_OS_STATUS.includes(sugestao.status) ? sugestao.status : "aberta";
+  if (!filtro.status.includes(status)) return false;
+  if (filtro.tipo === "todos") return true;
+  const tipo = sugestao.tipo || "";
+  return filtro.tipo === "sem-tipo" ? tipo === "" : tipo === filtro.tipo;
+}
+
+/** Os tipos que existem nas sugestões, sem repetir e em ordem alfabética (as sem tipo ficam de fora). */
+export function tiposDasSugestoes(sugestoes) {
+  return [...new Set(sugestoes.map((s) => s.tipo).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+}

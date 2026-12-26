@@ -7,6 +7,7 @@
   {{ with .Resources.Get "revisoes.json" }}
     {{ $dados := . | transform.Unmarshal }}
     {{ $nomes := dict "aberta" "Aberta" "aplicada" "Aplicada" "descartada" "Descartada" }}
+    {{ $tipos := slice }}{{ $semTipo := false }}
     {{ $abertas := 0 }}{{ $aplicadas := 0 }}{{ $descartadas := 0 }}
     {{/* o build falha com uma mensagem clara se o JSON estiver errado: melhor que sumir sugestão */}}
     {{ range $dados.sugestoes }}
@@ -14,6 +15,7 @@
       {{ if not .id }}{{ errorf "revisoes.json de %s: toda sugestão precisa de 'id'" $.File.Path }}{{ end }}
       {{ if not .trecho }}{{ errorf "revisoes.json de %s: a sugestão %s não tem 'trecho'" $.File.Path $id }}{{ end }}
       {{ if not .sugestao }}{{ errorf "revisoes.json de %s: a sugestão %s não tem 'sugestao'" $.File.Path $id }}{{ end }}
+      {{ with .tipo }}{{ $tipos = $tipos | append . }}{{ else }}{{ $semTipo = true }}{{ end }}
       {{ $status := .status | default "aberta" }}
       {{ if not (isset $nomes $status) }}{{ errorf "revisoes.json de %s: a sugestão %s tem status %q; use aberta, aplicada ou descartada" $.File.Path $id $status }}{{ end }}
       {{ if eq $status "aberta" }}{{ $abertas = add $abertas 1 }}{{ else if eq $status "aplicada" }}{{ $aplicadas = add $aplicadas 1 }}{{ else }}{{ $descartadas = add $descartadas 1 }}{{ end }}
@@ -30,6 +32,18 @@
           <span class="rev-contagens">{{ $abertas }} {{ cond (eq $abertas 1) "aberta" "abertas" }}, {{ $aplicadas }} {{ cond (eq $aplicadas 1) "aplicada" "aplicadas" }}, {{ $descartadas }} {{ cond (eq $descartadas 1) "descartada" "descartadas" }}</span>.
           <span class="rev-so-dev">Só aparece no ambiente de desenvolvimento.</span>
         </p>
+        <div class="rev-filtros" role="group" aria-label="Filtrar sugestões">
+          <span class="rev-filtros-rotulo">Mostrar:</span>
+          <button type="button" class="rev-filtro" data-status="aberta" aria-pressed="true">Abertas</button>
+          <button type="button" class="rev-filtro" data-status="aplicada" aria-pressed="true">Aplicadas</button>
+          <button type="button" class="rev-filtro" data-status="descartada" aria-pressed="true">Descartadas</button>
+          <select class="rev-filtro-tipo" aria-label="Filtrar por tipo">
+            <option value="todos" selected>Todos os tipos</option>
+            {{ range $tipos | uniq | sort }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+            {{ if $semTipo }}<option value="sem-tipo">Sem tipo</option>{{ end }}
+          </select>
+          <button type="button" class="rev-limpar" hidden>Limpar filtros</button>
+        </div>
         <p class="rev-servidor" role="status"></p>
         <ol class="rev-lista">
           {{ range $dados.sugestoes }}
@@ -56,6 +70,7 @@
             </li>
           {{ end }}
         </ol>
+        <p class="rev-vazio" hidden>Nenhuma sugestão com esses filtros.</p>
       </aside>
     </div>
 

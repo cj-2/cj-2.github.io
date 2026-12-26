@@ -226,3 +226,51 @@ test("deveIgnorarRecarga: só 'reload' é ignorado; o aperto de mão e outras me
   assert.equal(deveIgnorarRecarga(1000, 4000, undefined), false);
   assert.equal(deveIgnorarRecarga(1000, 4000, JSON.stringify({ command: "alert", message: "oi" })), false);
 });
+
+// ---- Filtros da janela de revisão (status e tipo) ----
+import { passaNoFiltro, tiposDasSugestoes, TODOS_OS_STATUS } from "../../themes/lume/assets/js/logica.js";
+
+const FILTRO_LIVRE = { status: ["aberta", "aplicada", "descartada"], tipo: "todos" };
+
+test("passaNoFiltro: sem restrição tudo passa, até sugestão sem status ou com status estranho", () => {
+  assert.equal(passaNoFiltro({ status: "aplicada", tipo: "crase" }, FILTRO_LIVRE), true);
+  assert.equal(passaNoFiltro({}, FILTRO_LIVRE), true);
+  assert.equal(passaNoFiltro({ status: "talvez" }, FILTRO_LIVRE), true);
+});
+
+test("passaNoFiltro: o status filtra (sem status conta como aberta)", () => {
+  const so = { status: ["aberta"], tipo: "todos" };
+  assert.equal(passaNoFiltro({ status: "aberta" }, so), true);
+  assert.equal(passaNoFiltro({}, so), true);
+  assert.equal(passaNoFiltro({ status: "aplicada" }, so), false);
+  assert.equal(passaNoFiltro({ status: "descartada" }, { status: ["aplicada", "descartada"], tipo: "todos" }), true);
+});
+
+test("passaNoFiltro: nenhum status marcado esconde tudo", () => {
+  assert.equal(passaNoFiltro({ status: "aberta" }, { status: [], tipo: "todos" }), false);
+});
+
+test("passaNoFiltro: o tipo filtra, e 'sem-tipo' pega quem não tem tipo", () => {
+  assert.equal(passaNoFiltro({ tipo: "crase" }, { ...FILTRO_LIVRE, tipo: "crase" }), true);
+  assert.equal(passaNoFiltro({ tipo: "pontuação" }, { ...FILTRO_LIVRE, tipo: "crase" }), false);
+  assert.equal(passaNoFiltro({}, { ...FILTRO_LIVRE, tipo: "crase" }), false);
+  assert.equal(passaNoFiltro({}, { ...FILTRO_LIVRE, tipo: "sem-tipo" }), true);
+  assert.equal(passaNoFiltro({ tipo: "" }, { ...FILTRO_LIVRE, tipo: "sem-tipo" }), true);
+  assert.equal(passaNoFiltro({ tipo: "crase" }, { ...FILTRO_LIVRE, tipo: "sem-tipo" }), false);
+});
+
+test("passaNoFiltro: status e tipo valem juntos", () => {
+  const f = { status: ["aberta"], tipo: "crase" };
+  assert.equal(passaNoFiltro({ status: "aberta", tipo: "crase" }, f), true);
+  assert.equal(passaNoFiltro({ status: "aplicada", tipo: "crase" }, f), false);
+  assert.equal(passaNoFiltro({ status: "aberta", tipo: "outro" }, f), false);
+});
+
+test("tiposDasSugestoes lista cada tipo uma vez, em ordem alfabética (acentos respeitados)", () => {
+  const s = [{ tipo: "pontuação" }, { tipo: "acentuação" }, { tipo: "crase" }, { tipo: "crase" }, {}, { tipo: "" }];
+  assert.deepEqual(tiposDasSugestoes(s), ["acentuação", "crase", "pontuação"]);
+});
+
+test("TODOS_OS_STATUS é a lista dos três status, na ordem da tela", () => {
+  assert.deepEqual(TODOS_OS_STATUS, ["aberta", "aplicada", "descartada"]);
+});

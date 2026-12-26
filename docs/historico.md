@@ -5,6 +5,21 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-26 — Filtros na janela de revisão
+
+**O quê:** a janela flutuante ganhou filtros por **status** (Abertas, Aplicadas, Descartadas) e por **tipo**
+(crase, acentuação..., e "Sem tipo"). Valem para a lista e para as marcas no texto, ficam salvos no
+`sessionStorage` e há um "Limpar filtros".
+
+**Por quê:** com o histórico crescendo (aplicadas e descartadas ficam para sempre no arquivo), a lista
+precisa deixar ver só o que interessa agora, por exemplo "só as de crase que ainda estão abertas".
+
+**Aprendizado:** a regra do filtro (`passaNoFiltro`) é função pura em `logica.js`, testada sem navegador;
+a tela só liga botões a ela. O atributo `hidden` não vence um `display` escrito no CSS, por isso o CSS
+repete `[hidden] { display: none }` onde o elemento tem `display` próprio.
+
+---
+
 ## 2026-12-26 — A tela não pisca mais ao gravar uma revisão
 
 **O quê:** depois de mudar o status de uma sugestão a tela piscava. Agora o aviso de recarga do

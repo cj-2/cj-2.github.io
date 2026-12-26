@@ -145,3 +145,92 @@ test("o aviso de reload do livereload é descartado logo depois de uma gravaçã
   servidor.send(hello); // outras mensagens passam
   await expect.poll(() => page.evaluate(() => window.__recebidas)).toEqual(["reload", "hello"]);
 });
+
+// ---- Filtros da janela (status e tipo) ----
+const filtroStatus = (page, nome) => page.locator(".rev-filtros").getByRole("button", { name: nome });
+const filtroTipo = (page) => page.locator(".rev-filtro-tipo");
+const visiveis = (page) => page.locator(".rev-item:visible");
+const ids = async (page) => (await visiveis(page).evaluateAll((lis) => lis.map((l) => l.dataset.id)));
+
+test("os filtros começam livres: três botões de status ligados, tipo 'Todos' e todas as sugestões à vista", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  for (const nome of ["Abertas", "Aplicadas", "Descartadas"]) await expect(filtroStatus(page, nome)).toHaveAttribute("aria-pressed", "true");
+  await expect(filtroTipo(page)).toHaveValue("todos");
+  expect(await ids(page)).toEqual(["s1", "s2", "s3", "s4", "s5", "s6", "s7"]);
+});
+
+test("o seletor de tipo lista os tipos que existem (sem repetir) e 'Sem tipo'", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  const opcoes = await filtroTipo(page).locator("option").allInnerTexts();
+  expect(opcoes).toEqual(["Todos os tipos", "acentuação", "concordância", "crase", "digitação", "outro", "Sem tipo"]);
+});
+
+test("desligar um status esconde essas sugestões da lista", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  await filtroStatus(page, "Aplicadas").click();
+  await expect(filtroStatus(page, "Aplicadas")).toHaveAttribute("aria-pressed", "false");
+  expect(await ids(page)).toEqual(["s1", "s2", "s3", "s4", "s6", "s7"]);
+  await filtroStatus(page, "Descartadas").click();
+  expect(await ids(page)).toEqual(["s1", "s2", "s3", "s4", "s7"]);
+});
+
+test("o filtro também vale para as marcas no texto: sem 'Abertas' o texto fica sem marcas", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  await expect(marcas(page)).not.toHaveCount(0);
+  await filtroStatus(page, "Abertas").click();
+  await expect(marcas(page)).toHaveCount(0);
+  await filtroStatus(page, "Abertas").click();
+  await expect(page.locator('mark.rev-marca[data-id="s1"]')).toHaveCount(1);
+});
+
+test("filtrar por tipo mostra só aquele tipo, na lista e no texto", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  await filtroTipo(page).selectOption("crase");
+  expect(await ids(page)).toEqual(["s1"]);
+  await expect(page.locator('mark.rev-marca[data-id="s1"]')).toHaveCount(1);
+  await expect(page.locator('mark.rev-marca[data-id="s2"]')).toHaveCount(0);
+  await filtroTipo(page).selectOption("sem-tipo");
+  expect(await ids(page)).toEqual(["s7"]);
+  await filtroTipo(page).selectOption("todos");
+  expect((await ids(page)).length).toBe(7);
+});
+
+test("sem nenhuma sugestão nos filtros aparece um aviso; ele some quando o filtro afrouxa", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  await expect(page.locator(".rev-vazio")).toBeHidden();
+  await filtroTipo(page).selectOption("crase");
+  await filtroStatus(page, "Abertas").click();
+  await expect(page.locator(".rev-vazio")).toBeVisible();
+  await expect(page.locator(".rev-vazio")).toContainText("Nenhuma sugestão");
+  await filtroStatus(page, "Abertas").click();
+  await expect(page.locator(".rev-vazio")).toBeHidden();
+});
+
+test("o resumo do topo continua contando todas, filtradas ou não", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  const antes = await page.locator(".rev-contagens").innerText();
+  await filtroTipo(page).selectOption("crase");
+  await expect(page.locator(".rev-contagens")).toHaveText(antes);
+});
+
+test("os filtros sobrevivem ao recarregamento da página (e 'Limpar filtros' volta ao padrão)", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  await filtroTipo(page).selectOption("crase");
+  await filtroStatus(page, "Aplicadas").click();
+  await page.reload();
+  await expect(botao(page)).toHaveAttribute("aria-pressed", "true");
+  await expect(filtroTipo(page)).toHaveValue("crase");
+  await expect(filtroStatus(page, "Aplicadas")).toHaveAttribute("aria-pressed", "false");
+  expect(await ids(page)).toEqual(["s1"]);
+  await page.getByRole("button", { name: "Limpar filtros" }).click();
+  await expect(filtroTipo(page)).toHaveValue("todos");
+  expect((await ids(page)).length).toBe(7);
+});
