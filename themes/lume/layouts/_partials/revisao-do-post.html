@@ -1,5 +1,5 @@
 {{/* Revisão no texto: só em DESENVOLVIMENTO (hugo server), só em post que tenha um revisoes.json
-     na própria pasta. Mostra o botão "Modo de revisão" e a lista de TODAS as sugestões (abertas,
+     na própria pasta. Mostra o botão "Modo de revisão" e a janela flutuante com a lista de TODAS as sugestões (abertas,
      aplicadas e descartadas: é o histórico). O revisao.js marca o trecho no texto quando o botão
      é ligado. No build de produção este partial não escreve nada (e o config/production/hugo.toml
      ainda faz o Hugo ignorar o JSON). Formato do arquivo e como usar: docs/16-revisoes.md. */}}
@@ -22,6 +22,7 @@
     <div class="rev" id="revisao">
       <button type="button" class="rev-botao" aria-pressed="false" aria-controls="revisao-painel">Modo de revisão</button>
       <aside id="revisao-painel" class="rev-painel" aria-label="Sugestões de correção deste texto" hidden>
+        <button type="button" class="rev-fechar" aria-label="Fechar revisão">×</button>
         <p class="rev-resumo">
           <strong>Sugestões de correção</strong>:
           {{ $abertas }} {{ cond (eq $abertas 1) "aberta" "abertas" }},

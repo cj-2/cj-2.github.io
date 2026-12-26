@@ -89,6 +89,8 @@ if (raiz && caixa && dadosEl) {
     delete document.documentElement.dataset.revisao;
   }
 
+  painel.querySelector(".rev-fechar").addEventListener("click", desligar);
+
   botao.addEventListener("click", () => (botao.getAttribute("aria-pressed") === "true" ? desligar() : ligar()));
 
   painel.addEventListener("click", (e) => {

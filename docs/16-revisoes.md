@@ -14,7 +14,9 @@
    (`content/posts/NNNN-titulo/revisoes.json`), ao lado do `index.md`.
 2. No `hugo server`, o post que tem esse arquivo ganha o botão **Modo de revisão** logo abaixo do título.
 3. Ao ligar o botão:
-   - aparece a **lista de todas as sugestões**, até as já aplicadas e as descartadas (é o histórico);
+   - abre uma **janela flutuante** (canto de baixo à esquerda, fixa na tela mesmo rolando, com rolagem
+     própria e botão × para fechar) com a **lista de todas as sugestões**, até as já aplicadas e as
+     descartadas (é o histórico);
    - o **trecho** de cada sugestão aberta fica **marcado dentro do texto** (sublinhado ondulado);
    - "Ver no texto" leva até a marca; clicar numa marca destaca a sugestão na lista;
    - ao desligar, o texto volta ao que era (nada é gravado, as marcas são só enfeite).

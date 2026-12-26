@@ -91,3 +91,32 @@ test("post sem revisoes.json não tem botão de revisão", async ({ page }) => {
   await page.goto("/posts/publicado/");
   await expect(botao(page)).toHaveCount(0);
 });
+
+test("a lista é uma janela flutuante: fica fixa na tela mesmo rolando a página", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  expect(await painel(page).evaluate((el) => getComputedStyle(el).position)).toBe("fixed");
+  const antes = await painel(page).boundingBox();
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const depois = await painel(page).boundingBox();
+  expect(depois.y).toBeCloseTo(antes.y, 0);
+  await expect(painel(page)).toBeInViewport();
+});
+
+test("a janela flutuante cabe na tela e rola por dentro quando há muitas sugestões", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 400 });
+  await page.goto(POST);
+  await botao(page).click();
+  const caixa = await painel(page).boundingBox();
+  expect(caixa.height).toBeLessThanOrEqual(400);
+  expect(await painel(page).evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+});
+
+test("o botão de fechar da janela desliga o modo de revisão", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  await painel(page).getByRole("button", { name: "Fechar revisão" }).click();
+  await expect(painel(page)).toBeHidden();
+  await expect(botao(page)).toHaveAttribute("aria-pressed", "false");
+  await expect(marcas(page)).toHaveCount(0);
+});
