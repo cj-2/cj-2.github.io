@@ -41,6 +41,18 @@ export function definirEstilos(dir, bloco) {
   fs.writeFileSync(arq, novo);
 }
 
+/**
+ * Diz ao tema onde está o servidor da revisão (scripts/revisao_servidor.py): vira
+ * `[params.revisao] servidor = "..."` no hugo.toml do site temporário (antes do [menu], como o bloco de estilos).
+ */
+export function definirServidorRevisao(dir, url) {
+  const arq = path.join(dir, "hugo.toml");
+  const toml = fs.readFileSync(arq, "utf8");
+  const ponto = toml.indexOf("\n[menu]");
+  const bloco = `\n[params.revisao]\n  servidor = "${url}"\n`;
+  fs.writeFileSync(arq, ponto === -1 ? toml + bloco : toml.slice(0, ponto) + bloco + toml.slice(ponto));
+}
+
 /** Roda o Hugo com rascunhos (-D). O ambiente é o padrão do `hugo` (production); passe `["--environment", "development"]` para simular o `hugo server`. Devolve a pasta gerada e o que o Hugo escreveu. */
 export function construir(dir, extra = []) {
   const saida = path.join(dir, "public");

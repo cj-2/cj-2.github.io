@@ -1,0 +1,9 @@
+{
+  "versao": 1,
+  "sugestoes": [
+    {"id": "s1", "trecho": "Eu fui na loja", "sugestao": "Eu fui à loja", "tipo": "crase", "status": "aberta", "criada_em": "2026-11-04T10:00:00-03:00"},
+    {"id": "s2", "trecho": "frase que sumiu de vez", "sugestao": "frase que sumiu por completo", "tipo": "outro", "status": "aberta", "criada_em": "2026-11-04T10:00:00-03:00"},
+    {"id": "s3", "trecho": "Voce sabe", "sugestao": "Você sabe", "tipo": "acentuação", "status": "aberta", "criada_em": "2026-11-04T10:00:00-03:00"},
+    {"id": "s4", "trecho": "trecho antigo já aplicado", "sugestao": "trecho novo", "tipo": "outro", "status": "aplicada", "criada_em": "2026-11-03T10:00:00-03:00", "atualizada_em": "2026-11-03T12:00:00-03:00"}
+  ]
+}

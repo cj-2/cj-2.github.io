@@ -8,22 +8,32 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
-import { criarSite, definirEstilos, limpar, TESTES } from "./site-temporario.mjs";
+import { criarSite, definirEstilos, definirServidorRevisao, limpar, RAIZ, TESTES } from "./site-temporario.mjs";
 
 const porta = process.argv[2] ?? "1399";
 const arquivoEstilos = process.argv[3];
 
-const dir = criarSite(
-  arquivoEstilos ? (d) => definirEstilos(d, fs.readFileSync(path.join(TESTES, "fixtures", arquivoEstilos), "utf8")) : undefined,
-);
+// Só o site "de sempre" (sem arquivo de estilos) ganha o servidor da revisão (scripts/revisao_servidor.py),
+// na porta 1397, mexendo na cópia temporária dos posts (nunca nos textos de verdade).
+const PORTA_REVISAO = "1397";
+const comRevisao = !arquivoEstilos;
+const dir = criarSite((d) => {
+  if (arquivoEstilos) definirEstilos(d, fs.readFileSync(path.join(TESTES, "fixtures", arquivoEstilos), "utf8"));
+  if (comRevisao) definirServidorRevisao(d, `http://127.0.0.1:${PORTA_REVISAO}`);
+});
 const hugo = spawn(
   "hugo",
   ["server", "--source", dir, "--port", porta, "--bind", "127.0.0.1", "--disableLiveReload", "-D", "--quiet"],
   { stdio: "inherit" },
 );
 
+const revisao = comRevisao
+  ? spawn(process.platform === "win32" ? "python" : "python3", [path.join(RAIZ, "scripts", "revisao_servidor.py"), "--porta", PORTA_REVISAO, "--raiz", dir], { stdio: "ignore" })
+  : null;
+
 function encerrar() {
   hugo.kill();
+  revisao?.kill();
   limpar(dir);
 }
 process.on("exit", encerrar);

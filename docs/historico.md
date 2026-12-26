@@ -5,6 +5,113 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-26 — A skill /revisar passa a gravar o revisoes.json
+
+**O quê:** a skill `/revisar` e o `revisoes.py` foram refeitos para o formato novo. `listar` e
+`anteriores` leem o `revisoes.json` do post; `gravar` (antes `criar`) **acrescenta** sugestões a ele e
+registra uma "rodada" (data, hash do texto, resumo) para saber o que mudou desde a última revisão. A
+segunda leitura vira o campo `conferencia` de cada sugestão e aparece na janela do modo de revisão.
+Saíram: a geração de páginas, o agrupamento por tipo e o diff em negrito (a tela faz isso agora), o número
+da linha e a revisão dos textos do site (não migrada).
+
+**Por quê:** a skill ainda escrevia páginas em `content/revisoes/`, que deixaram de existir.
+
+**Aprendizado:**
+- O trecho tem de bater com o texto **renderizado**, não com o Markdown: por isso o script tira a
+  marcação do Markdown (`texto_plano`) antes de conferir. Se o script e a tela discordarem, a tela
+  manda: a sugestão aparece como "sem lugar".
+- Um script que mexe num arquivo que outra ferramenta também edita (o servidor da revisão muda os
+  `status`) precisa **só acrescentar** e preservar o resto: campos desconhecidos e o que já existe ficam
+  intactos.
+- Teste primeiro: reescrevi os 44 testes antes do script e vi todos falharem.
+
+---
+
+## 2026-12-26 — "Parece já corrigida" e o filtro "Trecho sumiu"
+
+**O quê:** quando o trecho de uma sugestão aberta some do texto, a janela agora distingue dois casos:
+"Parece já corrigida" (o texto da `sugestao` apareceu no artigo) e "o trecho não está mais no texto" (foi
+reescrito de outro jeito). Há também o filtro **Trecho sumiu**, que mostra só esses dois casos.
+
+**Por quê:** corrigir o texto é a forma normal de resolver uma sugestão; sem isso o dono teria de
+lembrar quais "abertas" já estavam resolvidas.
+
+**Aprendizado:** o sistema só **sugere**: não muda o `status` sozinho (a palavra final é do autor, e o
+texto da sugestão pode aparecer no artigo por coincidência). Por isso é "parece".
+
+---
+
+## 2026-12-26 — Filtros na janela de revisão
+
+**O quê:** a janela flutuante ganhou filtros por **status** (Abertas, Aplicadas, Descartadas) e por **tipo**
+(crase, acentuação..., e "Sem tipo"). Valem para a lista e para as marcas no texto, ficam salvos no
+`sessionStorage` e há um "Limpar filtros".
+
+**Por quê:** com o histórico crescendo (aplicadas e descartadas ficam para sempre no arquivo), a lista
+precisa deixar ver só o que interessa agora, por exemplo "só as de crase que ainda estão abertas".
+
+**Aprendizado:** a regra do filtro (`passaNoFiltro`) é função pura em `logica.js`, testada sem navegador;
+a tela só liga botões a ela. O atributo `hidden` não vence um `display` escrito no CSS, por isso o CSS
+repete `[hidden] { display: none }` onde o elemento tem `display` próprio.
+
+---
+
+## 2026-12-26 — A tela não pisca mais ao gravar uma revisão
+
+**O quê:** depois de mudar o status de uma sugestão a tela piscava. Agora o aviso de recarga do
+`hugo server` é descartado por 4 segundos depois de cada gravação (`revisao-recarga.js`).
+
+**Por quê:** gravar o `revisoes.json` faz o Hugo reconstruir o post e mandar o navegador recarregar,
+mas o `revisao.js` já tinha atualizado a tela.
+
+**Aprendizado:** medi antes de mexer (um `hugo server` de verdade e um marcador em `window` que some se
+a página recarrega): a causa era mesmo o livereload. A primeira tentativa não funcionou porque o
+`livereload.js` que o Hugo põe na página (`defer`) executa **antes** dos nossos scripts `defer`: o
+filtro precisava de um script sem `defer`. Moral: a ordem de scripts `defer` segue a ordem no HTML.
+
+---
+
+## 2026-12-26 — Marcar sugestões como aplicadas ou descartadas pelo navegador
+
+**O quê:** `scripts/revisao_servidor.py`, um servidor local (biblioteca padrão do Python) que muda o
+`status` de uma sugestão no `revisoes.json`. Com ele ligado, a janela da revisão ganha os botões
+"Marcar como aplicada", "Descartar" e "Reabrir". A lista, o texto marcado e a contagem se atualizam
+na hora e o modo de revisão sobrevive ao recarregamento do `hugo server`.
+
+**Por quê:** a página não escreve em arquivos; sem isso o dono teria de editar o JSON à mão a cada decisão.
+
+**Aprendizado:**
+- Um servidor que escreve em disco, mesmo local, precisa de cuidados: só `127.0.0.1`, checar `Origin`
+  (CORS) e `Host` (DNS rebinding), validar o nome da pasta (nada de `../`) e gravar de forma atômica.
+- O `fetch` com `Content-Type: application/json` entre portas diferentes dispara um *preflight*
+  (`OPTIONS`) que o servidor precisa responder.
+- A lógica (`mudar_status`, `caminho_do_json`, `origem_permitida`) é função pura e foi testada sem
+  subir nada; o servidor foi testado de verdade numa porta livre.
+
+---
+
+## 2026-12-26 — Revisão dentro do post (revisoes.json), só em desenvolvimento
+
+**O quê:** em vez de uma página de revisão por rodada (`content/revisoes/`), cada post pode ter um
+`revisoes.json` na própria pasta. No `hugo server` o post ganha o botão **Modo de revisão**: a lista
+mostra todas as sugestões (até as aplicadas e descartadas, que são o histórico) e o trecho de cada
+sugestão aberta fica marcado no texto. No site publicado não existe nada disso, nem o JSON. Removi a
+seção `/revisoes/`, o item do menu, os templates e as 8 revisões geradas. Criei o post de exemplo
+`9990-exemplo-de-revisao`. A skill `/revisar` não foi tocada (ainda escreve no formato antigo).
+
+**Por quê:** ver a sugestão *no lugar do erro* é muito mais útil do que ler uma lista numa página
+separada, e um JSON por post guarda o histórico sem criar conteúdo novo.
+
+**Aprendizado:**
+- Arquivos soltos na pasta de um post (page bundle) são **publicados** com ele. Para o `revisoes.json`
+  ficar de fora usamos `ignoreFiles` no `config/production/hugo.toml` (config por ambiente).
+- Achar um trecho no texto da página é lógica pura, então foi para `logica.js` com testes rápidos de
+  Node; o `revisao.js` só liga à tela. Um trecho pode atravessar vários elementos (negrito, link),
+  por isso a marca é feita nó de texto por nó de texto.
+- Template que valida dados (`errorf`) derruba o build com uma mensagem clara em vez de esconder o erro.
+
+---
+
 ## 2026-12-24 — Revisões só no ambiente de desenvolvimento
 
 **O quê:** as revisões deixaram de ir para o site publicado. O novo `config/production/hugo.toml`

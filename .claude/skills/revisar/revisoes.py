@@ -2,54 +2,40 @@
 """Ajudante da skill /revisar (somente biblioteca padrão do Python).
 
 A skill lê os artigos e levanta SUGESTÕES de correção de escrita. Este script cuida da parte
-mecânica e das travas de segurança: nunca escreve nos artigos, só cria páginas novas em
-content/revisoes/. Comandos (rode a partir da raiz do projeto):
+mecânica e das travas de segurança: nunca escreve nos artigos; a única coisa que grava é o
+`revisoes.json` da pasta de cada post (content/posts/<pasta>/revisoes.json), que o tema mostra
+no "Modo de revisão" do `hugo server` (ver docs/16-revisoes.md). Comandos (da raiz do projeto):
 
   python .claude/skills/revisar/revisoes.py listar
-      Lista em JSON o que pode ser revisado, com o hash da versão atual do texto e se ele mudou
-      desde a última revisão: os artigos (publicados, rascunhos públicos e rascunhos comuns) e,
-      como um item à parte chamado "site", os textos do site (interface, menu, páginas fixas,
-      templates e dados), com a lista dos arquivos que mudaram.
+      Lista em JSON os artigos (publicados, rascunhos públicos e rascunhos comuns), com o hash da
+      versão atual do texto e se ele mudou desde a última revisão, e quantas sugestões há.
 
-  python .claude/skills/revisar/revisoes.py anteriores <pasta-do-artigo | site>
-      Mostra as sugestões já feitas em revisões anteriores do artigo e se o trecho ainda está no
-      texto (se está, o dono viu a sugestão e escolheu não aplicar: não repita).
+  python .claude/skills/revisar/revisoes.py anteriores <pasta-do-artigo>
+      Mostra TODAS as sugestões que o artigo já tem (abertas, aplicadas, descartadas) e se o trecho
+      ainda está no texto. O que o dono descartou não deve ser sugerido de novo.
 
-  python .claude/skills/revisar/revisoes.py criar <pasta-do-artigo | site>
-      Lê da entrada padrão um JSON {"resumo": "...", "sugestoes": [{"trecho", "sugestao",
-      "motivo", "tipo"}]} (a linha de cada trecho é calculada aqui, não informada) (para "site", cada sugestão traz também "arquivo"; opcional:
-      "segunda_leitura": true, quando um segundo agente conferiu as sugestões, e então cada sugestão
-      pode trazer "conferencia": {"veredito": confirmada|ajustada|duvidosa|nova, "comentario",
-      "original"}; nada é descartado, tudo aparece na página), confere se cada trecho existe MESMO no artigo e cria a página
-      content/revisoes/<data>-<pasta-do-artigo>/index.md. A data é a do relógio (nunca inventada).
-      Se algo estiver errado, não grava nada.
+  python .claude/skills/revisar/revisoes.py gravar <pasta-do-artigo>
+      Lê da entrada padrão um JSON {"resumo": "...", "sugestoes": [{"trecho", "sugestao", "motivo",
+      "tipo", "ocorrencia"}]} e ACRESCENTA as sugestões ao revisoes.json (cria o arquivo se não
+      existir). Opcional: "segunda_leitura": true, e em cada sugestão "conferencia": {"veredito":
+      confirmada|ajustada|duvidosa|nova, "comentario", "original"}. Confere que cada trecho existe
+      MESMO no texto da página; id, status ("aberta") e datas são postos aqui, nunca inventados.
+      Nunca apaga nem altera o que já está no arquivo. Se algo estiver errado, não grava nada.
 """
 import argparse
-import difflib
 import hashlib
 import json
+import os
 import re
 import sys
+import tempfile
 from datetime import datetime
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[3]
 POSTS = RAIZ / "content" / "posts"
-REVISOES = RAIZ / "content" / "revisoes"
-SITE = "site"  # alvo especial: os textos do site, em vez de um artigo
-
-# Onde ficam os textos do SITE (relativo à raiz). Só o que o visitante pode ler: configuração e
-# menu, páginas fixas, dados, templates e os textos do JavaScript do tema. Fora: posts (têm
-# revisão própria), docs, tests, CSS, comentários dos agentes.
-SITE_PADROES = [
-    "hugo.toml",
-    "data/*.json",
-    "content/_index.md",
-    "content/*/_index.md",
-    "themes/lume/hugo.toml",
-    "themes/lume/layouts/**/*.html",
-    "themes/lume/assets/js/*.js",
-]
+NOME_DE_PASTA = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+VEREDITOS = ("confirmada", "ajustada", "duvidosa", "nova")
 
 
 def agora():
@@ -60,6 +46,10 @@ def front_matter(texto):
     """Devolve o texto do front matter YAML (entre os dois '---' do topo), ou ''."""
     m = re.match(r"^---\s*\n(.*?)\n---\s*(\n|$)", texto, re.S)
     return m.group(1) if m else ""
+
+
+def sem_front_matter(texto):
+    return re.sub(r"\A---\s*\n.*?\n---\s*(\n|$)", "", texto, count=1, flags=re.S)
 
 
 def valor_bool(fm, chave):
@@ -87,244 +77,133 @@ def tipo_do_post(fm):
     return "rascunho público" if valor_bool(fm, "publicDraft") else "rascunho"
 
 
-def arquivos_do_site():
-    """Os arquivos de texto do site, como caminhos relativos à raiz (com /), em ordem alfabética."""
-    achados = set()
-    for padrao in SITE_PADROES:
-        for caminho in RAIZ.glob(padrao):
-            if caminho.is_file():
-                achados.add(caminho.relative_to(RAIZ).as_posix())
-    # data/ também guarda arquivos GERADOS ou crescentes; nada disso é texto de interface
-    return sorted(a for a in achados if not a.startswith(("data/comentarios/", "data/discussoes", "data/historico")))
+# ---------------------------------------------------------------- texto como aparece na página
+
+def texto_plano(markdown):
+    """O texto do artigo sem a marcação do Markdown, aproximando o que o leitor vê na página.
+
+    O "Modo de revisão" procura o trecho no texto renderizado, onde não existem `**`, `[..](..)`,
+    `#` etc. É uma aproximação (não roda o Hugo): a tela é quem decide, no fim.
+    """
+    t = sem_front_matter(markdown)
+    t = re.sub(r"\{\{[<%].*?[>%]\}\}", "", t, flags=re.S)  # shortcodes
+    t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", t)  # imagens
+    t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", t)  # links: fica só o texto
+    linhas = []
+    for linha in t.splitlines():
+        if linha.lstrip().startswith("```"):
+            continue
+        linha = re.sub(r"^\s*(?:>\s?)+", "", linha)
+        linha = re.sub(r"^\s*#{1,6}\s+", "", linha)
+        linha = re.sub(r"^\s*(?:[-*+]|\d+[.)])\s+", "", linha)
+        linhas.append(linha)
+    t = "\n".join(linhas)
+    for padrao in (r"\*\*(.+?)\*\*", r"__(.+?)__", r"\*(.+?)\*", r"(?<!\w)_(.+?)_(?!\w)", r"~~(.+?)~~", r"==(.+?)==", r"`([^`]+)`"):
+        t = re.sub(padrao, r"\1", t)
+    return t
 
 
-def revisoes_do_post(pasta):
-    """As páginas de revisão já criadas para o alvo (pasta do artigo ou "site"), da mais antiga à mais nova."""
-    if not REVISOES.exists():
-        return []
-    chave = "alvo" if pasta == SITE else "post"
-    achadas = []
-    for caminho in REVISOES.glob("*/index.md"):
-        fm = front_matter(caminho.read_text(encoding="utf-8"))
-        if valor_texto(fm, chave) == pasta:
-            achadas.append((valor_texto(fm, "date"), caminho, fm))
-    return [(c, fm) for _, c, fm in sorted(achadas, key=lambda x: (x[0], x[1].parent.name))]
+def texto_do_artigo(pasta):
+    return normalizar(texto_plano((POSTS / pasta / "index.md").read_text(encoding="utf-8")))
 
+
+# ---------------------------------------------------------------- revisoes.json
+
+def caminho_do_post(pasta):
+    """content/posts/<pasta>/index.md; encerra com erro se o nome for inválido ou o post não existir."""
+    if not isinstance(pasta, str) or not NOME_DE_PASTA.match(pasta):
+        sys.exit(f"nome de artigo inválido: {pasta!r}")
+    caminho = POSTS / pasta / "index.md"
+    if not caminho.is_file():
+        sys.exit(f"não existe o artigo {pasta!r} (veja 'listar')")
+    return caminho
+
+
+def arquivo_de_revisoes(pasta):
+    return POSTS / pasta / "revisoes.json"
+
+
+def ler_revisoes(pasta):
+    """O revisoes.json do artigo já lido, ou None se não existir. ValueError se estiver quebrado."""
+    arquivo = arquivo_de_revisoes(pasta)
+    if not arquivo.exists():
+        return None
+    dados = json.loads(arquivo.read_text(encoding="utf-8"))
+    if not isinstance(dados, dict) or not isinstance(dados.get("sugestoes"), list):
+        raise ValueError("o revisoes.json precisa ser um objeto com a lista 'sugestoes'")
+    return dados
+
+
+def gravar_revisoes(arquivo, dados):
+    """Grava de forma atômica (temporário + troca): uma falha não deixa o JSON pela metade."""
+    texto = json.dumps(dados, ensure_ascii=False, indent=2) + "\n"
+    fd, temporario = tempfile.mkstemp(dir=arquivo.parent, prefix=".revisoes-", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(texto.encode("utf-8"))
+        os.replace(temporario, arquivo)
+    except BaseException:
+        if os.path.exists(temporario):
+            os.unlink(temporario)
+        raise
+
+
+def status_de(sugestao):
+    return sugestao.get("status") or "aberta"
+
+
+# ---------------------------------------------------------------- comandos
 
 def listar():
     saida = []
     for caminho in sorted(POSTS.glob("*/index.md")):
-        fm = front_matter(caminho.read_text(encoding="utf-8"))
         pasta = caminho.parent.name
-        revisoes = revisoes_do_post(pasta)
-        ultimo = valor_texto(revisoes[-1][1], "hash") if revisoes else None
-        atual = hash_do_texto(caminho)
-        saida.append({
+        fm = front_matter(caminho.read_text(encoding="utf-8"))
+        item = {
             "pasta": pasta,
             "titulo": valor_texto(fm, "title"),
             "caminho": caminho.relative_to(RAIZ).as_posix(),
             "tipo": tipo_do_post(fm),
+        }
+        ultimo, sugestoes = None, []
+        try:
+            dados = ler_revisoes(pasta)
+            if dados:
+                sugestoes = dados["sugestoes"]
+                rodadas = dados.get("rodadas") or []
+                ultimo = rodadas[-1].get("hash") if rodadas and isinstance(rodadas[-1], dict) else None
+        except (ValueError, OSError):
+            item["revisoes_json_invalido"] = True
+        atual = hash_do_texto(caminho)
+        item.update({
             "hash_atual": atual,
             "hash_ultima_revisao": ultimo,
             "mudou": atual != ultimo,
-            "revisoes_existentes": len(revisoes),
+            "sugestoes_total": len(sugestoes),
+            "sugestoes_abertas": sum(1 for s in sugestoes if status_de(s) == "aberta"),
         })
-    item_site = item_do_site()
-    if item_site:
-        saida.append(item_site)
-    print(json.dumps(saida, ensure_ascii=False, indent=2))
-
-
-def hashes_do_site():
-    return {a: hash_do_texto(RAIZ / a) for a in arquivos_do_site()}
-
-
-def item_do_site():
-    """O item "site" do listar: None se não houver nenhum arquivo de texto do site."""
-    atuais = hashes_do_site()
-    if not atuais:
-        return None
-    revisoes = revisoes_do_post(SITE)
-    ultimos = {}
-    if revisoes:
-        try:
-            ultimos = json.loads(valor_texto(revisoes[-1][1], "hashes") or "{}")
-        except json.JSONDecodeError:
-            ultimos = {}
-    mudados = [a for a, h in atuais.items() if ultimos.get(a) != h]
-    return {
-        "pasta": SITE,
-        "titulo": "Textos do site",
-        "caminho": None,
-        "tipo": "site",
-        "arquivos": list(atuais),
-        "arquivos_mudados": mudados,
-        "mudou": bool(mudados),
-        "revisoes_existentes": len(revisoes),
-    }
-
-
-# ---------------------------------------------------------------- páginas de revisão
-
-_ESPECIAIS = set("\\`*_[]<>#|~=+&")
-
-
-def escapar(texto):
-    """Põe uma barra antes dos caracteres que o Markdown trataria como formatação."""
-    return "".join("\\" + c if c in _ESPECIAIS else c for c in normalizar(texto))
-
-
-def desescapar(texto):
-    return re.sub(r"\\(.)", r"\1", texto).strip()
-
-
-def ocorrencias(bruto, trecho):
-    """Onde o trecho aparece no texto original: lista de (inicio, fim_inclusivo, linha_ini, linha_fim).
-
-    A busca ignora diferenças de espaço e quebra de linha (como a validação do trecho). As linhas são
-    numeradas como um editor numera (a partir de 1, contando o front matter)."""
-    letras, posicoes, espaco_antes = [], [], True
-    for i, c in enumerate(bruto):
-        if c.isspace():
-            if not espaco_antes:
-                letras.append(" ")
-                posicoes.append(i)
-            espaco_antes = True
-        else:
-            letras.append(c)
-            posicoes.append(i)
-            espaco_antes = False
-    normal = "".join(letras)
-    achadas, inicio = [], normal.find(trecho)
-    while inicio != -1 and trecho:
-        ini, fim = posicoes[inicio], posicoes[inicio + len(trecho) - 1]
-        achadas.append((ini, fim, bruto.count("\n", 0, ini) + 1, bruto.count("\n", 0, fim) + 1))
-        inicio = normal.find(trecho, inicio + len(trecho))
-    return achadas
-
-
-def texto_das_linhas(achadas):
-    """"6", "6 a 7" ou "6, 8" (até 5 ocorrências, depois "(e mais N)"), sem repetir a mesma linha."""
-    pares = []
-    for _, _, a, b in achadas:
-        if (a, b) not in pares:
-            pares.append((a, b))
-    nomes = [str(a) if a == b else f"{a} a {b}" for a, b in pares]
-    texto = ", ".join(nomes[:5])
-    return texto + (f" (e mais {len(nomes) - 5})" if len(nomes) > 5 else "")
-
-
-def contexto_da_frase(bruto, ini, fim, limite=90):
-    """(antes, depois): o pedaço da frase em volta do trecho, com "…" onde foi cortado por ser longo."""
-    colapsa = lambda t: re.sub(r"\s+", " ", t)
-    inicio_linha = bruto.rfind("\n", 0, ini) + 1
-    fim_linha = bruto.find("\n", fim)
-    fim_linha = len(bruto) if fim_linha == -1 else fim_linha
-    antes, depois = colapsa(bruto[inicio_linha:ini]).lstrip(), colapsa(bruto[fim + 1:fim_linha]).rstrip()
-    fins = list(re.finditer(r"(?<!\b\d)[.!?…]\s+", antes))  # "1. " de lista não termina frase
-    if fins:
-        antes = antes[fins[-1].end():]
-    m = re.search(r"(?<!\b\d)[.!?…](\s|$)", depois)
-    if m:
-        depois = depois[:m.start() + 1]
-    if len(antes) > limite:
-        corte = antes[-limite:]
-        antes = "…" + (corte.split(" ", 1)[1] if " " in corte else corte)  # começa numa palavra inteira
-    if len(depois) > limite:
-        depois = depois[:limite].rsplit(" ", 1)[0] + "…"
-    return antes, depois
-
-
-TOKENS = re.compile(r"\s+|\w+|[^\w\s]")
-
-
-def escapar_literal(texto):
-    """Como escapar(), mas sem mexer nos espaços (usado em pedaços de uma frase)."""
-    return "".join("\\" + c if c in _ESPECIAIS else c for c in texto)
-
-
-def em_negrito(texto):
-    """**texto** sem deixar espaço colado nos asteriscos (o Markdown não aceitaria)."""
-    miolo = texto.strip()
-    if not miolo:
-        return escapar_literal(texto)
-    esq, dir_ = texto[:len(texto) - len(texto.lstrip())], texto[len(texto.rstrip()):]
-    return f"{escapar_literal(esq)}**{escapar_literal(miolo)}**{escapar_literal(dir_)}"
-
-
-def marcar_diferencas(a, b):
-    """(a, b) em Markdown, com **negrito** só nas palavras que mudam de um para o outro."""
-    ta, tb = TOKENS.findall(a), TOKENS.findall(b)
-    saida_a, saida_b = [], []
-    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, ta, tb, autojunk=False).get_opcodes():
-        pa, pb = "".join(ta[i1:i2]), "".join(tb[j1:j2])
-        if op == "equal":
-            saida_a.append(escapar_literal(pa))
-            saida_b.append(escapar_literal(pb))
-        else:
-            saida_a.append(em_negrito(pa))
-            saida_b.append(em_negrito(pb))
-    return "".join(saida_a), "".join(saida_b)
-
-
-def citacao(antes, marcado, depois):
-    """Uma citação (>) com o trecho no meio da frase. Protege começo que viraria lista."""
-    texto = escapar_literal(antes) + marcado + escapar_literal(depois)
-    texto = re.sub(r"^(\d+)([.)])", lambda m: m.group(1) + "\\" + m.group(2), texto)
-    texto = re.sub(r"^([-:])", lambda m: "\\" + m.group(1), texto)
-    return "> " + texto
-
-
-def textos_do_alvo(alvo):
-    """{arquivo: texto normalizado} do alvo. Artigo: uma chave só (None). Site: um por arquivo."""
-    if alvo == SITE:
-        return {a: normalizar((RAIZ / a).read_text(encoding="utf-8")) for a in arquivos_do_site()}
-    caminho = POSTS / alvo / "index.md"
-    if not caminho.exists():
-        sys.exit(f"artigo não encontrado: {caminho}")
-    return {None: normalizar(caminho.read_text(encoding="utf-8"))}
-
-
-def sugestoes_da_pagina(caminho, fm):
-    """As sugestões de uma revisão já gravada. Páginas novas guardam tudo no front matter
-    (`sugestoes:`, JSON); as primeiras revisões, que usavam lista no corpo, ainda são lidas."""
-    bruto = valor_texto(fm, "sugestoes")
-    if bruto:
-        try:
-            return json.loads(bruto)
-        except json.JSONDecodeError:
-            pass
-    saida = []
-    for bloco in re.split(r"^### ", caminho.read_text(encoding="utf-8"), flags=re.M)[1:]:
-        trecho = re.search(r"^- \*\*Trecho:\*\* (.+)$", bloco, re.M)
-        if not trecho:
-            continue
-        sugestao = re.search(r"^- \*\*Sugestão:\*\* (.+)$", bloco, re.M)
-        arquivo = re.search(r"^- \*\*Arquivo:\*\* (.+)$", bloco, re.M)
-        item = {"trecho": desescapar(trecho.group(1)), "sugestao": desescapar(sugestao.group(1)) if sugestao else ""}
-        if arquivo:
-            item["arquivo"] = desescapar(arquivo.group(1))
         saida.append(item)
-    return saida
-
-
-def anteriores(alvo):
-    textos = textos_do_alvo(alvo)
-    saida = []
-    for caminho, fm in revisoes_do_post(alvo):
-        for sg in sugestoes_da_pagina(caminho, fm):
-            item = {"revisao": caminho.parent.name}
-            if alvo == SITE:
-                item["arquivo"] = sg.get("arquivo", "")
-                ainda = sg["trecho"] in textos.get(item["arquivo"], "")
-            else:
-                ainda = sg["trecho"] in textos[None]
-            item.update({"trecho": sg["trecho"], "sugestao": sg.get("sugestao", ""), "ainda_no_texto": ainda})
-            saida.append(item)
     print(json.dumps(saida, ensure_ascii=False, indent=2))
 
 
-VEREDITOS = ("confirmada", "ajustada", "duvidosa", "nova")
+def anteriores(pasta):
+    caminho_do_post(pasta)
+    try:
+        dados = ler_revisoes(pasta)
+    except (ValueError, OSError) as e:
+        sys.exit(f"revisoes.json inválido: {e}")
+    texto = texto_do_artigo(pasta)
+    itens = []
+    for s in (dados or {}).get("sugestoes", []):
+        itens.append({
+            "id": s.get("id"),
+            "status": status_de(s),
+            "trecho": s.get("trecho"),
+            "sugestao": s.get("sugestao"),
+            "tipo": s.get("tipo", ""),
+            "ainda_no_texto": normalizar(str(s.get("trecho", ""))) in texto,
+        })
+    print(json.dumps(itens, ensure_ascii=False, indent=2))
 
 
 def validar_conferencia(c, sugestao_atual, segunda):
@@ -352,11 +231,15 @@ def limpar_conferencia(c):
     return saida
 
 
-def validar(dados, textos, site):
-    """Devolve (resumo, sugestoes limpas). Qualquer problema vira SystemExit (nada é gravado)."""
+def validar(dados, texto, bruto):
+    """Devolve (resumo, sugestoes limpas, segunda_leitura). Qualquer problema vira SystemExit (nada é gravado).
+
+    `texto` é o texto da página (sem Markdown, espaços normalizados); `bruto` o texto do arquivo,
+    só para dar uma dica melhor quando o trecho foi copiado com a marcação.
+    """
     if not isinstance(dados, dict):
         sys.exit("o JSON precisa ser um objeto com 'resumo' e 'sugestoes'")
-    resumo = str(dados.get("resumo", "")).strip()
+    resumo = normalizar(str(dados.get("resumo", "")))
     if not resumo:
         sys.exit("falta o campo 'resumo' (uma frase sobre o que foi visto, mesmo que não haja sugestões)")
     brutas = dados.get("sugestoes", [])
@@ -365,194 +248,113 @@ def validar(dados, textos, site):
     segunda = dados.get("segunda_leitura", False)
     if not isinstance(segunda, bool):
         sys.exit("'segunda_leitura' precisa ser true ou false")
+    bruto = normalizar(bruto)
     limpas, erros = [], []
     for i, s in enumerate(brutas, 1):
         ok = isinstance(s, dict)
         trecho = normalizar(str(s.get("trecho", ""))) if ok else ""
         sugestao = normalizar(str(s.get("sugestao", ""))) if ok else ""
-        arquivo = str(s.get("arquivo", "")).strip().replace("\\", "/") if ok and site else None
         if not trecho or not sugestao:
             erros.append(f"sugestão {i}: faltam 'trecho' e/ou 'sugestao'")
             continue
-        if site:
-            if arquivo not in textos:
-                erros.append(f"sugestão {i}: 'arquivo' precisa ser um dos arquivos do site (veja 'listar'): {arquivo!r}")
-                continue
-            texto, onde = textos[arquivo], f"no arquivo {arquivo}"
-        else:
-            texto, onde = textos[None], "no artigo"
-        if trecho not in texto:
-            erros.append(f"sugestão {i}: o trecho não está {onde} (copie exatamente como está): {trecho!r}")
-        elif trecho == sugestao:
+        vezes = texto.count(trecho)
+        if vezes == 0:
+            dica = " (o trecho tem a marcação do Markdown: copie como aparece na página, sem **, _, [], # etc.)" if trecho in bruto else " (copie exatamente como está)"
+            erros.append(f"sugestão {i}: o trecho não está no texto do artigo{dica}: {trecho!r}")
+            continue
+        if trecho == sugestao:
             erros.append(f"sugestão {i}: a sugestão é igual ao trecho: {trecho!r}")
-        else:
-            item = {
-                "trecho": trecho,
-                "sugestao": sugestao,
-                "motivo": normalizar(str(s.get("motivo", ""))),
-                "tipo": normalizar(str(s.get("tipo", ""))),
-            }
-            if site:
-                item["arquivo"] = arquivo
-            if "conferencia" in s:
-                problema = validar_conferencia(s["conferencia"], item["sugestao"], segunda)
-                if problema:
-                    erros.append(f"sugestão {i}: {problema}")
-                    continue
-                item["conferencia"] = limpar_conferencia(s["conferencia"])
-            limpas.append(item)
+            continue
+        ocorrencia = s.get("ocorrencia")
+        if vezes > 1:
+            if not isinstance(ocorrencia, int) or isinstance(ocorrencia, bool):
+                erros.append(f"sugestão {i}: o trecho aparece {vezes} vezes; use um trecho mais longo ou informe 'ocorrencia' (1 a {vezes}): {trecho!r}")
+                continue
+            if not 1 <= ocorrencia <= vezes:
+                erros.append(f"sugestão {i}: 'ocorrencia' {ocorrencia} fora do intervalo 1 a {vezes}: {trecho!r}")
+                continue
+        item = {
+            "trecho": trecho,
+            "sugestao": sugestao,
+            "motivo": normalizar(str(s.get("motivo", ""))),
+            "tipo": normalizar(str(s.get("tipo", ""))),
+        }
+        if vezes > 1:
+            item["ocorrencia"] = ocorrencia
+        if "conferencia" in s:
+            problema = validar_conferencia(s["conferencia"], sugestao, segunda)
+            if problema:
+                erros.append(f"sugestão {i}: {problema}")
+                continue
+            item["conferencia"] = limpar_conferencia(s["conferencia"])
+        limpas.append(item)
     if erros:
         sys.exit("nada foi gravado:\n- " + "\n- ".join(erros))
     return resumo, limpas, segunda
 
 
-def texto_da_segunda_leitura(sugestoes):
-    """Frase que a página mostra quando um segundo agente conferiu as sugestões."""
-    contagem = {v: sum(1 for x in sugestoes if x.get("conferencia", {}).get("veredito") == v)
-                for v in ("ajustada", "duvidosa", "nova")}
-    plural = {"ajustada": "ajustadas", "duvidosa": "duvidosas", "nova": "novas"}
-    partes = [f"{n} {v if n == 1 else plural[v]}" for v, n in contagem.items() if n]
-    if not partes:
-        return "Um segundo agente releu o texto e a lista e confirmou todas as sugestões (segunda leitura)."
-    return ("Passou por uma segunda leitura de outro agente: " + ", ".join(partes) +
-            ". Nada foi descartado: cada comentário dele aparece abaixo, e a decisão é sua.")
+def proximo_id(sugestoes):
+    numeros = [int(m.group(1)) for s in sugestoes if (m := re.fullmatch(r"s(\d+)", str(s.get("id", ""))))]
+    return max(numeros, default=0) + 1
 
 
-# Ordem em que os tipos aparecem na página; o que não está aqui vem depois, em ordem alfabética,
-# e as sugestões sem tipo (ou "outro") ficam por último, em "Outros".
-ORDEM_DOS_TIPOS = ["ortografia", "acentuação", "crase", "concordância", "regência", "pontuação",
-                   "digitação", "repetição", "clareza"]
-
-
-def nome_do_tipo(tipo):
-    t = normalizar(tipo).lower()
-    return "Outros" if t in ("", "outro", "outros") else t[:1].upper() + t[1:]
-
-
-def chave_do_tipo(nome):
-    t = nome.lower()
-    if nome == "Outros":
-        return (2, 0, "")
-    return (0, ORDEM_DOS_TIPOS.index(t), "") if t in ORDEM_DOS_TIPOS else (1, 0, t)
-
-
-def bloco_da_sugestao(sg):
-    """O trecho da sugestão como seção: título com a linha, a frase em citação (antes e depois, com
-    negrito no que muda), o motivo e, se houver, a segunda leitura."""
-    achadas, ctx = sg.get("_ocorrencias") or [], ("", "")
-    if achadas:
-        ctx = contexto_da_frase(sg["_bruto"], achadas[0][0], achadas[0][1])
-    antes, depois = ctx
-    em_a, em_b = marcar_diferencas(sg["trecho"], sg["sugestao"])
-    linhas = sg.get("linhas", "")
-    rotulo = ("Linhas " if ("," in linhas or " a " in linhas) else "Linha ") + linhas if linhas else "Trecho"
-    titulo = f"### {rotulo}" + (f" em `{sg['arquivo']}`" if sg.get("arquivo") else "")
-    conf = sg.get("conferencia")
-    bloco = [titulo, "", "Como está:", "", citacao(antes, em_a, depois), "", "Como poderia ficar:", "",
-             citacao(antes, em_b, depois), ""]
-    if conf and conf["veredito"] == "ajustada":
-        original_a, original_b = marcar_diferencas(sg["trecho"], conf["original"])
-        bloco += ["Sugestão original do primeiro agente:", "", citacao(antes, original_b, depois), ""]
-    if sg.get("motivo"):
-        bloco += [f"**Por quê:** {escapar(sg['motivo'])}", ""]
-    if conf and conf["veredito"] != "confirmada":
-        bloco += [f"**Segunda leitura ({conf['veredito']}):** {escapar(conf['comentario'])}", ""]
-    return bloco
-
-
-def montar_pagina(titulo, alvo, rascunho, momento, hash_ou_hashes, resumo, sugestoes, segunda=False):
-    n = len(sugestoes)
-    de_que = "para os textos do site" if alvo == SITE else "para o post"
-    descricao = f"{n} sugestões de escrita {de_que}." if n != 1 else f"1 sugestão de escrita {de_que}."
-    dados = [{k: v for k, v in sg.items() if not k.startswith("_")} for sg in sugestoes]
-    cabecalho = [
-        "---",
-        f"title: {json.dumps('Revisão: ' + titulo, ensure_ascii=False)}",
-        f"date: {momento.isoformat()}",
-        f"draft: {'true' if rascunho else 'false'}",
-    ]
-    if alvo == SITE:
-        # uma linha só (JSON é YAML válido): o script lê de volta com json.loads
-        cabecalho += [f'alvo: "{SITE}"', f"hashes: {json.dumps(hash_ou_hashes, ensure_ascii=False, sort_keys=True)}"]
-    else:
-        cabecalho += [f"post: {json.dumps(alvo)}", f"hash: {json.dumps(hash_ou_hashes)}"]
-    cabecalho += [f"description: {json.dumps(descricao, ensure_ascii=False)}",
-                  f"sugestoes: {json.dumps(dados, ensure_ascii=False)}", "---", ""]
-    corpo = [escapar(resumo), ""]
-    if segunda:
-        corpo += [f"_{texto_da_segunda_leitura(sugestoes)}_", ""]
-    if sugestoes:
-        grupos = {}
-        for sg in sugestoes:
-            grupos.setdefault(nome_do_tipo(sg.get("tipo", "")), []).append(sg)
-        # os tipos com mais sugestões primeiro; empate pela ordem fixa; "Outros" sempre por último
-        for nome in sorted(grupos, key=lambda n: (n == "Outros", -len(grupos[n]), chave_do_tipo(n))):
-            itens = sorted(grupos[nome], key=lambda x: (x.get("arquivo", ""), (x.get("_ocorrencias") or [(0, 0, 0, 0)])[0][2]))
-            corpo += [f"## {escapar(nome)} ({len(itens)})", ""]
-            for sg in itens:
-                corpo += bloco_da_sugestao(sg)
-    else:
-        corpo += ["Nenhuma sugestão desta vez.", ""]
-    return "\n".join(cabecalho + corpo)
-
-
-def criar(alvo):
-    textos = textos_do_alvo(alvo)  # também confere se o artigo existe
+def gravar(pasta):
+    caminho = caminho_do_post(pasta)
     try:
-        dados = json.loads(sys.stdin.read())
+        dados_pedido = json.loads(sys.stdin.read())
     except json.JSONDecodeError as erro:
         sys.exit(f"JSON inválido: {erro}")
+    bruto = caminho.read_text(encoding="utf-8")
+    resumo, novas, segunda = validar(dados_pedido, normalizar(texto_plano(bruto)), bruto)
+    try:
+        existente = ler_revisoes(pasta)
+    except (ValueError, OSError) as e:
+        sys.exit(f"o revisoes.json que já existe é inválido, não vou mexer nele: {e}")
+    dados = existente if existente is not None else {"versao": 1, "sugestoes": []}
 
-    resumo, sugestoes, segunda = validar(dados, textos, alvo == SITE)
-    brutos = {}  # texto original de cada arquivo (com as quebras de linha), para numerar as linhas
-    for sg in sugestoes:
-        arquivo = sg.get("arquivo")
-        if arquivo not in brutos:
-            caminho = RAIZ / arquivo if arquivo else POSTS / alvo / "index.md"
-            brutos[arquivo] = caminho.read_text(encoding="utf-8")
-        sg["_bruto"] = brutos[arquivo]
-        sg["_ocorrencias"] = ocorrencias(brutos[arquivo], sg["trecho"])
-        sg["linhas"] = texto_das_linhas(sg["_ocorrencias"])
-    momento = agora()
-    if alvo == SITE:
-        # Texto do site já é público (está no repositório e no ar): a revisão nasce publicada.
-        titulo, rascunho, marca = "textos do site", False, hashes_do_site()
+    momento = agora().isoformat()
+    ids, ignoradas = [], []
+    numero = proximo_id(dados["sugestoes"])
+    for s in novas:
+        repetida = next((e for e in dados["sugestoes"] if normalizar(str(e.get("trecho", ""))) == s["trecho"]
+                         and (normalizar(str(e.get("sugestao", ""))) == s["sugestao"] or status_de(e) == "descartada")), None)
+        if repetida:
+            motivo = "já existia" if normalizar(str(repetida.get("sugestao", ""))) == s["sugestao"] else "você descartou esse trecho antes"
+            ignoradas.append(f"ignorada ({motivo} como {repetida.get('id')}): {s['trecho']!r}")
+            continue
+        s_id = f"s{numero}"
+        numero += 1
+        dados["sugestoes"].append({"id": s_id, **s, "status": "aberta", "criada_em": momento})
+        ids.append(s_id)
+
+    dados.setdefault("rodadas", []).append({
+        "em": momento,
+        "hash": hash_do_texto(caminho),
+        "resumo": resumo,
+        "segunda_leitura": segunda,
+        "ids": ids,
+    })
+    gravar_revisoes(arquivo_de_revisoes(pasta), dados)
+    for linha in ignoradas:
+        print(linha)
+    print(f"ok: {len(ids)} sugestões novas gravadas em {arquivo_de_revisoes(pasta).relative_to(RAIZ).as_posix()}"
+          + (f" (ids: {', '.join(ids)})" if ids else ""))
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Ajudante da skill /revisar")
+    sub = ap.add_subparsers(dest="comando", required=True)
+    sub.add_parser("listar")
+    sub.add_parser("anteriores").add_argument("pasta")
+    sub.add_parser("gravar").add_argument("pasta")
+    args = ap.parse_args()
+    if args.comando == "listar":
+        listar()
+    elif args.comando == "anteriores":
+        anteriores(args.pasta)
     else:
-        caminho_post = POSTS / alvo / "index.md"
-        fm = front_matter(caminho_post.read_text(encoding="utf-8"))
-        titulo, marca = valor_texto(fm, "title") or alvo, hash_do_texto(caminho_post)
-        # Revisão de rascunho comum nasce como rascunho: não vai ao ar com trechos de um texto
-        # que o dono ainda não decidiu publicar.
-        rascunho = tipo_do_post(fm) == "rascunho"
-
-    pagina = montar_pagina(titulo, alvo, rascunho, momento, marca, resumo, sugestoes, segunda)
-    base = f"{momento.strftime('%Y-%m-%d-%H%M%S')}-{alvo}"
-    destino, n = REVISOES / base, 2
-    while destino.exists():  # duas revisões no mesmo segundo: nunca sobrescreve
-        destino = REVISOES / f"{base}-{n}"
-        n += 1
-    destino.mkdir(parents=True)
-    (destino / "index.md").write_text(pagina, encoding="utf-8")
-    print(f"ok: revisão de '{alvo}' gravada em {destino.relative_to(RAIZ).as_posix()}/index.md "
-          f"({len(sugestoes)} sugestões, {'rascunho' if rascunho else 'publicada'})")
+        gravar(args.pasta)
 
 
 if __name__ == "__main__":
-    # No Windows o console usa cp1252: sem isto, acentos saem trocados (e a entrada também).
-    sys.stdout.reconfigure(encoding="utf-8")
-    sys.stderr.reconfigure(encoding="utf-8")
-    sys.stdin.reconfigure(encoding="utf-8")
-    ap = argparse.ArgumentParser(description="Ajudante da skill /revisar", usage=__doc__)
-    sp = ap.add_subparsers(dest="cmd", required=True)
-    sp.add_parser("listar")
-    p_ant = sp.add_parser("anteriores")
-    p_ant.add_argument("pasta")
-    p_cr = sp.add_parser("criar")
-    p_cr.add_argument("pasta")
-    a = ap.parse_args()
-    if a.cmd == "listar":
-        listar()
-    elif a.cmd == "anteriores":
-        anteriores(a.pasta)
-    else:
-        criar(a.pasta)
+    main()

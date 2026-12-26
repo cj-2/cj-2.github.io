@@ -27,10 +27,10 @@ parecido com o uso real:
 
 | Camada | O que testa | Ferramenta | Comando (dentro de `tests/`) | Nº de testes |
 |---|---|---|---|---|
-| 1. **Lógica pura** (`tests/unit/`) | funções sem tela: ciclo de estilos, debounce, posição do gnomo, galeria do visualizador de imagens, carrossel, e o script do `<head>` | `node:test` (já vem no Node) | `npm run unit` | 51 |
-| 2. **Python** (`tests/python/`) | os scripts das skills `/comentar` (datas, threads, validações) e `/revisar` (trechos conferidos, rascunhos), e o `scripts/buscar_discussoes.py` (comentários do GitHub) | `unittest` (já vem no Python) | `npm run python` | 115 |
-| 3. **Renderização** (`tests/render/`) | o HTML que o Hugo gera: quando as áreas de comentários aparecem, threads, "Ler mais", nomes, comentários dos leitores, o visualizador de imagens, o carrossel, as legendas, a seção Revisões | Hugo de verdade + conferência do HTML | `npm run render` | 93 |
-| 4. **Navegador** (`tests/e2e/`) | cliques, rolagem, `localStorage`, URL, layout, o tema de Natal, o visualizador de imagens, o carrossel | Playwright (abre o Edge) | `npm run e2e` | 69 |
+| 1. **Lógica pura** (`tests/unit/`) | funções sem tela: ciclo de estilos, debounce, posição do gnomo, galeria do visualizador de imagens, carrossel, achar o trecho da revisão no texto, e o script do `<head>` | `node:test` (já vem no Node) | `npm run unit` | 78 |
+| 2. **Python** (`tests/python/`) | os scripts das skills `/comentar` (datas, threads, validações) e `/revisar` (trechos conferidos, rascunhos), o `scripts/revisao_servidor.py` (status das revisões) e o `scripts/buscar_discussoes.py` (comentários do GitHub) | `unittest` (já vem no Python) | `npm run python` | 117 |
+| 3. **Renderização** (`tests/render/`) | o HTML que o Hugo gera: quando as áreas de comentários aparecem, threads, "Ler mais", nomes, comentários dos leitores, o visualizador de imagens, o carrossel, as legendas, a revisão no texto (só em desenvolvimento) | Hugo de verdade + conferência do HTML | `npm run render` | 101 |
+| 4. **Navegador** (`tests/e2e/`) | cliques, rolagem, `localStorage`, URL, layout, o tema de Natal, o visualizador de imagens, o carrossel, o modo de revisão | Playwright (abre o Edge) | `npm run e2e` | 104 |
 
 `npm test` roda as quatro em sequência.
 

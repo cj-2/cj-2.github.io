@@ -1,0 +1,156 @@
+{
+  "versao": 1,
+  "sugestoes": [
+    {
+      "id": "s1",
+      "trecho": "me acompanha a um bom tempo",
+      "sugestao": "me acompanha há um bom tempo",
+      "motivo": "'há' indica tempo decorrido",
+      "tipo": "ortografia",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s2",
+      "trecho": "Depois de que esse projeto foi derrubado o desenvolvimento acabou morrendo",
+      "sugestao": "Depois que esse projeto foi derrubado, o desenvolvimento acabou morrendo",
+      "motivo": "regência de 'depois que'; vírgula depois de 'derrubado' ajuda a leitura",
+      "tipo": "regência",
+      "conferencia": {
+        "veredito": "ajustada",
+        "comentario": "Acrescentei a vírgula depois de 'derrubado'. Se preferir só a troca, 'Depois que esse projeto foi derrubado o desenvolvimento' já está correto.",
+        "original": "Depois que esse projeto foi derrubado o desenvolvimento acabou morrendo"
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s3",
+      "trecho": "refatorando do o sistema",
+      "sugestao": "refatorando o sistema",
+      "motivo": "palavra sobrando",
+      "tipo": "digitação",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s4",
+      "trecho": "re-ascender meu projeto",
+      "sugestao": "reacender meu projeto",
+      "motivo": "'ascender' significa subir; aqui é 'acender de novo'",
+      "tipo": "ortografia",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": "O verbo 'ascender' tem outro sentido, então a correção é além da ortografia."
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s5",
+      "trecho": "os agente do Claude",
+      "sugestao": "os agentes do Claude",
+      "motivo": "concordância",
+      "tipo": "concordância",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s6",
+      "trecho": "até que ponto da para levar",
+      "sugestao": "até que ponto dá para levar",
+      "motivo": "'dá' é do verbo dar",
+      "tipo": "acentuação",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s7",
+      "trecho": "me ajudou abrir a cabeça",
+      "sugestao": "me ajudou a abrir a cabeça",
+      "motivo": "regência",
+      "tipo": "regência",
+      "conferencia": {
+        "veredito": "confirmada",
+        "comentario": ""
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s8",
+      "trecho": "re-escrever",
+      "sugestao": "reescrever",
+      "motivo": "sem hífen antes de 'e'",
+      "tipo": "ortografia",
+      "conferencia": {
+        "veredito": "nova",
+        "comentario": "Mesmo padrão do 're-ascender'."
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s9",
+      "trecho": "É claro, é minha própria ferramenta funcional, é um produto fechado, mas a maior vantagem",
+      "sugestao": "É claro, é minha própria ferramenta funcional, não é um produto fechado, mas a maior vantagem",
+      "motivo": "pode ter faltado um 'não'; não sei o que você quis dizer",
+      "tipo": "clareza",
+      "conferencia": {
+        "veredito": "nova",
+        "comentario": "Sem o 'não' a frase se contradiz, mas você pode ter querido dizer 'fechado' como acabado. Vale confirmar."
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    },
+    {
+      "id": "s10",
+      "trecho": "rendeu bem algumas horas",
+      "sugestao": "rendeu algumas boas horas",
+      "motivo": "'rendeu bem algumas horas' soa truncado",
+      "tipo": "clareza",
+      "conferencia": {
+        "veredito": "duvidosa",
+        "comentario": "Primeiro agente: pode ser a voz do autor; só dúvida de leitura."
+      },
+      "status": "aberta",
+      "criada_em": "2026-12-26T17:42:34-03:00"
+    }
+  ],
+  "rodadas": [
+    {
+      "em": "2026-12-26T17:42:34-03:00",
+      "hash": "91adf4243900",
+      "resumo": "Erros de regência e digitação; uma frase pode ter perdido o 'não'.",
+      "segunda_leitura": true,
+      "ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ]
+    }
+  ]
+}
