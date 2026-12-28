@@ -79,8 +79,8 @@ removida. A voz do autor é intocável: ninguém reescreve o texto do dono.
 Cada lado só mexe no que é seu: a skill acrescenta sugestões, preenche a validação e fecha como
 `resolvida`; no `revisoes.json` o plugin só troca `status` e `status_em` (`Aceitar`, `Descartar`,
 `Reabrir`); o botão **Aceitar** também troca o `trecho` pela `sugestao` no texto da nota, e é o único
-momento em que algo além do JSON é escrito. Isso evita conflito de escrita no mesmo arquivo. Um plugin pode oferecer "marcar como
-aceita?" quando o trecho some da nota sem ninguém ter marcado.
+momento em que algo além do JSON é escrito. Isso evita conflito de escrita no mesmo arquivo. Se o dono escrever a correção sem clicar em
+nada, o trecho some da nota: o plugin esconde a sugestão e a próxima `/revisar` a fecha.
 
 ## A skill `/revisar`
 

@@ -174,15 +174,20 @@ Para cada sugestão com `status` `aberta`, procure o trecho:
 | Achou o `trecho`? | O que fazer |
 |---|---|
 | sim | marque no texto (sublinhado, decoração do editor) e permita os botões (Aceitar, Descartar) |
-| não, e a `sugestao` está no texto | o dono provavelmente já aplicou: ofereça **"marcar como aceita?"** (só grava o status, sem trocar nada: o texto já está como a sugestão; nunca grave sozinho) |
-| não, e a `sugestao` também não | o dono reescreveu de outro jeito: **não faça nada com o status**; mostre a sugestão como "texto alterado, aguardando reavaliação" (a próxima `/revisar` a fecha ou cria outra) e não a conte entre as marcadas no texto |
+| não | **a sugestão não aparece**: nem marcada no texto, nem no painel, nem na contagem. Não grave nada e não ofereça nada |
+
+Por que não aparece: se o trecho sumiu, o dono provavelmente já escreveu a correção por conta própria
+(com a sugestão ou de outro jeito) sem clicar em nada. **Quem atualiza o `revisoes.json` nesse caso
+é a skill `/revisar`**, na próxima rodada: ela vê que o trecho sumiu e fecha a sugestão como
+`resolvida` (ou cria uma sugestão nova, se o problema continua). O plugin não adivinha nem grava
+status por conta própria; só o clique em Aceitar ou Descartar grava.
 
 Sugestões `aceita`, `descartada`, `resolvida` e `descartada_pela_revisao` **não são marcadas** no
 texto; só aparecem no painel (por exemplo, esmaecidas e agrupadas).
 
 ## 5. Contagens e agrupamentos sugeridos
 
-- **A corrigir** = sugestões com `status === "aberta"`. É o número que o dono quer ver (por nota e no
+- **A corrigir** = sugestões com `status === "aberta"` **cujo trecho foi achado na nota** (as de trecho sumido não aparecem, seção 4). É o número que o dono quer ver (por nota e no
   total do vault).
 - Agrupe/filtre por `status` e por `tipo`. Os nomes em português para exibir: `aberta` "A corrigir",
   `aceita` "Sugestão aceita", `descartada` "Descartada",
@@ -228,7 +233,7 @@ texto; só aparecem no painel (por exemplo, esmaecidas e agrupadas).
 | `sugestoes` vazia | nenhuma sugestão; a nota foi revisada e está limpa |
 | `trecho` aparece mais de uma vez e não há `ocorrencia` | só ocorre em arquivo editado à mão; marque a primeira e não grave nada |
 | `ocorrencia` maior que o número de repetições | trate como "não achou" |
-| texto da nota mudou depois da revisão | siga a tabela da seção 4; os trechos que sumiram serão reavaliados pela skill |
+| texto da nota mudou depois da revisão | siga a seção 4: as sugestões cujo trecho sumiu ficam escondidas até a skill fechá-las na próxima `/revisar` |
 | duas sugestões sobre o mesmo trecho | possível (propostas diferentes); marque as duas e deixe o dono decidir uma de cada vez |
 | `status` desconhecido | exiba como está, sem ações, e não grave nele |
 | nota renomeada ou movida | o `revisoes.json` acompanha a pasta; a pasta é a chave, então renomear a pasta não quebra nada |
