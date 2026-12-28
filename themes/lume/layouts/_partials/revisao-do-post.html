@@ -21,6 +21,7 @@
     <div class="rev" id="revisao">
       <button type="button" class="rev-botao" aria-pressed="false" aria-controls="revisao-painel">Modo de revisão</button>
       <aside id="revisao-painel" class="rev-painel" aria-label="Sugestões de correção deste texto" hidden>
+        <div class="rev-rolagem">
         <button type="button" class="rev-fechar" aria-label="Fechar revisão">×</button>
         {{/* minimizar só recolhe a janela (fica o resumo); o modo de revisão e as marcas no texto continuam. */}}
         <button type="button" class="rev-minimizar" aria-label="Minimizar a janela" title="Minimizar a janela" aria-expanded="true"><svg class="rev-minimizar-icone" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg><svg class="rev-minimizar-volta" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
@@ -65,6 +66,7 @@
           {{ end }}
         </ol>
         <p class="rev-vazio" hidden>Nenhuma sugestão com esses filtros.</p>
+        </div>
         </div>
       </aside>
     </div>

@@ -124,6 +124,10 @@ ou `sugestao`. É melhor errar alto do que esconder uma sugestão.
   que só vale no build de produção, faz o Hugo fingir que o arquivo não existe. Os arquivos de
   `config/<ambiente>/` se juntam ao `hugo.toml` conforme o ambiente (`development` no `hugo server`,
   `production` no `hugo`, mesmo com `-D`).
+- **Rolagem por dentro:** a janela (`.rev-painel`) é `overflow: hidden` com `border-radius`, e quem rola é um
+  miolo (`.rev-rolagem`). Se a própria janela rolasse, a barra de rolagem ficaria por cima da borda e
+  "comeria" o canto arredondado. A barra é fina e personalizada (`scrollbar-width`/`scrollbar-color` e
+  `::-webkit-scrollbar`), com a cor do estilo: discreta no normal e no terminal, em relevo no retrô, pixel no natal.
 - **Respeitar os estilos:** os botões da revisão e do menu administrativo **não têm visual próprio por
   estilo**: são listados nos mesmos grupos de seletores dos botões do tema (`.theme-toggle`...) em
   `main.css`, e nos blocos "Revisão e menu administrativo" de `terminal.css`, `retro.css` e `natal.css`

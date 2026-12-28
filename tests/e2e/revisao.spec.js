@@ -121,7 +121,9 @@ test("a janela flutuante cabe na tela e rola por dentro quando há muitas sugest
   await botao(page).click();
   const caixa = await painel(page).boundingBox();
   expect(caixa.height).toBeLessThanOrEqual(400);
-  expect(await painel(page).evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+  const rolagem = painel(page).locator(".rev-rolagem");
+  expect(await rolagem.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true); // quem rola é o miolo...
+  expect(await painel(page).evaluate((el) => getComputedStyle(el).overflowY)).toBe("hidden"); // ...e a janela só recorta, mantendo o canto arredondado
 });
 
 test("o botão de fechar da janela desliga o modo de revisão", async ({ page }) => {
@@ -403,4 +405,21 @@ test("em tela estreita a janela do post fica por cima da lista (a que o autor es
   const a = await painel(page).boundingBox();
   const noTopo = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest("#revisao-painel") !== null, [a.x + a.width / 2, a.y + 20]);
   expect(noTopo).toBe(true);
+});
+
+test("a barra de rolagem fica dentro da janela (não rouba o canto arredondado) e é fina e personalizada", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 400 });
+  await page.goto(POST);
+  await botao(page).click();
+  await botaoLista(page).click();
+  for (const janela of [painel(page), painelLista(page)]) {
+    const info = await janela.evaluate((el) => {
+      const miolo = el.querySelector(".rev-rolagem");
+      return { overflow: getComputedStyle(el).overflowY, mioloRola: getComputedStyle(miolo).overflowY, cor: getComputedStyle(miolo).scrollbarColor, largura: getComputedStyle(miolo).scrollbarWidth };
+    });
+    expect(info.overflow).toBe("hidden");
+    expect(info.mioloRola).toBe("auto");
+    expect(info.largura).toBe("thin");
+    expect(info.cor).not.toBe("auto");
+  }
 });

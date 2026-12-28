@@ -689,3 +689,8 @@ html[data-style="natal"] { background: var(--bg); }
 }
 [data-style="natal"] .rev-tipo, [data-style="natal"] .rev-filtro-tipo, [data-style="natal"] .admin-contagem { border-radius: 0; }
 [data-style="natal"] .rev-filtro-tipo { border: 3px solid var(--natal-outline); }
+
+[data-style="natal"] .rev-rolagem { scrollbar-color: var(--natal-green) var(--surface); }
+[data-style="natal"] .rev-rolagem::-webkit-scrollbar-track { background: var(--surface); margin: 0; border-left: 3px solid var(--natal-outline); }
+[data-style="natal"] .rev-rolagem::-webkit-scrollbar-thumb { background: var(--natal-green); border: 3px solid var(--natal-outline); border-radius: 0; }
+[data-style="natal"] .rev-rolagem::-webkit-scrollbar-thumb:hover { background: var(--natal-gold); }

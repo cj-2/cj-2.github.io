@@ -18,6 +18,7 @@
       </button>
     </aside>
     <aside id="revisao-lista-painel" class="rev-painel rev-painel-lista" aria-label="Correções a fazer em cada post" hidden>
+      <div class="rev-rolagem">
       <button type="button" class="rev-fechar" aria-label="Fechar painel de revisões">×</button>
       <p class="rev-resumo">
         <strong>Correções por post</strong>:
@@ -37,6 +38,7 @@
           </li>
         {{ end }}
       </ul>
+      </div>
     </aside>
     {{ $js := resources.Get "js/admin.js" | js.Build (dict "minify" false) | fingerprint }}
     <script src="{{ $js.RelPermalink }}" defer></script>

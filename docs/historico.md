@@ -25,6 +25,10 @@ post. Agora, em tela larga, a lista abre ao lado (`body:has(#revisao-painel:not(
 para a direita); em tela estreita a do post fica por cima. Lição: duas janelas `position: fixed` no mesmo
 canto sempre disputam; decida a posição de cada uma junto, não uma de cada vez.
 
+**Rolagem:** a barra de rolagem estava na própria janela e cobria o canto arredondado; agora a janela só recorta
+(`overflow: hidden`) e o miolo `.rev-rolagem` rola, com barra fina nas cores de cada estilo. Dica: o Playwright
+esconde as barras de rolagem por padrão (`--hide-scrollbars`); para ver a real num screenshot, ignore esse argumento.
+
 **O que dá para aprender:** num tema com vários estilos, um componente novo só está pronto quando aparece
 nos grupos de seletores de **cada** estilo (e nos testes). Reaproveitar uma classe existente (`.controles`)
 dá o visual certo de graça. E recurso estático sem hash no nome pode ficar velho no navegador.

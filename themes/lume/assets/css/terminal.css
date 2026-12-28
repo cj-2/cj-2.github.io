@@ -252,3 +252,5 @@
 [data-style="terminal"] .rev-filtro-tipo,
 [data-style="terminal"] .rev-tipo { border-radius: 4px; }
 [data-style="terminal"] .rev-painel { border-radius: 6px; box-shadow: none; }
+
+[data-style="terminal"] .rev-rolagem::-webkit-scrollbar-thumb { border-radius: 4px; }

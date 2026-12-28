@@ -1097,11 +1097,21 @@ a.externo::after {
    nunca passa da altura da tela e rola por dentro. */
 .rev-painel {
   position: fixed; z-index: 20; left: 0.75rem; bottom: 4.6rem; /* deixa o menu administrativo livre embaixo */
-  width: min(26rem, calc(100vw - 1.5rem)); max-height: min(70vh, calc(100vh - 5.6rem)); overflow-y: auto;
-  padding: 0.75rem 1rem; font-size: 0.9rem;
+  display: flex; flex-direction: column; overflow: hidden; /* a janela só recorta: o canto arredondado fica inteiro */
+  width: min(26rem, calc(100vw - 1.5rem)); max-height: min(70vh, calc(100vh - 5.6rem));
+  font-size: 0.9rem;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   box-shadow: 0 8px 28px rgb(0 0 0 / 0.25);
 }
+/* Quem rola é o miolo, por dentro da janela: a barra de rolagem nunca cobre a borda arredondada. */
+.rev-rolagem {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0.75rem 1rem;
+  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+}
+.rev-rolagem::-webkit-scrollbar { width: 0.6rem; }
+.rev-rolagem::-webkit-scrollbar-track { background: transparent; margin: 0.4rem 0; }
+.rev-rolagem::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; border: 2px solid var(--surface); }
+.rev-rolagem::-webkit-scrollbar-thumb:hover { background: var(--muted); }
 .rev-fechar {
   position: sticky; top: 0; float: right; margin: -0.4rem -0.6rem 0 0.5rem;
   width: 1.6rem; height: 1.6rem; line-height: 1; font-size: 1.1rem; cursor: pointer;
@@ -1117,7 +1127,7 @@ a.externo::after {
 .rev-minimizar .rev-minimizar-volta, .rev-painel[data-minimizado="true"] .rev-minimizar-icone { display: none; }
 .rev-painel[data-minimizado="true"] .rev-minimizar-volta { display: inline; }
 /* minimizada: fica só o resumo com as contagens e os dois ícones; o texto continua marcado */
-.rev-painel[data-minimizado="true"] { width: min(20rem, calc(100vw - 1.5rem)); overflow-y: visible; }
+.rev-painel[data-minimizado="true"] { width: min(20rem, calc(100vw - 1.5rem)); }
 .rev-painel[data-minimizado="true"] .rev-corpo, .rev-painel[data-minimizado="true"] .rev-so-dev { display: none; }
 .rev-painel[data-minimizado="true"] .rev-resumo { margin: 0; }
 /* Duas janelas, dois assuntos: a da revisão do post (a que está em uso) e a lista de revisões dos posts.
