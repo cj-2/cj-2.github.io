@@ -14,55 +14,38 @@ intocável: o agente só sugere.
 2. No `hugo server`, o post que tem esse arquivo ganha o botão **Modo de revisão** logo abaixo do título.
 3. Ao ligar o botão:
    - abre uma **janela flutuante** (canto de baixo à esquerda, fixa na tela mesmo rolando, com rolagem
-     própria e botão × para fechar) com a **lista de todas as sugestões**, até as já aplicadas e as
-     descartadas (é o histórico);
+     própria e botão × para fechar) com a **lista de todas as sugestões**, em qualquer situação;
    - o **trecho** de cada sugestão aberta fica **marcado dentro do texto** (sublinhado ondulado);
    - "Ver no texto" leva até a marca; clicar numa marca destaca a sugestão na lista;
    - ao desligar, o texto volta ao que era (nada é gravado, as marcas são só enfeite).
-4. A janela tem **filtros**: botões de status (**Abertas**, **Aplicadas**, **Descartadas**, ligados/desligados)
-   e um seletor de **tipo** (os tipos que existem no arquivo, mais "Sem tipo"). O filtro vale para a lista
-   **e para as marcas no texto** (filtrar por `crase` deixa só as marcas de crase). O resumo do topo
-   continua contando todas. Um quarto botão, **Trecho sumiu**, deixa só as abertas cujo trecho não está
-   mais no texto (veja abaixo). "Limpar filtros" aparece quando algo está filtrado, e os filtros sobrevivem
-   ao recarregamento da página (`sessionStorage`).
-5. Com o **servidor local** ligado (próxima seção), cada sugestão ganha botões **Marcar como aplicada**,
-   **Descartar** e **Reabrir**, que mudam o `status` direto no `revisoes.json`.
+4. **A situação de cada sugestão vem do texto, não do arquivo.** Ninguém "marca" nada: o `revisao.js` olha o
+   artigo na hora em que a página carrega e classifica cada sugestão:
+
+   | Situação | Quando |
+   |---|---|
+   | **Aberta** | o `trecho` ainda está no texto |
+   | **Aceita** | o `trecho` sumiu **e** o texto da `sugestao` apareceu no artigo (você corrigiu como sugerido) |
+   | **Modificada pelo autor** | o `trecho` sumiu **e** a `sugestao` também não está lá (você mudou para outra coisa) |
+
+   Editou o texto? O `hugo server` recarrega a página e as situações se atualizam sozinhas. (O trecho
+   tem prioridade: se ele ainda está no texto, a sugestão é aberta mesmo que o texto da sugestão exista
+   em outro lugar.)
+5. A janela tem **filtros**: botões de situação (**Abertas**, **Aceitas**, **Modificadas pelo autor**,
+   ligados/desligados) e um seletor de **tipo** (os tipos que existem no arquivo, mais "Sem tipo"). O
+   filtro vale para a lista **e para as marcas no texto** (filtrar por `crase` deixa só as marcas de
+   crase). O resumo do topo continua contando todas ("4 abertas, 1 aceita, 2 modificadas pelo autor").
+   "Limpar filtros" aparece quando algo está filtrado, e os filtros sobrevivem ao recarregamento da
+   página (`sessionStorage`).
 6. **No site publicado nada disso existe**: nem o botão, nem a lista, nem o arquivo.
 
-O modo de revisão **não altera o texto do post**: quem corrige é o dono, no `index.md`.
+O modo de revisão **não altera o texto do post** e **não grava nada**: quem corrige é o dono, no
+`index.md`, e a tela só reflete o que ele escreveu.
 
-## Marcar como aplicada ou descartada pelo navegador
-
-O navegador **não consegue gravar arquivos**, e o `hugo server` só serve páginas. Por isso existe um
-servidorzinho à parte, `scripts/revisao_servidor.py` (só a biblioteca padrão do Python). Rode-o
-**ao lado** do `hugo server`, em outro terminal:
-
-```bash
-python scripts/revisao_servidor.py            # porta 1314 (mude com --porta)
-```
-
-- Com ele ligado, a janela da revisão diz "Servidor da revisão ligado" e mostra os botões. Clicar
-  manda `POST /status` com `{post, id, status}`; o servidor muda o `status` e o `atualizada_em`
-  daquela sugestão, regrava o arquivo e devolve a sugestão. A tela se atualiza sozinha (selo,
-  marca no texto, contagem, data) e o `hugo server` recarrega a página; o modo de revisão
-  **continua ligado** depois do recarregamento (o `sessionStorage` guarda isso).
-- **A tela não pisca ao gravar.** O `hugo server` costuma recarregar a página quando um arquivo muda, e o
-  `revisoes.json` é um deles. Como o `revisao.js` já atualizou a tela, o aviso de recarga (livereload) é
-  descartado por 4 segundos depois de cada gravação (`revisao-recarga.js`). Editar o texto do post
-  continua recarregando normalmente. Detalhe importante: esse script roda **sem `defer`**, porque o
-  `livereload.js` do Hugo guarda o `window.WebSocket` quando executa e precisamos embrulhá-lo antes.
-- Desligado, a janela explica como ligar e não mostra os botões. O resto (marcar o texto, ver a
-  lista) funciona igual.
-- Mudar para o status que a sugestão já tem não mexe em nada (a data não é atualizada à toa).
-  Reabrir é só mudar para `aberta`. Nada é apagado: o histórico continua no arquivo.
-- Se o servidor estiver em outra porta: `[params.revisao] servidor = "http://127.0.0.1:1400"` no `hugo.toml`.
-- **Segurança** (é um servidor que escreve em disco): escuta só em `127.0.0.1`; só atende páginas
-  de `localhost` (cabeçalho `Origin`) com `Host` de localhost (contra *DNS rebinding*); só mexe em
-  `content/posts/<pasta>/revisoes.json`, nunca no texto dos posts nem em outro caminho (o nome da pasta
-  é validado); e grava de forma atômica (arquivo temporário + troca), então uma falha não deixa o
-  JSON pela metade. O deploy não o chama: ele só existe no seu computador.
-- Por que um servidor em vez da API de arquivos do navegador? Funciona em qualquer navegador, não
-  pede permissão a cada sessão e a regra de validação fica num lugar só, testada em Python.
+> **Sobre a API que existiu:** uma versão anterior tinha um servidor local (`scripts/revisao_servidor.py`)
+> com botões para marcar sugestões como aplicadas ou descartadas, gravando um `status` no JSON. Foi
+> removido: o texto já diz o que aconteceu, e assim não há dois lugares para manter em sincronia. Se
+> um dia voltar a fazer sentido (por exemplo, para "descartar" de propósito uma sugestão que o autor
+> não quer seguir), a ideia está no histórico do git e em `docs/historico.md`.
 
 ## O formato do `revisoes.json`
 
@@ -77,9 +60,7 @@ python scripts/revisao_servidor.py            # porta 1314 (mude com --porta)
       "tipo": "crase",
       "motivo": "ir a + a loja",
       "ocorrencia": 1,
-      "status": "aberta",
-      "criada_em": "2026-12-26T10:00:00-03:00",
-      "atualizada_em": "2026-12-26T18:00:00-03:00"
+      "criada_em": "2026-12-26T10:00:00-03:00"
     }
   ]
 }
@@ -93,23 +74,18 @@ python scripts/revisao_servidor.py            # porta 1314 (mude com --porta)
 | `tipo` | não | uma palavra: crase, acentuação, concordância, regência, pontuação, digitação... |
 | `motivo` | não | uma frase curta. |
 | `ocorrencia` | não | se o trecho se repete no texto, qual repetição vale (1, 2, 3...). O padrão é a primeira. |
-| `status` | não | `aberta` (padrão), `aplicada` (o dono corrigiu) ou `descartada` (o dono decidiu manter como está). |
-| `criada_em`, `atualizada_em` | não | datas ISO. A segunda é a de quando o `status` mudou. |
+| `criada_em` | não | data ISO de quando a sugestão foi levantada. |
+| `conferencia` | não | a segunda leitura (veja a seção da skill). |
 
-**O histórico é o próprio arquivo:** sugestão resolvida **não se apaga**, muda de `status`. Assim a
-lista mostra tudo o que já foi levantado e o que aconteceu com cada coisa. Se o dono reescrever um
-trecho de uma sugestão aberta, ela continua na lista (em vez de sumir sem explicação), com um destes avisos:
+Os campos `status` e `atualizada_em` do formato antigo, se ainda estiverem em algum arquivo, são
+**ignorados**: a situação vem do texto.
 
-- **"Parece já corrigida"**: o trecho sumiu **e** o texto da `sugestao` aparece no artigo, ou seja, você
-  provavelmente já corrigiu. É só um palpite: o status não muda sozinho. Com o servidor local ligado,
-  "Marcar como aplicada" confirma num clique.
-- **"O trecho não está mais no texto"**: o trecho sumiu e a sugestão também não aparece (a frase foi
-  reescrita de outro jeito). Decida se aplicou ou descarta.
-
-O filtro **Trecho sumiu** mostra só essas duas situações, para você resolver tudo de uma vez.
+**O histórico é o próprio arquivo:** sugestão nenhuma é apagada. Como a situação sai do texto, uma
+sugestão aceita ou modificada continua na lista (com selo e um aviso explicando o que aconteceu) em
+vez de sumir sem explicação.
 
 O build **falha com uma mensagem clara** (dizendo o post e a sugestão) se faltar `id`, `trecho` ou
-`sugestao`, ou se o `status` não for um dos três. É melhor errar alto do que esconder uma sugestão.
+ou `sugestao`. É melhor errar alto do que esconder uma sugestão.
 
 ## Como é feito (e por quê)
 
@@ -123,7 +99,7 @@ O build **falha com uma mensagem clara** (dizendo o post e a sugestão) se falta
   `config/<ambiente>/` se juntam ao `hugo.toml` conforme o ambiente (`development` no `hugo server`,
   `production` no `hugo`, mesmo com `-D`).
 - **`themes/lume/assets/js/revisao.js`**: liga o botão, marca e desmarca o texto. A conta "onde está
-  o trecho?" (`textoComMapa`, `localizarTrecho`, `situacaoDaSugestao`) fica em `logica.js`, que
+  o trecho?" (`textoComMapa`, `localizarTrecho`, `situacaoDaSugestao`, os filtros) fica em `logica.js`, que
   não mexe na tela e por isso é testada em `tests/unit`. Ele só procura dentro de `.prose` (o texto
   do post).
 - **Marcar texto que atravessa vários elementos**: o trecho é procurado no texto todo concatenado; a
@@ -139,19 +115,19 @@ A skill (`.claude/skills/revisar/SKILL.md`) e o script `revisoes.py` (só biblio
 
 - `listar`: os posts, com o `hash` do texto atual, se ele **mudou** desde a última revisão e quantas
   sugestões há. A "última revisão" é a última entrada de `rodadas` no próprio JSON.
-- `anteriores <pasta>`: **todas** as sugestões do post (abertas, aplicadas e descartadas) e se o trecho
-  ainda está no texto, para o agente não repetir nada.
+- `anteriores <pasta>`: **todas** as sugestões do post, com a `situacao` (aberta, aceita ou modificada,
+  calculada pelo texto como na tela), para o agente não repetir nada.
 - `gravar <pasta>`: recebe um JSON pela entrada padrão e **acrescenta** as sugestões ao arquivo.
 
 Travas do `gravar`:
-- só **acrescenta**: nunca apaga nem muda o que já existe (o `status` é do dono) e nunca toca no `index.md`;
-- cria `id` (`s1`, `s2`...), `status: "aberta"` e `criada_em`; e registra uma **rodada** em `rodadas`
+- só **acrescenta**: nunca apaga nem muda o que já existe e nunca toca no `index.md`;
+- cria `id` (`s1`, `s2`...) e `criada_em`; e registra uma **rodada** em `rodadas`
   (data, hash do texto, resumo, ids novos, se houve segunda leitura);
 - o `trecho` precisa existir no texto **como aparece na página**: o script tira a marcação do Markdown
   do artigo (`**`, `_`, links, títulos, listas...) antes de procurar. É uma aproximação (não roda o
   Hugo); a tela é quem decide. Trecho copiado com `**` é recusado com uma dica;
 - trecho que se repete exige um trecho mais longo ou o campo `ocorrencia`;
-- ignora (e avisa) a sugestão que **já existe** e qualquer trecho que o dono **descartou** antes;
+- ignora (e avisa) a sugestão que **já existe**;
 - se o `revisoes.json` existente estiver inválido, não o sobrescreve;
 - grava de forma atômica (arquivo temporário + troca).
 
@@ -169,7 +145,6 @@ Exemplo de uma sugestão gravada pelo script:
   "sugestao": "Depois que cheguei",
   "motivo": "na norma-padrão não se usa \"de\" aqui",
   "tipo": "regência",
-  "status": "aberta",
   "criada_em": "2026-12-26T21:00:00-03:00",
   "conferencia": { "veredito": "duvidosa", "comentario": "Pode ser a voz do autor." }
 }
@@ -181,24 +156,23 @@ A revisão dos **textos do site** (`hugo.toml`, `data/*.json`, templates) que ex
 ## Post de exemplo
 
 `content/posts/9990-exemplo-de-revisao/` (é rascunho, só aparece no `hugo server -D`) tem um texto
-com erros de propósito e um `revisoes.json` com sugestões de todos os tipos: abertas, uma aplicada,
-uma descartada e uma aberta cujo trecho já não existe. Serve para desenvolver e testar a tela.
+com erros de propósito e um `revisoes.json` com sugestões abertas, uma já aceita e uma cujo trecho
+sumiu para algo diferente. Serve para desenvolver e testar a tela.
 
 ## Testes
 
-- `tests/unit/logica.test.mjs`: as funções puras (achar trecho, ignorar quebra de linha, `ocorrencia`, filtros).
+- `tests/unit/logica.test.mjs`: as funções puras (achar trecho, ignorar quebra de linha, `ocorrencia`, a situação, filtros, contagem).
 - `tests/render/revisao-no-texto.test.mjs`: botão e lista só em desenvolvimento; nada (nem o JSON) em
-  produção; build que falha com JSON errado.
-- `tests/e2e/revisao.spec.js`: ligar, marcar, desligar sem deixar rastro, "Ver no texto", sugestão sem lugar, janela flutuante.
-- `tests/python/test_revisao_servidor.py`: a regra de mudar o status, a validação do nome do post, as origens
-  permitidas e o servidor de verdade (porta livre, post fictício).
-- `tests/e2e/revisao-gravar.spec.js`: os botões com o servidor ligado (gravam o JSON), desligado e com erro.
-  O `helpers/servidor-e2e.mjs` sobe o `revisao_servidor.py` na porta 1397 junto com o Hugo de teste.
+  produção; build que falha com JSON errado; `status` antigo ignorado.
+- `tests/e2e/revisao.spec.js`: ligar, marcar, desligar sem deixar rastro, "Ver no texto", aberta/aceita/modificada,
+  janela flutuante, filtros.
 - `tests/python/test_revisoes.py`: o script da skill (`listar`, `anteriores`, `gravar`, o texto plano, a segunda leitura).
-- Dados fictícios em `tests/fixtures/content/posts/com-revisao/` (e `-gravar`, `-corrigida`).
+- Dados fictícios em `tests/fixtures/content/posts/com-revisao/` (s1 a s4 abertas, s5 aceita, s6 e s7 modificadas).
 
 ## Próximos passos (ainda não feitos)
 
 - Revisão dos textos do site (a ideia anterior de revisar `hugo.toml`, `data/*.json` e templates) não
   foi migrada.
 - Mostrar na janela o `resumo` da última rodada.
+- Um jeito de "descartar de propósito" uma sugestão que o autor não quer seguir (hoje ela fica como
+  aberta enquanto o trecho existir).

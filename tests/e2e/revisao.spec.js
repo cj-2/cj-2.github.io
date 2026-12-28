@@ -1,7 +1,8 @@
 // Revisão no texto (só em desenvolvimento): o botão "Modo de revisão" marca, dentro do artigo, os
-// trechos das sugestões abertas; a lista mostra todas (até as aplicadas e descartadas). O post
-// fictício `com-revisao` tem 7 sugestões: 5 abertas (uma com o trecho quebrado em duas linhas, uma
-// que escolhe a 2ª ocorrência de "banana" e uma cujo trecho não existe mais), 1 aplicada e 1 descartada.
+// trechos das sugestões abertas; a lista mostra todas. A situação sai do TEXTO, não do JSON: o post
+// fictício `com-revisao` tem 7 sugestões: s1-s4 abertas (s3 com o trecho quebrado em duas linhas, s4
+// escolhendo a 2ª ocorrência de "banana"), s5 aceita (o texto da sugestão está no artigo) e s6 e s7
+// modificadas pelo autor (o trecho sumiu e a sugestão também não está lá).
 import { test, expect } from "./base.js";
 
 const POST = "/posts/com-revisao/";
@@ -48,15 +49,27 @@ test("'ocorrencia' escolhe qual repetição marcar (a 2ª banana)", async ({ pag
   expect(antesDaMarca).toBeGreaterThan(primeira);
 });
 
-test("aplicadas, descartadas e sugestão sem lugar não são marcadas, mas continuam na lista", async ({ page }) => {
+test("aceitas e modificadas não são marcadas, mas continuam na lista com o selo e o aviso certos", async ({ page }) => {
   await page.goto(POST);
   await botao(page).click();
   await expect(page.locator(".rev-item")).toHaveCount(7);
   for (const id of ["s5", "s6", "s7"]) await expect(page.locator(`mark.rev-marca[data-id="${id}"]`)).toHaveCount(0);
-  await expect(page.locator('.rev-item[data-id="s5"]')).toContainText("Aplicada");
-  await expect(page.locator('.rev-item[data-id="s6"]')).toContainText("Descartada");
-  await expect(page.locator('.rev-item[data-id="s7"] .rev-aviso')).toBeVisible();
-  await expect(page.locator('.rev-item[data-id="s7"] .rev-aviso')).toContainText("não está mais no texto");
+  await expect(page.locator('.rev-item[data-id="s1"]')).toHaveAttribute("data-situacao", "aberta");
+  await expect(page.locator('.rev-item[data-id="s5"]')).toHaveAttribute("data-situacao", "aceita");
+  await expect(page.locator('.rev-item[data-id="s5"] .rev-selo')).toHaveText("Aceita");
+  await expect(page.locator('.rev-item[data-id="s5"] .rev-aviso')).toContainText("corrigiu como sugerido");
+  for (const id of ["s6", "s7"]) {
+    await expect(page.locator(`.rev-item[data-id="${id}"]`)).toHaveAttribute("data-situacao", "modificada");
+    await expect(page.locator(`.rev-item[data-id="${id}"] .rev-selo`)).toHaveText("Modificada pelo autor");
+    await expect(page.locator(`.rev-item[data-id="${id}"] .rev-aviso`)).toContainText("mudou para outra coisa");
+  }
+  await expect(page.locator('.rev-item[data-id="s1"] .rev-aviso')).toBeHidden();
+});
+
+test("o resumo conta as sugestões por situação", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  await expect(page.locator(".rev-contagens")).toHaveText("4 abertas, 1 aceita, 2 modificadas pelo autor");
 });
 
 test("desligar tira as marcas e devolve o texto exatamente como era", async ({ page }) => {
@@ -83,8 +96,7 @@ test("só quem tem trecho no texto ganha o 'Ver no texto'", async ({ page }) => 
   await page.goto(POST);
   await botao(page).click();
   await expect(page.locator('.rev-item[data-id="s1"] .rev-ir')).toBeVisible();
-  await expect(page.locator('.rev-item[data-id="s5"] .rev-ir')).toBeHidden();
-  await expect(page.locator('.rev-item[data-id="s7"] .rev-ir')).toBeHidden();
+  for (const id of ["s5", "s6", "s7"]) await expect(page.locator(`.rev-item[data-id="${id}"] .rev-ir`)).toBeHidden();
 });
 
 test("post sem revisoes.json não tem botão de revisão", async ({ page }) => {
@@ -121,41 +133,16 @@ test("o botão de fechar da janela desliga o modo de revisão", async ({ page })
   await expect(marcas(page)).toHaveCount(0);
 });
 
-// O `hugo server` manda "reload" quando o revisoes.json muda; o revisao-recarga.js descarta esse aviso
-// por alguns segundos depois de uma gravação (senão a tela pisca). O livereload.js de verdade não roda
-// nos testes (o servidor sobe com --disableLiveReload), então aqui um WebSocket falso faz o papel dele.
-test("o aviso de reload do livereload é descartado logo depois de uma gravação, e só ele", async ({ page }) => {
-  let servidor;
-  await page.routeWebSocket(/livereload/, (ws) => { servidor = ws; });
-  await page.goto(POST);
-  await page.evaluate(() => {
-    window.__recebidas = [];
-    const s = new WebSocket("ws://127.0.0.1:1399/livereload");
-    s.onmessage = (e) => window.__recebidas.push(JSON.parse(e.data).command);
-  });
-  await expect.poll(() => !!servidor).toBe(true);
-  const reload = JSON.stringify({ command: "reload", path: "/posts/x/" });
-  const hello = JSON.stringify({ command: "hello", protocols: [] });
-
-  servidor.send(reload); // sem gravação recente: o reload passa (o autor editou o texto, por exemplo)
-  await expect.poll(() => page.evaluate(() => window.__recebidas)).toEqual(["reload"]);
-
-  await page.evaluate(() => window.revisaoSilenciarRecarga());
-  servidor.send(reload); // logo depois de gravar: descartado
-  servidor.send(hello); // outras mensagens passam
-  await expect.poll(() => page.evaluate(() => window.__recebidas)).toEqual(["reload", "hello"]);
-});
-
-// ---- Filtros da janela (status e tipo) ----
-const filtroStatus = (page, nome) => page.locator(".rev-filtros").getByRole("button", { name: nome });
+// ---- Filtros da janela (situação e tipo) ----
+const filtroSituacao = (page, nome) => page.locator(".rev-filtros").getByRole("button", { name: nome });
 const filtroTipo = (page) => page.locator(".rev-filtro-tipo");
 const visiveis = (page) => page.locator(".rev-item:visible");
 const ids = async (page) => (await visiveis(page).evaluateAll((lis) => lis.map((l) => l.dataset.id)));
 
-test("os filtros começam livres: três botões de status ligados, tipo 'Todos' e todas as sugestões à vista", async ({ page }) => {
+test("os filtros começam livres: três botões de situação ligados, tipo 'Todos' e todas as sugestões à vista", async ({ page }) => {
   await page.goto(POST);
   await botao(page).click();
-  for (const nome of ["Abertas", "Aplicadas", "Descartadas"]) await expect(filtroStatus(page, nome)).toHaveAttribute("aria-pressed", "true");
+  for (const nome of ["Abertas", "Aceitas", "Modificadas pelo autor"]) await expect(filtroSituacao(page, nome)).toHaveAttribute("aria-pressed", "true");
   await expect(filtroTipo(page)).toHaveValue("todos");
   expect(await ids(page)).toEqual(["s1", "s2", "s3", "s4", "s5", "s6", "s7"]);
 });
@@ -167,23 +154,23 @@ test("o seletor de tipo lista os tipos que existem (sem repetir) e 'Sem tipo'", 
   expect(opcoes).toEqual(["Todos os tipos", "acentuação", "concordância", "crase", "digitação", "outro", "Sem tipo"]);
 });
 
-test("desligar um status esconde essas sugestões da lista", async ({ page }) => {
+test("desligar uma situação esconde essas sugestões da lista", async ({ page }) => {
   await page.goto(POST);
   await botao(page).click();
-  await filtroStatus(page, "Aplicadas").click();
-  await expect(filtroStatus(page, "Aplicadas")).toHaveAttribute("aria-pressed", "false");
+  await filtroSituacao(page, "Aceitas").click();
+  await expect(filtroSituacao(page, "Aceitas")).toHaveAttribute("aria-pressed", "false");
   expect(await ids(page)).toEqual(["s1", "s2", "s3", "s4", "s6", "s7"]);
-  await filtroStatus(page, "Descartadas").click();
-  expect(await ids(page)).toEqual(["s1", "s2", "s3", "s4", "s7"]);
+  await filtroSituacao(page, "Modificadas pelo autor").click();
+  expect(await ids(page)).toEqual(["s1", "s2", "s3", "s4"]);
 });
 
 test("o filtro também vale para as marcas no texto: sem 'Abertas' o texto fica sem marcas", async ({ page }) => {
   await page.goto(POST);
   await botao(page).click();
   await expect(marcas(page)).not.toHaveCount(0);
-  await filtroStatus(page, "Abertas").click();
+  await filtroSituacao(page, "Abertas").click();
   await expect(marcas(page)).toHaveCount(0);
-  await filtroStatus(page, "Abertas").click();
+  await filtroSituacao(page, "Abertas").click();
   await expect(page.locator('mark.rev-marca[data-id="s1"]')).toHaveCount(1);
 });
 
@@ -205,10 +192,10 @@ test("sem nenhuma sugestão nos filtros aparece um aviso; ele some quando o filt
   await botao(page).click();
   await expect(page.locator(".rev-vazio")).toBeHidden();
   await filtroTipo(page).selectOption("crase");
-  await filtroStatus(page, "Abertas").click();
+  await filtroSituacao(page, "Abertas").click();
   await expect(page.locator(".rev-vazio")).toBeVisible();
   await expect(page.locator(".rev-vazio")).toContainText("Nenhuma sugestão");
-  await filtroStatus(page, "Abertas").click();
+  await filtroSituacao(page, "Abertas").click();
   await expect(page.locator(".rev-vazio")).toBeHidden();
 });
 
@@ -224,13 +211,22 @@ test("os filtros sobrevivem ao recarregamento da página (e 'Limpar filtros' vol
   await page.goto(POST);
   await botao(page).click();
   await filtroTipo(page).selectOption("crase");
-  await filtroStatus(page, "Aplicadas").click();
+  await filtroSituacao(page, "Aceitas").click();
   await page.reload();
   await expect(botao(page)).toHaveAttribute("aria-pressed", "true");
   await expect(filtroTipo(page)).toHaveValue("crase");
-  await expect(filtroStatus(page, "Aplicadas")).toHaveAttribute("aria-pressed", "false");
+  await expect(filtroSituacao(page, "Aceitas")).toHaveAttribute("aria-pressed", "false");
   expect(await ids(page)).toEqual(["s1"]);
   await page.getByRole("button", { name: "Limpar filtros" }).click();
   await expect(filtroTipo(page)).toHaveValue("todos");
   expect((await ids(page)).length).toBe(7);
+});
+
+test("só as modificadas pelo autor: a lista mostra as que sumiram para algo diferente, sem marcas no texto", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  await filtroSituacao(page, "Abertas").click();
+  await filtroSituacao(page, "Aceitas").click();
+  expect(await ids(page)).toEqual(["s6", "s7"]);
+  await expect(marcas(page)).toHaveCount(0);
 });

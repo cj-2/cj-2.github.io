@@ -12,3 +12,5 @@ Voce sabe que o teste precisa de um segundo parágrafo. Aqui o trecho quebra
 de linha no meio do texto.
 
 Este parágrafo não tem nenhuma sugestão. A palavra banana aparece aqui, e banana de novo.
+
+O autor já deixou esta frase corrigida e a outra ele reescreveu por conta própria.

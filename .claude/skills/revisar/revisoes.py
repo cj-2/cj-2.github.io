@@ -11,15 +11,17 @@ no "Modo de revisão" do `hugo server` (ver docs/16-revisoes.md). Comandos (da r
       versão atual do texto e se ele mudou desde a última revisão, e quantas sugestões há.
 
   python .claude/skills/revisar/revisoes.py anteriores <pasta-do-artigo>
-      Mostra TODAS as sugestões que o artigo já tem (abertas, aplicadas, descartadas) e se o trecho
-      ainda está no texto. O que o dono descartou não deve ser sugerido de novo.
+      Mostra TODAS as sugestões que o artigo já tem e a situação de cada uma, calculada pelo texto
+      de agora: "aberta" (o trecho ainda está lá), "aceita" (o trecho sumiu e o texto da sugestão
+      apareceu) ou "modificada" (o trecho sumiu e a sugestão também não está lá: o dono mudou para
+      outra coisa). Não repita o que já foi sugerido.
 
   python .claude/skills/revisar/revisoes.py gravar <pasta-do-artigo>
       Lê da entrada padrão um JSON {"resumo": "...", "sugestoes": [{"trecho", "sugestao", "motivo",
       "tipo", "ocorrencia"}]} e ACRESCENTA as sugestões ao revisoes.json (cria o arquivo se não
       existir). Opcional: "segunda_leitura": true, e em cada sugestão "conferencia": {"veredito":
       confirmada|ajustada|duvidosa|nova, "comentario", "original"}. Confere que cada trecho existe
-      MESMO no texto da página; id, status ("aberta") e datas são postos aqui, nunca inventados.
+      MESMO no texto da página; id e data são postos aqui, nunca inventados.
       Nunca apaga nem altera o que já está no arquivo. Se algo estiver errado, não grava nada.
 """
 import argparse
@@ -148,8 +150,12 @@ def gravar_revisoes(arquivo, dados):
         raise
 
 
-def status_de(sugestao):
-    return sugestao.get("status") or "aberta"
+def situacao_de(sugestao, texto):
+    """"aberta", "aceita" ou "modificada", olhando o texto de agora (já normalizado). O campo
+    "status" de arquivos antigos é ignorado: o que vale é o que está escrito no artigo."""
+    if normalizar(str(sugestao.get("trecho", ""))) in texto:
+        return "aberta"
+    return "aceita" if normalizar(str(sugestao.get("sugestao", ""))) in texto else "modificada"
 
 
 # ---------------------------------------------------------------- comandos
@@ -166,6 +172,7 @@ def listar():
             "tipo": tipo_do_post(fm),
         }
         ultimo, sugestoes = None, []
+        texto = texto_do_artigo(pasta)
         try:
             dados = ler_revisoes(pasta)
             if dados:
@@ -180,7 +187,7 @@ def listar():
             "hash_ultima_revisao": ultimo,
             "mudou": atual != ultimo,
             "sugestoes_total": len(sugestoes),
-            "sugestoes_abertas": sum(1 for s in sugestoes if status_de(s) == "aberta"),
+            "sugestoes_abertas": sum(1 for s in sugestoes if situacao_de(s, texto) == "aberta"),
         })
         saida.append(item)
     print(json.dumps(saida, ensure_ascii=False, indent=2))
@@ -197,7 +204,7 @@ def anteriores(pasta):
     for s in (dados or {}).get("sugestoes", []):
         itens.append({
             "id": s.get("id"),
-            "status": status_de(s),
+            "situacao": situacao_de(s, texto),
             "trecho": s.get("trecho"),
             "sugestao": s.get("sugestao"),
             "tipo": s.get("tipo", ""),
@@ -317,14 +324,13 @@ def gravar(pasta):
     numero = proximo_id(dados["sugestoes"])
     for s in novas:
         repetida = next((e for e in dados["sugestoes"] if normalizar(str(e.get("trecho", ""))) == s["trecho"]
-                         and (normalizar(str(e.get("sugestao", ""))) == s["sugestao"] or status_de(e) == "descartada")), None)
+                         and normalizar(str(e.get("sugestao", ""))) == s["sugestao"]), None)
         if repetida:
-            motivo = "já existia" if normalizar(str(repetida.get("sugestao", ""))) == s["sugestao"] else "você descartou esse trecho antes"
-            ignoradas.append(f"ignorada ({motivo} como {repetida.get('id')}): {s['trecho']!r}")
+            ignoradas.append(f"ignorada (já existia como {repetida.get('id')}): {s['trecho']!r}")
             continue
         s_id = f"s{numero}"
         numero += 1
-        dados["sugestoes"].append({"id": s_id, **s, "status": "aberta", "criada_em": momento})
+        dados["sugestoes"].append({"id": s_id, **s, "criada_em": momento})
         ids.append(s_id)
 
     dados.setdefault("rodadas", []).append({

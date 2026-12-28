@@ -5,6 +5,29 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-28 — A situação da sugestão passa a vir do texto (e a API sai)
+
+**O quê:** o modo de revisão deixou de depender de um `status` gravado. Agora o `revisao.js` olha o texto
+da página e classifica cada sugestão: **aberta** (o trecho ainda está lá), **aceita** (o trecho sumiu e o
+texto da sugestão apareceu) ou **modificada pelo autor** (o trecho sumiu e a sugestão também não está
+lá). Saíram o servidor local `scripts/revisao_servidor.py`, os botões "Marcar como aplicada/Descartar/
+Reabrir", o `revisao-recarga.js` (que só existia para a tela não piscar ao gravar), o parâmetro
+`[params.revisao] servidor` e o filtro "Trecho sumiu" (as duas situações dele agora são "aceita" e
+"modificada"). O `revisoes.py` não grava mais `status`/`atualizada_em` e `anteriores` devolve a `situacao`
+calculada pelo texto; o campo antigo é ignorado.
+
+**Por quê:** a situação de uma sugestão já está escrita no próprio artigo. Guardar um `status` à parte
+era manter a mesma informação em dois lugares, e eles podiam discordar (foi o que apareceu quando o texto
+era editado). Sem gravar, também não precisa de servidor, de segurança para escrita em disco nem de truque
+para o `hugo server` não recarregar a página.
+
+**O que dá para aprender:** quando uma informação pode ser *derivada* de outra, derive em vez de guardar.
+Menos estado = menos bugs de sincronia. O custo é perder o que não dá para derivar: aqui, "descartar de
+propósito" uma sugestão (o autor viu e quer manter como está) deixou de existir, e a sugestão fica aberta
+enquanto o trecho existir. Está nos próximos passos do `docs/16-revisoes.md`.
+
+---
+
 ## 2026-12-26 — A skill /revisar passa a gravar o revisoes.json
 
 **O quê:** a skill `/revisar` e o `revisoes.py` foram refeitos para o formato novo. `listar` e
