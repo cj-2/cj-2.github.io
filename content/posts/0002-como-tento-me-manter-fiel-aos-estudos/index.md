@@ -57,15 +57,15 @@ Tenho de admitir, muita coisa ficou mais simples e seria idiotice tentar argumen
 
 Não consigo ver vantagem em gerar qualquer tipo de programa desde o nível de estudos ou até mesmo de produção sem orientar os agentes que criem uma documentação "explicativa" da arquitetura, tomadas de decisões importantes e implementações específicas que garantiram o funcionamento de todo o projeto. 
 
-Eu não estou me refiro aqui à apenas _regras de negócio_, ou algo do gênero. Algumas abordagens como o `SDD` já criam algo do tipo, e suprem o objetivo delas. O que tento criar aqui **é um pouco diferente.**
+Eu não estou me referindo aqui a apenas _regras de negócio_, ou algo do gênero. Algumas abordagens como o `SDD` já criam algo do tipo, e suprem o objetivo delas. O que tento criar aqui **é um pouco diferente.**
 
-No meu dia a dia, sempre que começo algo, ou logo após de ter feito alguma coisa sair do papel e funcionar, imponho uma regra direta para que o agente "escreva uma documentação de como as coisas estão funcionando. Quero conseguir aprender com a evolução do projeto, considerando que eu trabalho como desenvolvedor". 
+No meu dia a dia, sempre que começo algo, ou logo após ter feito alguma coisa sair do papel e funcionar, imponho uma regra direta para que o agente "escreva uma documentação de como as coisas estão funcionando. Quero conseguir aprender com a evolução do projeto, considerando que eu trabalho como desenvolvedor". 
 
 Não são sempre essas exatas palavras que entram em meus _prompts_, não replico isso como um pedido perfeito e sim como uma referência, algo que adapto dependendo do projeto e às vezes tenho que repetir mais de uma vez (mesmo estando nas regras). Os agentes têm a mania de deixar de fazer certas coisas quando o contexto aumenta. 
 
-O resultado costuma ser parecido entre os projetos, mudando apenas o formato de estrutura de pastas às vezes, nada surpreendente, mas ajuda! A evolução natural disso é concretizar esse pedi em alguma _skill_ global, mas tenho preguiça e venho empurrando com a barriga. Quando fizer isso, volto aqui e coloco o link do repositório. 
+O resultado costuma ser parecido entre os projetos, mudando apenas o formato de estrutura de pastas às vezes, nada surpreendente, mas ajuda! A evolução natural disso é concretizar esse pedido em alguma _skill_ global, mas tenho preguiça e venho empurrando com a barriga. Quando fizer isso, volto aqui e coloco o link do repositório. 
 
-O lado bom disso tudo, é que o gasto com `tokens` no final é quase irrelevante (não posso provar isso com números, já que não testei, é mais por intuição), e sendo sincero, hoje é o melhor momento para não se preocupar muito com isso. Vamos nos aproveitar da situação e queimar a maior quantidade de `tokens`!
+O lado bom disso tudo é que o gasto com `tokens` no final é quase irrelevante (não posso provar isso com números, já que não testei, é mais por intuição), e sendo sincero, hoje é o melhor momento para não se preocupar muito com isso. Vamos nos aproveitar da situação e queimar a maior quantidade de `tokens`!
 
 ### Exemplo real
 
@@ -100,11 +100,11 @@ Falando em tempo, outra coisa que podemos fazer é tentar economizar nosso tempo
 
 ## Documentações pessoais
 
-Essa outra abordagem, também não é nada muito fora da curva, se trata de criar uma espécie de documentações pessoal à medida que surge a necessidade de entender sobre um novo assunto, linguagem ou ferramenta.
+Essa outra abordagem, também não é nada muito fora da curva, se trata de criar uma espécie de documentação pessoal à medida que surge a necessidade de entender sobre um novo assunto, linguagem ou ferramenta.
 
-A ideia aqui é matar a necessidade de ter de encarar enormes documentações, se gerando o "resumo" do que sei que preciso ~~ou acho que sei~~. 
+A ideia aqui é matar a necessidade de ter de encarar enormes documentações, gerando o "resumo" do que sei que preciso ~~ou acho que sei~~. 
 
-De certa forma, essa abordagem acaba necessitando de um pouco mais de experiência que a anterior, pois a medida que avançamos em um assunto, começamos a entender em qual ponto "falta conhecimento".
+De certa forma, essa abordagem acaba necessitando de um pouco mais de experiência que a anterior, pois à medida que avançamos em um assunto, começamos a entender em qual ponto "falta conhecimento".
 
 Considerando o meu caso (e de outros programadores), depois que aprendemos uma ou duas linguagens de programação, já temos uma boa noção do que precisamos saber para absorver bem mais uma.
 
@@ -118,12 +118,12 @@ Uma grande ressalva aqui, por segurança de todos que estão lendo o artigo (e p
 
 Não confiem 100% nessas documentações geradas pelos agentes de IA, eles podem inventar coisas que não existem e até argumentarem bem, justificando uma informação A ou B que tiraram ~~da bunda~~ de seus treinamentos. 
 
-Usem de base, e sempre que encontrarem algo que não parece certo, ==é bem provável de não esteja mesmo.== 
-Então questionem os textos e comparem com outras fontes, se necessário peça sempre que as suas documentações venham com links de referências e explicações externas de sites confiáveis e oficiais.
+Usem de base, e sempre que encontrarem algo que não parece certo, ==é bem provável que não esteja mesmo.== 
+Então questionem os textos e comparem com outras fontes, se necessário peçam sempre que as suas documentações venham com links de referências e explicações externas de sites confiáveis e oficiais.
 
 ## Antes do texto acabar
 
-Olha, o que funciona para mim pode não funcionar tão bem para você, estou ciente disso. Mas a ideia aqui é simples, é ==criar âncoras e artefatos pessoais== que te ajude a aprender como caminhar nessa bagunça geral.
+Olha, o que funciona para mim pode não funcionar tão bem para você, estou ciente disso. Mas a ideia aqui é simples, é ==criar âncoras e artefatos pessoais== que te ajudem a aprender como caminhar nessa bagunça geral.
 
 Lidar com todas essas mudanças que a IA fez ao entrar no meio do jogo não está sendo fácil para mim, e acredito que não esteja sendo fácil para você (considerando que tenha chegado nessa parte do texto).
 
