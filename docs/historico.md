@@ -5,6 +5,27 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-28 — Revisão que respeita os estilos e menu administrativo flutuante
+
+**O quê:** (1) os botões da revisão (minimizar, fechar, copiar, "Modo de revisão", filtros) e a janela
+passaram a seguir o visual de cada estilo: cantos do terminal, relevo do retrô, botão pixel e moldura grossa
+do natal. (2) O botão de revisões saiu da lista de posts e foi para um **menu administrativo flutuante**
+(canto de baixo à esquerda, só no `hugo server`, em todas as páginas), com o total de correções no botão.
+(3) Os scripts da revisão ganharam `fingerprint`.
+
+**Por quê:** eu tinha escrito CSS próprio para esses botões (pílula redonda, cores soltas) em vez de usar o
+que o tema já define por estilo; no retrô e no natal eles destoavam do resto. E o dono não deveria precisar
+abrir a lista de posts para ver as pendências. Sobre o "minimizar não funciona": não consegui reproduzir
+(funcionava nos 4 estilos); a hipótese mais provável é um `revisao.js` antigo no cache do navegador com o
+HTML novo, porque o `hugo server` serve o JS sem nome com hash. Com `fingerprint` o endereço muda quando o
+arquivo muda.
+
+**O que dá para aprender:** num tema com vários estilos, um componente novo só está pronto quando aparece
+nos grupos de seletores de **cada** estilo (e nos testes). Reaproveitar uma classe existente (`.controles`)
+dá o visual certo de graça. E recurso estático sem hash no nome pode ficar velho no navegador.
+
+---
+
 ## 2026-12-28 — Minimizar a janela, painel na lista de posts e avaliação conclusiva da skill
 
 **O quê:** três coisas ligadas ao modo de revisão.

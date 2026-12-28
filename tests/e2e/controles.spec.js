@@ -2,7 +2,7 @@
 import { test, expect } from "./base.js";
 
 const POST = "/posts/publicado/";
-const barra = (page) => page.locator(".controles");
+const barra = (page) => page.locator(".controles:not(.admin)") // o menu administrativo (dev) também usa a classe;
 
 /** Deixa a página bem comprida para haver o que rolar (o artigo de teste é curto). */
 async function alongar(page) {

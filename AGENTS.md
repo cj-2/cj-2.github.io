@@ -100,6 +100,9 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
 - Imagens dos posts: o render hook (`_markup/render-image.html`) envolve cada uma num
   `<a class="img-zoom">` que abre o visualizador; `#sem-zoom` desliga. Ver `docs/14-visualizador-de-imagens.md`. Várias imagens numa faixa: shortcode
   `{{< carrossel >}}` (ver `docs/15-carrossel.md`).
+- **Componente novo respeita os estilos:** botão, janela, selo etc. entram nos grupos de seletores já usados
+  por cada estilo (`main.css`, `terminal.css`, `retro.css`, `natal.css`) ou reaproveitam uma classe existente
+  (ex.: `.controles`, `.theme-toggle`). Nunca crie visual solto que só funcione no estilo normal.
 - Qualquer mudança visual deve ser testada nas 12 combinações (os quatro estilos com
   sistema, claro e escuro).
 - Não adicione dependências (npm, frameworks CSS, temas externos) sem pedir.
@@ -133,8 +136,9 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
   arquivo à mão. Ver `docs/11-comentarios-github.md`.
 - **Revisão no texto** (ver `docs/16-revisoes.md`): sugestões de correção de escrita de um post ficam
   em `revisoes.json` na pasta dele e só aparecem no `hugo server`: no botão "Modo de revisão" do post
-  (marca o trecho dentro do texto; a janela tem ícone de minimizar) e, na lista `/posts/`, no botão
-  "Revisões dos posts" (quantas correções faltam em cada post). **Na tela do post a situação é calculada
+  (marca o trecho dentro do texto; a janela tem ícone de minimizar) e, em qualquer página, no
+  **menu administrativo flutuante** (`_partials/admin-flutuante.html`, botão "Revisões dos posts": quantas
+  correções faltam em cada post). **Na tela do post a situação é calculada
   na hora, pelo texto** (trecho ainda lá = aberta; trecho sumiu e o texto da sugestão apareceu = aceita;
   sumiu e a sugestão não está lá = modificada pelo autor). **Na lista de posts vale a última avaliação
   gravada pela skill** (`situacao`, `avaliada_em` e, nas modificadas, `conclusao` resolvida/pendente).

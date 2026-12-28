@@ -43,11 +43,14 @@ intocável: o agente só sugere.
    crase). O resumo do topo continua contando todas ("4 abertas, 1 aceita, 2 modificadas pelo autor").
    "Limpar filtros" aparece quando algo está filtrado, e os filtros sobrevivem ao recarregamento da
    página (`sessionStorage`).
-6. **Na lista de posts (`/posts/`)** há um botão **Revisões dos posts** que abre uma janela com, para cada
-   post que tem `revisoes.json`, **quantas correções ainda faltam** ("5 a corrigir, 2 resolvidas"), com
+6. **Menu administrativo flutuante** (canto de baixo à esquerda, em **todas** as páginas do `hugo server`, sem
+   precisar ir à lista de posts): uma barra pequena, igual à barra de controles de aparência, com o botão
+   **Revisões dos posts** (o número no canto é o total de correções a fazer). Ele abre uma janela com, para
+   cada post que tem `revisoes.json`, **quantas correções ainda faltam** ("5 a corrigir, 2 resolvidas"),
    link para o post e a data da última avaliação. Esses números **não são calculados na hora**: vêm do
    que a skill `/revisar` gravou na última vez que avaliou o post (veja "Avaliação conclusiva" abaixo),
-   porque o Hugo, ao montar a lista, não tem como olhar o texto de cada post como o navegador faz.
+   porque o Hugo, ao montar a página, não tem como olhar o texto de cada post como o navegador faz. As
+   janelas ficam acima do menu, sem cobri-lo.
 7. **No site publicado nada disso existe**: nem os botões, nem as listas, nem o arquivo.
 
 O modo de revisão **não altera o texto do post** e **a tela não grava nada**: quem corrige é o dono, no
@@ -119,11 +122,20 @@ ou `sugestao`. É melhor errar alto do que esconder uma sugestão.
   que só vale no build de produção, faz o Hugo fingir que o arquivo não existe. Os arquivos de
   `config/<ambiente>/` se juntam ao `hugo.toml` conforme o ambiente (`development` no `hugo server`,
   `production` no `hugo`, mesmo com `-D`).
-- **`_partials/revisao-contagem.html`** e **`_partials/revisao-lista.html`**: o primeiro lê o
+- **Respeitar os estilos:** os botões da revisão e do menu administrativo **não têm visual próprio por
+  estilo**: são listados nos mesmos grupos de seletores dos botões do tema (`.theme-toggle`...) em
+  `main.css`, e nos blocos "Revisão e menu administrativo" de `terminal.css`, `retro.css` e `natal.css`
+  (cantos do terminal, relevo do retrô, botão pixel do natal, janela com a moldura de cada um). Componente
+  novo = entrar nesses grupos; nunca inventar cor, raio ou sombra fora do que o estilo já define. O menu
+  reaproveita a classe `.controles` da barra de aparência pelo mesmo motivo. O teste
+  `e2e/revisao.spec.js` confere o raio dos botões em cada estilo.
+- **`_partials/revisao-contagem.html`** e **`_partials/admin-flutuante.html`**: o primeiro lê o
   `revisoes.json` de um post e **devolve um `dict`** com as contagens (`return`, um *partial que
   devolve valor*; o `return` precisa ser a última coisa do arquivo, por isso o resultado é guardado numa
-  variável e devolvido no fim); o segundo, chamado pelo `section.html` só na seção `posts`, monta o botão
-  e a janela da lista de posts. O JS dela (`assets/js/revisao-lista.js`) só abre e fecha.
+  variável e devolvido no fim); o segundo, chamado pelo `baseof.html` (só em desenvolvimento), monta o menu
+  administrativo e a janela da lista de posts. O JS dele (`assets/js/admin.js`) só abre e fecha. Os scripts
+  da revisão usam `fingerprint` (o nome muda quando o conteúdo muda), para o navegador nunca usar um JS
+  antigo guardado em cache com o HTML novo.
 - **`themes/lume/assets/js/revisao.js`**: liga o botão, marca e desmarca o texto. A conta "onde está
   o trecho?" (`textoComMapa`, `localizarTrecho`, `situacaoDaSugestao`, os filtros) fica em `logica.js`, que
   não mexe na tela e por isso é testada em `tests/unit`. Ele só procura dentro de `.prose` (o texto
@@ -219,7 +231,7 @@ sumiu para algo diferente. Serve para desenvolver e testar a tela.
 - `tests/render/revisao-no-texto.test.mjs`: botão e lista só em desenvolvimento; nada (nem o JSON) em
   produção; build que falha com JSON errado; `status` antigo ignorado; a contagem da lista de posts.
 - `tests/e2e/revisao.spec.js`: ligar, marcar, desligar sem deixar rastro, "Ver no texto", aberta/aceita/modificada,
-  janela flutuante, minimizar, filtros, copiar o texto incorreto, o painel da lista de posts.
+  janela flutuante, minimizar, filtros, copiar o texto incorreto, o menu administrativo e o painel de revisões.
 - `tests/python/test_revisoes.py`: o script da skill (`listar`, `anteriores`, `gravar`, `reavaliar`, o texto plano, a segunda leitura).
 - Dados fictícios em `tests/fixtures/content/posts/com-revisao/` (s1 a s4 abertas, s5 aceita, s6 e s7 modificadas; a s6 com conclusão "resolvida" e a s7 com "pendente", ou seja, 5 a corrigir e 2 resolvidas na lista de posts).
 

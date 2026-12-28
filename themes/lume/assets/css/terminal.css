@@ -240,3 +240,15 @@
 /* ---- Carrossel: bolinhas quadradas, como cursores de console ---- */
 [data-style="terminal"] .carrossel-faixa { border-radius: 4px; }
 [data-style="terminal"] .carrossel-bolinha::before { border-radius: 1px; }
+
+/* ---- Revisão e menu administrativo (só no `hugo server`): seguem o formato dos botões e da barra de controles ---- */
+[data-style="terminal"] .admin-botao,
+[data-style="terminal"] .rev-botao,
+[data-style="terminal"] .rev-minimizar,
+[data-style="terminal"] .rev-fechar,
+[data-style="terminal"] .rev-copiar,
+[data-style="terminal"] .rev-filtro,
+[data-style="terminal"] .rev-limpar,
+[data-style="terminal"] .rev-filtro-tipo,
+[data-style="terminal"] .rev-tipo { border-radius: 4px; }
+[data-style="terminal"] .rev-painel { border-radius: 6px; box-shadow: none; }

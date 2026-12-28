@@ -182,7 +182,8 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
 }
 .theme-toggle,
 .style-toggle,
-.width-toggle {
+.width-toggle,
+.admin-botao {
   display: grid;
   place-items: center;
   width: 2rem;
@@ -196,7 +197,20 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
 }
 .theme-toggle:hover,
 .style-toggle:hover,
-.width-toggle:hover { color: var(--text); background: var(--surface); }
+.width-toggle:hover,
+.admin-botao:hover { color: var(--text); background: var(--surface); }
+.admin-botao[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+
+/* Menu flutuante administrativo (só no `hugo server`): usa a mesma barra (.controles) e os mesmos botões
+   dos controles de aparência, então ganha o visual de cada estilo sozinho. Fica no canto de baixo à esquerda
+   (a barra de aparência fica à direita), sempre na horizontal. */
+.controles.admin { right: auto; left: 0.75rem; top: auto; bottom: 0.75rem; flex-direction: row; transform: none; }
+.admin-botao { position: relative; }
+.admin-contagem {
+  position: absolute; top: -0.45rem; right: -0.45rem; min-width: 1.15rem; padding: 0 0.25rem;
+  font-size: 0.7rem; line-height: 1.15rem; text-align: center; font-weight: 600;
+  color: var(--bg); background: var(--accent); border: 1px solid var(--bg); border-radius: 999px;
+}
 
 /* Botão de largura: o ícone mostra a largura ATUAL (estreita, padrão ou total) */
 .width-toggle svg { display: none; }
@@ -1079,11 +1093,11 @@ a.externo::after {
   border: 1px solid var(--border); border-radius: var(--radius);
 }
 .rev-botao[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
-/* Janela flutuante: fica fixa no canto de baixo à esquerda (a barra de controles ocupa a direita),
+/* Janela flutuante: fica fixa no canto de baixo à esquerda, acima do menu administrativo (a barra de controles ocupa a direita),
    nunca passa da altura da tela e rola por dentro. */
 .rev-painel {
-  position: fixed; z-index: 20; left: 0.75rem; bottom: 0.75rem;
-  width: min(26rem, calc(100vw - 1.5rem)); max-height: min(70vh, calc(100vh - 1.5rem)); overflow-y: auto;
+  position: fixed; z-index: 20; left: 0.75rem; bottom: 4.6rem; /* deixa o menu administrativo livre embaixo */
+  width: min(26rem, calc(100vw - 1.5rem)); max-height: min(70vh, calc(100vh - 5.6rem)); overflow-y: auto;
   padding: 0.75rem 1rem; font-size: 0.9rem;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   box-shadow: 0 8px 28px rgb(0 0 0 / 0.25);
@@ -1106,6 +1120,7 @@ a.externo::after {
 .rev-painel[data-minimizado="true"] { width: min(20rem, calc(100vw - 1.5rem)); overflow-y: visible; }
 .rev-painel[data-minimizado="true"] .rev-corpo, .rev-painel[data-minimizado="true"] .rev-so-dev { display: none; }
 .rev-painel[data-minimizado="true"] .rev-resumo { margin: 0; }
+.rev-painel-lista { z-index: 21; }
 .rev-painel[hidden] { display: none; }
 .rev-resumo { margin: 0 0 0.5rem; }
 .rev-so-dev { color: var(--muted); font-size: 0.8rem; }

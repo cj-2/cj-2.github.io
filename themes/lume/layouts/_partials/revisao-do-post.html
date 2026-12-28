@@ -70,7 +70,7 @@
     </div>
 
     <script type="application/json" id="revisao-dados">{{ $dados | jsonify | safeJS }}</script>
-    {{ $js := resources.Get "js/revisao.js" | js.Build (dict "minify" false) }}
+    {{ $js := resources.Get "js/revisao.js" | js.Build (dict "minify" false) | fingerprint }}
     <script src="{{ $js.RelPermalink }}" defer></script>
   {{ end }}
 {{ end }}

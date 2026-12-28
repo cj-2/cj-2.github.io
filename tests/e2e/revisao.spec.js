@@ -302,7 +302,7 @@ test("a conclusão da skill aparece só na sugestão modificada", async ({ page 
   await expect(page.locator('.rev-item[data-id="s7"] .rev-conclusao')).toContainText("Ainda falta a crase.");
 });
 
-// ---- Painel de revisões na lista de posts ----
+// ---- Menu administrativo flutuante: painel de revisões, em qualquer página ----
 const botaoLista = (page) => page.getByRole("button", { name: "Revisões dos posts" });
 const painelLista = (page) => page.locator("#revisao-lista-painel");
 
@@ -334,4 +334,35 @@ test("o painel da lista continua aberto depois de recarregar a página", async (
   await botaoLista(page).click();
   await page.reload();
   await expect(painelLista(page)).toBeVisible();
+});
+
+test("o painel de revisões abre de qualquer página (home, post), sem ir à lista de posts", async ({ page }) => {
+  for (const url of ["/", POST]) {
+    await page.goto(url);
+    await botaoLista(page).click();
+    await expect(painelLista(page).locator('.rev-post[data-pasta="com-revisao"]')).toContainText("5 a corrigir");
+    await botaoLista(page).click();
+    await expect(painelLista(page)).toBeHidden();
+  }
+});
+
+test("o menu administrativo mostra no botão quantas correções faltam e não cobre a janela da revisão", async ({ page }) => {
+  await page.goto(POST);
+  await expect(page.locator(".admin-contagem")).toHaveText("5");
+  await botao(page).click();
+  const barra = await page.locator("#admin-flutuante").boundingBox();
+  const janela = await painel(page).boundingBox();
+  expect(janela.y + janela.height).toBeLessThanOrEqual(barra.y); // a janela fica acima do menu
+});
+
+test("o ícone de minimizar e o de copiar seguem o estilo da interface (sem raio de pílula no retrô e no natal)", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  for (const estilo of ["terminal", "retro", "natal"]) {
+    await page.evaluate((e) => (document.documentElement.dataset.style = e), estilo);
+    for (const seletor of [".rev-minimizar", ".rev-copiar", ".rev-fechar", ".admin-botao"]) {
+      const raio = await page.locator(seletor).first().evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius));
+      expect(raio, `${estilo} ${seletor}`).toBeLessThan(10);
+    }
+  }
 });

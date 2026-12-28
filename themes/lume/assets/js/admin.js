@@ -1,9 +1,10 @@
-// Painel de revisões na lista de posts (só em desenvolvimento; ver _partials/revisao-lista.html).
-// Só abre e fecha a janela. Os números já vêm prontos do Hugo (da última avaliação da skill /revisar).
-const caixa = document.getElementById("revisao-lista");
-if (caixa) {
-  const botao = caixa.querySelector(".rev-botao");
-  const painel = document.getElementById("revisao-lista-painel");
+// Menu flutuante administrativo (só em desenvolvimento; ver _partials/admin-flutuante.html).
+// Só abre e fecha a janela de revisões dos posts. Os números já vêm prontos do Hugo (da última
+// avaliação da skill /revisar).
+const barra = document.getElementById("admin-flutuante");
+const painel = document.getElementById("revisao-lista-painel");
+if (barra && painel) {
+  const botao = barra.querySelector(".admin-botao");
   const GUARDA = "revisaoListaAberta"; // sessionStorage: o hugo server recarrega a página quando algo muda
 
   function abrir(sim) {

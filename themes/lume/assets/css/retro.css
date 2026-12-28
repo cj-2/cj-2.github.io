@@ -406,3 +406,49 @@
   background: var(--accent);
   transform: none;
 }
+
+/* ---- Revisão e menu administrativo (só no `hugo server`): botões em relevo e janela como painel do Windows 95 ---- */
+[data-style="retro"] .admin-botao,
+[data-style="retro"] .rev-botao,
+[data-style="retro"] .rev-minimizar,
+[data-style="retro"] .rev-fechar,
+[data-style="retro"] .rev-copiar,
+[data-style="retro"] .rev-filtro,
+[data-style="retro"] .rev-limpar {
+  background: var(--retro-btn);
+  color: var(--retro-btn-text);
+  border: 2px solid;
+  border-color: var(--retro-hi) var(--retro-lo) var(--retro-lo) var(--retro-hi);
+  border-radius: 0;
+}
+[data-style="retro"] .admin-botao:hover,
+[data-style="retro"] .rev-botao:hover,
+[data-style="retro"] .rev-minimizar:hover,
+[data-style="retro"] .rev-fechar:hover,
+[data-style="retro"] .rev-copiar:hover,
+[data-style="retro"] .rev-filtro:hover,
+[data-style="retro"] .rev-limpar:hover { color: var(--accent); background: var(--retro-btn); }
+[data-style="retro"] .admin-botao:active,
+[data-style="retro"] .rev-botao:active,
+[data-style="retro"] .rev-minimizar:active,
+[data-style="retro"] .rev-fechar:active,
+[data-style="retro"] .rev-copiar:active,
+[data-style="retro"] .rev-filtro:active,
+[data-style="retro"] .rev-limpar:active,
+[data-style="retro"] .admin-botao[aria-pressed="true"],
+[data-style="retro"] .rev-botao[aria-pressed="true"],
+[data-style="retro"] .rev-minimizar[aria-pressed="true"],
+[data-style="retro"] .rev-fechar[aria-pressed="true"],
+[data-style="retro"] .rev-copiar[aria-pressed="true"],
+[data-style="retro"] .rev-filtro[aria-pressed="true"],
+[data-style="retro"] .rev-limpar[aria-pressed="true"] {
+  border-color: var(--retro-lo) var(--retro-hi) var(--retro-hi) var(--retro-lo);
+  color: var(--retro-btn-text);
+}
+[data-style="retro"] .rev-painel {
+  border: 2px solid;
+  border-color: var(--retro-hi) var(--retro-lo) var(--retro-lo) var(--retro-hi);
+  border-radius: 0;
+  box-shadow: none;
+}
+[data-style="retro"] .rev-tipo, [data-style="retro"] .rev-filtro-tipo, [data-style="retro"] .admin-contagem { border-radius: 0; }

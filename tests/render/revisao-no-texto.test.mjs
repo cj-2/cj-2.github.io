@@ -159,9 +159,11 @@ test("a conclusão da skill para uma sugestão modificada aparece na lista", () 
 // ---- painel de revisões na lista de posts (/posts/) ----
 const resumoDe = (html, pasta) => html.match(new RegExp(`<li class="rev-post"[^>]*data-pasta="${pasta}"[\\s\\S]*?</li>`))?.[0];
 
-test("a lista de posts (dev) tem o painel com a contagem de cada post que tem revisoes.json", () => {
+test("o menu administrativo (dev) tem o painel com a contagem de cada post que tem revisoes.json", () => {
   const html = lerPagina(dev, "posts");
-  assert.match(html, /<button[^>]*class="rev-botao"[^>]*aria-pressed="false"[^>]*aria-controls="revisao-lista-painel"[^>]*>\s*Revisões dos posts/);
+  assert.match(html, /<aside id="admin-flutuante" class="controles admin"/); // reaproveita a barra de controles: ganha o visual de cada estilo
+  assert.match(html, /<button[^>]*class="admin-botao"[^>]*aria-pressed="false"[^>]*aria-controls="revisao-lista-painel"[^>]*aria-label="Revisões dos posts"/);
+  assert.match(html, /<span class="admin-contagem"[^>]*>5<\/span>/);
   const li = resumoDe(html, "com-revisao");
   assert.ok(li, "faltou o post com revisão");
   assert.match(li, /href="\/posts\/com-revisao\/"/);
@@ -192,16 +194,35 @@ test("sugestão sem 'situacao' (ainda não avaliada pela skill) conta como 'sem 
   }
 });
 
-test("a lista de posts em PRODUÇÃO não tem painel de revisões", () => {
-  const html = lerPagina(prod, "posts");
-  assert.doesNotMatch(html, /revisao-lista|rev-post|Revisões dos posts/);
+test("o menu administrativo está em TODAS as páginas (home, lista, post), não só na lista de posts", () => {
+  for (const pagina of ["", "posts", "posts/publicado", POST]) {
+    const html = fs.readFileSync(path.join(dev, pagina, "index.html"), "utf8");
+    assert.match(html, /id="admin-flutuante"/, `faltou em /${pagina}`);
+    assert.match(html, /id="revisao-lista-painel"/, `faltou o painel em /${pagina}`);
+  }
 });
 
-test("sem nenhum revisoes.json a lista de posts não ganha botão", () => {
+test("em PRODUÇÃO não há menu administrativo nem painel de revisões, em página nenhuma", () => {
+  for (const pagina of ["", "posts", POST]) {
+    const html = fs.readFileSync(path.join(prod, pagina, "index.html"), "utf8");
+    assert.doesNotMatch(html, /admin-flutuante|admin-botao|revisao-lista|rev-post|Revisões dos posts/, `/${pagina}`);
+  }
+});
+
+test("os botões da revisão e do menu administrativo usam classes que os estilos já tratam (relevo no retrô, pixel no natal, cantos no terminal)", () => {
+  const css = fs.readdirSync(path.join(dev, "css")).filter((f) => f.endsWith(".css")).map((f) => fs.readFileSync(path.join(dev, "css", f), "utf8")).join("\n");
+  for (const estilo of ["terminal", "retro", "natal"]) {
+    for (const classe of ["admin-botao", "rev-minimizar", "rev-copiar", "rev-fechar"]) {
+      assert.match(css, new RegExp(`\\[data-style=["']?${estilo}["']?\\] \\.${classe}`), `${estilo} não estiliza .${classe}`);
+    }
+  }
+});
+
+test("sem nenhum revisoes.json não há menu administrativo", () => {
   const d = criarSite((raiz) => fs.rmSync(path.join(raiz, "content/posts/com-revisao/revisoes.json")));
   try {
     const { saida } = construir(d, ["--environment", "development"]);
-    assert.doesNotMatch(lerPagina(saida, "posts"), /revisao-lista/);
+    assert.doesNotMatch(lerPagina(saida, "posts"), /admin-flutuante|revisao-lista/);
   } finally {
     limpar(d);
   }
