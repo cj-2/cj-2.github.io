@@ -1196,7 +1196,6 @@ mark.rev-marca.rev-foco { outline: 2px solid var(--accent); }
 .rev-filtro[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
 .rev-limpar { border-style: dashed; }
 .rev-n { margin-left: 0.15rem; opacity: 0.75; font-variant-numeric: tabular-nums; }
-.rev-filtro[data-atencao="true"]:not([aria-pressed="true"]) { border-color: var(--accent); }
 /* resumo do topo: cada parte é um botão com cara de texto sublinhado ao passar o mouse */
 .rev-contagem-item { font: inherit; padding: 0; color: inherit; background: none; border: 0; cursor: pointer; border-bottom: 1px dotted var(--muted); }
 .rev-contagem-item:hover, .rev-contagem-item:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }

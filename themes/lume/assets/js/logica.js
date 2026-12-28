@@ -143,22 +143,22 @@ export function situacaoDaSugestao(trechoAchado, sugestaoAchada = false) {
 // ---- Estado: quem agiu e como ficou (é o que a janela filtra) ----
 
 /** Os estados, na ordem da tela. */
-export const ESTADOS = ["a-corrigir", "voce-corrigiu", "voce-reescreveu", "a-conferir"];
+export const ESTADOS = ["a-corrigir", "aceita", "reescrita", "a-conferir"];
 
 /**
  * Junta a situação (calculada pelo texto) com a conclusão que a skill /revisar gravou para as modificadas
  * ("resolvida" ou "pendente"):
  *  a-corrigir      = aberta, ou modificada que a skill achou que ainda tem problema (pendente);
- *  voce-corrigiu   = aceita (o autor escreveu como a sugestão);
- *  voce-reescreveu = modificada que a skill achou resolvida;
+ *  aceita   = aceita (o autor escreveu como a sugestão);
+ *  reescrita = modificada que a skill achou resolvida;
  *  a-conferir      = modificada que a skill ainda não avaliou.
  * A conclusão só vale para sugestão modificada.
  */
 export function estadoDaSugestao(situacao, resultadoDaConclusao) {
   if (situacao === "aberta") return "a-corrigir";
-  if (situacao === "aceita") return "voce-corrigiu";
+  if (situacao === "aceita") return "aceita";
   if (resultadoDaConclusao === "pendente") return "a-corrigir";
-  return resultadoDaConclusao === "resolvida" ? "voce-reescreveu" : "a-conferir";
+  return resultadoDaConclusao === "resolvida" ? "reescrita" : "a-conferir";
 }
 
 /** Quantas sugestões há em cada estado (recebe a lista dos estados, um por sugestão). */
@@ -168,9 +168,9 @@ export function contagemPorEstado(estados) {
   return contagem;
 }
 
-const NOMES_DO_ESTADO = { "a-corrigir": "a corrigir", "voce-corrigiu": "você corrigiu", "voce-reescreveu": "você reescreveu", "a-conferir": "a conferir" };
+const NOMES_DO_ESTADO = { "a-corrigir": "a corrigir", "aceita": "sugestão aceita", "reescrita": "reescrita pelo autor", "a-conferir": "a conferir" };
 
-/** "5 a corrigir (1 pendente) · 1 você corrigiu": só os estados que têm sugestão; `pendentes` entra no "a corrigir". */
+/** "5 a corrigir (1 pendente) · 1 sugestão aceita": só os estados que têm sugestão; `pendentes` entra no "a corrigir". */
 export function resumoDosEstados(contagem, pendentes = 0) {
   const partes = ESTADOS.filter((e) => contagem[e] > 0).map((e) => {
     const extra = e === "a-corrigir" && pendentes > 0 ? ` (${pendentes} ${pendentes === 1 ? "pendente" : "pendentes"})` : "";
@@ -179,28 +179,16 @@ export function resumoDosEstados(contagem, pendentes = 0) {
   return partes.length ? partes.join(" · ") : "nenhuma sugestão";
 }
 
-/** Os vereditos da segunda leitura, na ordem da tela. */
-export const VEREDITOS = ["confirmada", "ajustada", "duvidosa", "nova"];
-
-/** Quantas sugestões têm cada veredito da segunda leitura (quem não passou por ela não conta). */
-export function contagemPorVeredito(sugestoes) {
-  const contagem = Object.fromEntries(VEREDITOS.map((v) => [v, 0]));
-  for (const s of sugestoes) if (contagem[s.conferencia?.veredito] !== undefined) contagem[s.conferencia.veredito]++;
-  return contagem;
-}
-
-// ---- Filtros da janela de revisão ----
+// ---- Filtros da janela de revisão (a segunda leitura NÃO filtra: aparece só como selinho em cada sugestão) ----
 
 /**
- * A sugestão aparece com este filtro? `filtro` = { estado, veredito, tipo }:
+ * A sugestão aparece com este filtro? `filtro` = { estado, tipo }:
  *  estado   "todas" ou um dos ESTADOS;
- *  veredito "todos" ou um dos VEREDITOS (quem não passou por segunda leitura some se houver um escolhido);
  *  tipo     "todos", "sem-tipo" (sugestões sem o campo `tipo`) ou o nome de um tipo.
  * `estado` da sugestão vem de estadoDaSugestao.
  */
 export function passaNoFiltro(sugestao, filtro, estado) {
   if (filtro.estado !== "todas" && filtro.estado !== estado) return false;
-  if (filtro.veredito !== "todos" && sugestao.conferencia?.veredito !== filtro.veredito) return false;
   if (filtro.tipo === "todos") return true;
   const tipo = sugestao.tipo || "";
   return filtro.tipo === "sem-tipo" ? tipo === "" : tipo === filtro.tipo;

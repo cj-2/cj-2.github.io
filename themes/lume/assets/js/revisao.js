@@ -1,6 +1,6 @@
 // Revisão no texto (só em desenvolvimento; ver _partials/revisao-do-post.html e docs/16-revisoes.md).
 // O partial escreve o botão, a janela com a lista de sugestões e os dados em JSON (#revisao-dados). Aqui:
-//  - o ESTADO de cada sugestão (A corrigir / Você corrigiu / Você reescreveu / A conferir) junta a situação, que sai do
+//  - o ESTADO de cada sugestão (A corrigir / Sugestão aceita / Reescrita pelo autor / A conferir) junta a situação, que sai do
 //    texto da página, com a conclusão que a skill /revisar gravou. A situação: "aberta" se o trecho ainda
 //    está lá, "aceita" se ele sumiu e o texto da sugestão apareceu, "modificada" (pelo autor) se ele
 //    sumiu e a sugestão também não está lá. Editou o texto? O hugo server recarrega e a situação muda;
@@ -10,7 +10,7 @@
 //  - o ícone de minimizar recolhe a janela (fica só o resumo) sem desligar o modo nem tirar as marcas;
 //  - ao desligar, o texto volta ao que era (as marcas são só enfeite).
 // A conta de "onde está o trecho" e as contagens ficam em logica.js (testadas em tests/unit).
-import { localizarTrecho, situacaoDaSugestao, estadoDaSugestao, ESTADOS, contagemPorEstado, resumoDosEstados, VEREDITOS, contagemPorVeredito, passaNoFiltro } from "./logica.js";
+import { localizarTrecho, situacaoDaSugestao, estadoDaSugestao, ESTADOS, contagemPorEstado, resumoDosEstados, passaNoFiltro } from "./logica.js";
 
 const raiz = document.querySelector(".prose");
 const caixa = document.getElementById("revisao");
@@ -21,7 +21,7 @@ if (raiz && caixa && dadosEl) {
   const botao = caixa.querySelector(".rev-botao");
   const painel = document.getElementById("revisao-painel");
   const itens = new Map([...painel.querySelectorAll(".rev-item")].map((li) => [li.dataset.id, li]));
-  const ROTULOS = { "a-corrigir": "A corrigir", "voce-corrigiu": "Você corrigiu", "voce-reescreveu": "Você reescreveu", "a-conferir": "A conferir" };
+  const ROTULOS = { "a-corrigir": "A corrigir", "aceita": "Sugestão aceita", "reescrita": "Reescrita pelo autor", "a-conferir": "A conferir" };
   const AVISOS = {
     aceita: "O trecho sumiu e o texto da sugestão aparece no artigo: o autor corrigiu como sugerido.",
     modificada: "O trecho sumiu e o texto da sugestão não está no artigo: o autor mudou para outra coisa.",
@@ -68,11 +68,10 @@ if (raiz && caixa && dadosEl) {
 
   const ligado = () => botao.getAttribute("aria-pressed") === "true";
 
-  // ---- filtros (estado, segunda leitura e tipo): valem para a lista e para as marcas no texto ----
-  const FILTRO_LIVRE = { estado: "todas", veredito: "todos", tipo: "todos" };
+  // ---- filtros (estado e tipo): valem para a lista e para as marcas no texto ----
+  const FILTRO_LIVRE = { estado: "todas", tipo: "todos" };
   const seletorTipo = painel.querySelector(".rev-filtro-tipo");
   const botoesEstado = [...painel.querySelectorAll(".rev-filtro[data-estado]")];
-  const botoesVeredito = [...painel.querySelectorAll(".rev-filtro[data-veredito]")];
   const tiposExistentes = new Set([...seletorTipo.options].map((o) => o.value));
   let filtro = lerFiltro();
 
@@ -81,7 +80,6 @@ if (raiz && caixa && dadosEl) {
       const g = JSON.parse(sessionStorage.getItem(GUARDA_FILTROS));
       return {
         estado: g.estado === "todas" || ESTADOS.includes(g.estado) ? g.estado : "todas",
-        veredito: VEREDITOS.includes(g.veredito) ? g.veredito : "todos",
         tipo: tiposExistentes.has(g.tipo) ? g.tipo : "todos",
       };
     } catch {
@@ -89,7 +87,7 @@ if (raiz && caixa && dadosEl) {
     }
   }
 
-  const filtroLivre = () => filtro.estado === "todas" && filtro.veredito === "todos" && filtro.tipo === "todos";
+  const filtroLivre = () => filtro.estado === "todas" && filtro.tipo === "todos";
   const estadoDe = (s) => itens.get(s.id).dataset.estado;
 
   /** Mostra na lista só o que passa no filtro (e põe os botões no estado certo). */
@@ -102,7 +100,6 @@ if (raiz && caixa && dadosEl) {
     }
     painel.querySelector(".rev-vazio").hidden = algum;
     for (const b of botoesEstado) b.setAttribute("aria-pressed", String(filtro.estado === b.dataset.estado));
-    for (const b of botoesVeredito) b.setAttribute("aria-pressed", String(filtro.veredito === b.dataset.veredito));
     seletorTipo.value = filtro.tipo;
     painel.querySelector(".rev-limpar").hidden = filtroLivre();
     sessionStorage.setItem(GUARDA_FILTROS, JSON.stringify(filtro));
@@ -137,13 +134,11 @@ if (raiz && caixa && dadosEl) {
     return { situacao, estado };
   }
 
-  /** Escreve os números nos botões e o resumo do topo ("5 a corrigir (1 pendente) · 1 você corrigiu"), cada parte clicável. */
+  /** Escreve os números nos botões e o resumo do topo ("5 a corrigir (1 pendente) · 1 sugestão aceita"), cada parte clicável. */
   function atualizarContagens(avaliadas) {
     const c = contagemPorEstado(avaliadas.map((a) => a.estado));
     const pendentes = dados.sugestoes.filter((s, i) => avaliadas[i].situacao === "modificada" && s.conclusao?.resultado === "pendente").length;
     for (const b of botoesEstado) b.querySelector(".rev-n").textContent = b.dataset.estado === "todas" ? dados.sugestoes.length : c[b.dataset.estado];
-    const v = contagemPorVeredito(dados.sugestoes);
-    for (const b of botoesVeredito) b.querySelector(".rev-n").textContent = v[b.dataset.veredito];
     const alvo = painel.querySelector(".rev-contagens");
     const partes = resumoDosEstados(c, pendentes).split(" · ");
     const comSugestao = ESTADOS.filter((e) => c[e] > 0);
@@ -206,12 +201,6 @@ if (raiz && caixa && dadosEl) {
   for (const b of botoesEstado) {
     b.addEventListener("click", () => {
       filtro.estado = b.dataset.estado; // escolha única
-      aplicarFiltro();
-    });
-  }
-  for (const b of botoesVeredito) {
-    b.addEventListener("click", () => {
-      filtro.veredito = filtro.veredito === b.dataset.veredito ? "todos" : b.dataset.veredito; // clicar de novo desmarca
       aplicarFiltro();
     });
   }

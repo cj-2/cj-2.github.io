@@ -56,11 +56,11 @@ test("aceitas e modificadas não são marcadas, mas continuam na lista com o sel
   for (const id of ["s5", "s6", "s7"]) await expect(page.locator(`mark.rev-marca[data-id="${id}"]`)).toHaveCount(0);
   await expect(page.locator('.rev-item[data-id="s1"]')).toHaveAttribute("data-situacao", "aberta");
   await expect(page.locator('.rev-item[data-id="s5"]')).toHaveAttribute("data-situacao", "aceita");
-  await expect(page.locator('.rev-item[data-id="s5"] .rev-selo')).toHaveText("Você corrigiu");
+  await expect(page.locator('.rev-item[data-id="s5"] .rev-selo')).toHaveText("Sugestão aceita");
   await expect(page.locator('.rev-item[data-id="s5"] .rev-aviso')).toContainText("corrigiu como sugerido");
   for (const id of ["s6", "s7"]) {
     await expect(page.locator(`.rev-item[data-id="${id}"]`)).toHaveAttribute("data-situacao", "modificada");
-    await expect(page.locator(`.rev-item[data-id="${id}"] .rev-selo`)).toHaveText(id === "s6" ? "Você reescreveu" : "A corrigir"); // s7: a skill achou que ainda falta
+    await expect(page.locator(`.rev-item[data-id="${id}"] .rev-selo`)).toHaveText(id === "s6" ? "Reescrita pelo autor" : "A corrigir"); // s7: a skill achou que ainda falta
     await expect(page.locator(`.rev-item[data-id="${id}"] .rev-aviso`)).toContainText("mudou para outra coisa");
   }
   await expect(page.locator('.rev-item[data-id="s1"] .rev-aviso')).toBeHidden();
@@ -130,36 +130,32 @@ test("o botão de fechar da janela desliga o modo de revisão", async ({ page })
   await expect(marcas(page)).toHaveCount(0);
 });
 
-// ---- Filtros da janela: estado (quem agiu e como ficou), segunda leitura e tipo ----
-// estados: a-corrigir (s1-s4 abertas + s7 modificada 'pendente'), voce-corrigiu (s5 aceita),
-// voce-reescreveu (s6 modificada 'resolvida'), a-conferir (nenhuma no post de teste).
+// ---- Filtros da janela: estado (quem agiu e como ficou) e tipo ----
+// estados: a-corrigir (s1-s4 abertas + s7 modificada 'pendente'), aceita (s5 aceita),
+// reescrita (s6 modificada 'resolvida'), a-conferir (nenhuma no post de teste).
 const estado = (page, nome) => page.locator(`.rev-filtro[data-estado="${nome}"]`);
-const veredito = (page, nome) => page.locator(`.rev-filtro[data-veredito="${nome}"]`);
 const filtroTipo = (page) => page.locator(".rev-filtro-tipo");
 const visiveis = (page) => page.locator(".rev-item:visible");
 const ids = async (page) => (await visiveis(page).evaluateAll((lis) => lis.map((l) => l.dataset.id)));
 
-test("os filtros começam livres: 'Todas' marcada, nenhuma segunda leitura escolhida, tipo 'Todos' e tudo à vista", async ({ page }) => {
+test("os filtros começam livres: 'Todas' marcada, tipo 'Todos' e tudo à vista", async ({ page }) => {
   await page.goto(POST);
   await botao(page).click();
   await expect(estado(page, "todas")).toHaveAttribute("aria-pressed", "true");
-  for (const nome of ["a-corrigir", "voce-corrigiu", "voce-reescreveu", "a-conferir"]) await expect(estado(page, nome)).toHaveAttribute("aria-pressed", "false");
-  for (const nome of ["confirmada", "ajustada", "duvidosa", "nova"]) await expect(veredito(page, nome)).toHaveAttribute("aria-pressed", "false");
+  for (const nome of ["a-corrigir", "aceita", "reescrita", "a-conferir"]) await expect(estado(page, nome)).toHaveAttribute("aria-pressed", "false");
   await expect(filtroTipo(page)).toHaveValue("todos");
   expect(await ids(page)).toEqual(["s1", "s2", "s3", "s4", "s5", "s6", "s7"]);
 });
 
-test("os botões de estado trazem a contagem de cada um, e os de segunda leitura também", async ({ page }) => {
+test("os botões de estado trazem a contagem de cada um", async ({ page }) => {
   await page.goto(POST);
   await botao(page).click();
   const n = async (loc) => (await loc.locator(".rev-n").innerText()).trim();
   expect(await n(estado(page, "todas"))).toBe("7");
   expect(await n(estado(page, "a-corrigir"))).toBe("5");
-  expect(await n(estado(page, "voce-corrigiu"))).toBe("1");
-  expect(await n(estado(page, "voce-reescreveu"))).toBe("1");
+  expect(await n(estado(page, "aceita"))).toBe("1");
+  expect(await n(estado(page, "reescrita"))).toBe("1");
   expect(await n(estado(page, "a-conferir"))).toBe("0");
-  expect(await n(veredito(page, "ajustada"))).toBe("1");
-  expect(await n(veredito(page, "nova"))).toBe("0");
 });
 
 test("o estado é uma escolha só: 'A corrigir' traz as abertas e a modificada que a skill achou pendente", async ({ page }) => {
@@ -169,42 +165,28 @@ test("o estado é uma escolha só: 'A corrigir' traz as abertas e a modificada q
   await expect(estado(page, "a-corrigir")).toHaveAttribute("aria-pressed", "true");
   await expect(estado(page, "todas")).toHaveAttribute("aria-pressed", "false");
   expect(await ids(page)).toEqual(["s1", "s2", "s3", "s4", "s7"]);
-  await estado(page, "voce-corrigiu").click();
+  await estado(page, "aceita").click();
   await expect(estado(page, "a-corrigir")).toHaveAttribute("aria-pressed", "false");
   expect(await ids(page)).toEqual(["s5"]);
-  await estado(page, "voce-reescreveu").click();
+  await estado(page, "reescrita").click();
   expect(await ids(page)).toEqual(["s6"]);
 });
 
-test("'Você corrigiu' (como sugerido) e 'Você reescreveu' (do seu jeito) não se misturam mais", async ({ page }) => {
+test("'Sugestão aceita' (como sugerido) e 'Reescrita pelo autor' (do seu jeito) não se misturam mais", async ({ page }) => {
   await page.goto(POST);
   await botao(page).click();
-  await estado(page, "voce-corrigiu").click();
-  await expect(page.locator('.rev-item[data-id="s5"] .rev-selo')).toHaveText("Você corrigiu");
+  await estado(page, "aceita").click();
+  await expect(page.locator('.rev-item[data-id="s5"] .rev-selo')).toHaveText("Sugestão aceita");
   expect(await ids(page)).not.toContain("s6");
-  await estado(page, "voce-reescreveu").click();
+  await estado(page, "reescrita").click();
   expect(await ids(page)).not.toContain("s5");
 });
 
-test("a segunda leitura filtra a lista (clicar de novo desmarca) e combina com o estado", async ({ page }) => {
+test("não há filtro pela segunda leitura: ela aparece só como selinho em cada sugestão", async ({ page }) => {
   await page.goto(POST);
   await botao(page).click();
-  await veredito(page, "duvidosa").click();
-  expect(await ids(page)).toEqual(["s2"]);
-  await veredito(page, "duvidosa").click();
-  await expect(veredito(page, "duvidosa")).toHaveAttribute("aria-pressed", "false");
-  expect((await ids(page)).length).toBe(7);
-  await veredito(page, "ajustada").click();
-  await estado(page, "voce-corrigiu").click();
-  await expect(page.locator(".rev-vazio")).toBeVisible(); // a ajustada (s1) está 'a corrigir', não 'você corrigiu'
-});
-
-test("os selos que pedem atenção (duvidosa, nova) são destacados nos filtros de segunda leitura", async ({ page }) => {
-  await page.goto(POST);
-  await botao(page).click();
-  await expect(veredito(page, "duvidosa")).toHaveAttribute("data-atencao", "true");
-  await expect(veredito(page, "nova")).toHaveAttribute("data-atencao", "true");
-  await expect(veredito(page, "confirmada")).not.toHaveAttribute("data-atencao", "true");
+  await expect(page.locator(".rev-filtros-ia, .rev-filtro[data-veredito]")).toHaveCount(0);
+  await expect(page.locator('.rev-item[data-id="s2"] .rev-chip[data-veredito="duvidosa"]')).toBeVisible();
 });
 
 test("o seletor de tipo lista os tipos que existem (sem repetir) e 'Sem tipo'", async ({ page }) => {
@@ -214,11 +196,11 @@ test("o seletor de tipo lista os tipos que existem (sem repetir) e 'Sem tipo'", 
   expect(opcoes).toEqual(["Todos os tipos", "acentuação", "concordância", "crase", "digitação", "outro", "Sem tipo"]);
 });
 
-test("o filtro também vale para as marcas no texto: só 'A corrigir' marca; 'Você corrigiu' deixa o texto sem marcas", async ({ page }) => {
+test("o filtro também vale para as marcas no texto: só 'A corrigir' marca; 'Sugestão aceita' deixa o texto sem marcas", async ({ page }) => {
   await page.goto(POST);
   await botao(page).click();
   await expect(marcas(page)).not.toHaveCount(0);
-  await estado(page, "voce-corrigiu").click();
+  await estado(page, "aceita").click();
   await expect(marcas(page)).toHaveCount(0);
   await estado(page, "a-corrigir").click();
   await expect(page.locator('mark.rev-marca[data-id="s1"]')).toHaveCount(1);
@@ -242,7 +224,7 @@ test("sem nenhuma sugestão nos filtros aparece um aviso; ele some quando o filt
   await botao(page).click();
   await expect(page.locator(".rev-vazio")).toBeHidden();
   await filtroTipo(page).selectOption("crase");
-  await estado(page, "voce-corrigiu").click();
+  await estado(page, "aceita").click();
   await expect(page.locator(".rev-vazio")).toBeVisible();
   await expect(page.locator(".rev-vazio")).toContainText("Nenhuma sugestão");
   await estado(page, "todas").click();
@@ -252,7 +234,7 @@ test("sem nenhuma sugestão nos filtros aparece um aviso; ele some quando o filt
 test("o resumo do topo conta por estado, com o pendente à parte, e não muda ao filtrar", async ({ page }) => {
   await page.goto(POST);
   await botao(page).click();
-  const antes = "5 a corrigir (1 pendente) · 1 você corrigiu · 1 você reescreveu";
+  const antes = "5 a corrigir (1 pendente) · 1 sugestão aceita · 1 reescrita pelo autor";
   await expect(page.locator(".rev-contagens")).toHaveText(antes);
   await filtroTipo(page).selectOption("crase");
   await expect(page.locator(".rev-contagens")).toHaveText(antes);
@@ -262,9 +244,9 @@ test("clicar numa contagem do resumo aplica aquele filtro, mesmo com a janela mi
   await page.goto(POST);
   await botao(page).click();
   await minimizar(page).click();
-  await page.locator('.rev-contagens [data-estado="voce-corrigiu"]').click();
+  await page.locator('.rev-contagens [data-estado="aceita"]').click();
   await expect(page.locator(".rev-corpo")).toBeVisible();
-  await expect(estado(page, "voce-corrigiu")).toHaveAttribute("aria-pressed", "true");
+  await expect(estado(page, "aceita")).toHaveAttribute("aria-pressed", "true");
   expect(await ids(page)).toEqual(["s5"]);
 });
 
@@ -273,12 +255,10 @@ test("os filtros sobrevivem ao recarregamento da página (e 'Limpar filtros' vol
   await botao(page).click();
   await filtroTipo(page).selectOption("crase");
   await estado(page, "a-corrigir").click();
-  await veredito(page, "ajustada").click();
   await page.reload();
   await expect(botao(page)).toHaveAttribute("aria-pressed", "true");
   await expect(filtroTipo(page)).toHaveValue("crase");
   await expect(estado(page, "a-corrigir")).toHaveAttribute("aria-pressed", "true");
-  await expect(veredito(page, "ajustada")).toHaveAttribute("aria-pressed", "true");
   expect(await ids(page)).toEqual(["s1"]);
   await page.getByRole("button", { name: "Limpar filtros" }).click();
   await expect(filtroTipo(page)).toHaveValue("todos");

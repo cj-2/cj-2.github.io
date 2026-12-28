@@ -172,7 +172,7 @@ test("localizarTrecho diferencia maiúsculas e acentos (é o trecho exato que o 
 });
 
 // ---- Situação de cada sugestão: vem do TEXTO, não de um campo gravado ----
-import { situacaoDaSugestao, estadoDaSugestao, ESTADOS, contagemPorEstado, resumoDosEstados, VEREDITOS, contagemPorVeredito, passaNoFiltro, tiposDasSugestoes } from "../../themes/lume/assets/js/logica.js";
+import { situacaoDaSugestao, estadoDaSugestao, ESTADOS, contagemPorEstado, resumoDosEstados, passaNoFiltro, tiposDasSugestoes } from "../../themes/lume/assets/js/logica.js";
 
 test("situacaoDaSugestao: trecho ainda no texto é 'aberta'", () => {
   assert.equal(situacaoDaSugestao(true, false), "aberta");
@@ -189,7 +189,7 @@ test("situacaoDaSugestao: trecho sumiu e nada da sugestão apareceu é 'modifica
 
 // ---- Estado: quem agiu e como ficou (é o que a janela filtra) ----
 test("ESTADOS lista os quatro, na ordem da tela", () => {
-  assert.deepEqual(ESTADOS, ["a-corrigir", "voce-corrigiu", "voce-reescreveu", "a-conferir"]);
+  assert.deepEqual(ESTADOS, ["a-corrigir", "aceita", "reescrita", "a-conferir"]);
 });
 
 test("estadoDaSugestao: aberta e modificada 'pendente' são 'a-corrigir'", () => {
@@ -197,49 +197,36 @@ test("estadoDaSugestao: aberta e modificada 'pendente' são 'a-corrigir'", () =>
   assert.equal(estadoDaSugestao("modificada", "pendente"), "a-corrigir");
 });
 
-test("estadoDaSugestao: aceita é 'voce-corrigiu' (como sugerido) e modificada 'resolvida' é 'voce-reescreveu'", () => {
-  assert.equal(estadoDaSugestao("aceita"), "voce-corrigiu");
-  assert.equal(estadoDaSugestao("modificada", "resolvida"), "voce-reescreveu");
+test("estadoDaSugestao: aceita é 'aceita' (como sugerido) e modificada 'resolvida' é 'reescrita'", () => {
+  assert.equal(estadoDaSugestao("aceita"), "aceita");
+  assert.equal(estadoDaSugestao("modificada", "resolvida"), "reescrita");
 });
 
 test("estadoDaSugestao: modificada sem conclusão da skill é 'a-conferir'; conclusão só vale para modificada", () => {
   assert.equal(estadoDaSugestao("modificada"), "a-conferir");
   assert.equal(estadoDaSugestao("modificada", "talvez"), "a-conferir");
   assert.equal(estadoDaSugestao("aberta", "resolvida"), "a-corrigir");
-  assert.equal(estadoDaSugestao("aceita", "pendente"), "voce-corrigiu");
+  assert.equal(estadoDaSugestao("aceita", "pendente"), "aceita");
 });
 
 test("contagemPorEstado conta cada estado", () => {
-  assert.deepEqual(contagemPorEstado(["a-corrigir", "voce-corrigiu", "a-corrigir", "a-conferir"]), { "a-corrigir": 2, "voce-corrigiu": 1, "voce-reescreveu": 0, "a-conferir": 1 });
-  assert.deepEqual(contagemPorEstado([]), { "a-corrigir": 0, "voce-corrigiu": 0, "voce-reescreveu": 0, "a-conferir": 0 });
+  assert.deepEqual(contagemPorEstado(["a-corrigir", "aceita", "a-corrigir", "a-conferir"]), { "a-corrigir": 2, "aceita": 1, "reescrita": 0, "a-conferir": 1 });
+  assert.deepEqual(contagemPorEstado([]), { "a-corrigir": 0, "aceita": 0, "reescrita": 0, "a-conferir": 0 });
 });
 
 test("resumoDosEstados: só o que tem alguma sugestão, com o pendente entre parênteses", () => {
-  assert.equal(resumoDosEstados({ "a-corrigir": 5, "voce-corrigiu": 1, "voce-reescreveu": 1, "a-conferir": 0 }, 1), "5 a corrigir (1 pendente) · 1 você corrigiu · 1 você reescreveu");
-  assert.equal(resumoDosEstados({ "a-corrigir": 2, "voce-corrigiu": 0, "voce-reescreveu": 0, "a-conferir": 3 }, 0), "2 a corrigir · 3 a conferir");
-  assert.equal(resumoDosEstados({ "a-corrigir": 0, "voce-corrigiu": 0, "voce-reescreveu": 0, "a-conferir": 0 }, 0), "nenhuma sugestão");
+  assert.equal(resumoDosEstados({ "a-corrigir": 5, "aceita": 1, "reescrita": 1, "a-conferir": 0 }, 1), "5 a corrigir (1 pendente) · 1 sugestão aceita · 1 reescrita pelo autor");
+  assert.equal(resumoDosEstados({ "a-corrigir": 2, "aceita": 0, "reescrita": 0, "a-conferir": 3 }, 0), "2 a corrigir · 3 a conferir");
+  assert.equal(resumoDosEstados({ "a-corrigir": 0, "aceita": 0, "reescrita": 0, "a-conferir": 0 }, 0), "nenhuma sugestão");
 });
 
-test("contagemPorVeredito conta a segunda leitura de cada sugestão (quem não passou por ela fica de fora)", () => {
-  assert.deepEqual(VEREDITOS, ["confirmada", "ajustada", "duvidosa", "nova"]);
-  const s = [{ conferencia: { veredito: "ajustada" } }, { conferencia: { veredito: "ajustada" } }, { conferencia: { veredito: "nova" } }, {}];
-  assert.deepEqual(contagemPorVeredito(s), { confirmada: 0, ajustada: 2, duvidosa: 0, nova: 1 });
-});
-
-// ---- Filtros da janela (estado, segunda leitura e tipo) ----
-const LIVRE = { estado: "todas", veredito: "todos", tipo: "todos" };
+// ---- Filtros da janela (estado e tipo) ----
+const LIVRE = { estado: "todas", tipo: "todos" };
 
 test("passaNoFiltro: o estado filtra ('todas' deixa passar tudo)", () => {
-  assert.equal(passaNoFiltro({}, LIVRE, "voce-corrigiu"), true);
+  assert.equal(passaNoFiltro({}, LIVRE, "aceita"), true);
   assert.equal(passaNoFiltro({}, { ...LIVRE, estado: "a-corrigir" }, "a-corrigir"), true);
-  assert.equal(passaNoFiltro({}, { ...LIVRE, estado: "a-corrigir" }, "voce-corrigiu"), false);
-});
-
-test("passaNoFiltro: a segunda leitura filtra e quem não passou por ela some quando há veredito escolhido", () => {
-  const f = { ...LIVRE, veredito: "duvidosa" };
-  assert.equal(passaNoFiltro({ conferencia: { veredito: "duvidosa" } }, f, "a-corrigir"), true);
-  assert.equal(passaNoFiltro({ conferencia: { veredito: "nova" } }, f, "a-corrigir"), false);
-  assert.equal(passaNoFiltro({}, f, "a-corrigir"), false);
+  assert.equal(passaNoFiltro({}, { ...LIVRE, estado: "a-corrigir" }, "aceita"), false);
 });
 
 test("passaNoFiltro: o tipo filtra, e 'sem-tipo' pega quem não tem tipo", () => {
@@ -251,11 +238,11 @@ test("passaNoFiltro: o tipo filtra, e 'sem-tipo' pega quem não tem tipo", () =>
   assert.equal(passaNoFiltro({ tipo: "crase" }, { ...LIVRE, tipo: "sem-tipo" }, "a-corrigir"), false);
 });
 
-test("passaNoFiltro: estado, segunda leitura e tipo valem juntos", () => {
-  const f = { estado: "a-corrigir", veredito: "ajustada", tipo: "crase" };
-  const s = { tipo: "crase", conferencia: { veredito: "ajustada" } };
+test("passaNoFiltro: estado e tipo valem juntos (a segunda leitura não filtra)", () => {
+  const f = { estado: "a-corrigir", tipo: "crase" };
+  const s = { tipo: "crase", conferencia: { veredito: "duvidosa" } };
   assert.equal(passaNoFiltro(s, f, "a-corrigir"), true);
-  assert.equal(passaNoFiltro(s, f, "voce-corrigiu"), false);
+  assert.equal(passaNoFiltro(s, f, "aceita"), false);
   assert.equal(passaNoFiltro({ ...s, tipo: "outro" }, f, "a-corrigir"), false);
 });
 

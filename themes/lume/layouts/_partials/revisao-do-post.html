@@ -8,7 +8,7 @@
 {{ if and (not hugo.IsProduction) .IsPage (eq .Section "posts") }}
   {{ with .Resources.Get "revisoes.json" }}
     {{ $dados := . | transform.Unmarshal }}
-    {{ $tipos := slice }}{{ $semTipo := false }}{{ $temConferencia := false }}
+    {{ $tipos := slice }}{{ $semTipo := false }}
     {{/* o build falha com uma mensagem clara se o JSON estiver errado: melhor que sumir sugestão */}}
     {{ range $dados.sugestoes }}
       {{ $id := .id | default "(sem id)" }}
@@ -16,7 +16,6 @@
       {{ if not .trecho }}{{ errorf "revisoes.json de %s: a sugestão %s não tem 'trecho'" $.File.Path $id }}{{ end }}
       {{ if not .sugestao }}{{ errorf "revisoes.json de %s: a sugestão %s não tem 'sugestao'" $.File.Path $id }}{{ end }}
       {{ with .tipo }}{{ $tipos = $tipos | append . }}{{ else }}{{ $semTipo = true }}{{ end }}
-      {{ if .conferencia }}{{ $temConferencia = true }}{{ end }}
     {{ end }}
 
     <div class="rev" id="revisao">
@@ -32,25 +31,16 @@
           <span class="rev-so-dev">Só aparece no ambiente de desenvolvimento.</span>
         </p>
         <div class="rev-corpo">
-        {{/* Filtros: 1) ESTADO (escolha única: quem agiu e como ficou), 2) SEGUNDA LEITURA (só se houver), 3) tipo.
+        {{/* Filtros: 1) ESTADO (escolha única: quem agiu e como ficou) e 2) tipo. A segunda leitura não filtra: aparece só como selinho.
              Os números (.rev-n) e o resumo são escritos pelo revisao.js, que sabe o estado de cada sugestão. */}}
         <div class="rev-filtros" role="group" aria-label="Filtrar sugestões por estado">
           <span class="rev-filtros-rotulo">Mostrar:</span>
           <button type="button" class="rev-filtro" data-estado="todas" aria-pressed="true" title="Todas as sugestões">Todas <span class="rev-n"></span></button>
           <button type="button" class="rev-filtro" data-estado="a-corrigir" aria-pressed="false" title="O trecho ainda está no texto, ou você mexeu e a skill achou que o problema continua">A corrigir <span class="rev-n"></span></button>
-          <button type="button" class="rev-filtro" data-estado="voce-corrigiu" aria-pressed="false" title="Você escreveu como a sugestão">Você corrigiu <span class="rev-n"></span></button>
-          <button type="button" class="rev-filtro" data-estado="voce-reescreveu" aria-pressed="false" title="Você escreveu de outro jeito e a skill achou que resolveu">Você reescreveu <span class="rev-n"></span></button>
+          <button type="button" class="rev-filtro" data-estado="aceita" aria-pressed="false" title="Você escreveu como a sugestão">Sugestão aceita <span class="rev-n"></span></button>
+          <button type="button" class="rev-filtro" data-estado="reescrita" aria-pressed="false" title="Você escreveu de outro jeito e a skill achou que resolveu">Reescrita pelo autor <span class="rev-n"></span></button>
           <button type="button" class="rev-filtro" data-estado="a-conferir" aria-pressed="false" title="Você mexeu, mas a skill /revisar ainda não avaliou">A conferir <span class="rev-n"></span></button>
         </div>
-        {{ if $temConferencia }}
-        <div class="rev-filtros rev-filtros-ia" role="group" aria-label="Filtrar pela segunda leitura">
-          <span class="rev-filtros-rotulo">Segunda leitura:</span>
-          <button type="button" class="rev-filtro" data-veredito="confirmada" aria-pressed="false" title="A segunda leitura concordou">Confirmada <span class="rev-n"></span></button>
-          <button type="button" class="rev-filtro" data-veredito="ajustada" aria-pressed="false" title="A segunda leitura ajustou a sugestão">Ajustada <span class="rev-n"></span></button>
-          <button type="button" class="rev-filtro" data-veredito="duvidosa" data-atencao="true" aria-pressed="false" title="A segunda leitura ficou em dúvida">Duvidosa <span class="rev-n"></span></button>
-          <button type="button" class="rev-filtro" data-veredito="nova" data-atencao="true" aria-pressed="false" title="A segunda leitura achou algo que passou batido">Nova <span class="rev-n"></span></button>
-        </div>
-        {{ end }}
         <div class="rev-filtros">
           <select class="rev-filtro-tipo" aria-label="Filtrar por tipo">
             <option value="todos" selected>Todos os tipos</option>

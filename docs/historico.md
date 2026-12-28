@@ -5,13 +5,27 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-28 — Nomes dos estados e fim do filtro de segunda leitura
+
+**O quê:** "Você corrigiu" virou **Sugestão aceita** e "Você reescreveu" virou **Reescrita pelo autor** (os
+identificadores internos também: `aceita` e `reescrita`). O filtro pela segunda leitura foi **removido**; o
+veredito dela continua aparecendo como selinho e em "Detalhes".
+
+**Por quê:** "Você corrigiu" também descrevia a reescrita (nos dois casos foi o autor quem mexeu); "sugestão
+aceita" diz que a sugestão foi seguida ao pé da letra. E o filtro de segunda leitura misturava um eixo (a
+confiança da IA) com outro (o que aconteceu no texto) e não ajudava a decidir nada.
+
+**O que dá para aprender:** nome de estado precisa dizer o que o torna diferente dos vizinhos. E funcionalidade
+que o usuário não entende some, mesmo tendo dado trabalho: remover também é entrega.
+
+---
+
 ## 2026-12-28 — Filtros por estado: quem agiu e como ficou
 
 **O quê:** o filtro "Abertas / Aceitas / Modificadas pelo autor" foi trocado por **estados** de escolha única:
 **A corrigir**, **Você corrigiu** (escreveu como sugerido), **Você reescreveu** (de outro jeito, e a skill achou
-que resolveu), **A conferir** (a skill ainda não avaliou) e **Todas**. Ganhou também um filtro de **segunda
-leitura** (Confirmada, Ajustada, Duvidosa, Nova), que só aparece quando existe, e o resumo do topo ficou
-clicável. O selo de cada sugestão usa os mesmos nomes. O formato do `revisoes.json` não mudou.
+que resolveu), **A conferir** (a skill ainda não avaliou) e **Todas**. O resumo do topo ficou
+clicável. (Um filtro de segunda leitura foi criado e removido logo depois, veja a entrada acima.) O selo de cada sugestão usa os mesmos nomes. O formato do `revisoes.json` não mudou.
 
 **Por quê:** "Aceitas" misturava o que o autor corrigiu como a IA sugeriu com o que a IA concluiu, e "a corrigir"
 (o número que importa) estava espalhado por dois botões.
