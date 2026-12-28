@@ -13,8 +13,6 @@
   --accent: #c2410c;
   --accent-soft: #fbe7dc;
   --code-bg: #f3f1ec;
-  --mark-bg: #fde68a;
-  --ok: #1a7f37;
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-serif: "Iowan Old Style", "Charter", "Georgia", "Cambria", serif;
@@ -40,8 +38,6 @@
     --accent: #fb923c;
     --accent-soft: #3a2416;
     --code-bg: #1d1c19;
-    --mark-bg: #5c4a12;
-    --ok: #3fb950;
     color-scheme: dark;
   }
 }
@@ -54,8 +50,6 @@
   --accent: #fb923c;
   --accent-soft: #3a2416;
   --code-bg: #1d1c19;
-  --mark-bg: #5c4a12;
-  --ok: #3fb950;
   color-scheme: dark;
 }
 
@@ -185,8 +179,7 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
 }
 .theme-toggle,
 .style-toggle,
-.width-toggle,
-.admin-botao {
+.width-toggle {
   display: grid;
   place-items: center;
   width: 2rem;
@@ -200,20 +193,7 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
 }
 .theme-toggle:hover,
 .style-toggle:hover,
-.width-toggle:hover,
-.admin-botao:hover { color: var(--text); background: var(--surface); }
-.admin-botao[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
-
-/* Menu flutuante administrativo (só no `hugo server`): usa a mesma barra (.controles) e os mesmos botões
-   dos controles de aparência, então ganha o visual de cada estilo sozinho. Fica no canto de baixo à esquerda
-   (a barra de aparência fica à direita), sempre na horizontal. */
-.controles.admin { right: auto; left: 0.75rem; top: auto; bottom: 0.75rem; flex-direction: row; transform: none; }
-.admin-botao { position: relative; }
-.admin-contagem {
-  position: absolute; top: -0.45rem; right: -0.45rem; min-width: 1.15rem; padding: 0 0.25rem;
-  font-size: 0.7rem; line-height: 1.15rem; text-align: center; font-weight: 600;
-  color: var(--bg); background: var(--accent); border: 1px solid var(--bg); border-radius: 999px;
-}
+.width-toggle:hover { color: var(--text); background: var(--surface); }
 
 /* Botão de largura: o ícone mostra a largura ATUAL (estreita, padrão ou total) */
 .width-toggle svg { display: none; }
@@ -1086,121 +1066,3 @@ a.externo::after {
 .carrossel-bolinha:hover::before { opacity: 0.8; }
 .carrossel-bolinha[aria-current="true"]::before { background: var(--accent); opacity: 1; transform: scale(1.25); }
 .carrossel-bolinha:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
-
-/* ---- Revisão no texto (só no `hugo server`; ver _partials/revisao-do-post.html) ----
-   Só usa as variáveis de cor que já existem, então vale para os 4 estilos × 3 cores. */
-.rev { margin: 1rem 0; }
-.rev-botao {
-  font: inherit; font-size: 0.875rem; cursor: pointer;
-  padding: 0.25rem 0.75rem; color: var(--text); background: var(--surface);
-  border: 1px solid var(--border); border-radius: var(--radius);
-}
-.rev-botao[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
-/* Janela flutuante: fica fixa no canto de baixo à esquerda, acima do menu administrativo (a barra de controles ocupa a direita),
-   nunca passa da altura da tela e rola por dentro. */
-.rev-painel {
-  position: fixed; z-index: 20; left: 0.75rem; bottom: 4.6rem; /* deixa o menu administrativo livre embaixo */
-  display: flex; flex-direction: column; overflow: hidden; /* a janela só recorta: o canto arredondado fica inteiro */
-  width: min(26rem, calc(100vw - 1.5rem)); max-height: min(70vh, calc(100vh - 5.6rem));
-  font-size: 0.9rem;
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  box-shadow: 0 8px 28px rgb(0 0 0 / 0.25);
-}
-/* Quem rola é o miolo, por dentro da janela: a barra de rolagem nunca cobre a borda arredondada. */
-.rev-rolagem {
-  flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0.75rem 1rem;
-  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
-}
-.rev-rolagem::-webkit-scrollbar { width: 0.6rem; }
-.rev-rolagem::-webkit-scrollbar-track { background: transparent; margin: 0.4rem 0; }
-.rev-rolagem::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; border: 2px solid var(--surface); }
-.rev-rolagem::-webkit-scrollbar-thumb:hover { background: var(--muted); }
-.rev-fechar {
-  position: sticky; top: 0; float: right; margin: -0.4rem -0.6rem 0 0.5rem;
-  width: 1.6rem; height: 1.6rem; line-height: 1; font-size: 1.1rem; cursor: pointer;
-  color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 999px;
-}
-.rev-minimizar {
-  position: sticky; top: 0; float: right; margin: -0.4rem 0.3rem 0 0.5rem;
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 1.6rem; height: 1.6rem; padding: 0; cursor: pointer;
-  color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 999px;
-}
-.rev-minimizar:hover, .rev-minimizar:focus-visible { color: var(--accent); border-color: var(--accent); }
-.rev-minimizar .rev-minimizar-volta, .rev-painel[data-minimizado="true"] .rev-minimizar-icone { display: none; }
-.rev-painel[data-minimizado="true"] .rev-minimizar-volta { display: inline; }
-/* minimizada: fica só o resumo com as contagens e os dois ícones; o texto continua marcado */
-.rev-painel[data-minimizado="true"] { width: min(20rem, calc(100vw - 1.5rem)); }
-.rev-painel[data-minimizado="true"] .rev-corpo, .rev-painel[data-minimizado="true"] .rev-so-dev { display: none; }
-.rev-painel[data-minimizado="true"] .rev-resumo { margin: 0; }
-/* Duas janelas, dois assuntos: a da revisão do post (a que está em uso) e a lista de revisões dos posts.
-   Em tela larga a lista abre AO LADO da janela do post (encostada nela, mesmo minimizada); em tela estreita não
-   há espaço, então a janela do post fica por cima e a lista volta quando ela é minimizada ou fechada. */
-.rev-painel-lista { z-index: 19; }
-@media (min-width: 900px) {
-  body:has(#revisao-painel:not([hidden])) .rev-painel-lista { left: calc(0.75rem + min(26rem, 100vw - 1.5rem) + 0.75rem); }
-  body:has(#revisao-painel[data-minimizado="true"]) .rev-painel-lista { left: calc(0.75rem + min(20rem, 100vw - 1.5rem) + 0.75rem); }
-}
-.rev-painel[hidden] { display: none; }
-.rev-resumo { margin: 0 0 0.5rem; }
-.rev-so-dev { color: var(--muted); font-size: 0.8rem; }
-.rev-lista { margin: 0; padding-left: 1.4rem; }
-.rev-item { margin: 0.6rem 0; padding: 0.4rem 0.6rem; border-left: 3px solid var(--accent); }
-.rev-item p { margin: 0.15rem 0; }
-.rev-item[data-situacao="aceita"], .rev-item[data-situacao="modificada"] { border-left-color: var(--border); color: var(--muted); }
-.rev-item.rev-foco { background: var(--accent-soft); }
-.rev-selo { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); font-weight: 600; }
-.rev-item[data-situacao="aceita"] .rev-selo, .rev-item[data-situacao="modificada"] .rev-selo { color: var(--muted); }
-.rev-tipo { margin-left: 0.4rem; padding: 0 0.4rem; font-size: 0.75rem; border: 1px solid var(--border); border-radius: 999px; }
-.rev-ir { margin-left: 0.5rem; font: inherit; font-size: 0.8rem; color: var(--accent); background: none; border: 0; cursor: pointer; text-decoration: underline; }
-.rev-ir[hidden], .rev-aviso[hidden] { display: none; }
-.rev-copiar { display: inline-flex; align-items: center; margin: 0 0.15rem 0 0.3rem; padding: 0.1rem 0.25rem; vertical-align: middle; cursor: pointer; color: var(--muted); background: none; border: 1px solid transparent; border-radius: var(--radius); }
-.rev-copiar:hover, .rev-copiar:focus-visible { color: var(--accent); border-color: var(--border); }
-.rev-copiar .rev-copiar-ok, .rev-copiar[data-copiado="true"] .rev-copiar-icone { display: none; }
-.rev-copiar[data-copiado="true"] .rev-copiar-ok { display: inline; color: var(--accent); }
-.rev-frase del { text-decoration: line-through; opacity: 0.8; }
-.rev-frase ins { text-decoration: none; font-weight: 600; }
-.rev-aviso { color: var(--accent); font-size: 0.8rem; }
-.rev-conclusao { font-size: 0.85rem; }
-.rev-conclusao[hidden], .rev-chip[hidden] { display: none; }
-/* selinho (segunda leitura, avaliação): mesmo formato do .rev-tipo; o que pede atenção ganha a cor de destaque */
-.rev-chip { margin-left: 0.4rem; padding: 0 0.4rem; font-size: 0.75rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; white-space: nowrap; }
-.rev-chip-icone { vertical-align: -0.1em; margin-right: 0.2rem; }
-/* confirmado (pela segunda leitura ou pela avaliação) = verde com check; pendente = cor de destaque com relógio */
-.rev-chip[data-veredito="confirmada"], .rev-chip[data-conclusao="resolvida"] { color: var(--ok); border-color: var(--ok); }
-.rev-chip[data-veredito="duvidosa"], .rev-chip[data-veredito="ajustada"], .rev-chip[data-veredito="nova"], .rev-chip[data-conclusao="pendente"] { color: var(--accent); border-color: var(--accent); }
-/* "Detalhes": recolhido por padrão, discreto, só um texto pequeno que abre o resto */
-.rev-detalhes { margin: 0.15rem 0 0; font-size: 0.85rem; }
-.rev-detalhes summary { display: inline-block; cursor: pointer; color: var(--muted); font-size: 0.8rem; }
-.rev-detalhes summary:hover, .rev-detalhes summary:focus-visible { color: var(--accent); }
-.rev-detalhes[open] summary { margin-bottom: 0.2rem; }
-.rev-posts { margin: 0; padding: 0; list-style: none; }
-.rev-post { margin: 0.5rem 0; padding: 0.35rem 0.6rem; border-left: 3px solid var(--border); }
-.rev-post[data-a-corrigir]:not([data-a-corrigir="0"]) { border-left-color: var(--accent); }
-.rev-post a { font-weight: 600; }
-.rev-post-contagens { display: block; font-size: 0.85rem; color: var(--muted); }
-.rev-post-a-corrigir { color: var(--accent); font-weight: 600; }
-.rev-post[data-a-corrigir="0"] .rev-post-a-corrigir { color: var(--muted); font-weight: inherit; }
-.rev-post .rev-datas { display: block; }
-.rev-conferencia, .rev-original { font-size: 0.85rem; }
-.rev-original ins { text-decoration: none; font-weight: 600; }
-.rev-datas, .rev-motivo { color: var(--muted); font-size: 0.8rem; }
-mark.rev-marca {
-  background: var(--accent-soft); color: inherit; cursor: pointer;
-  text-decoration: underline wavy var(--accent); text-underline-offset: 3px;
-}
-mark.rev-marca.rev-foco { outline: 2px solid var(--accent); }
-.rev-filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0 0 0.6rem; }
-.rev-filtros-rotulo { color: var(--muted); font-size: 0.8rem; }
-.rev-filtro, .rev-limpar { font: inherit; font-size: 0.8rem; padding: 0.1rem 0.6rem; cursor: pointer; color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 999px; }
-.rev-filtro[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
-.rev-limpar { border-style: dashed; }
-.rev-n { margin-left: 0.15rem; opacity: 0.75; font-variant-numeric: tabular-nums; }
-/* resumo do topo: cada parte é um botão com cara de texto sublinhado ao passar o mouse */
-.rev-contagem-item { font: inherit; padding: 0; color: inherit; background: none; border: 0; cursor: pointer; border-bottom: 1px dotted var(--muted); }
-.rev-contagem-item:hover, .rev-contagem-item:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
-.rev-limpar[hidden] { display: none; }
-.rev-filtro-tipo { font: inherit; font-size: 0.8rem; padding: 0.1rem 0.4rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); }
-.rev-item[hidden] { display: none; }
-.rev-vazio { color: var(--muted); font-size: 0.85rem; }
-.rev-vazio[hidden] { display: none; }

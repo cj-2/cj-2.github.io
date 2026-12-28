@@ -5,6 +5,32 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-28 — Revisão passa para o Obsidian: dois agentes, um status gravado, e a tela do blog sai
+
+**O quê:** o formato do `revisoes.json` foi simplificado (`versao: 2`) e a interface de revisão **saiu do
+tema** (botão "Modo de revisão", janela, filtros, menu administrativo, o post de exemplo, o CSS dos quatro
+estilos, as funções de `logica.js` e os testes dela). A skill `/revisar` agora tem dois agentes: o **agente 1
+só busca** e o **agente 2 (`conferente-de-revisao`) valida** cada sugestão (`mantida`, `alterada` ou
+`descartada`, com nota) e, na rodada seguinte, **reavalia** o que o autor modificou (fecha como `resolvida` ou
+cria uma sugestão nova). Cada sugestão tem agora só `trecho`, `sugestao`, `motivo`, `tipo`, `validacao`,
+`status` e `status_em`; saíram `conferencia`, `conclusao`, `situacao`, `avaliada_em`, `criada_em` e `rodadas`
+(o hash do texto revisado virou `revisado_hash`, no topo). Os 7 JSONs foram migrados.
+
+**Por quê:** o dono vai ler as sugestões num plugin do Obsidian, onde o texto é escrito, e o formato antigo
+tinha três níveis de informação (o que a IA propôs, o que ela conferiu e o que o autor fez) difíceis de
+explicar. No novo, o **status é gravado** (`aberta`, `aceita`, `descartada`, `reescrita`, `resolvida`,
+`descartada_pela_revisao`) em vez de calculado pela tela, e cada lado escreve só o que é seu: a skill cria e
+fecha como `resolvida`; o plugin troca `aceita`, `descartada` e `reescrita`.
+
+**O que dá para aprender:** (1) quando um dado tem **dono**, grave-o em vez de recalculá-lo: o status antigo
+vinha de comparar textos e exigiu um modelo inteiro de situações e conclusões. (2) Campo redundante é dívida:
+um `original` ao lado do `trecho` confundia (original de quê?), e a proposta antiga cabe numa frase da nota.
+(3) Separar "quem acha" de "quem decide" em dois agentes deixa cada instrução curta. (4) Remover uma
+funcionalidade grande é uma entrega: ficaram menos CSS, JS e testes para manter, e a contagem de testes caiu
+(unit 51, python 106, render 85, e2e 69) porque o que sumiu era a tela, não a lógica das sugestões.
+
+---
+
 ## 2026-12-28 — Nomes dos estados e fim do filtro de segunda leitura
 
 **O quê:** "Você corrigiu" virou **Sugestão aceita** e "Você reescreveu" virou **Reescrita pelo autor** (os

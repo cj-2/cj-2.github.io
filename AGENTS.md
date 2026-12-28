@@ -21,7 +21,7 @@ hugo.toml                 configuração do site (título, menu, params do tema)
 archetypes/default.md     modelo usado por `hugo new content`
 content/posts/            posts em Markdown, uma pasta por post: NNNN-titulo-do-post/index.md
 content/blogs/            página "Blogs" (recomendações); os links ficam em data/blogs.json
-content/posts/NNNN-titulo/revisoes.json   sugestões de correção do post (só no `hugo server`; ver docs/16-revisoes.md)
+content/posts/NNNN-titulo/revisoes.json   sugestões de correção do post (lidas pelo plugin do Obsidian, nunca vão para o site; ver docs/16-revisoes.md)
 config/production/        configuração que só vale no build de produção (deploy; ignora os revisoes.json)
 content/categories/, content/tags/   só um _index.md cada, para fixar o título em português
 themes/lume/              tema próprio
@@ -39,7 +39,7 @@ themes/lume/              tema próprio
 .github/workflows/hugo.yaml  build + deploy no GitHub Pages
 tests/                    testes (não vão para o site; ver docs/10-testes.md): unit, python, render, e2e
 .claude/agents/           os 4 agentes comentaristas (personalidades; ver docs/09-agentes-comentaristas.md)
-                          + conferente-de-revisao (segunda leitura da skill /revisar; não comenta)
+                          + conferente-de-revisao (segundo agente da skill /revisar: valida e reavalia; não comenta)
 data/agentes.json         cadastro dos agentes (nome de exibição e ícone)
 .claude/skills/revisar/   skill /revisar + revisoes.py: sugestões de correção de escrita (ver docs/16-revisoes.md)
 data/discussoes.json      GERADO no build (não versionado): comentários dos leitores (GitHub Discussions)
@@ -134,21 +134,16 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
   pelo **caminho dele** (título da discussão = `.RelPermalink`, ex.: `/posts/meu-post/`). O script
   `scripts/buscar_discussoes.py` roda no workflow e gera `data/discussoes.json`; nunca edite esse
   arquivo à mão. Ver `docs/11-comentarios-github.md`.
-- **Revisão no texto** (ver `docs/16-revisoes.md`): sugestões de correção de escrita de um post ficam
-  em `revisoes.json` na pasta dele e só aparecem no `hugo server`: no botão "Modo de revisão" do post
-  (marca o trecho dentro do texto; a janela tem ícone de minimizar) e, em qualquer página, no
-  **menu administrativo flutuante** (`_partials/admin-flutuante.html`, botão "Revisões dos posts": quantas
-  correções faltam em cada post). **Na tela do post a situação é calculada
-  na hora, pelo texto** (trecho ainda lá = aberta; trecho sumiu e o texto da sugestão apareceu = aceita;
-  sumiu e a sugestão não está lá = modificada pelo autor). **Na lista de posts vale a última avaliação
-  gravada pela skill** (`situacao`, `avaliada_em` e, nas modificadas, `conclusao` resolvida/pendente).
-  **Nunca altere o texto dos posts** nem mude a voz do dono: só sugira. O `revisoes.json` nunca vai
-  para o site (`config/production/hugo.toml`). Não há API nem servidor, e a tela não grava nada. A skill
-  `/revisar` (`.claude/skills/revisar/`) é quem **grava** o `revisoes.json`, só por `revisoes.py`:
-  `gravar` acrescenta sugestões novas e `reavaliar` atualiza a avaliação das existentes (roda sempre
-  que a skill roda); nenhum apaga sugestão nem toca em `trecho`/`sugestao`, e nunca edite o arquivo à
-  mão. O subagente `conferente-de-revisao` faz a segunda leitura e **nunca descarta**: comenta e ajusta,
-  e o dono decide na tela.
+- **Revisão de escrita** (ver `docs/16-revisoes.md`): as sugestões de correção de um post ficam em
+  `revisoes.json` na pasta dele. **O blog não mostra nada disso** (a interface de revisão do tema foi
+  removida): o arquivo é lido por um plugin do Obsidian do dono e nunca vai para o site
+  (`config/production/hugo.toml`). Dois agentes trabalham na skill `/revisar` (`.claude/skills/revisar/`):
+  o **agente 1** (você) só **busca**; o **agente 2** (`conferente-de-revisao`) **valida** cada sugestão
+  (`mantida`, `alterada` ou `descartada`, com nota) e, na rodada seguinte, **reavalia** o que o autor
+  modificou (fecha como `resolvida` ou cria sugestão nova). **Quem grava `aceita`, `descartada` e
+  `reescrita` é o plugin do dono**, nunca a skill. **Nunca altere o texto dos posts** nem mude a voz do
+  dono: só sugira. O `revisoes.json` só é gravado por `revisoes.py` (`gravar` acrescenta sugestões,
+  `reavaliar --fechamentos` fecha como `resolvida`); nenhum apaga sugestão, e nunca edite o arquivo à mão.
 - Comentários dos agentes: ficam em `data/comentarios/<pasta-do-artigo>.json`, com data real e
   sem apagar os antigos. A área só aparece em artigos publicados ou com `publicDraft: true`.
   Respostas em thread usam `em_resposta_a`. A skill `/comentar` (`.claude/skills/comentar/`) grava

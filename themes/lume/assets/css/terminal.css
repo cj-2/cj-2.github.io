@@ -18,7 +18,6 @@
   --accent-soft: #d5ead9;
   --code-bg: #efece1;
   --mark-bg: #f1dc8c;
-  --ok: #1a7f37;
   --term-heading: #8a5300;
   --term-path: #1d5fa8;
   --term-bar: #dcd9cc;
@@ -41,7 +40,6 @@
     --accent-soft: #163322;
     --code-bg: #0d120f;
     --mark-bg: #4d4416;
-    --ok: #4ade80;
     --term-heading: #e5c07b;
     --term-path: #6cb6ff;
     --term-bar: #18201b;
@@ -58,7 +56,6 @@
   --accent-soft: #163322;
   --code-bg: #0d120f;
   --mark-bg: #4d4416;
-  --ok: #4ade80;
   --term-heading: #e5c07b;
   --term-path: #6cb6ff;
   --term-bar: #18201b;
@@ -243,18 +240,3 @@
 /* ---- Carrossel: bolinhas quadradas, como cursores de console ---- */
 [data-style="terminal"] .carrossel-faixa { border-radius: 4px; }
 [data-style="terminal"] .carrossel-bolinha::before { border-radius: 1px; }
-
-/* ---- Revisão e menu administrativo (só no `hugo server`): seguem o formato dos botões e da barra de controles ---- */
-[data-style="terminal"] .admin-botao,
-[data-style="terminal"] .rev-botao,
-[data-style="terminal"] .rev-minimizar,
-[data-style="terminal"] .rev-fechar,
-[data-style="terminal"] .rev-copiar,
-[data-style="terminal"] .rev-filtro,
-[data-style="terminal"] .rev-limpar,
-[data-style="terminal"] .rev-filtro-tipo,
-[data-style="terminal"] .rev-tipo { border-radius: 4px; }
-[data-style="terminal"] .rev-painel { border-radius: 6px; box-shadow: none; }
-
-[data-style="terminal"] .rev-rolagem::-webkit-scrollbar-thumb { border-radius: 4px; }
-[data-style="terminal"] .rev-chip { border-radius: 4px; }

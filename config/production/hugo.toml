@@ -2,5 +2,6 @@
 # "development") este arquivo é ignorado.
 #
 # revisoes.json (as sugestões de correção de cada post, ver docs/16-revisoes.md) fica na pasta do
-# post, mas é ferramenta de trabalho do dono: o Hugo o ignora aqui, então ele nunca vai para o site.
+# post, mas é ferramenta de trabalho do dono (o plugin do Obsidian o lê): o Hugo o ignora aqui, então
+# ele nunca vai para o site.
 ignoreFiles = ['revisoes\.json$']
