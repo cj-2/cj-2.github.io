@@ -16,6 +16,7 @@
   --accent-soft: #ffffcc;
   --code-bg: #f0f0f0;
   --mark-bg: #ffff00;
+  --ok: #007000;
 
   --retro-bar-1: #000080;
   --retro-bar-2: #1084d0;
@@ -50,6 +51,7 @@
     --accent-soft: #1a1a4a;
     --code-bg: #000018;
     --mark-bg: #666600;
+    --ok: #33ff33;
 
     --retro-bar-1: #000040;
     --retro-bar-2: #3030a0;
@@ -77,6 +79,7 @@
   --accent-soft: #1a1a4a;
   --code-bg: #000018;
   --mark-bg: #666600;
+  --ok: #33ff33;
 
   --retro-bar-1: #000040;
   --retro-bar-2: #3030a0;

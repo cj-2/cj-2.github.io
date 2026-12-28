@@ -14,6 +14,7 @@
   --accent-soft: #fbe7dc;
   --code-bg: #f3f1ec;
   --mark-bg: #fde68a;
+  --ok: #1a7f37;
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-serif: "Iowan Old Style", "Charter", "Georgia", "Cambria", serif;
@@ -40,6 +41,7 @@
     --accent-soft: #3a2416;
     --code-bg: #1d1c19;
     --mark-bg: #5c4a12;
+    --ok: #3fb950;
     color-scheme: dark;
   }
 }
@@ -53,6 +55,7 @@
   --accent-soft: #3a2416;
   --code-bg: #1d1c19;
   --mark-bg: #5c4a12;
+  --ok: #3fb950;
   color-scheme: dark;
 }
 
@@ -1162,6 +1165,9 @@ a.externo::after {
 .rev-conclusao[hidden], .rev-chip[hidden] { display: none; }
 /* selinho (segunda leitura, avaliação): mesmo formato do .rev-tipo; o que pede atenção ganha a cor de destaque */
 .rev-chip { margin-left: 0.4rem; padding: 0 0.4rem; font-size: 0.75rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; white-space: nowrap; }
+.rev-chip-icone { vertical-align: -0.1em; margin-right: 0.2rem; }
+/* confirmado (pela segunda leitura ou pela avaliação) = verde com check; pendente = cor de destaque com relógio */
+.rev-chip[data-veredito="confirmada"], .rev-chip[data-conclusao="resolvida"] { color: var(--ok); border-color: var(--ok); }
 .rev-chip[data-veredito="duvidosa"], .rev-chip[data-veredito="ajustada"], .rev-chip[data-veredito="nova"], .rev-chip[data-conclusao="pendente"] { color: var(--accent); border-color: var(--accent); }
 /* "Detalhes": recolhido por padrão, discreto, só um texto pequeno que abre o resto */
 .rev-detalhes { margin: 0.15rem 0 0; font-size: 0.85rem; }

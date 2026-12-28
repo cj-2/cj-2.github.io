@@ -6,7 +6,7 @@ import test, { before, after } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { criarSite, construir, lerPagina, limpar } from "../helpers/site-temporario.mjs";
+import { criarSite, construir, lerPagina, limpar, RAIZ } from "../helpers/site-temporario.mjs";
 
 const POST = "posts/com-revisao";
 let dir, dev, prod, logDev;
@@ -140,7 +140,7 @@ test("a segunda leitura aparece como um selinho na linha de cima e o comentário
 
 test("a confirmação (segunda leitura 'confirmada') também aparece, só que discreta, e quem não passou por segunda leitura não ganha selinho", () => {
   const html = lerPagina(dev, POST);
-  assert.match(itemDe(html, "s3"), /<span class="rev-chip" data-veredito="confirmada"[^>]*>2ª leitura: confirmada<\/span>/);
+  assert.match(itemDe(html, "s3"), /<span class="rev-chip" data-veredito="confirmada"[^>]*>(?:<svg[\s\S]*?<\/svg>)?2ª leitura: confirmada<\/span>/);
   assert.match(itemDe(html, "s3"), /<p class="rev-conferencia"><strong>Segunda leitura \(confirmada\)/);
   assert.doesNotMatch(itemDe(html, "s4"), /rev-chip|rev-conferencia/);
 });
@@ -174,7 +174,7 @@ test("o painel da revisão tem um botão de minimizar (sem desligar o modo) alé
 test("a conclusão da skill para uma sugestão modificada aparece na lista", () => {
   const html = lerPagina(dev, POST);
   const s7 = html.match(/<li class="rev-item"[^>]*data-id="s7"[\s\S]*?<\/li>/)[0];
-  assert.match(s7, /<span class="rev-chip" data-conclusao="pendente"[^>]*>avaliação: pendente<\/span>/);
+  assert.match(s7, /<span class="rev-chip" data-conclusao="pendente"[^>]*>(?:<svg[\s\S]*?<\/svg>)?avaliação: pendente<\/span>/);
   assert.match(s7.match(/<details[\s\S]*?<\/details>/)[0], /<p class="rev-conclusao"[^>]*><strong>Avaliação \(pendente\):<\/strong> Ainda falta a crase\./);
   const s1 = html.match(/<li class="rev-item"[^>]*data-id="s1"[\s\S]*?<\/li>/)[0];
   assert.doesNotMatch(s1, /rev-conclusao/);
@@ -249,5 +249,20 @@ test("sem nenhum revisoes.json não há menu administrativo", () => {
     assert.doesNotMatch(lerPagina(saida, "posts"), /admin-flutuante|revisao-lista/);
   } finally {
     limpar(d);
+  }
+});
+
+test("os selinhos de confirmação e avaliação ganham ícone: check (confirmada, resolvida) e relógio (pendente)", () => {
+  const html = lerPagina(dev, POST);
+  assert.match(itemDe(html, "s3"), /data-veredito="confirmada"[^>]*>\s*<svg class="rev-chip-icone rev-icone-check"[\s\S]*?<\/svg>\s*2ª leitura: confirmada/);
+  assert.match(itemDe(html, "s6"), /data-conclusao="resolvida"[^>]*>\s*<svg class="rev-chip-icone rev-icone-check"/);
+  assert.match(itemDe(html, "s7"), /data-conclusao="pendente"[^>]*>\s*<svg class="rev-chip-icone rev-icone-pendente"/);
+  assert.doesNotMatch(itemDe(html, "s2"), /rev-chip-icone/); // duvidosa: sem ícone, só a cor de destaque
+});
+
+test("a cor de 'ok' (verde) existe nos 4 arquivos de estilo, em claro e escuro", () => {
+  for (const arq of ["main", "terminal", "retro", "natal"]) {
+    const css = fs.readFileSync(path.join(RAIZ, "themes/lume/assets/css", `${arq}.css`), "utf8");
+    assert.equal((css.match(/--ok:/g) ?? []).length, 3, `${arq}.css: claro, escuro (media) e escuro (data-theme)`);
   }
 });

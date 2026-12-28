@@ -39,8 +39,9 @@ intocável: o agente só sugere.
    em outro lugar.)
 5. **Cada sugestão** mostra à vista só o essencial: selo da situação, tipo, o trecho → a sugestão e o motivo.
    Ao lado vão **selinhos** com o que a skill concluiu: `2ª leitura: ajustada/duvidosa/nova/confirmada` (a
-   segunda leitura) e, nas modificadas, `avaliação: resolvida/pendente`; o que pede atenção ganha a cor de
-   destaque. O resto fica recolhido num **Detalhes** (`<details>`, fechado de início): o comentário da segunda
+   segunda leitura) e, nas modificadas, `avaliação: resolvida/pendente`; o que foi **confirmado** (`confirmada`, `resolvida`) fica **verde com um check** (variável `--ok`, definida
+   nos 4 estilos em claro e escuro) e o **pendente** ganha um **relógio** na cor de destaque; ajustada, duvidosa e
+   nova usam só a cor de destaque. O resto fica recolhido num **Detalhes** (`<details>`, fechado de início): o comentário da segunda
    leitura, a sugestão original do primeiro agente, o comentário da avaliação, a explicação da situação e as
    datas (criada, avaliada, ocorrência). Nada é descartado, só dobrado.
 6. A janela tem **filtros**: botões de situação (**Abertas**, **Aceitas**, **Modificadas pelo autor**,

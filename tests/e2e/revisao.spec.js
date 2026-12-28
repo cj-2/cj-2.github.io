@@ -460,3 +460,17 @@ test("abrir 'Detalhes' de uma sugestão não mexe nas outras nem nas marcas do t
   await expect(page.locator('.rev-item[data-id="s2"] .rev-conferencia')).toBeHidden();
   await expect(marcas(page)).toHaveCount(antes);
 });
+
+test("confirmada e resolvida ficam verdes com ícone de check; pendente ganha o relógio na cor de destaque", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  const verde = async (loc) => loc.evaluate((el) => { const [r, g, b] = getComputedStyle(el).color.match(/\d+/g).map(Number); return g > r && g > b; });
+  const confirmada = page.locator('.rev-item[data-id="s3"] .rev-chip[data-veredito]');
+  expect(await verde(confirmada)).toBe(true);
+  await expect(confirmada.locator("svg.rev-icone-check")).toBeVisible();
+  const resolvida = page.locator('.rev-item[data-id="s6"] .rev-chip[data-conclusao]');
+  expect(await verde(resolvida)).toBe(true);
+  const pendente = page.locator('.rev-item[data-id="s7"] .rev-chip[data-conclusao]');
+  expect(await verde(pendente)).toBe(false);
+  await expect(pendente.locator("svg.rev-icone-pendente")).toBeVisible();
+});

@@ -12,6 +12,10 @@ sugestão (`2ª leitura: duvidosa`, `avaliação: pendente`), e os textos longos
 explicação da situação, datas) ficam num **Detalhes** recolhido (`<details>`). O motivo continua à vista. A
 confirmação da segunda leitura (`confirmada`), que antes não aparecia, agora aparece, discreta.
 
+**Depois:** os selinhos de confirmação (`confirmada`, `resolvida`) ganharam um check verde e o `pendente` um
+relógio. O verde é uma variável nova, `--ok`, nos 12 blocos de cor (4 arquivos × claro, escuro do sistema e
+escuro forçado), como manda o `AGENTS.md`.
+
 **Por quê:** a lista mostrava tudo de uma vez e ficava longa. Informação secundária deve ser descobrível, não
 estar sempre no caminho.
 
