@@ -2,7 +2,7 @@
 
 Sugestões de correção de escrita de um post ficam num **JSON ao lado dele**. Dois agentes de IA
 trabalham juntos para produzi-las (pela skill `/revisar`), e quem decide o destino de cada uma é o
-dono, em um **plugin do Obsidian** (ainda a ser feito: este arquivo é o contrato entre os dois).
+dono, em um **plugin do Obsidian** (ainda a ser feito; o contrato completo para ele está em [17-plugin-revisoes.md](17-plugin-revisoes.md)).
 O blog em si **não mostra nada disso**: o `revisoes.json` nunca vai para o site, e a interface de
 revisão que existia dentro do tema (botão "Modo de revisão", janela, menu administrativo) foi
 removida. A voz do autor é intocável: ninguém reescreve o texto do dono.
@@ -125,5 +125,7 @@ atomicidade), `validacao` (as quatro decisões e o descarte que não volta), `an
   e `status_em`. O contrato é este documento.
 - O plugin deve tratar `descartada_pela_revisao` como "não contar nem destacar", mas poder mostrar a
   nota do agente 2 sob demanda.
+
+Para quem vai escrever o plugin: [17-plugin-revisoes.md](17-plugin-revisoes.md).
 
 Anterior: [15-carrossel.md](15-carrossel.md) · Índice: [README.md](README.md)
