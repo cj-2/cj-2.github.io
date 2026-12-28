@@ -11,8 +11,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "aceita",
+      "avaliada_em": "2026-12-28T11:59:25-03:00"
     },
     {
       "id": "s2",
@@ -25,8 +26,14 @@
         "comentario": "Acrescentei a vírgula depois de 'derrubado'. Se preferir só a troca, 'Depois que esse projeto foi derrubado o desenvolvimento' já está correto.",
         "original": "Depois que esse projeto foi derrubado o desenvolvimento acabou morrendo"
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "modificada",
+      "avaliada_em": "2026-12-28T11:59:25-03:00",
+      "conclusao": {
+        "resultado": "resolvida",
+        "comentario": "A vírgula foi posta. Ficou \"Depois de que\", que a norma mais formal evita, mas é comum e é voz do autor.",
+        "hash": "d56496cce45b"
+      }
     },
     {
       "id": "s3",
@@ -38,8 +45,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "aceita",
+      "avaliada_em": "2026-12-28T11:59:25-03:00"
     },
     {
       "id": "s4",
@@ -51,8 +59,14 @@
         "veredito": "confirmada",
         "comentario": "O verbo 'ascender' tem outro sentido, então a correção é além da ortografia."
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "modificada",
+      "avaliada_em": "2026-12-28T11:59:25-03:00",
+      "conclusao": {
+        "resultado": "pendente",
+        "comentario": "Ainda está \"reascender\": o correto é \"reacender\" (acender de novo).",
+        "hash": "d56496cce45b"
+      }
     },
     {
       "id": "s5",
@@ -64,8 +78,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "aceita",
+      "avaliada_em": "2026-12-28T11:59:25-03:00"
     },
     {
       "id": "s6",
@@ -77,8 +92,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "aceita",
+      "avaliada_em": "2026-12-28T11:59:25-03:00"
     },
     {
       "id": "s7",
@@ -90,8 +106,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "aceita",
+      "avaliada_em": "2026-12-28T11:59:25-03:00"
     },
     {
       "id": "s8",
@@ -103,8 +120,9 @@
         "veredito": "nova",
         "comentario": "Mesmo padrão do 're-ascender'."
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "aceita",
+      "avaliada_em": "2026-12-28T11:59:25-03:00"
     },
     {
       "id": "s9",
@@ -116,8 +134,14 @@
         "veredito": "nova",
         "comentario": "Sem o 'não' a frase se contradiz, mas você pode ter querido dizer 'fechado' como acabado. Vale confirmar."
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "modificada",
+      "avaliada_em": "2026-12-28T11:59:25-03:00",
+      "conclusao": {
+        "resultado": "resolvida",
+        "comentario": "A frase foi reescrita (\"além de criar uma ferramenta pessoal funcional...\") e o trecho truncado sumiu.",
+        "hash": "d56496cce45b"
+      }
     },
     {
       "id": "s10",
@@ -129,8 +153,9 @@
         "veredito": "duvidosa",
         "comentario": "Primeiro agente: pode ser a voz do autor; só dúvida de leitura."
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "aceita",
+      "avaliada_em": "2026-12-28T11:59:25-03:00"
     }
   ],
   "rodadas": [

@@ -11,8 +11,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:32-03:00"
+      "criada_em": "2026-12-26T17:42:32-03:00",
+      "situacao": "aceita",
+      "avaliada_em": "2026-12-28T11:59:23-03:00"
     },
     {
       "id": "s2",
@@ -24,8 +25,14 @@
         "veredito": "duvidosa",
         "comentario": "A frase é longa e encadeada, mas dá para ler como fala corrida. Não é um erro claro."
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:32-03:00"
+      "criada_em": "2026-12-26T17:42:32-03:00",
+      "situacao": "modificada",
+      "avaliada_em": "2026-12-28T11:59:23-03:00",
+      "conclusao": {
+        "resultado": "resolvida",
+        "comentario": "Agora está \"não desista de ler algum texto! Caso tenha...\": a frase foi separada.",
+        "hash": "7cf8265f9983"
+      }
     }
   ],
   "rodadas": [

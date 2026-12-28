@@ -11,8 +11,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:25-03:00"
     },
     {
       "id": "s2",
@@ -24,8 +25,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:25-03:00"
     },
     {
       "id": "s3",
@@ -37,8 +39,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:25-03:00"
     },
     {
       "id": "s4",
@@ -50,8 +53,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:25-03:00"
     },
     {
       "id": "s5",
@@ -63,8 +67,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:25-03:00"
     },
     {
       "id": "s6",
@@ -76,8 +81,9 @@
         "veredito": "duvidosa",
         "comentario": "Plural gramaticalmente defensável, mas soa pesado na fala informal; a frase também tem estrutura solta. Você decide."
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:25-03:00"
     },
     {
       "id": "s7",
@@ -89,8 +95,9 @@
         "veredito": "confirmada",
         "comentario": "A frase ainda soa truncada ('não me afeta tanto início'); isso é estrutura, você decide."
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:25-03:00"
     },
     {
       "id": "s8",
@@ -102,8 +109,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:25-03:00"
     },
     {
       "id": "s9",
@@ -115,8 +123,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:25-03:00"
     },
     {
       "id": "s10",
@@ -128,8 +137,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:25-03:00"
     },
     {
       "id": "s11",
@@ -141,8 +151,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:25-03:00"
     },
     {
       "id": "s12",
@@ -154,8 +165,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:25-03:00"
     },
     {
       "id": "s13",
@@ -167,8 +179,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:25-03:00"
     },
     {
       "id": "s14",
@@ -180,8 +193,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "criada_em": "2026-12-26T17:42:34-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:25-03:00"
     }
   ],
   "rodadas": [

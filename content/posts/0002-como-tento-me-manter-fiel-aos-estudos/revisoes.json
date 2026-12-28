@@ -12,8 +12,9 @@
         "comentario": "Acrescentei o 'a' antes de 'revisarem' (obriga ... a revisarem).",
         "original": "que já são mantidos por agentes revisarem"
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:32-03:00"
+      "criada_em": "2026-12-26T17:42:32-03:00",
+      "situacao": "aceita",
+      "avaliada_em": "2026-12-28T11:59:23-03:00"
     },
     {
       "id": "s2",
@@ -25,8 +26,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:32-03:00"
+      "criada_em": "2026-12-26T17:42:32-03:00",
+      "situacao": "aceita",
+      "avaliada_em": "2026-12-28T11:59:23-03:00"
     },
     {
       "id": "s3",
@@ -38,8 +40,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:32-03:00"
+      "criada_em": "2026-12-26T17:42:32-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:23-03:00"
     },
     {
       "id": "s4",
@@ -51,8 +54,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:32-03:00"
+      "criada_em": "2026-12-26T17:42:32-03:00",
+      "situacao": "aceita",
+      "avaliada_em": "2026-12-28T11:59:23-03:00"
     },
     {
       "id": "s5",
@@ -64,8 +68,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:32-03:00"
+      "criada_em": "2026-12-26T17:42:32-03:00",
+      "situacao": "aceita",
+      "avaliada_em": "2026-12-28T11:59:23-03:00"
     },
     {
       "id": "s6",
@@ -78,8 +83,9 @@
         "comentario": "'Referir-se' pede a preposição 'a'; mantive sem crase.",
         "original": "estou me referindo aqui apenas"
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:32-03:00"
+      "criada_em": "2026-12-26T17:42:32-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:23-03:00"
     },
     {
       "id": "s7",
@@ -91,8 +97,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:32-03:00"
+      "criada_em": "2026-12-26T17:42:32-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:23-03:00"
     },
     {
       "id": "s8",
@@ -104,8 +111,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:32-03:00"
+      "criada_em": "2026-12-26T17:42:32-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:23-03:00"
     },
     {
       "id": "s9",
@@ -117,8 +125,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:32-03:00"
+      "criada_em": "2026-12-26T17:42:32-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:23-03:00"
     },
     {
       "id": "s10",
@@ -130,8 +139,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:32-03:00"
+      "criada_em": "2026-12-26T17:42:32-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:23-03:00"
     },
     {
       "id": "s11",
@@ -143,8 +153,9 @@
         "veredito": "duvidosa",
         "comentario": "Parece truncado, mas pode ser 'só gerando' ou 'ao gerar'. Vale conferir o que você quis dizer."
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:32-03:00"
+      "criada_em": "2026-12-26T17:42:32-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:23-03:00"
     },
     {
       "id": "s12",
@@ -156,8 +167,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:32-03:00"
+      "criada_em": "2026-12-26T17:42:32-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:23-03:00"
     },
     {
       "id": "s13",
@@ -169,8 +181,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:32-03:00"
+      "criada_em": "2026-12-26T17:42:32-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:23-03:00"
     },
     {
       "id": "s14",
@@ -182,8 +195,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:32-03:00"
+      "criada_em": "2026-12-26T17:42:32-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:23-03:00"
     },
     {
       "id": "s15",
@@ -195,8 +209,9 @@
         "veredito": "nova",
         "comentario": "Destoa do plural das frases vizinhas ('questionem', 'comparem')."
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:32-03:00"
+      "criada_em": "2026-12-26T17:42:32-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-12-28T11:59:23-03:00"
     }
   ],
   "rodadas": [

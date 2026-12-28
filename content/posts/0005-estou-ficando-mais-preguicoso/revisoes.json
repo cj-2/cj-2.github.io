@@ -11,8 +11,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "criada_em": "2026-12-26T17:42:33-03:00",
+      "situacao": "aceita",
+      "avaliada_em": "2026-12-28T11:59:24-03:00"
     },
     {
       "id": "s2",
@@ -24,8 +25,14 @@
         "veredito": "confirmada",
         "comentario": "Outra opção sem mexer na estrutura: 'ligada a começar a programar e entrar'."
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "criada_em": "2026-12-26T17:42:33-03:00",
+      "situacao": "modificada",
+      "avaliada_em": "2026-12-28T11:59:24-03:00",
+      "conclusao": {
+        "resultado": "pendente",
+        "comentario": "Ainda está \"programar em e entrar\": sobra o \"em\" (começar a programar e entrar no estado de flow).",
+        "hash": "2c4434544dd0"
+      }
     },
     {
       "id": "s3",
@@ -37,8 +44,14 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "criada_em": "2026-12-26T17:42:33-03:00",
+      "situacao": "modificada",
+      "avaliada_em": "2026-12-28T11:59:24-03:00",
+      "conclusao": {
+        "resultado": "resolvida",
+        "comentario": "Virou \"as várias horas ... se transformaram em poucas horas\", com a concordância certa.",
+        "hash": "2c4434544dd0"
+      }
     },
     {
       "id": "s4",
@@ -50,8 +63,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "criada_em": "2026-12-26T17:42:33-03:00",
+      "situacao": "aceita",
+      "avaliada_em": "2026-12-28T11:59:24-03:00"
     },
     {
       "id": "s5",
@@ -63,8 +77,9 @@
         "veredito": "confirmada",
         "comentario": ""
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "criada_em": "2026-12-26T17:42:33-03:00",
+      "situacao": "aceita",
+      "avaliada_em": "2026-12-28T11:59:24-03:00"
     },
     {
       "id": "s6",
@@ -76,8 +91,9 @@
         "veredito": "duvidosa",
         "comentario": "Mesmo com 'em quem', a frase fica sem verbo principal. Não inventei o verbo (pode ser 'vira', 'é traduzida'...); você decide."
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "criada_em": "2026-12-26T17:42:33-03:00",
+      "situacao": "aceita",
+      "avaliada_em": "2026-12-28T11:59:24-03:00"
     },
     {
       "id": "s7",
@@ -89,8 +105,14 @@
         "veredito": "nova",
         "comentario": "A leitura engasga sem a preposição."
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "criada_em": "2026-12-26T17:42:33-03:00",
+      "situacao": "modificada",
+      "avaliada_em": "2026-12-28T11:59:24-03:00",
+      "conclusao": {
+        "resultado": "resolvida",
+        "comentario": "A frase foi reescrita (\"todo o texto gerado pelos agentes\") e o problema de regência sumiu.",
+        "hash": "2c4434544dd0"
+      }
     }
   ],
   "rodadas": [
