@@ -5,6 +5,7 @@
 //    sumiu e a sugestão também não está lá. Editou o texto? O hugo server recarrega e a situação muda;
 //  - ao ligar o "Modo de revisão", cada sugestão ABERTA tem o trecho marcado dentro do texto;
 //  - "Ver no texto" leva até a marca, e clicar na marca destaca a sugestão na lista;
+//  - o ícone de copiar ao lado do texto incorreto manda o trecho para a área de transferência (para buscar no editor);
 //  - ao desligar, o texto volta ao que era (as marcas são só enfeite).
 // A conta de "onde está o trecho" e as contagens ficam em logica.js (testadas em tests/unit).
 import { localizarTrecho, situacaoDaSugestao, contagemPorSituacao, rotuloDaContagem, passaNoFiltro, SITUACOES } from "./logica.js";
@@ -172,8 +173,26 @@ if (raiz && caixa && dadosEl) {
   aplicarFiltro();
   botao.addEventListener("click", () => (ligado() ? desligar() : ligar()));
 
+  /** Copia o texto incorreto para colar na busca do editor. Só funciona em localhost/https (o hugo server é localhost). */
+  async function copiar(texto, botaoCopiar) {
+    try {
+      await navigator.clipboard.writeText(texto);
+    } catch {
+      const area = document.createElement("textarea"); // plano B para navegadores sem a API de área de transferência
+      area.value = texto;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+    }
+    botaoCopiar.dataset.copiado = "true";
+    setTimeout(() => delete botaoCopiar.dataset.copiado, 1500);
+  }
+
   painel.addEventListener("click", (e) => {
     const li = e.target.closest(".rev-item");
+    const botaoCopiar = e.target.closest(".rev-copiar");
+    if (li && botaoCopiar) return copiar(dados.sugestoes.find((s) => s.id === li.dataset.id).trecho, botaoCopiar);
     if (!li || !e.target.closest(".rev-ir")) return;
     const marcas = [...raiz.querySelectorAll(`mark.rev-marca[data-id="${CSS.escape(li.dataset.id)}"]`)];
     if (!marcas.length) return;

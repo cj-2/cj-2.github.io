@@ -1106,6 +1106,10 @@ a.externo::after {
 .rev-tipo { margin-left: 0.4rem; padding: 0 0.4rem; font-size: 0.75rem; border: 1px solid var(--border); border-radius: 999px; }
 .rev-ir { margin-left: 0.5rem; font: inherit; font-size: 0.8rem; color: var(--accent); background: none; border: 0; cursor: pointer; text-decoration: underline; }
 .rev-ir[hidden], .rev-aviso[hidden] { display: none; }
+.rev-copiar { display: inline-flex; align-items: center; margin: 0 0.15rem 0 0.3rem; padding: 0.1rem 0.25rem; vertical-align: middle; cursor: pointer; color: var(--muted); background: none; border: 1px solid transparent; border-radius: var(--radius); }
+.rev-copiar:hover, .rev-copiar:focus-visible { color: var(--accent); border-color: var(--border); }
+.rev-copiar .rev-copiar-ok, .rev-copiar[data-copiado="true"] .rev-copiar-icone { display: none; }
+.rev-copiar[data-copiado="true"] .rev-copiar-ok { display: inline; color: var(--accent); }
 .rev-frase del { text-decoration: line-through; opacity: 0.8; }
 .rev-frase ins { text-decoration: none; font-weight: 600; }
 .rev-aviso { color: var(--accent); font-size: 0.8rem; }

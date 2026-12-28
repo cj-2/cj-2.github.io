@@ -17,6 +17,9 @@ intocável: o agente só sugere.
      própria e botão × para fechar) com a **lista de todas as sugestões**, em qualquer situação;
    - o **trecho** de cada sugestão aberta fica **marcado dentro do texto** (sublinhado ondulado);
    - "Ver no texto" leva até a marca; clicar numa marca destaca a sugestão na lista;
+   - o **ícone de copiar** ao lado do texto incorreto manda o trecho para a área de transferência (um
+     check aparece por um instante), para você colar na busca do seu editor. Usa
+     `navigator.clipboard`, que funciona em `localhost`; há um plano B com `execCommand("copy")`;
    - ao desligar, o texto volta ao que era (nada é gravado, as marcas são só enfeite).
 4. **A situação de cada sugestão vem do texto, não do arquivo.** Ninguém "marca" nada: o `revisao.js` olha o
    artigo na hora em que a página carrega e classifica cada sugestão:
@@ -165,7 +168,7 @@ sumiu para algo diferente. Serve para desenvolver e testar a tela.
 - `tests/render/revisao-no-texto.test.mjs`: botão e lista só em desenvolvimento; nada (nem o JSON) em
   produção; build que falha com JSON errado; `status` antigo ignorado.
 - `tests/e2e/revisao.spec.js`: ligar, marcar, desligar sem deixar rastro, "Ver no texto", aberta/aceita/modificada,
-  janela flutuante, filtros.
+  janela flutuante, filtros, copiar o texto incorreto.
 - `tests/python/test_revisoes.py`: o script da skill (`listar`, `anteriores`, `gravar`, o texto plano, a segunda leitura).
 - Dados fictícios em `tests/fixtures/content/posts/com-revisao/` (s1 a s4 abertas, s5 aceita, s6 e s7 modificadas).
 

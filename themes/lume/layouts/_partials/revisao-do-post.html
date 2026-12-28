@@ -47,7 +47,7 @@
                 {{ with .tipo }}<span class="rev-tipo">{{ . }}</span>{{ end }}
                 <button type="button" class="rev-ir" hidden>Ver no texto</button>
               </p>
-              <p class="rev-frase"><del>{{ .trecho }}</del> → <ins>{{ .sugestao }}</ins></p>
+              <p class="rev-frase"><del>{{ .trecho }}</del><button type="button" class="rev-copiar" aria-label="Copiar o texto incorreto" title="Copiar o texto incorreto"><svg class="rev-copiar-icone" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="rev-copiar-ok" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button> → <ins>{{ .sugestao }}</ins></p>
               {{ with .motivo }}<p class="rev-motivo">{{ . }}</p>{{ end }}
               {{/* segunda leitura (outro agente conferiu a sugestão): nada é descartado, o dono vê o que ele achou */}}
               {{ with .conferencia }}{{ if ne .veredito "confirmada" }}

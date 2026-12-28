@@ -132,3 +132,11 @@ test("a segunda leitura aparece na lista: comentário e sugestão original (só 
   const s3 = html.match(/<li class="rev-item"[^>]*data-id="s3"[\s\S]*?<\/li>/)[0];
   assert.doesNotMatch(s3, /rev-conferencia/); // confirmada não precisa de destaque
 });
+
+test("cada sugestão tem um botão (ícone) de copiar o texto incorreto, com nome acessível", () => {
+  const html = lerPagina(dev, POST);
+  for (const id of ["s1", "s2", "s7"]) {
+    const item = html.match(new RegExp(`<li class="rev-item"[^>]*data-id="${id}"[\\s\\S]*?</li>`))[0];
+    assert.match(item, /<button[^>]*class="rev-copiar"[^>]*aria-label="Copiar o texto incorreto"[^>]*>\s*<svg/, id);
+  }
+});

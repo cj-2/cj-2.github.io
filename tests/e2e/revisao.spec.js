@@ -230,3 +230,26 @@ test("só as modificadas pelo autor: a lista mostra as que sumiram para algo dif
   expect(await ids(page)).toEqual(["s6", "s7"]);
   await expect(marcas(page)).toHaveCount(0);
 });
+
+// ---- Copiar o texto incorreto (para procurar no editor) ----
+test("o botão de copiar põe o texto incorreto da sugestão na área de transferência", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto(POST);
+  await botao(page).click();
+  const copiar = page.locator('.rev-item[data-id="s1"] .rev-copiar');
+  await expect(copiar).toHaveAccessibleName("Copiar o texto incorreto");
+  await copiar.click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("Eu fui na loja");
+  await expect(copiar).toHaveAttribute("data-copiado", "true"); // feedback rápido (ícone de "ok")
+  await expect(copiar).not.toHaveAttribute("data-copiado", "true", { timeout: 4000 });
+});
+
+test("copiar vale para qualquer situação (também a modificada pelo autor) e não marca nem desmarca nada", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto(POST);
+  await botao(page).click();
+  const antes = await marcas(page).count();
+  await page.locator('.rev-item[data-id="s7"] .rev-copiar').click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("um trecho que o autor reescreveu");
+  await expect(marcas(page)).toHaveCount(antes);
+});

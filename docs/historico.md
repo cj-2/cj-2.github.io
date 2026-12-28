@@ -5,6 +5,19 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-28 — Botão de copiar o texto incorreto na lista de revisão
+
+**O quê:** cada sugestão da janela do modo de revisão ganhou um ícone de copiar ao lado do texto
+incorreto. Um clique copia o `trecho` para a área de transferência (e o ícone vira um check por 1,5 s).
+
+**Por quê:** para achar o ponto no editor (Obsidian etc.) basta colar na busca, em vez de digitar o trecho.
+
+**O que dá para aprender:** `navigator.clipboard.writeText` só existe em contexto seguro (https ou
+`localhost`), por isso funciona no `hugo server`; o `execCommand("copy")` com um `<textarea>` temporário
+é o plano B antigo. O botão leva `aria-label`, porque um ícone sozinho não tem nome para leitores de tela.
+
+---
+
 ## 2026-12-28 — A situação da sugestão passa a vir do texto (e a API sai)
 
 **O quê:** o modo de revisão deixou de depender de um `status` gravado. Agora o `revisao.js` olha o texto
