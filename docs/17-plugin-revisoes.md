@@ -94,11 +94,10 @@ algum). O plugin **deve preservar tudo o que não conhece** ao regravar: leia o 
 | `aberta` | skill (ou plugin, ao reabrir) | falta o dono decidir | **sim** |
 | `aceita` | **plugin** | o dono clicou em Aceitar e o plugin aplicou a troca no texto | não |
 | `descartada` | **plugin** | o dono viu e quer deixar como está | não |
-| `reescrita` | **plugin** | o dono escolheu Modificar: corrigiu de outro jeito | não (mas a skill reavalia na próxima rodada) |
 | `resolvida` | skill | a reavaliação confirmou que o problema deixou de existir | não |
 | `descartada_pela_revisao` | skill | o agente 2 achou que **não era erro** | não |
 
-**O plugin só escreve `aceita`, `descartada`, `reescrita` e `aberta`** (esta, ao "Reabrir").
+**O plugin só escreve `aceita`, `descartada` e `aberta`** (esta, ao "Reabrir"). Não existe botão para "corrigi de outro jeito": nesse caso o dono simplesmente **edita o texto**, a sugestão continua `aberta` e a próxima `/revisar` a reavalia (fecha como `resolvida` ou cria uma sugestão nova).
 Nunca grave `resolvida` nem `descartada_pela_revisao`: pertencem à skill.
 
 ### Os botões e o que cada um faz
@@ -107,8 +106,7 @@ Nunca grave `resolvida` nem `descartada_pela_revisao`: pertencem à skill.
 |---|---|---|---|---|
 | **Aceitar** | `aberta` | `aceita` | data de hoje | **sim: o plugin troca o `trecho` pela `sugestao`** |
 | **Descartar** | `aberta` | `descartada` | data de hoje | não |
-| **Modificar** (o dono reescreve ele mesmo) | `aberta` | `reescrita` | data de hoje | não (quem escreve é o dono) |
-| **Reabrir** | `aceita`, `descartada`, `reescrita`, `descartada_pela_revisao` | `aberta` | `null` | não |
+| **Reabrir** | `aceita`, `descartada`, `descartada_pela_revisao` | `aberta` | `null` | não |
 
 `resolvida` não tem botão: foi a skill que a fechou.
 
@@ -171,13 +169,13 @@ permitindo, entre elas, espaços, quebras de linha e os caracteres de marcação
 
 ### Estado de cada sugestão ao abrir uma nota
 
-Para cada sugestão com `status` `aberta` ou `reescrita`, procure o trecho:
+Para cada sugestão com `status` `aberta`, procure o trecho:
 
 | Achou o `trecho`? | O que fazer |
 |---|---|
-| sim | marque no texto (sublinhado, decoração do editor) e permita os botões (Aceitar, Descartar, Modificar) |
+| sim | marque no texto (sublinhado, decoração do editor) e permita os botões (Aceitar, Descartar) |
 | não, e a `sugestao` está no texto | o dono provavelmente já aplicou: ofereça **"marcar como aceita?"** (só grava o status, sem trocar nada: o texto já está como a sugestão; nunca grave sozinho) |
-| não, e a `sugestao` também não | o dono mexeu de outro jeito: ofereça **"marcar como reescrita?"** (só grava o status; nunca grave sozinho) |
+| não, e a `sugestao` também não | o dono reescreveu de outro jeito: **não faça nada com o status**; mostre a sugestão como "texto alterado, aguardando reavaliação" (a próxima `/revisar` a fecha ou cria outra) e não a conte entre as marcadas no texto |
 
 Sugestões `aceita`, `descartada`, `resolvida` e `descartada_pela_revisao` **não são marcadas** no
 texto; só aparecem no painel (por exemplo, esmaecidas e agrupadas).
@@ -187,7 +185,7 @@ texto; só aparecem no painel (por exemplo, esmaecidas e agrupadas).
 - **A corrigir** = sugestões com `status === "aberta"`. É o número que o dono quer ver (por nota e no
   total do vault).
 - Agrupe/filtre por `status` e por `tipo`. Os nomes em português para exibir: `aberta` "A corrigir",
-  `aceita` "Sugestão aceita", `descartada` "Descartada", `reescrita` "Reescrita pelo autor",
+  `aceita` "Sugestão aceita", `descartada` "Descartada",
   `resolvida` "Resolvida", `descartada_pela_revisao` "Descartada pela revisão".
 - Uma `validacao.decisao` `alterada` ou `nova` merece um selinho discreto ("ajustada na 2ª leitura", "achada na 2ª leitura"); a `descartada` só existe em sugestões com `status` `descartada_pela_revisao`.
 
@@ -213,8 +211,8 @@ texto; só aparecem no painel (por exemplo, esmaecidas e agrupadas).
 
 - **`/revisar`** roda fora do Obsidian (no terminal do Claude Code). Ela lê os posts que mudaram,
   acrescenta sugestões `aberta` (ou `descartada_pela_revisao`) e **nunca** escreve `aceita`,
-  `descartada` ou `reescrita`.
-- Na rodada seguinte ela **reavalia** as sugestões `aberta` ou `reescrita` cujo trecho **sumiu** do
+  `descartada`.
+- Na rodada seguinte ela **reavalia** as sugestões `aberta` cujo trecho **sumiu** do
   texto: se o problema foi resolvido, fecha como `resolvida` (com `reavaliacao`); se continua, cria uma
   **sugestão nova** (`aberta`) e fecha a antiga como `resolvida`, com nota apontando a nova.
 - Por isso uma sugestão `resolvida` pode ter uma nota como "Continua com problema; ver s12.": o plugin

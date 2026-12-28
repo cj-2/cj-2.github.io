@@ -2,7 +2,7 @@
 
 Rodar (da pasta tests/):  python -m unittest discover -s python -v
 A skill grava as sugestões no `revisoes.json` da pasta de cada post (ver docs/16-revisoes.md);
-o plugin do Obsidian é quem grava `aceita`, `descartada` e `reescrita`.
+o plugin do Obsidian é quem grava `aceita` e `descartada` (e `aberta`, ao reabrir).
 Usam só a biblioteca padrão do Python (unittest) e uma pasta temporária: nunca mexem nos
 seus artigos nem nos revisoes.json reais.
 """
@@ -137,17 +137,17 @@ class TestListar(Base):
 
     def test_conta_o_total_as_abertas_e_as_que_pedem_reavaliacao(self):
         # abertas = status "aberta" (quem grava o status é a skill ou o plugin; o texto não decide aqui);
-        # a reavaliar = aberta ou reescrita cujo trecho sumiu do texto
+        # a reavaliar = aberta cujo trecho sumiu do texto (o autor mexeu ali)
         self.criar_post("0001-a")
         self.escrever_json({"versao": 2, "revisado_hash": "x", "sugestoes": [
             no_arquivo("s1", "Eu fui na loja"),
             no_arquivo("s2", "frase que sumiu"),
-            no_arquivo("s3", "outra que sumiu", status="reescrita", status_em="2026-12-25"),
+            no_arquivo("s3", "outra que sumiu", status="aceita", status_em="2026-12-25"),
             no_arquivo("s4", "Eu fui na loja", status="aceita", status_em="2026-12-25"),
             no_arquivo("s5", "ainda não", status="descartada", status_em="2026-12-25"),
         ]})
         (item,) = self.listar()
-        self.assertEqual((item["sugestoes_total"], item["sugestoes_abertas"], item["a_reavaliar"]), (5, 2, 2))
+        self.assertEqual((item["sugestoes_total"], item["sugestoes_abertas"], item["a_reavaliar"]), (5, 2, 1))
 
     def test_revisoes_json_quebrado_nao_derruba_o_listar(self):
         self.criar_post("0001-a")
@@ -429,19 +429,24 @@ class TestReavaliar(Base):
         self.escrever_json({"versao": 2, "revisado_hash": "x", "sugestoes": [
             no_arquivo("s1", "Eu fui na loja", "Eu fui à loja"),                                     # trecho ainda lá
             no_arquivo("s2", "frase que sumiu", "outra versão"),                                     # aberta e sumiu
-            no_arquivo("s3", "texto que o autor reescreveu", "algo", status="reescrita", status_em="2026-12-25"),  # (ainda lá)
-            no_arquivo("s4", "trecho reescrito e sumido", "algo", status="reescrita", status_em="2026-12-25"),
+            no_arquivo("s3", "texto que o autor reescreveu", "algo"),                                 # aberta, trecho ainda lá
+            no_arquivo("s4", "trecho reescrito e sumido", "algo"),                                   # aberta e sumiu
             no_arquivo("s5", "outro sumido", "algo", status="aceita", status_em="2026-12-25"),
             no_arquivo("s6", "mais um sumido", "algo", status="descartada", status_em="2026-12-25"),
             no_arquivo("s7", "e mais um", "algo", status="descartada_pela_revisao", status_em="2026-12-25"),
         ]})
 
-    def test_sem_fechamentos_so_lista_as_abertas_e_reescritas_cujo_trecho_sumiu(self):
+    def test_sem_fechamentos_so_lista_as_abertas_cujo_trecho_sumiu(self):
         r = self.reavaliar("0001-a")
         self.assertEqual([c["id"] for c in r["a_reavaliar"]], ["s2", "s4"])
-        self.assertEqual(r["a_corrigir"], 2)  # s1 e s2 estão abertas
+        self.assertEqual(r["a_corrigir"], 4)  # s1 a s4 estão abertas
         self.assertEqual(r["a_reavaliar"][0]["sugestao"], "outra versão")
         self.assertFalse(r["a_reavaliar"][0]["sugestao_no_texto"])
+
+    def test_status_que_o_plugin_nao_grava_mais_nao_entra_na_reavaliacao(self):
+        # "reescrita" existiu em rascunhos do formato; hoje o dono só edita o texto e a sugestão segue aberta
+        self.escrever_json({"versao": 2, "sugestoes": [no_arquivo("s1", "sumiu", status="reescrita", status_em="2026-12-25")]})
+        self.assertEqual(self.reavaliar("0001-a")["a_reavaliar"], [])
 
     def test_sem_fechamentos_nao_escreve_nada(self):
         antes = self.arquivo_json().read_bytes()

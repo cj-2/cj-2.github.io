@@ -13,7 +13,7 @@ removida. A voz do autor é intocável: ninguém reescreve o texto do dono.
 |---|---|---|
 | **Agente 1** (o agente de código, na skill) | **busca** problemas no texto | `trecho`, `sugestao`, `motivo`, `tipo` |
 | **Agente 2** (`conferente-de-revisao`) | **valida**: mantém, altera ou descarta cada sugestão, e acha o que passou batido | `validacao` |
-| **Você** (plugin do Obsidian) | decide o destino | `status`: `aceita`, `descartada`, `reescrita` (ou volta para `aberta`) |
+| **Você** (plugin do Obsidian) | decide o destino | `status`: `aceita` ou `descartada` (ou volta para `aberta`). Para corrigir de outro jeito, basta editar o texto |
 | **Agente 2**, na rodada seguinte | **reavalia** o que o autor mexeu | fecha como `resolvida` ou cria uma sugestão nova |
 
 ## O ciclo de vida
@@ -21,11 +21,10 @@ removida. A voz do autor é intocável: ninguém reescreve o texto do dono.
 ```
  agente 1 busca ──► agente 2 valida ──► aberta ───────────────► aceita       (você, no plugin)
                          │                 │      ├───────────► descartada   (você)
-                         │                 │      └───────────► reescrita    (você)
                          └─► descartada_pela_revisao
                              (continua no arquivo)
 
- próxima /revisar: aberta ou reescrita com o trecho sumido do texto  ──►  agente 2 reavalia
+ próxima /revisar: aberta com o trecho sumido do texto (você editou)  ──►  agente 2 reavalia
        ├─ resolvida  (o autor corrigiu, mesmo de outro jeito)
        └─ problema continua  →  sugestão nova (aberta) e a antiga fecha como resolvida, com nota
 ```
@@ -74,12 +73,11 @@ removida. A voz do autor é intocável: ninguém reescreve o texto do dono.
 | `aberta` | skill | falta decidir (é a contagem de "correções a fazer") |
 | `aceita` | **plugin** | o dono aplicou a sugestão |
 | `descartada` | **plugin** | o dono viu e quer deixar como está |
-| `reescrita` | **plugin** | o dono corrigiu de outro jeito |
 | `resolvida` | skill | a reavaliação confirmou que o problema deixou de existir |
 | `descartada_pela_revisao` | skill | o agente 2 achou que **não era erro** (a sugestão continua no arquivo, com a nota) |
 
 Cada lado só mexe no que é seu: a skill acrescenta sugestões, preenche a validação e fecha como
-`resolvida`; no `revisoes.json` o plugin só troca `status` e `status_em` (`Aceitar`, `Descartar`, `Modificar`,
+`resolvida`; no `revisoes.json` o plugin só troca `status` e `status_em` (`Aceitar`, `Descartar`,
 `Reabrir`); o botão **Aceitar** também troca o `trecho` pela `sugestao` no texto da nota, e é o único
 momento em que algo além do JSON é escrito. Isso evita conflito de escrita no mesmo arquivo. Um plugin pode oferecer "marcar como
 aceita?" quando o trecho some da nota sem ninguém ter marcado.
@@ -96,7 +94,7 @@ Comandos do `revisoes.py` (da raiz do projeto):
 | `listar` | os posts, se o texto mudou desde a última revisão (`mudou`), quantas sugestões, quantas `aberta` e quantas `a_reavaliar` |
 | `anteriores <pasta>` | todas as sugestões do post, com `status` e se o trecho ainda está no texto (para não repetir nada) |
 | `gravar <pasta>` | acrescenta sugestões novas (entrada: `{"sugestoes": [...]}`, cada uma com `validacao`) e atualiza o `revisado_hash` |
-| `reavaliar <pasta>` | só lê: as sugestões `aberta` ou `reescrita` cujo trecho sumiu do texto |
+| `reavaliar <pasta>` | só lê: as sugestões `aberta` cujo trecho sumiu do texto |
 | `reavaliar <pasta> --fechamentos` | fecha as sugestões indicadas como `resolvida` (entrada: `{"fechamentos": {"s3": {"nota": "..."}}}`) |
 
 Travas: nunca escreve nos `index.md`; recusa (e não grava nada) se um `trecho` não existir de verdade

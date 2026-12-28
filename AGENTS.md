@@ -140,8 +140,8 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
   (`config/production/hugo.toml`). Dois agentes trabalham na skill `/revisar` (`.claude/skills/revisar/`):
   o **agente 1** (você) só **busca**; o **agente 2** (`conferente-de-revisao`) **valida** cada sugestão
   (`mantida`, `alterada` ou `descartada`, com nota) e, na rodada seguinte, **reavalia** o que o autor
-  modificou (fecha como `resolvida` ou cria sugestão nova). **Quem grava `aceita`, `descartada` e
-  `reescrita` é o plugin do dono**, nunca a skill. **Nunca altere o texto dos posts** nem mude a voz do
+  modificou (fecha como `resolvida` ou cria sugestão nova). **Quem grava `aceita` e `descartada`
+  é o plugin do dono** (o Aceitar também troca o texto da nota), nunca a skill. **Nunca altere o texto dos posts** nem mude a voz do
   dono: só sugira. O `revisoes.json` só é gravado por `revisoes.py` (`gravar` acrescenta sugestões,
   `reavaliar --fechamentos` fecha como `resolvida`); nenhum apaga sugestão, e nunca edite o arquivo à mão.
 - Comentários dos agentes: ficam em `data/comentarios/<pasta-do-artigo>.json`, com data real e

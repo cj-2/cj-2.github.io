@@ -5,7 +5,7 @@ A skill lê os artigos e levanta SUGESTÕES de correção de escrita; um segundo
 `conferente-de-revisao`) valida cada uma. Este script cuida da parte mecânica e das travas de
 segurança: nunca escreve nos artigos; a única coisa que grava é o `revisoes.json` da pasta de
 cada post (content/posts/<pasta>/revisoes.json). Quem lê esse arquivo e marca `aceita`,
-`descartada` ou `reescrita` é o plugin do Obsidian (ver docs/16-revisoes.md).
+`descartada` é o plugin do Obsidian (ver docs/16-revisoes.md).
 Comandos (da raiz do projeto):
 
   python .claude/skills/revisar/revisoes.py listar
@@ -26,7 +26,7 @@ Comandos (da raiz do projeto):
       Se algo estiver errado, não grava nada.
 
   python .claude/skills/revisar/revisoes.py reavaliar <pasta-do-artigo> [--fechamentos]
-      Sem opção, só LÊ: devolve as sugestões "aberta" ou "reescrita" cujo trecho sumiu do texto (o
+      Sem opção, só LÊ: devolve as sugestões "aberta" cujo trecho sumiu do texto (o
       autor mexeu ali) para o agente avaliar. Com --fechamentos lê da entrada padrão
       {"fechamentos": {"s3": {"nota": "..."}}} e fecha essas sugestões como "resolvida". Só mexe em
       status, status_em e reavaliacao: o resto nunca é tocado. Se o problema continua, grave uma
@@ -48,7 +48,7 @@ NOME_DE_PASTA = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 VERSAO = 2
 DECISOES = ("mantida", "alterada", "nova", "descartada")
 DECISOES_COM_NOTA = ("alterada", "nova", "descartada")  # a mantida não precisa explicar
-STATUS_PARA_REAVALIAR = ("aberta", "reescrita")  # o autor pode ter mexido no trecho
+STATUS_PARA_REAVALIAR = ("aberta",)  # se o trecho sumiu, o autor mexeu ali (não há botão: ele só edita o texto)
 
 
 def agora():
@@ -172,7 +172,7 @@ def no_texto(texto, campo):
 
 
 def a_reavaliar(sugestoes, texto):
-    """As sugestões abertas ou reescritas cujo trecho sumiu: o autor mexeu ali e alguém precisa olhar."""
+    """As sugestões abertas cujo trecho sumiu: o autor mexeu ali e alguém precisa olhar."""
     return [s for s in sugestoes if s.get("status") in STATUS_PARA_REAVALIAR and not no_texto(texto, s.get("trecho"))]
 
 
@@ -365,7 +365,7 @@ def reavaliar(pasta, ler_fechamentos=False):
         erros = []
         for s_id, f in fechamentos.items():
             if s_id not in validas:
-                erros.append(f"{s_id}: só se fecha sugestão aberta ou reescrita cujo trecho sumiu do texto")
+                erros.append(f"{s_id}: só se fecha sugestão aberta cujo trecho sumiu do texto")
             elif not isinstance(f, dict) or not normalizar(str(f.get("nota", ""))):
                 erros.append(f"{s_id}: falta a 'nota' dizendo por que está resolvida")
         if erros:

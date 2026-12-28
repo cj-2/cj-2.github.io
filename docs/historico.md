@@ -18,9 +18,10 @@ cria uma sugestão nova). Cada sugestão tem agora só `trecho`, `sugestao`, `mo
 
 **Por quê:** o dono vai ler as sugestões num plugin do Obsidian, onde o texto é escrito, e o formato antigo
 tinha três níveis de informação (o que a IA propôs, o que ela conferiu e o que o autor fez) difíceis de
-explicar. No novo, o **status é gravado** (`aberta`, `aceita`, `descartada`, `reescrita`, `resolvida`,
+explicar. No novo, o **status é gravado** (`aberta`, `aceita`, `descartada`, `resolvida`,
 `descartada_pela_revisao`) em vez de calculado pela tela, e cada lado escreve só o que é seu: a skill cria e
-fecha como `resolvida`; o plugin troca `aceita`, `descartada` e `reescrita`.
+fecha como `resolvida`; o plugin troca `aceita` e `descartada` (corrigir de outro jeito é só editar o texto: a sugestão segue `aberta`
+até a próxima rodada reavaliá-la).
 
 **O que dá para aprender:** (1) quando um dado tem **dono**, grave-o em vez de recalculá-lo: o status antigo
 vinha de comparar textos e exigiu um modelo inteiro de situações e conclusões. (2) Campo redundante é dívida:
