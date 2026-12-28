@@ -182,7 +182,8 @@ permitido.
 - **Nunca inclua os textos do dono nos seus commits.** Posts e demais conteúdo escrito por
   ele (`content/`, rascunhos) não entram em commits feitos por você, mesmo que estejam
   modificados. Adicione apenas os arquivos que você mesmo alterou (`git add <arquivo>`,
-  nunca `git add -A` ou `git add .`) e deixe os textos dele para ele commitar.
+  nunca `git add -A` ou `git add .`) e deixe os textos dele para ele commitar. **Exceção:** os `revisoes.json` que a skill `/revisar` gera
+  entram, sozinhos, num commit próprio (ex.: `Gera revisões dos posts`) ao fim de cada execução da skill.
 - Não altere `git config` (user.name, user.email etc.).
 - Mensagens de commit em português, no imperativo e curtas (ex.: `Adiciona página Sobre`).
 - Só faça commit, push, criação de branch ou PR quando o dono pedir (exceto o fluxo abaixo, que
