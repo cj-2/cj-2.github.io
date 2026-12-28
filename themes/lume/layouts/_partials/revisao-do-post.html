@@ -49,19 +49,29 @@
               <p class="rev-linha1">
                 <span class="rev-selo"></span>
                 {{ with .tipo }}<span class="rev-tipo">{{ . }}</span>{{ end }}
+                {{/* selinhos: o essencial da segunda leitura e da avaliação da skill, sem o texto todo (que fica em "Detalhes") */}}
+                {{ with .conferencia }}<span class="rev-chip" data-veredito="{{ .veredito }}" title="Veredito da segunda leitura">2ª leitura: {{ .veredito }}</span>{{ end }}
+                {{ with .conclusao }}<span class="rev-chip" data-conclusao="{{ .resultado }}" title="Avaliação da skill sobre o que o autor escreveu no lugar" hidden>avaliação: {{ .resultado }}</span>{{ end }}
                 <button type="button" class="rev-ir" hidden>Ver no texto</button>
               </p>
               <p class="rev-frase"><del>{{ .trecho }}</del><button type="button" class="rev-copiar" aria-label="Copiar o texto incorreto" title="Copiar o texto incorreto"><svg class="rev-copiar-icone" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="rev-copiar-ok" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button> → <ins>{{ .sugestao }}</ins></p>
               {{ with .motivo }}<p class="rev-motivo">{{ . }}</p>{{ end }}
-              {{/* segunda leitura (outro agente conferiu a sugestão): nada é descartado, o dono vê o que ele achou */}}
-              {{ with .conferencia }}{{ if ne .veredito "confirmada" }}
-                <p class="rev-conferencia"><strong>Segunda leitura ({{ .veredito }}):</strong> {{ .comentario }}</p>
-                {{ with .original }}<p class="rev-original">Sugestão original do primeiro agente: <ins>{{ . }}</ins></p>{{ end }}
-              {{ end }}{{ end }}
-              <p class="rev-aviso" hidden></p>
-              {{/* conclusão gravada pela skill /revisar (reavaliar) sobre uma sugestão que o autor modificou; o JS só a mostra enquanto a sugestão estiver "modificada" */}}
-              {{ with .conclusao }}<p class="rev-conclusao" hidden><strong>Avaliação ({{ .resultado }}):</strong> {{ .comentario }}</p>{{ end }}
-              {{ with .criada_em }}<p class="rev-datas">criada em {{ time.Format "02/01/2006" . }}</p>{{ end }}
+              {{/* o que não precisa estar sempre à vista (comentários, avaliação, datas) fica recolhido; nada é descartado */}}
+              <details class="rev-detalhes">
+                <summary>Detalhes</summary>
+                {{ with .conferencia }}
+                  <p class="rev-conferencia"><strong>Segunda leitura ({{ .veredito }}):</strong>{{ with .comentario }} {{ . }}{{ end }}</p>
+                  {{ with .original }}<p class="rev-original">Sugestão original do primeiro agente: <ins>{{ . }}</ins></p>{{ end }}
+                {{ end }}
+                {{/* conclusão gravada pela skill /revisar (reavaliar); o JS só a mostra enquanto a sugestão estiver "modificada" */}}
+                {{ with .conclusao }}<p class="rev-conclusao" hidden><strong>Avaliação ({{ .resultado }}):</strong>{{ with .comentario }} {{ . }}{{ end }}</p>{{ end }}
+                <p class="rev-aviso" hidden></p>
+                <p class="rev-datas">
+                  {{ with .criada_em }}criada em {{ time.Format "02/01/2006" . }}{{ end }}
+                  {{ with .avaliada_em }}· avaliada em {{ time.Format "02/01/2006" . }}{{ end }}
+                  {{ with .ocorrencia }}· {{ . }}ª ocorrência do trecho{{ end }}
+                </p>
+              </details>
             </li>
           {{ end }}
         </ol>

@@ -1159,7 +1159,15 @@ a.externo::after {
 .rev-frase ins { text-decoration: none; font-weight: 600; }
 .rev-aviso { color: var(--accent); font-size: 0.8rem; }
 .rev-conclusao { font-size: 0.85rem; }
-.rev-conclusao[hidden] { display: none; }
+.rev-conclusao[hidden], .rev-chip[hidden] { display: none; }
+/* selinho (segunda leitura, avaliação): mesmo formato do .rev-tipo; o que pede atenção ganha a cor de destaque */
+.rev-chip { margin-left: 0.4rem; padding: 0 0.4rem; font-size: 0.75rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; white-space: nowrap; }
+.rev-chip[data-veredito="duvidosa"], .rev-chip[data-veredito="ajustada"], .rev-chip[data-veredito="nova"], .rev-chip[data-conclusao="pendente"] { color: var(--accent); border-color: var(--accent); }
+/* "Detalhes": recolhido por padrão, discreto, só um texto pequeno que abre o resto */
+.rev-detalhes { margin: 0.15rem 0 0; font-size: 0.85rem; }
+.rev-detalhes summary { display: inline-block; cursor: pointer; color: var(--muted); font-size: 0.8rem; }
+.rev-detalhes summary:hover, .rev-detalhes summary:focus-visible { color: var(--accent); }
+.rev-detalhes[open] summary { margin-bottom: 0.2rem; }
 .rev-posts { margin: 0; padding: 0; list-style: none; }
 .rev-post { margin: 0.5rem 0; padding: 0.35rem 0.6rem; border-left: 3px solid var(--border); }
 .rev-post[data-a-corrigir]:not([data-a-corrigir="0"]) { border-left-color: var(--accent); }

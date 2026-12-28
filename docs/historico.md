@@ -5,6 +5,21 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-28 — Detalhes de cada sugestão, sem poluir a lista
+
+**O quê:** a segunda leitura e a avaliação da skill agora aparecem como **selinhos** na linha de cima de cada
+sugestão (`2ª leitura: duvidosa`, `avaliação: pendente`), e os textos longos (comentários, sugestão original,
+explicação da situação, datas) ficam num **Detalhes** recolhido (`<details>`). O motivo continua à vista. A
+confirmação da segunda leitura (`confirmada`), que antes não aparecia, agora aparece, discreta.
+
+**Por quê:** a lista mostrava tudo de uma vez e ficava longa. Informação secundária deve ser descobrível, não
+estar sempre no caminho.
+
+**O que dá para aprender:** `<details>/<summary>` dá um recolher/expandir acessível e sem JavaScript. Um selinho
+resume o que importa e o texto completo fica a um clique.
+
+---
+
 ## 2026-12-28 — Revisão que respeita os estilos e menu administrativo flutuante
 
 **O quê:** (1) os botões da revisão (minimizar, fechar, copiar, "Modo de revisão", filtros) e a janela

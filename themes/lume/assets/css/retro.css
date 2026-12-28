@@ -456,3 +456,4 @@
 [data-style="retro"] .rev-rolagem { scrollbar-color: var(--retro-lo) var(--retro-btn); }
 [data-style="retro"] .rev-rolagem::-webkit-scrollbar-track { background: var(--retro-btn); margin: 0; }
 [data-style="retro"] .rev-rolagem::-webkit-scrollbar-thumb { background: var(--retro-btn); border: 2px solid; border-color: var(--retro-hi) var(--retro-lo) var(--retro-lo) var(--retro-hi); border-radius: 0; }
+[data-style="retro"] .rev-chip { border-radius: 0; }

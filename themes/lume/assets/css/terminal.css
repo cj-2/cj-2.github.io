@@ -254,3 +254,4 @@
 [data-style="terminal"] .rev-painel { border-radius: 6px; box-shadow: none; }
 
 [data-style="terminal"] .rev-rolagem::-webkit-scrollbar-thumb { border-radius: 4px; }
+[data-style="terminal"] .rev-chip { border-radius: 4px; }

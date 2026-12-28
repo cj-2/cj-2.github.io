@@ -694,3 +694,4 @@ html[data-style="natal"] { background: var(--bg); }
 [data-style="natal"] .rev-rolagem::-webkit-scrollbar-track { background: var(--surface); margin: 0; border-left: 3px solid var(--natal-outline); }
 [data-style="natal"] .rev-rolagem::-webkit-scrollbar-thumb { background: var(--natal-green); border: 3px solid var(--natal-outline); border-radius: 0; }
 [data-style="natal"] .rev-rolagem::-webkit-scrollbar-thumb:hover { background: var(--natal-gold); }
+[data-style="natal"] .rev-chip { border-radius: 0; }

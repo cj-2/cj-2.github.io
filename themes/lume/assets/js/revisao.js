@@ -124,8 +124,8 @@ if (raiz && caixa && dadosEl) {
     const aviso = li.querySelector(".rev-aviso");
     aviso.hidden = situacao === "aberta";
     aviso.textContent = AVISOS[situacao] ?? "";
-    const conclusao = li.querySelector(".rev-conclusao"); // a avaliação da skill só vale enquanto o autor tiver mudado para outra coisa
-    if (conclusao) conclusao.hidden = situacao !== "modificada";
+    // a avaliação da skill só vale enquanto o autor tiver mudado para outra coisa
+    for (const el of li.querySelectorAll(".rev-conclusao, .rev-chip[data-conclusao]")) el.hidden = situacao !== "modificada";
     return situacao;
   }
 

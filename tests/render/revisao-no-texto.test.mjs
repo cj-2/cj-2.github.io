@@ -124,13 +124,36 @@ test("um revisoes.json do formato antigo (com 'status' e 'atualizada_em') contin
   }
 });
 
-test("a segunda leitura aparece na lista: comentário e sugestão original (só quando não é 'confirmada')", () => {
+const itemDe = (html, id) => html.match(new RegExp(`<li class="rev-item"[^>]*data-id="${id}"[\\s\\S]*?</li>`))[0];
+
+test("a segunda leitura aparece como um selinho na linha de cima e o comentário completo fica em 'Detalhes'", () => {
   const html = lerPagina(dev, POST);
-  assert.match(html, /<p class="rev-conferencia"><strong>Segunda leitura \(ajustada\):<\/strong> Mantive a crase e tirei a vírgula\.<\/p>/);
-  assert.match(html, /Sugestão original do primeiro agente: <ins>Eu fui, à loja<\/ins>/);
-  assert.match(html, /Segunda leitura \(duvidosa\):<\/strong> Pode ser a voz do autor\./);
-  const s3 = html.match(/<li class="rev-item"[^>]*data-id="s3"[\s\S]*?<\/li>/)[0];
-  assert.doesNotMatch(s3, /rev-conferencia/); // confirmada não precisa de destaque
+  const s1 = itemDe(html, "s1");
+  assert.match(s1, /<span class="rev-chip" data-veredito="ajustada"[^>]*>2ª leitura: ajustada<\/span>/);
+  const detalhes = s1.match(/<details class="rev-detalhes">[\s\S]*?<\/details>/)[0];
+  assert.match(detalhes, /<summary>Detalhes<\/summary>/);
+  assert.match(detalhes, /<p class="rev-conferencia"><strong>Segunda leitura \(ajustada\):<\/strong> Mantive a crase e tirei a vírgula\./);
+  assert.match(detalhes, /Sugestão original do primeiro agente: <ins>Eu fui, à loja<\/ins>/);
+  assert.match(itemDe(html, "s2"), /data-veredito="duvidosa"/);
+  assert.match(itemDe(html, "s2"), /Segunda leitura \(duvidosa\):<\/strong> Pode ser a voz do autor\./);
+});
+
+test("a confirmação (segunda leitura 'confirmada') também aparece, só que discreta, e quem não passou por segunda leitura não ganha selinho", () => {
+  const html = lerPagina(dev, POST);
+  assert.match(itemDe(html, "s3"), /<span class="rev-chip" data-veredito="confirmada"[^>]*>2ª leitura: confirmada<\/span>/);
+  assert.match(itemDe(html, "s3"), /<p class="rev-conferencia"><strong>Segunda leitura \(confirmada\)/);
+  assert.doesNotMatch(itemDe(html, "s4"), /rev-chip|rev-conferencia/);
+});
+
+test("o motivo fica à vista; o resto (comentários, datas, avaliação) fica recolhido em 'Detalhes'", () => {
+  const s1 = itemDe(lerPagina(dev, POST), "s1");
+  const fora = s1.replace(/<details[\s\S]*?<\/details>/, "");
+  assert.match(fora, /<p class="rev-motivo">ir a (?:\+|&#43;) a loja<\/p>/); // o Hugo escreve o + como &#43;
+  assert.doesNotMatch(fora, /rev-conferencia|rev-datas|rev-aviso/);
+  const detalhes = s1.match(/<details[\s\S]*?<\/details>/)[0];
+  assert.match(detalhes, /rev-aviso/);
+  assert.match(detalhes, /criada em 02\/11\/2026/);
+  assert.doesNotMatch(detalhes, /<details[^>]*\sopen/); // começa fechado
 });
 
 test("cada sugestão tem um botão (ícone) de copiar o texto incorreto, com nome acessível", () => {
@@ -151,7 +174,8 @@ test("o painel da revisão tem um botão de minimizar (sem desligar o modo) alé
 test("a conclusão da skill para uma sugestão modificada aparece na lista", () => {
   const html = lerPagina(dev, POST);
   const s7 = html.match(/<li class="rev-item"[^>]*data-id="s7"[\s\S]*?<\/li>/)[0];
-  assert.match(s7, /<p class="rev-conclusao"[^>]*><strong>Avaliação \(pendente\):<\/strong> Ainda falta a crase\./);
+  assert.match(s7, /<span class="rev-chip" data-conclusao="pendente"[^>]*>avaliação: pendente<\/span>/);
+  assert.match(s7.match(/<details[\s\S]*?<\/details>/)[0], /<p class="rev-conclusao"[^>]*><strong>Avaliação \(pendente\):<\/strong> Ainda falta a crase\./);
   const s1 = html.match(/<li class="rev-item"[^>]*data-id="s1"[\s\S]*?<\/li>/)[0];
   assert.doesNotMatch(s1, /rev-conclusao/);
 });

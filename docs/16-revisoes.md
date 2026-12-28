@@ -37,13 +37,19 @@ intocável: o agente só sugere.
    Editou o texto? O `hugo server` recarrega a página e as situações se atualizam sozinhas. (O trecho
    tem prioridade: se ele ainda está no texto, a sugestão é aberta mesmo que o texto da sugestão exista
    em outro lugar.)
-5. A janela tem **filtros**: botões de situação (**Abertas**, **Aceitas**, **Modificadas pelo autor**,
+5. **Cada sugestão** mostra à vista só o essencial: selo da situação, tipo, o trecho → a sugestão e o motivo.
+   Ao lado vão **selinhos** com o que a skill concluiu: `2ª leitura: ajustada/duvidosa/nova/confirmada` (a
+   segunda leitura) e, nas modificadas, `avaliação: resolvida/pendente`; o que pede atenção ganha a cor de
+   destaque. O resto fica recolhido num **Detalhes** (`<details>`, fechado de início): o comentário da segunda
+   leitura, a sugestão original do primeiro agente, o comentário da avaliação, a explicação da situação e as
+   datas (criada, avaliada, ocorrência). Nada é descartado, só dobrado.
+6. A janela tem **filtros**: botões de situação (**Abertas**, **Aceitas**, **Modificadas pelo autor**,
    ligados/desligados) e um seletor de **tipo** (os tipos que existem no arquivo, mais "Sem tipo"). O
    filtro vale para a lista **e para as marcas no texto** (filtrar por `crase` deixa só as marcas de
    crase). O resumo do topo continua contando todas ("4 abertas, 1 aceita, 2 modificadas pelo autor").
    "Limpar filtros" aparece quando algo está filtrado, e os filtros sobrevivem ao recarregamento da
    página (`sessionStorage`).
-6. **Menu administrativo flutuante** (canto de baixo à esquerda, em **todas** as páginas do `hugo server`, sem
+7. **Menu administrativo flutuante** (canto de baixo à esquerda, em **todas** as páginas do `hugo server`, sem
    precisar ir à lista de posts): uma barra pequena, igual à barra de controles de aparência, com o botão
    **Revisões dos posts** (o número no canto é o total de correções a fazer). Ele abre uma janela com, para
    cada post que tem `revisoes.json`, **quantas correções ainda faltam** ("5 a corrigir, 2 resolvidas"),
@@ -53,7 +59,7 @@ intocável: o agente só sugere.
    janelas ficam acima do menu, sem cobri-lo. Se a janela do post também estiver aberta, em tela larga (a partir
    de 900px) a lista abre **ao lado** dela (CSS com `:has()`, encostando mesmo quando a do post é minimizada);
    em tela estreita a janela do post fica por cima, e a lista reaparece ao minimizá-la ou fechá-la.
-7. **No site publicado nada disso existe**: nem os botões, nem as listas, nem o arquivo.
+8. **No site publicado nada disso existe**: nem os botões, nem as listas, nem o arquivo.
 
 O modo de revisão **não altera o texto do post** e **a tela não grava nada**: quem corrige é o dono, no
 `index.md`, e a tela só reflete o que ele escreveu. Quem grava a avaliação é a skill.

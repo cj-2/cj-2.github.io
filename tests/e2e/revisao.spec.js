@@ -64,6 +64,7 @@ test("aceitas e modificadas não são marcadas, mas continuam na lista com o sel
     await expect(page.locator(`.rev-item[data-id="${id}"] .rev-aviso`)).toContainText("mudou para outra coisa");
   }
   await expect(page.locator('.rev-item[data-id="s1"] .rev-aviso')).toBeHidden();
+  for (const id of ["s5", "s6"]) await expect(page.locator(`.rev-item[data-id="${id}"] .rev-aviso`)).toBeHidden(); // recolhido em "Detalhes" até abrir
 });
 
 test("o resumo conta as sugestões por situação", async ({ page }) => {
@@ -300,8 +301,12 @@ test("fechar a janela minimizada ainda desliga o modo; ligar de novo abre a jane
 test("a conclusão da skill aparece só na sugestão modificada", async ({ page }) => {
   await page.goto(POST);
   await botao(page).click();
-  await expect(page.locator('.rev-item[data-id="s7"] .rev-conclusao')).toBeVisible();
-  await expect(page.locator('.rev-item[data-id="s7"] .rev-conclusao')).toContainText("Ainda falta a crase.");
+  const s7 = page.locator('.rev-item[data-id="s7"]');
+  await expect(s7.locator(".rev-chip[data-conclusao]")).toHaveText("avaliação: pendente");
+  await s7.getByText("Detalhes").click();
+  await expect(s7.locator(".rev-conclusao")).toBeVisible();
+  await expect(s7.locator(".rev-conclusao")).toContainText("Ainda falta a crase.");
+  await expect(page.locator('.rev-item[data-id="s1"] .rev-chip[data-conclusao]')).toHaveCount(0);
 });
 
 // ---- Menu administrativo flutuante: painel de revisões, em qualquer página ----
@@ -422,4 +427,36 @@ test("a barra de rolagem fica dentro da janela (não rouba o canto arredondado) 
     expect(info.largura).toBe("thin");
     expect(info.cor).not.toBe("auto");
   }
+});
+
+// ---- Detalhes de cada sugestão: o essencial à vista, o resto recolhido ----
+test("cada sugestão mostra o selinho da segunda leitura e esconde os comentários até abrir 'Detalhes'", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  const s1 = page.locator('.rev-item[data-id="s1"]');
+  await expect(s1.locator(".rev-chip[data-veredito]")).toHaveText("2ª leitura: ajustada");
+  await expect(s1.locator(".rev-conferencia")).toBeHidden();
+  await expect(s1.locator(".rev-motivo")).toBeVisible(); // o motivo não fica escondido
+  await s1.getByText("Detalhes").click();
+  await expect(s1.locator(".rev-conferencia")).toContainText("Mantive a crase e tirei a vírgula.");
+  await expect(s1.locator(".rev-original")).toContainText("Eu fui, à loja");
+  await expect(s1.locator(".rev-datas")).toContainText("criada em 02/11/2026");
+});
+
+test("a situação (aviso) e a avaliação da skill só aparecem em 'Detalhes' e só na sugestão que mudou", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  const s5 = page.locator('.rev-item[data-id="s5"]');
+  await s5.getByText("Detalhes").click();
+  await expect(s5.locator(".rev-aviso")).toContainText("corrigiu como sugerido");
+  await expect(page.locator('.rev-item[data-id="s6"] .rev-chip[data-conclusao]')).toHaveText("avaliação: resolvida");
+});
+
+test("abrir 'Detalhes' de uma sugestão não mexe nas outras nem nas marcas do texto", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  const antes = await marcas(page).count();
+  await page.locator('.rev-item[data-id="s1"]').getByText("Detalhes").click();
+  await expect(page.locator('.rev-item[data-id="s2"] .rev-conferencia')).toBeHidden();
+  await expect(marcas(page)).toHaveCount(antes);
 });
