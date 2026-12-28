@@ -135,7 +135,7 @@ test("limitarIndice: trava nas pontas, sem dar a volta (setas ficam desabilitada
 });
 
 // ---- Revisão no texto (revisao.js): achar o trecho no texto da página e classificar a sugestão ----
-import { textoComMapa, localizarTrecho, situacaoDaSugestao } from "../../themes/lume/assets/js/logica.js";
+import { textoComMapa, localizarTrecho } from "../../themes/lume/assets/js/logica.js";
 
 test("textoComMapa junta sequências de espaço e lembra a posição original de cada letra", () => {
   const { texto, mapa } = textoComMapa("a  b\n\tc");
@@ -171,137 +171,66 @@ test("localizarTrecho diferencia maiúsculas e acentos (é o trecho exato que o 
   assert.equal(localizarTrecho("Voce sabe", "voce"), null);
 });
 
-test("situacaoDaSugestao: aberta com trecho no texto é 'marcada'; sem o trecho é 'sem-lugar'", () => {
-  assert.equal(situacaoDaSugestao({ status: "aberta" }, true), "marcada");
-  assert.equal(situacaoDaSugestao({ status: "aberta" }, false), "sem-lugar");
+// ---- Situação de cada sugestão: vem do TEXTO, não de um campo gravado ----
+import { situacaoDaSugestao, contagemPorSituacao, rotuloDaContagem, passaNoFiltro, tiposDasSugestoes, SITUACOES } from "../../themes/lume/assets/js/logica.js";
+
+test("situacaoDaSugestao: trecho ainda no texto é 'aberta'", () => {
+  assert.equal(situacaoDaSugestao(true, false), "aberta");
+  assert.equal(situacaoDaSugestao(true, true), "aberta"); // o trecho manda: o texto da sugestão pode existir em outro lugar
 });
 
-test("situacaoDaSugestao: aplicada e descartada ficam como estão, ache-se o trecho ou não", () => {
-  assert.equal(situacaoDaSugestao({ status: "aplicada" }, true), "aplicada");
-  assert.equal(situacaoDaSugestao({ status: "descartada" }, false), "descartada");
+test("situacaoDaSugestao: trecho sumiu e o texto da sugestão apareceu é 'aceita'", () => {
+  assert.equal(situacaoDaSugestao(false, true), "aceita");
 });
 
-test("situacaoDaSugestao: sem status ou com status desconhecido conta como aberta", () => {
-  assert.equal(situacaoDaSugestao({}, true), "marcada");
-  assert.equal(situacaoDaSugestao({ status: "talvez" }, false), "sem-lugar");
+test("situacaoDaSugestao: trecho sumiu e nada da sugestão apareceu é 'modificada' (o autor mudou para outra coisa)", () => {
+  assert.equal(situacaoDaSugestao(false, false), "modificada");
 });
 
-// ---- Contagem das sugestões por status (resumo da janela de revisão) ----
-import { contagemPorStatus, rotuloDaContagem } from "../../themes/lume/assets/js/logica.js";
-
-test("contagemPorStatus conta cada status (sem status vale aberta; desconhecido também)", () => {
-  const sugestoes = [{ status: "aberta" }, {}, { status: "aplicada" }, { status: "descartada" }, { status: "descartada" }, { status: "talvez" }];
-  assert.deepEqual(contagemPorStatus(sugestoes), { aberta: 3, aplicada: 1, descartada: 2 });
+test("SITUACOES lista as três, na ordem da tela", () => {
+  assert.deepEqual(SITUACOES, ["aberta", "aceita", "modificada"]);
 });
 
-test("contagemPorStatus sem sugestões zera tudo", () => {
-  assert.deepEqual(contagemPorStatus([]), { aberta: 0, aplicada: 0, descartada: 0 });
+test("contagemPorSituacao conta cada situação", () => {
+  assert.deepEqual(contagemPorSituacao(["aberta", "aceita", "aberta", "modificada"]), { aberta: 2, aceita: 1, modificada: 1 });
+  assert.deepEqual(contagemPorSituacao([]), { aberta: 0, aceita: 0, modificada: 0 });
 });
 
-test("rotuloDaContagem põe no singular só quando é 1", () => {
+test("rotuloDaContagem: singular só quando é 1; 'modificada' vira 'modificada pelo autor'", () => {
   assert.equal(rotuloDaContagem("aberta", 1), "1 aberta");
   assert.equal(rotuloDaContagem("aberta", 0), "0 abertas");
-  assert.equal(rotuloDaContagem("aplicada", 2), "2 aplicadas");
-  assert.equal(rotuloDaContagem("descartada", 1), "1 descartada");
+  assert.equal(rotuloDaContagem("aceita", 2), "2 aceitas");
+  assert.equal(rotuloDaContagem("modificada", 1), "1 modificada pelo autor");
+  assert.equal(rotuloDaContagem("modificada", 3), "3 modificadas pelo autor");
 });
 
-// ---- Não recarregar a página por causa da nossa própria gravação (hugo server + livereload) ----
-import { deveIgnorarRecarga } from "../../themes/lume/assets/js/logica.js";
+// ---- Filtros da janela (situação e tipo) ----
+const FILTRO_LIVRE = { situacoes: ["aberta", "aceita", "modificada"], tipo: "todos" };
 
-const RECARGA = JSON.stringify({ command: "reload", path: "/posts/x/", liveCSS: true });
-
-test("deveIgnorarRecarga: dentro da janela de silêncio o aviso de 'reload' é ignorado", () => {
-  assert.equal(deveIgnorarRecarga(1000, 4000, RECARGA), true);
-});
-
-test("deveIgnorarRecarga: passada a janela, o reload vale (o autor editou o texto, por exemplo)", () => {
-  assert.equal(deveIgnorarRecarga(4000, 4000, RECARGA), false);
-  assert.equal(deveIgnorarRecarga(9000, 4000, RECARGA), false);
-});
-
-test("deveIgnorarRecarga: só 'reload' é ignorado; o aperto de mão e outras mensagens passam", () => {
-  const hello = JSON.stringify({ command: "hello", protocols: ["http://livereload.com/protocols/official-7"] });
-  assert.equal(deveIgnorarRecarga(1000, 4000, hello), false);
-  assert.equal(deveIgnorarRecarga(1000, 4000, "isto não é json"), false);
-  assert.equal(deveIgnorarRecarga(1000, 4000, undefined), false);
-  assert.equal(deveIgnorarRecarga(1000, 4000, JSON.stringify({ command: "alert", message: "oi" })), false);
-});
-
-// ---- Filtros da janela de revisão (status e tipo) ----
-import { passaNoFiltro, tiposDasSugestoes, TODOS_OS_STATUS } from "../../themes/lume/assets/js/logica.js";
-
-const FILTRO_LIVRE = { status: ["aberta", "aplicada", "descartada"], tipo: "todos" };
-
-test("passaNoFiltro: sem restrição tudo passa, até sugestão sem status ou com status estranho", () => {
-  assert.equal(passaNoFiltro({ status: "aplicada", tipo: "crase" }, FILTRO_LIVRE), true);
-  assert.equal(passaNoFiltro({}, FILTRO_LIVRE), true);
-  assert.equal(passaNoFiltro({ status: "talvez" }, FILTRO_LIVRE), true);
-});
-
-test("passaNoFiltro: o status filtra (sem status conta como aberta)", () => {
-  const so = { status: ["aberta"], tipo: "todos" };
-  assert.equal(passaNoFiltro({ status: "aberta" }, so), true);
-  assert.equal(passaNoFiltro({}, so), true);
-  assert.equal(passaNoFiltro({ status: "aplicada" }, so), false);
-  assert.equal(passaNoFiltro({ status: "descartada" }, { status: ["aplicada", "descartada"], tipo: "todos" }), true);
-});
-
-test("passaNoFiltro: nenhum status marcado esconde tudo", () => {
-  assert.equal(passaNoFiltro({ status: "aberta" }, { status: [], tipo: "todos" }), false);
+test("passaNoFiltro: a situação filtra", () => {
+  assert.equal(passaNoFiltro({}, { ...FILTRO_LIVRE, situacoes: ["aberta"] }, "aberta"), true);
+  assert.equal(passaNoFiltro({}, { ...FILTRO_LIVRE, situacoes: ["aberta"] }, "aceita"), false);
+  assert.equal(passaNoFiltro({}, { ...FILTRO_LIVRE, situacoes: ["aceita", "modificada"] }, "modificada"), true);
+  assert.equal(passaNoFiltro({}, { ...FILTRO_LIVRE, situacoes: [] }, "aberta"), false);
 });
 
 test("passaNoFiltro: o tipo filtra, e 'sem-tipo' pega quem não tem tipo", () => {
-  assert.equal(passaNoFiltro({ tipo: "crase" }, { ...FILTRO_LIVRE, tipo: "crase" }), true);
-  assert.equal(passaNoFiltro({ tipo: "pontuação" }, { ...FILTRO_LIVRE, tipo: "crase" }), false);
-  assert.equal(passaNoFiltro({}, { ...FILTRO_LIVRE, tipo: "crase" }), false);
-  assert.equal(passaNoFiltro({}, { ...FILTRO_LIVRE, tipo: "sem-tipo" }), true);
-  assert.equal(passaNoFiltro({ tipo: "" }, { ...FILTRO_LIVRE, tipo: "sem-tipo" }), true);
-  assert.equal(passaNoFiltro({ tipo: "crase" }, { ...FILTRO_LIVRE, tipo: "sem-tipo" }), false);
+  assert.equal(passaNoFiltro({ tipo: "crase" }, { ...FILTRO_LIVRE, tipo: "crase" }, "aberta"), true);
+  assert.equal(passaNoFiltro({ tipo: "pontuação" }, { ...FILTRO_LIVRE, tipo: "crase" }, "aberta"), false);
+  assert.equal(passaNoFiltro({}, { ...FILTRO_LIVRE, tipo: "crase" }, "aberta"), false);
+  assert.equal(passaNoFiltro({}, { ...FILTRO_LIVRE, tipo: "sem-tipo" }, "aberta"), true);
+  assert.equal(passaNoFiltro({ tipo: "" }, { ...FILTRO_LIVRE, tipo: "sem-tipo" }, "aberta"), true);
+  assert.equal(passaNoFiltro({ tipo: "crase" }, { ...FILTRO_LIVRE, tipo: "sem-tipo" }, "aberta"), false);
 });
 
-test("passaNoFiltro: status e tipo valem juntos", () => {
-  const f = { status: ["aberta"], tipo: "crase" };
-  assert.equal(passaNoFiltro({ status: "aberta", tipo: "crase" }, f), true);
-  assert.equal(passaNoFiltro({ status: "aplicada", tipo: "crase" }, f), false);
-  assert.equal(passaNoFiltro({ status: "aberta", tipo: "outro" }, f), false);
+test("passaNoFiltro: situação e tipo valem juntos", () => {
+  const f = { situacoes: ["aberta"], tipo: "crase" };
+  assert.equal(passaNoFiltro({ tipo: "crase" }, f, "aberta"), true);
+  assert.equal(passaNoFiltro({ tipo: "crase" }, f, "aceita"), false);
+  assert.equal(passaNoFiltro({ tipo: "outro" }, f, "aberta"), false);
 });
 
 test("tiposDasSugestoes lista cada tipo uma vez, em ordem alfabética (acentos respeitados)", () => {
   const s = [{ tipo: "pontuação" }, { tipo: "acentuação" }, { tipo: "crase" }, { tipo: "crase" }, {}, { tipo: "" }];
   assert.deepEqual(tiposDasSugestoes(s), ["acentuação", "crase", "pontuação"]);
-});
-
-test("TODOS_OS_STATUS é a lista dos três status, na ordem da tela", () => {
-  assert.deepEqual(TODOS_OS_STATUS, ["aberta", "aplicada", "descartada"]);
-});
-
-// ---- "Parece já corrigida" e o filtro "Trecho sumiu" ----
-test("situacaoDaSugestao: aberta sem o trecho, mas com o texto da sugestão no artigo, 'parece-corrigida'", () => {
-  assert.equal(situacaoDaSugestao({ status: "aberta" }, false, true), "parece-corrigida");
-  assert.equal(situacaoDaSugestao({ status: "aberta" }, false, false), "sem-lugar");
-  assert.equal(situacaoDaSugestao({}, false, true), "parece-corrigida");
-});
-
-test("situacaoDaSugestao: se o trecho ainda está no texto, o texto da sugestão não importa", () => {
-  assert.equal(situacaoDaSugestao({ status: "aberta" }, true, true), "marcada");
-});
-
-test("situacaoDaSugestao: aplicada e descartada seguem como estão, mesmo com o texto da sugestão presente", () => {
-  assert.equal(situacaoDaSugestao({ status: "aplicada" }, false, true), "aplicada");
-  assert.equal(situacaoDaSugestao({ status: "descartada" }, false, true), "descartada");
-});
-
-test("passaNoFiltro: 'sumiu' deixa só as abertas sem lugar no texto (sem lugar ou parece corrigida)", () => {
-  const f = { ...FILTRO_LIVRE, sumiu: true };
-  assert.equal(passaNoFiltro({ status: "aberta" }, f, "sem-lugar"), true);
-  assert.equal(passaNoFiltro({ status: "aberta" }, f, "parece-corrigida"), true);
-  assert.equal(passaNoFiltro({ status: "aberta" }, f, "marcada"), false);
-  assert.equal(passaNoFiltro({ status: "aplicada" }, f, "aplicada"), false);
-});
-
-test("passaNoFiltro: sem 'sumiu' a situação não importa, e 'sumiu' junto com tipo e status vale tudo junto", () => {
-  assert.equal(passaNoFiltro({ status: "aberta" }, FILTRO_LIVRE, "marcada"), true);
-  const f = { status: ["aberta"], tipo: "crase", sumiu: true };
-  assert.equal(passaNoFiltro({ status: "aberta", tipo: "crase" }, f, "sem-lugar"), true);
-  assert.equal(passaNoFiltro({ status: "aberta", tipo: "outro" }, f, "sem-lugar"), false);
 });

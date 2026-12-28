@@ -13,4 +13,4 @@ Ontem eu fui na loja comprar pão e voltei à pé. Voce acredita que não encont
 
 Também tentei escrever sobre outra coisa, mas a frase ficou truncada e acabei deixando por isso mesmo. Depois de que cheguei em casa, abri o computador e comecei a mexer no blog.
 
-Esta última frase já foi corrigida pelo autor e continua aqui só para mostrar o histórico: as sugestões aplicadas e descartadas aparecem na lista, mas não são marcadas no texto.
+Esta última frase já foi corrigida pelo autor e continua aqui só para mostrar o histórico: a sugestão dela aparece na lista como aceita (o texto da sugestão está no artigo), mas não é marcada no texto.

@@ -45,7 +45,6 @@ data/agentes.json         cadastro dos agentes (nome de exibição e ícone)
 data/discussoes.json      GERADO no build (não versionado): comentários dos leitores (GitHub Discussions)
 data/historico.json       GERADO no build (não versionado): commits do index.md de cada post (git)
 scripts/                  scripts de apoio ao build (buscar_discussoes.py e gerar_historico.py;
-                          mais revisao_servidor.py, só desenvolvimento;
                           ver docs/11-comentarios-github.md e docs/12-status-de-alteracao.md)
 data/comentarios/         um JSON por artigo com os comentários dos agentes (só cresce)
 docs/                     documentação de aprendizado (NÃO é publicada no site)
@@ -134,10 +133,11 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
   arquivo à mão. Ver `docs/11-comentarios-github.md`.
 - **Revisão no texto** (ver `docs/16-revisoes.md`): sugestões de correção de escrita de um post ficam
   em `revisoes.json` na pasta dele e só aparecem no `hugo server`, no botão "Modo de revisão" (marca o
-  trecho dentro do texto; a lista guarda também as aplicadas e descartadas). **Nunca altere o texto dos
-  posts** nem mude a voz do dono: só sugira. Sugestão resolvida não se apaga, muda de `status`. O
-  `revisoes.json` nunca vai para o site (`config/production/hugo.toml`). Os botões da janela mudam o
-  `status` pelo servidor local `scripts/revisao_servidor.py` (só desenvolvimento, só mexe no `revisoes.json`). A skill `/revisar`
+  trecho dentro do texto). **A situação de cada sugestão não é gravada**: a tela a calcula olhando o
+  texto (trecho ainda lá = aberta; trecho sumiu e o texto da sugestão apareceu = aceita; sumiu e a
+  sugestão não está lá = modificada pelo autor). **Nunca altere o texto dos posts** nem mude a voz do
+  dono: só sugira. O `revisoes.json` nunca vai para o site (`config/production/hugo.toml`). Não há
+  API nem servidor que grave nada por causa da tela. A skill `/revisar`
   (`.claude/skills/revisar/`) é quem **grava** o `revisoes.json`, só pelo `revisoes.py gravar` (só acrescenta
   sugestões; nunca edite o arquivo à mão nem apague sugestões). O subagente `conferente-de-revisao` faz a
   segunda leitura e **nunca descarta**: comenta e ajusta, e o dono decide na tela.

@@ -112,15 +112,16 @@ class TestListar(Base):
         (item,) = self.listar()
         self.assertTrue(item["mudou"])
 
-    def test_conta_as_sugestoes_abertas_e_o_total(self):
+    def test_conta_as_sugestoes_abertas_pelo_texto_e_o_total(self):
+        # aberta = o trecho ainda está no texto; o campo "status" (formato antigo) não conta
         self.criar_post("0001-a")
         self.escrever_json({"versao": 1, "sugestoes": [
-            {"id": "s1", "trecho": "a", "sugestao": "b", "status": "aberta"},
-            {"id": "s2", "trecho": "c", "sugestao": "d", "status": "aplicada"},
-            {"id": "s3", "trecho": "e", "sugestao": "f"},
+            {"id": "s1", "trecho": "Eu fui na loja", "sugestao": "Eu fui à loja", "status": "aplicada"},
+            {"id": "s2", "trecho": "frase que sumiu", "sugestao": "Mais um parágrafo"},
+            {"id": "s3", "trecho": "outra que sumiu", "sugestao": "algo diferente"},
         ]})
         (item,) = self.listar()
-        self.assertEqual((item["sugestoes_total"], item["sugestoes_abertas"]), (3, 2))
+        self.assertEqual((item["sugestoes_total"], item["sugestoes_abertas"]), (3, 1))
 
     def test_revisoes_json_quebrado_nao_derruba_o_listar(self):
         self.criar_post("0001-a")
@@ -167,7 +168,9 @@ class TestGravar(Base):
         d = self.lido()
         self.assertEqual(d["versao"], 1)
         (s,) = d["sugestoes"]
-        self.assertEqual((s["id"], s["status"], s["criada_em"]), ("s1", "aberta", AGORA_ISO))
+        self.assertEqual((s["id"], s["criada_em"]), ("s1", AGORA_ISO))
+        self.assertNotIn("status", s)  # a situação vem do texto, não do arquivo
+        self.assertNotIn("atualizada_em", s)
         self.assertEqual((s["trecho"], s["sugestao"], s["tipo"], s["motivo"]), ("Eu fui na loja", "Eu fui à loja", "crase", "crase"))
 
     def test_registra_a_rodada_com_o_hash_do_texto_revisado(self):
@@ -189,9 +192,8 @@ class TestGravar(Base):
         self.gravar("0001-a", {"resumo": "Nova.", "sugestoes": [SUGESTAO]})
         d = self.lido()
         self.assertEqual([s["id"] for s in d["sugestoes"]], ["s1", "s2", "s3"])
-        self.assertEqual(d["sugestoes"][0]["status"], "aplicada")
+        self.assertEqual(d["sugestoes"][0]["status"], "aplicada")  # o que já estava no arquivo não é tocado
         self.assertEqual(d["sugestoes"][0]["extra"], 1)
-        self.assertEqual(d["sugestoes"][1]["status"], "descartada")
         self.assertEqual(d["campo_do_dono"], "fica")
         self.assertEqual(len(d["rodadas"]), 2)
 
@@ -276,14 +278,6 @@ class TestGravar(Base):
         self.assertEqual(len(self.lido()["sugestoes"]), 1)
         self.assertIn("já existia", saida)
         self.assertEqual(len(self.lido()["rodadas"]), 2)
-
-    def test_trecho_que_o_dono_descartou_nao_volta_nem_com_outra_sugestao(self):
-        self.criar_post("0001-a")
-        self.escrever_json({"versao": 1, "sugestoes": [
-            {"id": "s1", "trecho": "Eu fui na loja", "sugestao": "Eu fui na lojinha", "status": "descartada"}]})
-        saida = self.gravar("0001-a", {"resumo": "r", "sugestoes": [SUGESTAO]})
-        self.assertEqual(len(self.lido()["sugestoes"]), 1)
-        self.assertIn("descartou", saida)
 
     def test_nunca_mexe_no_texto_do_post_e_nao_deixa_temporario(self):
         arquivo = self.criar_post("0001-a")
@@ -370,18 +364,19 @@ class TestSegundaLeitura(Base):
 
 
 class TestAnteriores(Base):
-    def test_lista_todas_com_status_e_se_o_trecho_ainda_esta_no_texto(self):
+    def test_lista_todas_com_a_situacao_calculada_pelo_texto(self):
         self.criar_post("0001-a")
         self.escrever_json({"versao": 1, "sugestoes": [
-            {"id": "s1", "trecho": "Eu fui na loja", "sugestao": "Eu fui à loja", "status": "descartada", "tipo": "crase"},
-            {"id": "s2", "trecho": "frase que sumiu", "sugestao": "outra", "status": "aplicada"},
-            {"id": "s3", "trecho": "que não precisa", "sugestao": "que nao precisa"},
+            {"id": "s1", "trecho": "Eu fui na loja", "sugestao": "Eu fui à loja", "tipo": "crase"},
+            {"id": "s2", "trecho": "frase que sumiu", "sugestao": "Mais um parágrafo"},
+            {"id": "s3", "trecho": "outra que sumiu", "sugestao": "algo diferente", "status": "descartada"},
         ]})
         itens = {i["id"]: i for i in self.anteriores("0001-a")}
-        self.assertEqual((itens["s1"]["status"], itens["s1"]["ainda_no_texto"]), ("descartada", True))
-        self.assertEqual((itens["s2"]["status"], itens["s2"]["ainda_no_texto"]), ("aplicada", False))
-        self.assertEqual((itens["s3"]["status"], itens["s3"]["ainda_no_texto"]), ("aberta", True))  # sem status vale aberta
+        self.assertEqual((itens["s1"]["situacao"], itens["s1"]["ainda_no_texto"]), ("aberta", True))
+        self.assertEqual((itens["s2"]["situacao"], itens["s2"]["ainda_no_texto"]), ("aceita", False))
+        self.assertEqual((itens["s3"]["situacao"], itens["s3"]["ainda_no_texto"]), ("modificada", False))
         self.assertEqual(itens["s1"]["tipo"], "crase")
+        self.assertNotIn("status", itens["s1"])
 
     def test_sem_revisoes_json_devolve_lista_vazia(self):
         self.criar_post("0001-a")

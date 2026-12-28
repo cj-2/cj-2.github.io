@@ -7,7 +7,6 @@
       "sugestao": "Eu fui à loja",
       "tipo": "crase",
       "motivo": "ir a + a loja",
-      "status": "aberta",
       "criada_em": "2026-11-02T10:00:00-03:00",
       "conferencia": {
         "veredito": "ajustada",
@@ -21,7 +20,6 @@
       "sugestao": "Você sabe",
       "tipo": "acentuação",
       "motivo": "acento em você",
-      "status": "aberta",
       "criada_em": "2026-11-02T10:00:00-03:00",
       "conferencia": {
         "veredito": "duvidosa",
@@ -33,7 +31,6 @@
       "trecho": "o trecho quebra de linha",
       "sugestao": "o trecho quebra a linha",
       "tipo": "outro",
-      "status": "aberta",
       "criada_em": "2026-11-02T10:00:00-03:00",
       "conferencia": {
         "veredito": "confirmada",
@@ -46,7 +43,6 @@
       "sugestao": "bananas",
       "tipo": "concordância",
       "ocorrencia": 2,
-      "status": "aberta",
       "criada_em": "2026-11-02T10:00:00-03:00"
     },
     {
@@ -56,24 +52,21 @@
       "tipo": "digitação",
       "motivo": "o autor aplicou",
       "status": "aplicada",
-      "criada_em": "2026-10-30T09:00:00-03:00",
-      "atualizada_em": "2026-10-31T09:00:00-03:00"
+      "criada_em": "2026-10-30T09:00:00-03:00"
     },
     {
       "id": "s6",
-      "trecho": "pão",
-      "sugestao": "pães",
+      "trecho": "pão fresquinho",
+      "sugestao": "pães frescos",
       "tipo": "concordância",
       "motivo": "o autor preferiu manter",
       "status": "descartada",
-      "criada_em": "2026-10-30T09:00:00-03:00",
-      "atualizada_em": "2026-10-31T09:30:00-03:00"
+      "criada_em": "2026-10-30T09:00:00-03:00"
     },
     {
       "id": "s7",
       "trecho": "um trecho que o autor reescreveu",
       "sugestao": "outro",
-      "status": "aberta",
       "criada_em": "2026-10-30T09:00:00-03:00"
     }
   ]

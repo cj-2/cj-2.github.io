@@ -129,63 +129,42 @@ export function localizarTrecho(texto, trecho, ocorrencia = 1) {
   return { inicio: mapa[inicio], fim: mapa[inicio + procurado.length - 1] + 1 };
 }
 
+/** As três situações possíveis de uma sugestão, na ordem em que aparecem na tela. */
+export const SITUACOES = ["aberta", "aceita", "modificada"];
+
 /**
- * Em que pé está uma sugestão do revisoes.json, olhando o texto de agora:
- * "marcada" (aberta e o trecho está no texto), "parece-corrigida" (aberta, o trecho sumiu mas o texto
- * da sugestão apareceu no artigo: o autor provavelmente já corrigiu), "sem-lugar" (aberta, o trecho
- * sumiu e o texto da sugestão também não está lá: foi reescrito), "aplicada" ou "descartada" (já
- * resolvidas; seguem no histórico). `sugestaoAchada` só importa quando o trecho não foi achado.
+ * Em que pé está uma sugestão do revisoes.json, olhando o texto de AGORA (nada é gravado):
+ * "aberta" (o trecho ainda está no texto), "aceita" (o trecho sumiu e o texto da sugestão apareceu:
+ * o autor corrigiu como sugerido) ou "modificada" (o trecho sumiu e a sugestão também não está lá:
+ * o autor mudou para outra coisa). `sugestaoAchada` só importa quando o trecho não foi achado.
  */
-export function situacaoDaSugestao(sugestao, trechoAchado, sugestaoAchada = false) {
-  if (sugestao.status === "aplicada") return "aplicada";
-  if (sugestao.status === "descartada") return "descartada";
-  if (trechoAchado) return "marcada";
-  return sugestaoAchada ? "parece-corrigida" : "sem-lugar";
+export function situacaoDaSugestao(trechoAchado, sugestaoAchada = false) {
+  if (trechoAchado) return "aberta";
+  return sugestaoAchada ? "aceita" : "modificada";
 }
 
-/** Quantas sugestões há em cada status. Sem status, ou com um desconhecido, vale "aberta". */
-export function contagemPorStatus(sugestoes) {
-  const contagem = { aberta: 0, aplicada: 0, descartada: 0 };
-  for (const s of sugestoes) contagem[s.status in contagem ? s.status : "aberta"]++;
+/** Quantas sugestões há em cada situação (recebe a lista das situações, uma por sugestão). */
+export function contagemPorSituacao(situacoes) {
+  const contagem = { aberta: 0, aceita: 0, modificada: 0 };
+  for (const s of situacoes) contagem[s]++;
   return contagem;
 }
 
-/** "1 aberta", "3 abertas"... (o mesmo texto que o partial revisao-do-post.html escreve no HTML). */
-export function rotuloDaContagem(status, n) {
-  return `${n} ${n === 1 ? status : `${status}s`}`;
-}
-
-/**
- * O `hugo server` recarrega a página quando um arquivo muda, inclusive quando é o nosso próprio
- * revisoes.json (gravado pelo servidor da revisão): a tela piscava a cada clique. Durante uma janela
- * curta depois da gravação, o aviso "reload" do livereload é descartado (a tela já foi atualizada
- * pelo revisao.js). `dados` é o texto da mensagem; só o comando "reload" é ignorado.
- */
-export function deveIgnorarRecarga(agora, silenciarAte, dados) {
-  if (agora >= silenciarAte) return false;
-  try {
-    return JSON.parse(dados).command === "reload";
-  } catch {
-    return false;
-  }
+/** "1 aberta", "3 abertas", "2 modificadas pelo autor"... (o mesmo texto que o partial escreve no HTML). */
+export function rotuloDaContagem(situacao, n) {
+  const nome = n === 1 ? situacao : `${situacao}s`;
+  return `${n} ${nome}${situacao === "modificada" ? " pelo autor" : ""}`;
 }
 
 // ---- Filtros da janela de revisão ----
 
-/** Os três status possíveis de uma sugestão, na ordem em que aparecem na tela. */
-export const TODOS_OS_STATUS = ["aberta", "aplicada", "descartada"];
-
 /**
- * A sugestão aparece com este filtro? `filtro` = { status: [os status marcados], tipo, sumiu }, onde
- * `tipo` é "todos", "sem-tipo" (sugestões sem o campo `tipo`) ou o nome de um tipo, e `sumiu` (opcional)
- * deixa só as abertas cujo trecho não está mais no texto (precisa da `situacao` da sugestão, calculada
- * por situacaoDaSugestao). Sem `status` (ou com um
- * desconhecido) a sugestão conta como "aberta", igual ao resto do sistema.
+ * A sugestão aparece com este filtro? `filtro` = { situacoes: [as marcadas], tipo }, onde `tipo` é
+ * "todos", "sem-tipo" (sugestões sem o campo `tipo`) ou o nome de um tipo. `situacao` vem de
+ * situacaoDaSugestao.
  */
 export function passaNoFiltro(sugestao, filtro, situacao) {
-  const status = TODOS_OS_STATUS.includes(sugestao.status) ? sugestao.status : "aberta";
-  if (!filtro.status.includes(status)) return false;
-  if (filtro.sumiu && situacao !== "sem-lugar" && situacao !== "parece-corrigida") return false;
+  if (!filtro.situacoes.includes(situacao)) return false;
   if (filtro.tipo === "todos") return true;
   const tipo = sugestao.tipo || "";
   return filtro.tipo === "sem-tipo" ? tipo === "" : tipo === filtro.tipo;

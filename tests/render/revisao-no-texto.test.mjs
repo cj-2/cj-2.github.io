@@ -1,12 +1,12 @@
 // Testes de RENDERIZAÇÃO da revisão no texto: o botão "Modo de revisão", a lista de sugestões
-// (todas, até as já aplicadas e descartadas) e os dados em JSON só existem no ambiente de
+// (todas, em qualquer situação) e os dados em JSON só existem no ambiente de
 // desenvolvimento (`hugo server`). No build de produção (deploy) nada disso vai para o site.
 // Ver docs/16-revisoes.md.
 import test, { before, after } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { criarSite, construir, definirServidorRevisao, lerPagina, limpar } from "../helpers/site-temporario.mjs";
+import { criarSite, construir, lerPagina, limpar } from "../helpers/site-temporario.mjs";
 
 const POST = "posts/com-revisao";
 let dir, dev, prod, logDev;
@@ -28,14 +28,12 @@ test("em desenvolvimento o post com revisoes.json tem o botão 'Modo de revisão
   assert.match(html, /<button[^>]*class="rev-botao"[^>]*aria-pressed="false"[^>]*>\s*Modo de revisão/);
 });
 
-test("a lista traz TODAS as sugestões, com a situação de cada uma", () => {
+test("a lista traz TODAS as sugestões (a situação de cada uma é calculada no navegador, pelo texto)", () => {
   const html = lerPagina(dev, POST);
   for (const id of ["s1", "s2", "s3", "s4", "s5", "s6", "s7"]) {
     assert.match(html, new RegExp(`<li class="rev-item"[^>]*data-id="${id}"`), id);
   }
-  assert.match(html, /data-id="s5"[^>]*data-status="aplicada"/);
-  assert.match(html, /data-id="s6"[^>]*data-status="descartada"/);
-  assert.match(html, /data-id="s1"[^>]*data-status="aberta"/);
+  assert.doesNotMatch(html, /data-status=/); // o campo "status" do formato antigo é ignorado
 });
 
 test("cada sugestão mostra o trecho, a sugestão, o tipo e o motivo", () => {
@@ -46,11 +44,13 @@ test("cada sugestão mostra o trecho, a sugestão, o tipo e o motivo", () => {
   assert.match(html, /ir a \+ a loja/);
 });
 
-test("o painel conta as sugestões por situação", () => {
+test("o painel traz os três filtros de situação, ligados de início; a contagem fica por conta do revisao.js", () => {
   const html = lerPagina(dev, POST);
-  assert.match(html, /5 abertas/);
-  assert.match(html, /1 aplicada/);
-  assert.match(html, /1 descartada/);
+  for (const [situacao, nome] of [["aberta", "Abertas"], ["aceita", "Aceitas"], ["modificada", "Modificadas pelo autor"]]) {
+    assert.match(html, new RegExp(`<button[^>]*class="rev-filtro"[^>]*data-situacao="${situacao}"[^>]*aria-pressed="true"[^>]*>${nome}</button>`));
+  }
+  assert.match(html, /<span class="rev-contagens"><\/span>/);
+  assert.doesNotMatch(html, /Trecho sumiu|rev-acao|rev-servidor|data-servidor/);
 });
 
 test("os dados vão no HTML como JSON para o revisao.js marcar o texto", () => {
@@ -89,20 +89,6 @@ test("o JSON da revisão não aparece em nenhum lugar do build de produção", (
   assert.deepEqual(achados, []);
 });
 
-test("status desconhecido no revisoes.json derruba o build, dizendo qual é e onde", () => {
-  const d = criarSite((raiz) => {
-    const arq = path.join(raiz, "content/posts/com-revisao/revisoes.json");
-    const j = JSON.parse(fs.readFileSync(arq, "utf8"));
-    j.sugestoes[0].status = "talvez";
-    fs.writeFileSync(arq, JSON.stringify(j));
-  });
-  try {
-    assert.throws(() => construir(d, ["--environment", "development"]), /talvez/);
-  } finally {
-    limpar(d);
-  }
-});
-
 test("sugestão sem 'trecho' ou sem 'sugestao' derruba o build", () => {
   const d = criarSite((raiz) => {
     const arq = path.join(raiz, "content/posts/com-revisao/revisoes.json");
@@ -117,34 +103,25 @@ test("sugestão sem 'trecho' ou sem 'sugestao' derruba o build", () => {
   }
 });
 
-test("o partial diz ao revisao.js onde está o servidor local e qual é a pasta do post", () => {
+test("não há mais servidor local nem script de recarga: só o revisao.js, com defer", () => {
   const html = lerPagina(dev, POST);
-  assert.match(html, /<div class="rev" id="revisao" data-servidor="http:\/\/127\.0\.0\.1:1314" data-post="com-revisao">/);
-  assert.match(html, /<p class="rev-acoes" hidden>/);
+  assert.doesNotMatch(html, /revisao-recarga/);
+  assert.match(html, /<script src="[^"]*revisao[^"]*\.js"[^>]*defer/);
 });
 
-test("[params.revisao] servidor no hugo.toml troca o endereço do servidor local", () => {
-  const d = criarSite((raiz) => definirServidorRevisao(raiz, "http://127.0.0.1:1400"));
+test("um revisoes.json do formato antigo (com 'status' e 'atualizada_em') continua valendo: os campos são ignorados", () => {
+  const d = criarSite((raiz) => {
+    const arq = path.join(raiz, "content/posts/com-revisao/revisoes.json");
+    const j = JSON.parse(fs.readFileSync(arq, "utf8"));
+    j.sugestoes[0].status = "talvez";
+    j.sugestoes[0].atualizada_em = "2026-11-03T10:00:00-03:00";
+    fs.writeFileSync(arq, JSON.stringify(j));
+  });
   try {
-    const { saida } = construir(d, ["--environment", "development"]);
-    assert.match(lerPagina(saida, POST), /data-servidor="http:\/\/127\.0\.0\.1:1400"/);
+    assert.doesNotThrow(() => construir(d, ["--environment", "development"]));
   } finally {
     limpar(d);
   }
-});
-
-test("o revisao-recarga.js entra SEM defer e antes do revisao.js (precisa rodar antes do livereload do Hugo)", () => {
-  const html = lerPagina(dev, POST);
-  const tags = html.match(/<script src="[^"]*"[^>]*>/g);
-  const i = tags.findIndex((t) => /revisao-recarga/.test(t));
-  const j = tags.findIndex((t) => /\/revisao[^-]*\.js/.test(t));
-  assert.ok(i >= 0 && j > i, tags.join("\n"));
-  assert.doesNotMatch(tags[i], /defer/);
-});
-
-test("a janela tem o filtro 'Trecho sumiu' (desligado de início)", () => {
-  const html = lerPagina(dev, POST);
-  assert.match(html, /<button[^>]*class="rev-filtro-extra rev-filtro-sumiu"[^>]*aria-pressed="false"[^>]*>Trecho sumiu<\/button>/);
 });
 
 test("a segunda leitura aparece na lista: comentário e sugestão original (só quando não é 'confirmada')", () => {
