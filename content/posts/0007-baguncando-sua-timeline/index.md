@@ -1,5 +1,5 @@
 ---
-title: Redesenhando seu passado
+title: Bagunçando seu Github
 description: O que contava nunca contou, e como redesenhar o seu passado.
 date: 2026-11-29T14:48:29.064Z
 preview: ""
