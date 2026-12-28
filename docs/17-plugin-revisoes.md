@@ -13,7 +13,8 @@ nota e os casos de borda. O contexto de por que o formato é assim está em
   se houver revisão, **`revisoes.json`** ao lado dele.
 - Duas IAs produzem as sugestões (uma busca, outra valida) por uma skill que roda fora do Obsidian.
   **O dono decide o destino de cada sugestão no plugin.**
-- O plugin **lê** o `revisoes.json`, **marca o trecho** na nota e **grava só o status** (e a data).
+- O plugin **lê** o `revisoes.json`, **marca o trecho** na nota e **grava o status** (e a data). Ao
+  clicar em **Aceitar**, ele também **troca o trecho pela sugestão no texto da nota**.
 - O `revisoes.json` nunca vai para o site; o Obsidian não mostra arquivos `.json` no explorador, então
   o plugin deve ler e gravar com a API de arquivos do vault (`app.vault.adapter.read/write`, ou
   `vault.read/modify` em um `TFile` obtido por caminho).
@@ -91,30 +92,44 @@ algum). O plugin **deve preservar tudo o que não conhece** ao regravar: leia o 
 | `status` | Quem grava | Significa | Conta como "a corrigir"? |
 |---|---|---|---|
 | `aberta` | skill (ou plugin, ao reabrir) | falta o dono decidir | **sim** |
-| `aceita` | **plugin** | o dono aplicou a sugestão | não |
+| `aceita` | **plugin** | o dono clicou em Aceitar e o plugin aplicou a troca no texto | não |
 | `descartada` | **plugin** | o dono viu e quer deixar como está | não |
-| `reescrita` | **plugin** | o dono corrigiu de outro jeito | não (mas a skill reavalia na próxima rodada) |
+| `reescrita` | **plugin** | o dono escolheu Modificar: corrigiu de outro jeito | não (mas a skill reavalia na próxima rodada) |
 | `resolvida` | skill | a reavaliação confirmou que o problema deixou de existir | não |
 | `descartada_pela_revisao` | skill | o agente 2 achou que **não era erro** | não |
 
 **O plugin só escreve `aceita`, `descartada`, `reescrita` e `aberta`** (esta, ao "Reabrir").
 Nunca grave `resolvida` nem `descartada_pela_revisao`: pertencem à skill.
 
-### Transições que o plugin deve oferecer
+### Os botões e o que cada um faz
 
-| De | Ação do dono | Para | `status_em` |
-|---|---|---|---|
-| `aberta` | Aceitar | `aceita` | data de hoje |
-| `aberta` | Descartar | `descartada` | data de hoje |
-| `aberta` | Reescrita (corrigi de outro jeito) | `reescrita` | data de hoje |
-| `aceita`, `descartada`, `reescrita` | Reabrir | `aberta` | `null` |
-| `descartada_pela_revisao` | Reabrir (o dono discorda do agente 2) | `aberta` | `null` |
-| `resolvida` | (nenhuma) | | a skill a fechou; se o dono discordar, edita a nota ou pede nova revisão |
+| Botão | De | Para | `status_em` | Mexe no texto da nota? |
+|---|---|---|---|---|
+| **Aceitar** | `aberta` | `aceita` | data de hoje | **sim: o plugin troca o `trecho` pela `sugestao`** |
+| **Descartar** | `aberta` | `descartada` | data de hoje | não |
+| **Modificar** (o dono reescreve ele mesmo) | `aberta` | `reescrita` | data de hoje | não (quem escreve é o dono) |
+| **Reabrir** | `aceita`, `descartada`, `reescrita`, `descartada_pela_revisao` | `aberta` | `null` | não |
 
-**"Aceitar" pode, opcionalmente, aplicar a troca na nota** (substituir o `trecho` pela `sugestao`).
-Isso é uma escolha do plugin; o arquivo só precisa do status. Se aplicar, faça pelo editor do
-Obsidian (para entrar no desfazer) e só então grave o status. Em "Reescrita" e "Descartar" não se
-altera o texto.
+`resolvida` não tem botão: foi a skill que a fechou.
+
+### Aceitar: o plugin altera o texto
+
+Aceitar é o único caso em que o plugin escreve no `index.md`. A ordem importa:
+
+1. Ache o `trecho` na nota (seção 4). **Se não achar, ou se for ambíguo, o botão não faz nada** (avise o
+   dono e não grave o status): sem lugar certo para trocar, não há como aceitar.
+2. Substitua o intervalo achado pela `sugestao`, **pelo editor do Obsidian** (`editor.replaceRange`),
+   para a troca entrar no desfazer (Ctrl+Z). Não regrave o arquivo inteiro por fora do editor.
+3. **Só depois** de a troca ter dado certo, grave `status: "aceita"` e `status_em` no `revisoes.json`.
+   Se o passo 2 falhar, nada é gravado.
+
+Cuidado com a marcação do Markdown: o `trecho` é o texto sem marcação, mas o intervalo na nota pode
+conter símbolos (por exemplo, `**não precisa**` tem asteriscos no meio). Troque **só o intervalo
+mapeado** e preserve a marcação que ficou fora dele. Se a marcação cair **dentro** do intervalo e a
+troca a destruiria (um link, um negrito que começa no meio), não aplique sozinho: mostre ao dono o
+antes e o depois e peça confirmação.
+
+Os outros botões nunca alteram o texto, e o plugin nunca troca nada sem um clique do dono em Aceitar.
 
 A data é a **data local do dono**, em `AAAA-MM-DD` (sem hora e sem fuso).
 
@@ -160,9 +175,9 @@ Para cada sugestão com `status` `aberta` ou `reescrita`, procure o trecho:
 
 | Achou o `trecho`? | O que fazer |
 |---|---|
-| sim | marque no texto (sublinhado, decoração do editor) e permita as ações |
-| não, e a `sugestao` está no texto | o dono provavelmente já aplicou: ofereça **"marcar como aceita?"** (nunca grave sozinho) |
-| não, e a `sugestao` também não | o dono mexeu de outro jeito: ofereça **"marcar como reescrita?"** (nunca grave sozinho) |
+| sim | marque no texto (sublinhado, decoração do editor) e permita os botões (Aceitar, Descartar, Modificar) |
+| não, e a `sugestao` está no texto | o dono provavelmente já aplicou: ofereça **"marcar como aceita?"** (só grava o status, sem trocar nada: o texto já está como a sugestão; nunca grave sozinho) |
+| não, e a `sugestao` também não | o dono mexeu de outro jeito: ofereça **"marcar como reescrita?"** (só grava o status; nunca grave sozinho) |
 
 Sugestões `aceita`, `descartada`, `resolvida` e `descartada_pela_revisao` **não são marcadas** no
 texto; só aparecem no painel (por exemplo, esmaecidas e agrupadas).
@@ -190,8 +205,8 @@ texto; só aparecem no painel (por exemplo, esmaecidas e agrupadas).
 5. **Preserve o formato** (seção 2: UTF-8, 2 espaços, acentos como são, quebra de linha final).
 6. Se o arquivo **não for JSON válido**, tiver `versao` diferente de 2 ou não tiver a lista
    `sugestoes`, **não grave nada** e avise o dono. A skill faz o mesmo (recusa e não toca).
-7. **Nunca edite o `index.md` por causa de um status**, salvo a ação explícita "aceitar aplicando a
-   troca" (seção 3). E nunca altere a voz do dono: o plugin não reescreve, só aplica o que ele pediu.
+7. **O único momento em que o plugin escreve no `index.md` é o botão Aceitar** (seção 3), pelo editor
+   do Obsidian, trocando só o `trecho` pela `sugestao` daquela sugestão. Fora isso, o texto é do dono.
 8. Não crie o `revisoes.json`: quem cria é a skill. Nota sem o arquivo é nota sem revisão.
 
 ## 7. O que a skill faz (para o plugin entender o que vai ver)
@@ -226,8 +241,10 @@ texto; só aparecem no painel (por exemplo, esmaecidas e agrupadas).
 - Ler o exemplo da seção 2 e produzir a contagem certa de "a corrigir".
 - Achar um trecho com **negrito no meio**, **link**, **quebra de linha** e **título** (as regras da seção 4).
 - `ocorrencia: 2` marca a segunda repetição.
-- "Aceitar" regrava só `status` e `status_em`: o resto do arquivo, inclusive um campo inventado no
-  teste, sai **idêntico**.
+- "Aceitar" troca o trecho pela sugestão na nota (e o Ctrl+Z desfaz) e regrava só `status` e
+  `status_em`: o resto do arquivo, inclusive um campo inventado no teste, sai **idêntico**.
+- "Aceitar" com o trecho que não existe mais não troca nada nem grava o status.
+- Aceitar um trecho com negrito no meio preserva a marcação que ficou fora do intervalo.
 - Gravar com o arquivo alterado por fora entre a leitura e a gravação não perde a sugestão nova.
 - JSON inválido ou `versao: 3` não é sobrescrito.
 

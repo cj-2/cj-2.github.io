@@ -79,8 +79,9 @@ removida. A voz do autor é intocável: ninguém reescreve o texto do dono.
 | `descartada_pela_revisao` | skill | o agente 2 achou que **não era erro** (a sugestão continua no arquivo, com a nota) |
 
 Cada lado só mexe no que é seu: a skill acrescenta sugestões, preenche a validação e fecha como
-`resolvida`; o plugin só troca `status` e `status_em` (`Aceitar`, `Descartar`, `Reescrita`,
-`Reabrir`). Isso evita conflito de escrita no mesmo arquivo. Um plugin pode oferecer "marcar como
+`resolvida`; no `revisoes.json` o plugin só troca `status` e `status_em` (`Aceitar`, `Descartar`, `Modificar`,
+`Reabrir`); o botão **Aceitar** também troca o `trecho` pela `sugestao` no texto da nota, e é o único
+momento em que algo além do JSON é escrito. Isso evita conflito de escrita no mesmo arquivo. Um plugin pode oferecer "marcar como
 aceita?" quando o trecho some da nota sem ninguém ter marcado.
 
 ## A skill `/revisar`
