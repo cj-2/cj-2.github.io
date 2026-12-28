@@ -21,7 +21,7 @@ hugo.toml                 configuração do site (título, menu, params do tema)
 archetypes/default.md     modelo usado por `hugo new content`
 content/posts/            posts em Markdown, uma pasta por post: NNNN-titulo-do-post/index.md
 content/blogs/            página "Blogs" (recomendações); os links ficam em data/blogs.json
-content/posts/NNNN-titulo/revisoes.json   sugestões de correção do post (só no `hugo server`; ver docs/16-revisoes.md)
+content/posts/NNNN-titulo/revisoes.json   sugestões de correção do post (lidas pelo plugin do Obsidian, nunca vão para o site; ver docs/16-revisoes.md)
 config/production/        configuração que só vale no build de produção (deploy; ignora os revisoes.json)
 content/categories/, content/tags/   só um _index.md cada, para fixar o título em português
 themes/lume/              tema próprio
@@ -39,7 +39,7 @@ themes/lume/              tema próprio
 .github/workflows/hugo.yaml  build + deploy no GitHub Pages
 tests/                    testes (não vão para o site; ver docs/10-testes.md): unit, python, render, e2e
 .claude/agents/           os 4 agentes comentaristas (personalidades; ver docs/09-agentes-comentaristas.md)
-                          + conferente-de-revisao (segunda leitura da skill /revisar; não comenta)
+                          + conferente-de-revisao (segundo agente da skill /revisar: valida e reavalia; não comenta)
 data/agentes.json         cadastro dos agentes (nome de exibição e ícone)
 .claude/skills/revisar/   skill /revisar + revisoes.py: sugestões de correção de escrita (ver docs/16-revisoes.md)
 data/discussoes.json      GERADO no build (não versionado): comentários dos leitores (GitHub Discussions)
@@ -100,6 +100,9 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
 - Imagens dos posts: o render hook (`_markup/render-image.html`) envolve cada uma num
   `<a class="img-zoom">` que abre o visualizador; `#sem-zoom` desliga. Ver `docs/14-visualizador-de-imagens.md`. Várias imagens numa faixa: shortcode
   `{{< carrossel >}}` (ver `docs/15-carrossel.md`).
+- **Componente novo respeita os estilos:** botão, janela, selo etc. entram nos grupos de seletores já usados
+  por cada estilo (`main.css`, `terminal.css`, `retro.css`, `natal.css`) ou reaproveitam uma classe existente
+  (ex.: `.controles`, `.theme-toggle`). Nunca crie visual solto que só funcione no estilo normal.
 - Qualquer mudança visual deve ser testada nas 12 combinações (os quatro estilos com
   sistema, claro e escuro).
 - Não adicione dependências (npm, frameworks CSS, temas externos) sem pedir.
@@ -131,16 +134,16 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
   pelo **caminho dele** (título da discussão = `.RelPermalink`, ex.: `/posts/meu-post/`). O script
   `scripts/buscar_discussoes.py` roda no workflow e gera `data/discussoes.json`; nunca edite esse
   arquivo à mão. Ver `docs/11-comentarios-github.md`.
-- **Revisão no texto** (ver `docs/16-revisoes.md`): sugestões de correção de escrita de um post ficam
-  em `revisoes.json` na pasta dele e só aparecem no `hugo server`, no botão "Modo de revisão" (marca o
-  trecho dentro do texto). **A situação de cada sugestão não é gravada**: a tela a calcula olhando o
-  texto (trecho ainda lá = aberta; trecho sumiu e o texto da sugestão apareceu = aceita; sumiu e a
-  sugestão não está lá = modificada pelo autor). **Nunca altere o texto dos posts** nem mude a voz do
-  dono: só sugira. O `revisoes.json` nunca vai para o site (`config/production/hugo.toml`). Não há
-  API nem servidor que grave nada por causa da tela. A skill `/revisar`
-  (`.claude/skills/revisar/`) é quem **grava** o `revisoes.json`, só pelo `revisoes.py gravar` (só acrescenta
-  sugestões; nunca edite o arquivo à mão nem apague sugestões). O subagente `conferente-de-revisao` faz a
-  segunda leitura e **nunca descarta**: comenta e ajusta, e o dono decide na tela.
+- **Revisão de escrita** (ver `docs/16-revisoes.md`): as sugestões de correção de um post ficam em
+  `revisoes.json` na pasta dele. **O blog não mostra nada disso** (a interface de revisão do tema foi
+  removida): o arquivo é lido por um plugin do Obsidian do dono e nunca vai para o site
+  (`config/production/hugo.toml`). Dois agentes trabalham na skill `/revisar` (`.claude/skills/revisar/`):
+  o **agente 1** (você) só **busca**; o **agente 2** (`conferente-de-revisao`) **valida** cada sugestão
+  (`mantida`, `alterada` ou `descartada`, com nota) e, na rodada seguinte, **reavalia** o que o autor
+  modificou (fecha como `resolvida` ou cria sugestão nova). **Quem grava `aceita` e `descartada`
+  é o plugin do dono** (o Aceitar também troca o texto da nota), nunca a skill. **Nunca altere o texto dos posts** nem mude a voz do
+  dono: só sugira. O `revisoes.json` só é gravado por `revisoes.py` (`gravar` acrescenta sugestões,
+  `reavaliar --fechamentos` fecha como `resolvida`); nenhum apaga sugestão, e nunca edite o arquivo à mão.
 - Comentários dos agentes: ficam em `data/comentarios/<pasta-do-artigo>.json`, com data real e
   sem apagar os antigos. A área só aparece em artigos publicados ou com `publicDraft: true`.
   Respostas em thread usam `em_resposta_a`. A skill `/comentar` (`.claude/skills/comentar/`) grava
@@ -178,7 +181,8 @@ permitido.
 - **Nunca inclua os textos do dono nos seus commits.** Posts e demais conteúdo escrito por
   ele (`content/`, rascunhos) não entram em commits feitos por você, mesmo que estejam
   modificados. Adicione apenas os arquivos que você mesmo alterou (`git add <arquivo>`,
-  nunca `git add -A` ou `git add .`) e deixe os textos dele para ele commitar.
+  nunca `git add -A` ou `git add .`) e deixe os textos dele para ele commitar. **Exceção:** os `revisoes.json` que a skill `/revisar` gera
+  entram, sozinhos, num commit próprio (ex.: `Gera revisões dos posts`) ao fim de cada execução da skill.
 - Não altere `git config` (user.name, user.email etc.).
 - Mensagens de commit em português, no imperativo e curtas (ex.: `Adiciona página Sobre`).
 - Só faça commit, push, criação de branch ou PR quando o dono pedir (exceto o fluxo abaixo, que

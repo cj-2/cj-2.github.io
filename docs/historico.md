@@ -5,6 +5,151 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-28 — Revisão passa para o Obsidian: dois agentes, um status gravado, e a tela do blog sai
+
+**O quê:** o formato do `revisoes.json` foi simplificado (`versao: 2`) e a interface de revisão **saiu do
+tema** (botão "Modo de revisão", janela, filtros, menu administrativo, o post de exemplo, o CSS dos quatro
+estilos, as funções de `logica.js` e os testes dela). A skill `/revisar` agora tem dois agentes: o **agente 1
+só busca** e o **agente 2 (`conferente-de-revisao`) valida** cada sugestão (`mantida`, `alterada` ou
+`descartada`, com nota) e, na rodada seguinte, **reavalia** o que o autor modificou (fecha como `resolvida` ou
+cria uma sugestão nova). Cada sugestão tem agora só `trecho`, `sugestao`, `motivo`, `tipo`, `validacao`,
+`status` e `status_em`; saíram `conferencia`, `conclusao`, `situacao`, `avaliada_em`, `criada_em` e `rodadas`
+(o hash do texto revisado virou `revisado_hash`, no topo). Os 7 JSONs foram migrados.
+
+**Por quê:** o dono vai ler as sugestões num plugin do Obsidian, onde o texto é escrito, e o formato antigo
+tinha três níveis de informação (o que a IA propôs, o que ela conferiu e o que o autor fez) difíceis de
+explicar. No novo, o **status é gravado** (`aberta`, `aceita`, `descartada`, `resolvida`,
+`descartada_pela_revisao`) em vez de calculado pela tela, e cada lado escreve só o que é seu: a skill cria e
+fecha como `resolvida`; o plugin troca `aceita` e `descartada` (corrigir de outro jeito é só editar o texto: a sugestão segue `aberta`
+até a próxima rodada reavaliá-la).
+
+**O que dá para aprender:** (1) quando um dado tem **dono**, grave-o em vez de recalculá-lo: o status antigo
+vinha de comparar textos e exigiu um modelo inteiro de situações e conclusões. (2) Campo redundante é dívida:
+um `original` ao lado do `trecho` confundia (original de quê?), e a proposta antiga cabe numa frase da nota.
+(3) Separar "quem acha" de "quem decide" em dois agentes deixa cada instrução curta. (4) Remover uma
+funcionalidade grande é uma entrega: ficaram menos CSS, JS e testes para manter, e a contagem de testes caiu
+(unit 51, python 106, render 85, e2e 69) porque o que sumiu era a tela, não a lógica das sugestões.
+
+---
+
+## 2026-12-28 — Nomes dos estados e fim do filtro de segunda leitura
+
+**O quê:** "Você corrigiu" virou **Sugestão aceita** e "Você reescreveu" virou **Reescrita pelo autor** (os
+identificadores internos também: `aceita` e `reescrita`). O filtro pela segunda leitura foi **removido**; o
+veredito dela continua aparecendo como selinho e em "Detalhes".
+
+**Por quê:** "Você corrigiu" também descrevia a reescrita (nos dois casos foi o autor quem mexeu); "sugestão
+aceita" diz que a sugestão foi seguida ao pé da letra. E o filtro de segunda leitura misturava um eixo (a
+confiança da IA) com outro (o que aconteceu no texto) e não ajudava a decidir nada.
+
+**O que dá para aprender:** nome de estado precisa dizer o que o torna diferente dos vizinhos. E funcionalidade
+que o usuário não entende some, mesmo tendo dado trabalho: remover também é entrega.
+
+---
+
+## 2026-12-28 — Filtros por estado: quem agiu e como ficou
+
+**O quê:** o filtro "Abertas / Aceitas / Modificadas pelo autor" foi trocado por **estados** de escolha única:
+**A corrigir**, **Você corrigiu** (escreveu como sugerido), **Você reescreveu** (de outro jeito, e a skill achou
+que resolveu), **A conferir** (a skill ainda não avaliou) e **Todas**. O resumo do topo ficou
+clicável. (Um filtro de segunda leitura foi criado e removido logo depois, veja a entrada acima.) O selo de cada sugestão usa os mesmos nomes. O formato do `revisoes.json` não mudou.
+
+**Por quê:** "Aceitas" misturava o que o autor corrigiu como a IA sugeriu com o que a IA concluiu, e "a corrigir"
+(o número que importa) estava espalhado por dois botões.
+
+**O que dá para aprender:** dois eixos diferentes (a situação, que vem do texto, e a conclusão, que vem da skill)
+viram um só vocabulário para quem usa a tela. A regra fica numa função pura (`estadoDaSugestao`), testada sem
+navegador; a tela só liga os botões a ela.
+
+---
+
+## 2026-12-28 — Detalhes de cada sugestão, sem poluir a lista
+
+**O quê:** a segunda leitura e a avaliação da skill agora aparecem como **selinhos** na linha de cima de cada
+sugestão (`2ª leitura: duvidosa`, `avaliação: pendente`), e os textos longos (comentários, sugestão original,
+explicação da situação, datas) ficam num **Detalhes** recolhido (`<details>`). O motivo continua à vista. A
+confirmação da segunda leitura (`confirmada`), que antes não aparecia, agora aparece, discreta.
+
+**Depois:** os selinhos de confirmação (`confirmada`, `resolvida`) ganharam um check verde e o `pendente` um
+relógio. O verde é uma variável nova, `--ok`, nos 12 blocos de cor (4 arquivos × claro, escuro do sistema e
+escuro forçado), como manda o `AGENTS.md`.
+
+**Por quê:** a lista mostrava tudo de uma vez e ficava longa. Informação secundária deve ser descobrível, não
+estar sempre no caminho.
+
+**O que dá para aprender:** `<details>/<summary>` dá um recolher/expandir acessível e sem JavaScript. Um selinho
+resume o que importa e o texto completo fica a um clique.
+
+---
+
+## 2026-12-28 — Revisão que respeita os estilos e menu administrativo flutuante
+
+**O quê:** (1) os botões da revisão (minimizar, fechar, copiar, "Modo de revisão", filtros) e a janela
+passaram a seguir o visual de cada estilo: cantos do terminal, relevo do retrô, botão pixel e moldura grossa
+do natal. (2) O botão de revisões saiu da lista de posts e foi para um **menu administrativo flutuante**
+(canto de baixo à esquerda, só no `hugo server`, em todas as páginas), com o total de correções no botão.
+(3) Os scripts da revisão ganharam `fingerprint`.
+
+**Por quê:** eu tinha escrito CSS próprio para esses botões (pílula redonda, cores soltas) em vez de usar o
+que o tema já define por estilo; no retrô e no natal eles destoavam do resto. E o dono não deveria precisar
+abrir a lista de posts para ver as pendências. Sobre o "minimizar não funciona": não consegui reproduzir
+(funcionava nos 4 estilos); a hipótese mais provável é um `revisao.js` antigo no cache do navegador com o
+HTML novo, porque o `hugo server` serve o JS sem nome com hash. Com `fingerprint` o endereço muda quando o
+arquivo muda.
+
+**Ajuste depois:** as duas janelas (a do post e a lista de revisões) abriam no mesmo canto e a lista cobria a do
+post. Agora, em tela larga, a lista abre ao lado (`body:has(#revisao-painel:not([hidden]))` empurra a lista
+para a direita); em tela estreita a do post fica por cima. Lição: duas janelas `position: fixed` no mesmo
+canto sempre disputam; decida a posição de cada uma junto, não uma de cada vez.
+
+**Rolagem:** a barra de rolagem estava na própria janela e cobria o canto arredondado; agora a janela só recorta
+(`overflow: hidden`) e o miolo `.rev-rolagem` rola, com barra fina nas cores de cada estilo. Dica: o Playwright
+esconde as barras de rolagem por padrão (`--hide-scrollbars`); para ver a real num screenshot, ignore esse argumento.
+
+**O que dá para aprender:** num tema com vários estilos, um componente novo só está pronto quando aparece
+nos grupos de seletores de **cada** estilo (e nos testes). Reaproveitar uma classe existente (`.controles`)
+dá o visual certo de graça. E recurso estático sem hash no nome pode ficar velho no navegador.
+
+---
+
+## 2026-12-28 — Minimizar a janela, painel na lista de posts e avaliação conclusiva da skill
+
+**O quê:** três coisas ligadas ao modo de revisão.
+1. **Minimizar:** a janela ganhou um ícone − que recolhe tudo e deixa só o resumo, sem desligar o modo
+   (as marcas continuam no texto; o × continua desligando).
+2. **Painel na lista de posts:** em `/posts/` (só no `hugo server`) um botão **Revisões dos posts** abre uma
+   janela com quantas correções cada post ainda tem a fazer.
+3. **`reavaliar` na skill `/revisar`:** toda vez que a skill roda, ela primeiro compara as sugestões antigas
+   com o texto de agora e grava a `situacao` (aberta, aceita, modificada). Nas modificadas, lê o que o autor
+   escreveu e conclui `resolvida` ou `pendente` (com comentário). Isso alimenta a contagem da lista.
+
+**Por quê:** o dono precisava abrir post por post para saber se ainda havia algo a corrigir. A lista de posts
+é montada pelo Hugo, que não tem como olhar o texto como o navegador faz; então a avaliação precisa estar
+**gravada** no JSON. Isso reverte, de propósito e só para a lista, a decisão anterior de "não gravar a
+situação": a tela do post continua calculando na hora (exata); a lista usa a última avaliação, e mostra a data
+dela para o número não enganar.
+
+**O que dá para aprender:** (a) um *partial que devolve valor* (`{{ return ... }}`) serve como "função" do
+Hugo, mas o `return` tem de ser a última instrução, então guarde o resultado numa variável (um `return` dentro
+de `with` não funciona); (b) dado derivado que é caro ou impossível de calcular onde você precisa pode ser
+guardado como *cache*, desde que se saiba **quando foi calculado** e quem o atualiza; (c) a conclusão sobre
+uma sugestão modificada guarda o `hash` do texto: se o texto muda, ela perde a validade sozinha.
+
+---
+
+## 2026-12-28 — Botão de copiar o texto incorreto na lista de revisão
+
+**O quê:** cada sugestão da janela do modo de revisão ganhou um ícone de copiar ao lado do texto
+incorreto. Um clique copia o `trecho` para a área de transferência (e o ícone vira um check por 1,5 s).
+
+**Por quê:** para achar o ponto no editor (Obsidian etc.) basta colar na busca, em vez de digitar o trecho.
+
+**O que dá para aprender:** `navigator.clipboard.writeText` só existe em contexto seguro (https ou
+`localhost`), por isso funciona no `hugo server`; o `execCommand("copy")` com um `<textarea>` temporário
+é o plano B antigo. O botão leva `aria-label`, porque um ícone sozinho não tem nome para leitores de tela.
+
+---
+
 ## 2026-12-28 — A situação da sugestão passa a vir do texto (e a API sai)
 
 **O quê:** o modo de revisão deixou de depender de um `status` gravado. Agora o `revisao.js` olha o texto

@@ -1,5 +1,6 @@
 {
-  "versao": 1,
+  "versao": 2,
+  "revisado_hash": "75aa414bb339",
   "sugestoes": [
     {
       "id": "s1",
@@ -7,12 +8,13 @@
       "sugestao": "fiz no dia a dia",
       "motivo": "palavra sobrando",
       "tipo": "digitação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:39-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s2",
@@ -20,12 +22,13 @@
       "sugestao": "que me vigiavam 100% do tempo",
       "motivo": "o sujeito são as extensões",
       "tipo": "concordância",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:39-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s3",
@@ -33,12 +36,13 @@
       "sugestao": "à medida que passavam os anos",
       "motivo": "crase e concordância com 'os anos'",
       "tipo": "crase",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:39-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s4",
@@ -46,12 +50,13 @@
       "sugestao": "À medida que fui melhorando",
       "motivo": "crase",
       "tipo": "crase",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:39-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s5",
@@ -59,12 +64,13 @@
       "sugestao": "parando de fazer sentido",
       "motivo": "regência",
       "tipo": "regência",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:39-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s6",
@@ -72,12 +78,13 @@
       "sugestao": "acompanhando há um bom tempo",
       "motivo": "'há' indica tempo decorrido",
       "tipo": "ortografia",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:39-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s7",
@@ -85,12 +92,13 @@
       "sugestao": "tenha beirado um",
       "motivo": "digitação; beirar pede objeto direto",
       "tipo": "digitação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": "Se a ideia era 'chegado a um', você pode preferir essa forma."
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "Se a ideia era 'chegado a um', você pode preferir essa forma.",
+        "em": "2026-12-26"
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:39-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s8",
@@ -98,12 +106,13 @@
       "sugestao": "colegas de trabalho",
       "motivo": "digitação",
       "tipo": "digitação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:39-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s9",
@@ -111,12 +120,13 @@
       "sugestao": "auxílio das novas",
       "motivo": "acentuação",
       "tipo": "acentuação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:39-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s10",
@@ -124,12 +134,13 @@
       "sugestao": "estender para",
       "motivo": "ortografia",
       "tipo": "ortografia",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:39-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s11",
@@ -137,33 +148,13 @@
       "sugestao": "conseguia fazer",
       "motivo": "digitação",
       "tipo": "digitação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:39-03:00"
-    }
-  ],
-  "rodadas": [
-    {
-      "em": "2026-12-26T17:42:39-03:00",
-      "hash": "75aa414bb339",
-      "resumo": "Sobretudo digitação, crase e uns 'há' que ficaram 'a'.",
-      "segunda_leitura": true,
-      "ids": [
-        "s1",
-        "s2",
-        "s3",
-        "s4",
-        "s5",
-        "s6",
-        "s7",
-        "s8",
-        "s9",
-        "s10",
-        "s11"
-      ]
+      "status": "aceita",
+      "status_em": "2026-12-28"
     }
   ]
 }

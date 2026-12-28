@@ -1,5 +1,6 @@
 {
-  "versao": 1,
+  "versao": 2,
+  "revisado_hash": "f11a92e04c5c",
   "sugestoes": [
     {
       "id": "s1",
@@ -7,12 +8,13 @@
       "sugestao": "À medida que fui aprendendo",
       "motivo": "crase",
       "tipo": "crase",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "status_em": null
     },
     {
       "id": "s2",
@@ -20,12 +22,13 @@
       "sugestao": "colegas de trabalho",
       "motivo": "digitação",
       "tipo": "digitação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "status_em": null
     },
     {
       "id": "s3",
@@ -33,12 +36,13 @@
       "sugestao": "toda essa revolução",
       "motivo": "concordância",
       "tipo": "concordância",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "status_em": null
     },
     {
       "id": "s4",
@@ -46,12 +50,13 @@
       "sugestao": "da honestidade do dono",
       "motivo": "'honestidade' é feminino",
       "tipo": "concordância",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "status_em": null
     },
     {
       "id": "s5",
@@ -59,12 +64,13 @@
       "sugestao": "de certa forma",
       "motivo": "digitação",
       "tipo": "digitação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "status_em": null
     },
     {
       "id": "s6",
@@ -72,12 +78,13 @@
       "sugestao": "sempre me pareceram algo como um tipo de pixelart",
       "motivo": "o sujeito são 'esses gráficos'",
       "tipo": "concordância",
-      "conferencia": {
-        "veredito": "duvidosa",
-        "comentario": "Plural gramaticalmente defensável, mas soa pesado na fala informal; a frase também tem estrutura solta. Você decide."
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "Plural gramaticalmente defensável, mas soa pesado na fala informal; a frase também tem estrutura solta. Você decide.",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "status_em": null
     },
     {
       "id": "s7",
@@ -85,12 +92,13 @@
       "sugestao": "não me afeta tanto",
       "motivo": "digitação",
       "tipo": "digitação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": "A frase ainda soa truncada ('não me afeta tanto início'); isso é estrutura, você decide."
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "A frase ainda soa truncada ('não me afeta tanto início'); isso é estrutura, você decide.",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "status_em": null
     },
     {
       "id": "s8",
@@ -98,12 +106,13 @@
       "sugestao": "ali pra cima",
       "motivo": "acentuação",
       "tipo": "acentuação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "status_em": null
     },
     {
       "id": "s9",
@@ -111,12 +120,13 @@
       "sugestao": "html mais próximo do final",
       "motivo": "acentuação",
       "tipo": "acentuação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "status_em": null
     },
     {
       "id": "s10",
@@ -124,12 +134,13 @@
       "sugestao": "utilizado na migração",
       "motivo": "digitação",
       "tipo": "digitação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "status_em": null
     },
     {
       "id": "s11",
@@ -137,12 +148,13 @@
       "sugestao": "fiquem à vontade para utilizar",
       "motivo": "crase",
       "tipo": "crase",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "status_em": null
     },
     {
       "id": "s12",
@@ -150,12 +162,13 @@
       "sugestao": "por trás dos panos",
       "motivo": "a expressão é 'por trás'",
       "tipo": "ortografia",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "status_em": null
     },
     {
       "id": "s13",
@@ -163,12 +176,13 @@
       "sugestao": "Isso talvez te ajude",
       "motivo": "repetição",
       "tipo": "repetição",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
+      "status_em": null
     },
     {
       "id": "s14",
@@ -176,36 +190,13 @@
       "sugestao": "o que sobrou foram apenas as datas",
       "motivo": "o sujeito é 'as datas'",
       "tipo": "concordância",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:34-03:00"
-    }
-  ],
-  "rodadas": [
-    {
-      "em": "2026-12-26T17:42:34-03:00",
-      "hash": "f11a92e04c5c",
-      "resumo": "Digitação e crase na maioria; só uma concordância discutível.",
-      "segunda_leitura": true,
-      "ids": [
-        "s1",
-        "s2",
-        "s3",
-        "s4",
-        "s5",
-        "s6",
-        "s7",
-        "s8",
-        "s9",
-        "s10",
-        "s11",
-        "s12",
-        "s13",
-        "s14"
-      ]
+      "status_em": null
     }
   ]
 }

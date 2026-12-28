@@ -24,7 +24,8 @@ Leia na ordem se estiver começando do zero:
 | 13 | [13-seletor-de-estilo.md](13-seletor-de-estilo.md) | O seletor de estilo que abre na primeira visita (e na primeira visita de cada época sazonal) |
 | 14 | [14-visualizador-de-imagens.md](14-visualizador-de-imagens.md) | O visualizador (lightbox) que abre ao clicar numa imagem do post |
 | 15 | [15-carrossel.md](15-carrossel.md) | O shortcode `carrossel`: várias imagens numa faixa com setas e bolinhas |
-| 16 | [16-revisoes.md](16-revisoes.md) | Revisão no texto: sugestões de correção num `revisoes.json` ao lado do post, marcadas dentro do artigo só no ambiente de desenvolvimento |
+| 16 | [16-revisoes.md](16-revisoes.md) | Revisão de escrita: dois agentes (buscar e validar) gravam sugestões num `revisoes.json` ao lado do post; o dono decide no plugin do Obsidian |
+| 17 | [17-plugin-revisoes.md](17-plugin-revisoes.md) | Guia do plugin do Obsidian: o contrato completo do `revisoes.json` (campos, status, como achar o trecho, regras de gravação) |
 
 E sempre que quiser saber **o que mudou e por quê**:
 

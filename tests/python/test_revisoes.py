@@ -1,7 +1,8 @@
 """Testes do ajudante da skill /revisar (.claude/skills/revisar/revisoes.py).
 
 Rodar (da pasta tests/):  python -m unittest discover -s python -v
-A skill grava as sugestões no `revisoes.json` da pasta de cada post (ver docs/16-revisoes.md).
+A skill grava as sugestões no `revisoes.json` da pasta de cada post (ver docs/16-revisoes.md);
+o plugin do Obsidian é quem grava `aceita` e `descartada` (e `aberta`, ao reabrir).
 Usam só a biblioteca padrão do Python (unittest) e uma pasta temporária: nunca mexem nos
 seus artigos nem nos revisoes.json reais.
 """
@@ -19,7 +20,7 @@ from pathlib import Path
 CAMINHO = Path(__file__).resolve().parents[2] / ".claude" / "skills" / "revisar" / "revisoes.py"
 FUSO = timezone(timedelta(hours=-3))
 AGORA = datetime(2026, 12, 26, 15, 30, 45, tzinfo=FUSO)
-AGORA_ISO = "2026-12-26T15:30:45-03:00"
+HOJE = "2026-12-26"
 
 TEXTO = "Eu fui na loja ontem.\n\nTem muita gente que acha que **não precisa** revisar. Mais um parágrafo.\n"
 
@@ -68,6 +69,14 @@ class Base(unittest.TestCase):
             self.m.listar()
         return json.loads(saida.getvalue())
 
+    def reavaliar(self, pasta, fechamentos=None):
+        if fechamentos is not None:
+            self.stdin({"fechamentos": fechamentos})
+        saida = io.StringIO()
+        with contextlib.redirect_stdout(saida):
+            self.m.reavaliar(pasta, fechamentos is not None)
+        return json.loads(saida.getvalue())
+
     def anteriores(self, pasta):
         saida = io.StringIO()
         with contextlib.redirect_stdout(saida):
@@ -87,6 +96,20 @@ class Base(unittest.TestCase):
 SUGESTAO = {"trecho": "Eu fui na loja", "sugestao": "Eu fui à loja", "motivo": "crase", "tipo": "crase"}
 
 
+MANTIDA = {"decisao": "mantida"}
+SUGESTAO = {"trecho": "Eu fui na loja", "sugestao": "Eu fui à loja", "motivo": "crase", "tipo": "crase", "validacao": MANTIDA}
+
+
+def sug(**mudancas):
+    """Uma sugestão válida para o `gravar`, com os campos trocados."""
+    return {**SUGESTAO, **mudancas}
+
+
+def no_arquivo(id_, trecho, sugestao="x", status="aberta", **extra):
+    """Uma sugestão como ela fica no revisoes.json (para montar o arquivo à mão nos testes)."""
+    return {"id": id_, "trecho": trecho, "sugestao": sugestao, "validacao": MANTIDA, "status": status, "status_em": None, **extra}
+
+
 class TestListar(Base):
     def test_inclui_publicado_publico_e_rascunho_com_o_tipo(self):
         self.criar_post("0001-a", "draft: false")
@@ -99,29 +122,32 @@ class TestListar(Base):
         self.criar_post("0001-a")
         (item,) = self.listar()
         self.assertTrue(item["mudou"])
-        self.assertEqual((item["sugestoes_total"], item["sugestoes_abertas"]), (0, 0))
+        self.assertEqual((item["sugestoes_total"], item["sugestoes_abertas"], item["a_reavaliar"]), (0, 0, 0))
         self.assertEqual(item["titulo"], "Meu post")
         self.assertEqual(item["caminho"], "content/posts/0001-a/index.md")
 
     def test_depois_de_revisar_so_aparece_como_mudado_se_o_texto_mudar(self):
         arquivo = self.criar_post("0001-a")
-        self.gravar("0001-a", {"resumo": "ok", "sugestoes": []})
+        self.gravar("0001-a", {"sugestoes": []})
         (item,) = self.listar()
         self.assertFalse(item["mudou"])
         arquivo.write_text(arquivo.read_text(encoding="utf-8") + "\nMais uma linha.\n", encoding="utf-8")
         (item,) = self.listar()
         self.assertTrue(item["mudou"])
 
-    def test_conta_as_sugestoes_abertas_pelo_texto_e_o_total(self):
-        # aberta = o trecho ainda está no texto; o campo "status" (formato antigo) não conta
+    def test_conta_o_total_as_abertas_e_as_que_pedem_reavaliacao(self):
+        # abertas = status "aberta" (quem grava o status é a skill ou o plugin; o texto não decide aqui);
+        # a reavaliar = aberta cujo trecho sumiu do texto (o autor mexeu ali)
         self.criar_post("0001-a")
-        self.escrever_json({"versao": 1, "sugestoes": [
-            {"id": "s1", "trecho": "Eu fui na loja", "sugestao": "Eu fui à loja", "status": "aplicada"},
-            {"id": "s2", "trecho": "frase que sumiu", "sugestao": "Mais um parágrafo"},
-            {"id": "s3", "trecho": "outra que sumiu", "sugestao": "algo diferente"},
+        self.escrever_json({"versao": 2, "revisado_hash": "x", "sugestoes": [
+            no_arquivo("s1", "Eu fui na loja"),
+            no_arquivo("s2", "frase que sumiu"),
+            no_arquivo("s3", "outra que sumiu", status="aceita", status_em="2026-12-25"),
+            no_arquivo("s4", "Eu fui na loja", status="aceita", status_em="2026-12-25"),
+            no_arquivo("s5", "ainda não", status="descartada", status_em="2026-12-25"),
         ]})
         (item,) = self.listar()
-        self.assertEqual((item["sugestoes_total"], item["sugestoes_abertas"]), (3, 1))
+        self.assertEqual((item["sugestoes_total"], item["sugestoes_abertas"], item["a_reavaliar"]), (5, 2, 1))
 
     def test_revisoes_json_quebrado_nao_derruba_o_listar(self):
         self.criar_post("0001-a")
@@ -161,134 +187,130 @@ class TestTextoPlano(Base):
         self.assertEqual(self.plano("um ==destaque== e ~~riscado~~"), "um destaque e riscado")
 
 
+
+
 class TestGravar(Base):
     def test_cria_o_revisoes_json_na_pasta_do_post(self):
         self.criar_post("0001-a")
-        self.gravar("0001-a", {"resumo": "Um ponto.", "sugestoes": [SUGESTAO]})
+        self.gravar("0001-a", {"sugestoes": [SUGESTAO]})
         d = self.lido()
-        self.assertEqual(d["versao"], 1)
+        self.assertEqual(d["versao"], 2)
         (s,) = d["sugestoes"]
-        self.assertEqual((s["id"], s["criada_em"]), ("s1", AGORA_ISO))
-        self.assertNotIn("status", s)  # a situação vem do texto, não do arquivo
-        self.assertNotIn("atualizada_em", s)
+        self.assertEqual((s["id"], s["status"], s["status_em"]), ("s1", "aberta", None))
         self.assertEqual((s["trecho"], s["sugestao"], s["tipo"], s["motivo"]), ("Eu fui na loja", "Eu fui à loja", "crase", "crase"))
 
-    def test_registra_a_rodada_com_o_hash_do_texto_revisado(self):
+    def test_so_grava_o_que_o_formato_pede(self):
+        # nada de situacao, avaliada_em, conclusao, conferencia, criada_em nem rodadas: o formato é enxuto
         self.criar_post("0001-a")
-        self.gravar("0001-a", {"resumo": "Um ponto.", "sugestoes": [SUGESTAO]})
-        (r,) = self.lido()["rodadas"]
-        self.assertEqual(r["em"], AGORA_ISO)
-        self.assertEqual(r["resumo"], "Um ponto.")
-        self.assertEqual(r["ids"], ["s1"])
-        self.assertEqual(r["hash"], self.m.hash_do_texto(self.m.POSTS / "0001-a" / "index.md"))
-        self.assertFalse(r["segunda_leitura"])
+        self.gravar("0001-a", {"sugestoes": [SUGESTAO]})
+        d = self.lido()
+        self.assertEqual(set(d), {"versao", "revisado_hash", "sugestoes"})
+        self.assertEqual(set(d["sugestoes"][0]), {"id", "trecho", "sugestao", "motivo", "tipo", "validacao", "status", "status_em"})
+
+    def test_guarda_o_hash_do_texto_revisado_no_topo(self):
+        self.criar_post("0001-a")
+        self.gravar("0001-a", {"sugestoes": [SUGESTAO]})
+        self.assertEqual(self.lido()["revisado_hash"], self.m.hash_do_texto(self.m.POSTS / "0001-a" / "index.md"))
 
     def test_nova_rodada_acrescenta_sem_mexer_no_que_ja_existe(self):
         self.criar_post("0001-a")
-        self.escrever_json({"versao": 1, "sugestoes": [
-            {"id": "s1", "trecho": "velho", "sugestao": "novo", "status": "aplicada", "atualizada_em": "2026-12-25T10:00:00-03:00", "extra": 1},
-            {"id": "s2", "trecho": "outro", "sugestao": "algo", "status": "descartada"},
-        ], "rodadas": [{"em": "x", "hash": "h", "resumo": "antiga", "ids": ["s1", "s2"]}], "campo_do_dono": "fica"})
-        self.gravar("0001-a", {"resumo": "Nova.", "sugestoes": [SUGESTAO]})
+        self.escrever_json({"versao": 2, "revisado_hash": "antigo", "sugestoes": [
+            no_arquivo("s1", "velho", "novo", status="aceita", status_em="2026-12-25", extra=1),
+            no_arquivo("s2", "outro", "algo", status="descartada", status_em="2026-12-25"),
+        ], "campo_do_dono": "fica"})
+        self.gravar("0001-a", {"sugestoes": [SUGESTAO]})
         d = self.lido()
         self.assertEqual([s["id"] for s in d["sugestoes"]], ["s1", "s2", "s3"])
-        self.assertEqual(d["sugestoes"][0]["status"], "aplicada")  # o que já estava no arquivo não é tocado
-        self.assertEqual(d["sugestoes"][0]["extra"], 1)
+        self.assertEqual((d["sugestoes"][0]["status"], d["sugestoes"][0]["status_em"], d["sugestoes"][0]["extra"]), ("aceita", "2026-12-25", 1))
+        self.assertEqual(d["sugestoes"][1]["status"], "descartada")
         self.assertEqual(d["campo_do_dono"], "fica")
-        self.assertEqual(len(d["rodadas"]), 2)
+        self.assertNotEqual(d["revisado_hash"], "antigo")
 
     def test_ids_continuam_depois_do_maior_mesmo_com_buracos(self):
         self.criar_post("0001-a")
-        self.escrever_json({"versao": 1, "sugestoes": [{"id": "s7", "trecho": "x", "sugestao": "y"}]})
-        self.gravar("0001-a", {"resumo": "r", "sugestoes": [SUGESTAO]})
+        self.escrever_json({"versao": 2, "sugestoes": [no_arquivo("s7", "x", "y")]})
+        self.gravar("0001-a", {"sugestoes": [SUGESTAO]})
         self.assertEqual([s["id"] for s in self.lido()["sugestoes"]], ["s7", "s8"])
 
-    def test_sem_nada_a_corrigir_grava_a_rodada_e_marca_como_revisado(self):
+    def test_sem_nada_a_corrigir_grava_o_hash_e_marca_como_revisado(self):
         self.criar_post("0001-a")
-        self.gravar("0001-a", {"resumo": "Nada a corrigir.", "sugestoes": []})
+        self.gravar("0001-a", {"sugestoes": []})
         d = self.lido()
         self.assertEqual(d["sugestoes"], [])
-        self.assertEqual(len(d["rodadas"]), 1)
+        self.assertTrue(d["revisado_hash"])
 
     def test_trecho_que_nao_esta_no_artigo_nao_grava_nada(self):
         self.criar_post("0001-a")
-        with self.assertRaises(SystemExit) as e:
-            self.gravar("0001-a", {"resumo": "r", "sugestoes": [SUGESTAO, {"trecho": "isto não existe", "sugestao": "x"}]})
-        self.assertIn("isto não existe", str(e.exception))
+        with self.assertRaises(SystemExit):
+            self.gravar("0001-a", {"sugestoes": [SUGESTAO, sug(trecho="isso não existe")]})
         self.assertFalse(self.arquivo_json().exists())
 
     def test_trecho_vale_como_aparece_na_pagina_sem_o_markdown(self):
         self.criar_post("0001-a")
-        self.gravar("0001-a", {"resumo": "r", "sugestoes": [{"trecho": "que não precisa revisar", "sugestao": "que não precisa de revisão"}]})
-        self.assertEqual(len(self.lido()["sugestoes"]), 1)
+        self.gravar("0001-a", {"sugestoes": [sug(trecho="não precisa", sugestao="não precisam")]})
+        self.assertEqual(self.lido()["sugestoes"][0]["trecho"], "não precisa")
 
     def test_trecho_com_a_marcacao_do_markdown_e_recusado_com_dica(self):
         self.criar_post("0001-a")
         with self.assertRaises(SystemExit) as e:
-            self.gravar("0001-a", {"resumo": "r", "sugestoes": [{"trecho": "que **não precisa** revisar", "sugestao": "x"}]})
+            self.gravar("0001-a", {"sugestoes": [sug(trecho="**não precisa**", sugestao="**não precisam**")]})
         self.assertIn("Markdown", str(e.exception))
-        self.assertFalse(self.arquivo_json().exists())
 
     def test_trecho_pode_atravessar_quebra_de_linha(self):
-        self.criar_post("0001-a", corpo="Uma frase que foi\nquebrada em duas linhas.\n")
-        self.gravar("0001-a", {"resumo": "r", "sugestoes": [{"trecho": "foi quebrada em duas", "sugestao": "foi quebrada em dois"}]})
-        self.assertEqual(self.lido()["sugestoes"][0]["trecho"], "foi quebrada em duas")
+        self.criar_post("0001-a", corpo="Primeira linha\ncontinua aqui.\n")
+        self.gravar("0001-a", {"sugestoes": [sug(trecho="Primeira linha continua", sugestao="Primeira linha, continua")]})
+        self.assertEqual(self.lido()["sugestoes"][0]["trecho"], "Primeira linha continua")
 
     def test_front_matter_nao_conta_como_texto_do_artigo(self):
-        self.criar_post("0001-a", titulo="Titulo escondido")
+        self.criar_post("0001-a", titulo="Título único")
         with self.assertRaises(SystemExit):
-            self.gravar("0001-a", {"resumo": "r", "sugestoes": [{"trecho": "Titulo escondido", "sugestao": "Título escondido"}]})
+            self.gravar("0001-a", {"sugestoes": [sug(trecho="Título único", sugestao="Titulo único")]})
 
     def test_sugestao_igual_ao_trecho_e_recusada(self):
         self.criar_post("0001-a")
         with self.assertRaises(SystemExit):
-            self.gravar("0001-a", {"resumo": "r", "sugestoes": [{"trecho": "Eu fui na loja", "sugestao": "Eu fui na loja"}]})
+            self.gravar("0001-a", {"sugestoes": [sug(sugestao="Eu fui na loja")]})
 
-    def test_resumo_e_obrigatorio_e_sugestoes_precisa_ser_lista(self):
+    def test_sugestoes_precisa_ser_lista(self):
         self.criar_post("0001-a")
-        with self.assertRaises(SystemExit):
-            self.gravar("0001-a", {"resumo": "", "sugestoes": []})
-        with self.assertRaises(SystemExit):
-            self.gravar("0001-a", {"resumo": "r", "sugestoes": "não é lista"})
-        with self.assertRaises(SystemExit):
-            self.gravar("0001-a", "{nao e json")
+        for ruim in ("texto", {"sugestoes": "x"}, [1, 2]):
+            with self.assertRaises(SystemExit, msg=str(ruim)):
+                self.gravar("0001-a", ruim)
 
     def test_trecho_repetido_exige_ocorrencia(self):
-        self.criar_post("0001-a", corpo="banana e banana de novo.\n")
-        with self.assertRaises(SystemExit) as e:
-            self.gravar("0001-a", {"resumo": "r", "sugestoes": [{"trecho": "banana", "sugestao": "bananas"}]})
-        self.assertIn("ocorrencia", str(e.exception))
-        self.gravar("0001-a", {"resumo": "r", "sugestoes": [{"trecho": "banana", "sugestao": "bananas", "ocorrencia": 2}]})
+        self.criar_post("0001-a", corpo="O gato dormiu. O gato comeu.\n")
+        with self.assertRaises(SystemExit):
+            self.gravar("0001-a", {"sugestoes": [sug(trecho="O gato", sugestao="Um gato")]})
+        self.gravar("0001-a", {"sugestoes": [sug(trecho="O gato", sugestao="Um gato", ocorrencia=2)]})
         self.assertEqual(self.lido()["sugestoes"][0]["ocorrencia"], 2)
 
     def test_ocorrencia_maior_que_as_repeticoes_e_recusada(self):
-        self.criar_post("0001-a", corpo="banana e banana.\n")
+        self.criar_post("0001-a", corpo="O gato dormiu. O gato comeu.\n")
         with self.assertRaises(SystemExit):
-            self.gravar("0001-a", {"resumo": "r", "sugestoes": [{"trecho": "banana", "sugestao": "bananas", "ocorrencia": 3}]})
+            self.gravar("0001-a", {"sugestoes": [sug(trecho="O gato", sugestao="Um gato", ocorrencia=3)]})
 
     def test_ocorrencia_so_e_gravada_quando_o_trecho_se_repete(self):
         self.criar_post("0001-a")
-        self.gravar("0001-a", {"resumo": "r", "sugestoes": [{**SUGESTAO, "ocorrencia": 1}]})
+        self.gravar("0001-a", {"sugestoes": [sug(ocorrencia=1)]})
         self.assertNotIn("ocorrencia", self.lido()["sugestoes"][0])
 
     def test_sugestao_repetida_nao_entra_de_novo_e_e_relatada(self):
         self.criar_post("0001-a")
-        self.gravar("0001-a", {"resumo": "r", "sugestoes": [SUGESTAO]})
-        saida = self.gravar("0001-a", {"resumo": "r2", "sugestoes": [SUGESTAO]})
+        self.gravar("0001-a", {"sugestoes": [SUGESTAO]})
+        saida = self.gravar("0001-a", {"sugestoes": [SUGESTAO]})
         self.assertEqual(len(self.lido()["sugestoes"]), 1)
         self.assertIn("já existia", saida)
-        self.assertEqual(len(self.lido()["rodadas"]), 2)
 
     def test_nunca_mexe_no_texto_do_post_e_nao_deixa_temporario(self):
         arquivo = self.criar_post("0001-a")
         antes = arquivo.read_bytes()
-        self.gravar("0001-a", {"resumo": "r", "sugestoes": [SUGESTAO]})
+        self.gravar("0001-a", {"sugestoes": [SUGESTAO]})
         self.assertEqual(arquivo.read_bytes(), antes)
         self.assertEqual(sorted(p.name for p in arquivo.parent.iterdir()), ["index.md", "revisoes.json"])
 
     def test_formato_do_arquivo_e_legivel_e_mantem_acentos(self):
         self.criar_post("0001-a")
-        self.gravar("0001-a", {"resumo": "r", "sugestoes": [SUGESTAO]})
+        self.gravar("0001-a", {"sugestoes": [SUGESTAO]})
         texto = self.arquivo_json().read_text(encoding="utf-8")
         self.assertIn("à loja", texto)
         self.assertIn('\n  "sugestoes": [\n', texto)
@@ -296,87 +318,98 @@ class TestGravar(Base):
 
     def test_post_que_nao_existe_e_recusado(self):
         with self.assertRaises(SystemExit):
-            self.gravar("9999-nao-existe", {"resumo": "r", "sugestoes": []})
+            self.gravar("9999-nao-existe", {"sugestoes": []})
 
     def test_nome_de_pasta_que_tenta_sair_de_content_posts_e_recusado(self):
         for ruim in ["../x", "a/b", "..", "site"]:
             with self.assertRaises(SystemExit, msg=ruim):
-                self.gravar(ruim, {"resumo": "r", "sugestoes": []})
+                self.gravar(ruim, {"sugestoes": []})
 
     def test_revisoes_json_existente_e_invalido_nao_e_sobrescrito(self):
         self.criar_post("0001-a")
-        self.arquivo_json().write_text('{"versao": 1}', encoding="utf-8")  # sem a lista 'sugestoes'
+        self.arquivo_json().write_text('{"versao": 2}', encoding="utf-8")  # sem a lista 'sugestoes'
         with self.assertRaises(SystemExit):
-            self.gravar("0001-a", {"resumo": "r", "sugestoes": [SUGESTAO]})
-        self.assertEqual(self.arquivo_json().read_text(encoding="utf-8"), '{"versao": 1}')
+            self.gravar("0001-a", {"sugestoes": [SUGESTAO]})
+        self.assertEqual(self.arquivo_json().read_text(encoding="utf-8"), '{"versao": 2}')
 
     def test_campos_de_texto_sao_normalizados(self):
         self.criar_post("0001-a")
-        self.gravar("0001-a", {"resumo": "r", "sugestoes": [{"trecho": "  Eu fui   na loja ", "sugestao": "Eu fui\nà loja", "motivo": " crase  ", "tipo": " Crase "}]})
+        self.gravar("0001-a", {"sugestoes": [sug(trecho="  Eu fui   na loja ", sugestao="Eu fui\nà loja", motivo=" crase  ", tipo=" Crase ")]})
         s = self.lido()["sugestoes"][0]
         self.assertEqual((s["trecho"], s["sugestao"], s["motivo"], s["tipo"]), ("Eu fui na loja", "Eu fui à loja", "crase", "Crase"))
 
 
-class TestSegundaLeitura(Base):
-    def gravar_com(self, conferencia, segunda=True, sugestao=None):
-        s = {**(sugestao or SUGESTAO), "conferencia": conferencia}
+class TestValidacao(Base):
+    """O segundo agente decide sobre cada sugestão do primeiro: manter, alterar ou descartar."""
+
+    def uma(self, **mudancas):
         self.criar_post("0001-a")
-        return self.gravar("0001-a", {"resumo": "r", "segunda_leitura": segunda, "sugestoes": [s]})
+        self.gravar("0001-a", {"sugestoes": [sug(**mudancas)]})
+        return self.lido()["sugestoes"][0]
 
-    def test_confirmada_nao_precisa_de_comentario(self):
-        self.gravar_com({"veredito": "confirmada"})
-        self.assertEqual(self.lido()["sugestoes"][0]["conferencia"], {"veredito": "confirmada", "comentario": ""})
-        self.assertTrue(self.lido()["rodadas"][0]["segunda_leitura"])
-
-    def test_duvidosa_exige_comentario_e_ele_vai_para_o_json(self):
+    def test_toda_sugestao_precisa_da_validacao(self):
+        self.criar_post("0001-a")
+        sem = {k: v for k, v in SUGESTAO.items() if k != "validacao"}
         with self.assertRaises(SystemExit):
-            self.gravar_com({"veredito": "duvidosa"})
+            self.gravar("0001-a", {"sugestoes": [sem]})
         self.assertFalse(self.arquivo_json().exists())
-        self.gravar_com({"veredito": "duvidosa", "comentario": "pode ser a voz do autor"})
-        self.assertEqual(self.lido()["sugestoes"][0]["conferencia"]["comentario"], "pode ser a voz do autor")
 
-    def test_ajustada_guarda_a_sugestao_original_do_primeiro_agente(self):
-        self.gravar_com({"veredito": "ajustada", "comentario": "faltava a vírgula", "original": "Eu fui à loja"},
-                        sugestao={**SUGESTAO, "sugestao": "Eu fui à loja,"})
-        c = self.lido()["sugestoes"][0]
-        self.assertEqual(c["sugestao"], "Eu fui à loja,")
-        self.assertEqual(c["conferencia"], {"veredito": "ajustada", "comentario": "faltava a vírgula", "original": "Eu fui à loja"})
+    def test_mantida_nao_precisa_de_nota_e_fica_aberta(self):
+        s = self.uma(validacao={"decisao": "mantida"})
+        self.assertEqual(s["validacao"], {"decisao": "mantida", "nota": "", "em": HOJE})
+        self.assertEqual((s["status"], s["status_em"]), ("aberta", None))
 
-    def test_ajustada_exige_original_diferente_da_sugestao_atual(self):
+    def test_alterada_exige_nota_que_conta_o_que_mudou(self):
+        self.criar_post("0001-a")
         with self.assertRaises(SystemExit):
-            self.gravar_com({"veredito": "ajustada", "comentario": "c"})
-        with self.assertRaises(SystemExit):
-            self.gravar_com({"veredito": "ajustada", "comentario": "c", "original": "Eu fui à loja"})
+            self.gravar("0001-a", {"sugestoes": [sug(validacao={"decisao": "alterada"})]})
+        s = self.uma(validacao={"decisao": "alterada", "nota": "A proposta era 'Eu fui a loja'; pus a crase."})
+        self.assertEqual(s["validacao"]["decisao"], "alterada")
+        self.assertIn("pus a crase", s["validacao"]["nota"])
+        self.assertEqual(s["status"], "aberta")
 
-    def test_nova_exige_comentario(self):
+    def test_nova_e_a_que_o_segundo_agente_achou_e_exige_nota(self):
+        self.criar_post("0001-a")
         with self.assertRaises(SystemExit):
-            self.gravar_com({"veredito": "nova"})
-        self.gravar_com({"veredito": "nova", "comentario": "passou batido"})
-        self.assertEqual(self.lido()["sugestoes"][0]["conferencia"]["veredito"], "nova")
+            self.gravar("0001-a", {"sugestoes": [sug(validacao={"decisao": "nova"})]})
+        s = self.uma(validacao={"decisao": "nova", "nota": "Passou batido na primeira leitura."})
+        self.assertEqual((s["validacao"]["decisao"], s["status"]), ("nova", "aberta"))
 
-    def test_conferencia_sem_segunda_leitura_true_e_recusada(self):
-        with self.assertRaises(SystemExit):
-            self.gravar_com({"veredito": "confirmada"}, segunda=False)
+    def test_descartada_pela_revisao_continua_no_arquivo_com_status_proprio(self):
+        s = self.uma(validacao={"decisao": "descartada", "nota": "É a voz do autor."})
+        self.assertEqual((s["status"], s["status_em"]), ("descartada_pela_revisao", HOJE))
+        self.assertEqual(s["validacao"]["nota"], "É a voz do autor.")
 
-    def test_veredito_desconhecido_e_recusado(self):
+    def test_descartada_exige_nota(self):
+        self.criar_post("0001-a")
         with self.assertRaises(SystemExit):
-            self.gravar_com({"veredito": "descartar", "comentario": "x"})
+            self.gravar("0001-a", {"sugestoes": [sug(validacao={"decisao": "descartada"})]})
+
+    def test_decisao_desconhecida_e_recusada(self):
+        self.criar_post("0001-a")
+        for ruim in ({"decisao": "talvez"}, {}, "mantida", None):
+            with self.assertRaises(SystemExit, msg=str(ruim)):
+                self.gravar("0001-a", {"sugestoes": [sug(validacao=ruim)]})
+
+    def test_uma_descartada_pela_revisao_nao_volta_a_ser_proposta(self):
+        self.uma(validacao={"decisao": "descartada", "nota": "voz do autor"})
+        saida = self.gravar("0001-a", {"sugestoes": [SUGESTAO]})
+        self.assertEqual(len(self.lido()["sugestoes"]), 1)
+        self.assertIn("já existia", saida)
 
 
 class TestAnteriores(Base):
-    def test_lista_todas_com_a_situacao_calculada_pelo_texto(self):
+    def test_lista_todas_com_o_status_gravado_e_se_o_trecho_ainda_esta_no_texto(self):
         self.criar_post("0001-a")
-        self.escrever_json({"versao": 1, "sugestoes": [
-            {"id": "s1", "trecho": "Eu fui na loja", "sugestao": "Eu fui à loja", "tipo": "crase"},
-            {"id": "s2", "trecho": "frase que sumiu", "sugestao": "Mais um parágrafo"},
-            {"id": "s3", "trecho": "outra que sumiu", "sugestao": "algo diferente", "status": "descartada"},
+        self.escrever_json({"versao": 2, "sugestoes": [
+            no_arquivo("s1", "Eu fui na loja", "Eu fui à loja", tipo="crase"),
+            no_arquivo("s2", "frase que sumiu", "Mais um parágrafo", status="aceita", status_em="2026-12-25"),
+            no_arquivo("s3", "outra", "algo", status="descartada", status_em="2026-12-25"),
         ]})
         itens = {i["id"]: i for i in self.anteriores("0001-a")}
-        self.assertEqual((itens["s1"]["situacao"], itens["s1"]["ainda_no_texto"]), ("aberta", True))
-        self.assertEqual((itens["s2"]["situacao"], itens["s2"]["ainda_no_texto"]), ("aceita", False))
-        self.assertEqual((itens["s3"]["situacao"], itens["s3"]["ainda_no_texto"]), ("modificada", False))
+        self.assertEqual({k: v["status"] for k, v in itens.items()}, {"s1": "aberta", "s2": "aceita", "s3": "descartada"})
+        self.assertEqual({k: v["ainda_no_texto"] for k, v in itens.items()}, {"s1": True, "s2": False, "s3": False})
         self.assertEqual(itens["s1"]["tipo"], "crase")
-        self.assertNotIn("status", itens["s1"])
 
     def test_sem_revisoes_json_devolve_lista_vazia(self):
         self.criar_post("0001-a")
@@ -387,5 +420,91 @@ class TestAnteriores(Base):
             self.anteriores("9999-nao-existe")
 
 
-if __name__ == "__main__":
-    unittest.main()
+class TestReavaliar(Base):
+    """O que o autor mexeu e sumiu do texto volta para o agente decidir: fechar ou propor outra correção."""
+
+    def setUp(self):
+        super().setUp()
+        self.criar_post("0001-a", corpo="Eu fui na loja ontem.\n\nO texto que o autor reescreveu ficou bom.\n")
+        self.escrever_json({"versao": 2, "revisado_hash": "x", "sugestoes": [
+            no_arquivo("s1", "Eu fui na loja", "Eu fui à loja"),                                     # trecho ainda lá
+            no_arquivo("s2", "frase que sumiu", "outra versão"),                                     # aberta e sumiu
+            no_arquivo("s3", "texto que o autor reescreveu", "algo"),                                 # aberta, trecho ainda lá
+            no_arquivo("s4", "trecho reescrito e sumido", "algo"),                                   # aberta e sumiu
+            no_arquivo("s5", "outro sumido", "algo", status="aceita", status_em="2026-12-25"),
+            no_arquivo("s6", "mais um sumido", "algo", status="descartada", status_em="2026-12-25"),
+            no_arquivo("s7", "e mais um", "algo", status="descartada_pela_revisao", status_em="2026-12-25"),
+        ]})
+
+    def test_sem_fechamentos_so_lista_as_abertas_cujo_trecho_sumiu(self):
+        r = self.reavaliar("0001-a")
+        self.assertEqual([c["id"] for c in r["a_reavaliar"]], ["s2", "s4"])
+        self.assertEqual(r["a_corrigir"], 4)  # s1 a s4 estão abertas
+        self.assertEqual(r["a_reavaliar"][0]["sugestao"], "outra versão")
+        self.assertFalse(r["a_reavaliar"][0]["sugestao_no_texto"])
+
+    def test_status_que_o_plugin_nao_grava_mais_nao_entra_na_reavaliacao(self):
+        # "reescrita" existiu em rascunhos do formato; hoje o dono só edita o texto e a sugestão segue aberta
+        self.escrever_json({"versao": 2, "sugestoes": [no_arquivo("s1", "sumiu", status="reescrita", status_em="2026-12-25")]})
+        self.assertEqual(self.reavaliar("0001-a")["a_reavaliar"], [])
+
+    def test_sem_fechamentos_nao_escreve_nada(self):
+        antes = self.arquivo_json().read_bytes()
+        self.reavaliar("0001-a")
+        self.assertEqual(self.arquivo_json().read_bytes(), antes)
+
+    def test_avisa_se_o_texto_da_sugestao_apareceu_no_artigo(self):
+        self.escrever_json({"versao": 2, "sugestoes": [no_arquivo("s1", "sumiu", "Eu fui na loja")]})
+        (c,) = self.reavaliar("0001-a")["a_reavaliar"]
+        self.assertTrue(c["sugestao_no_texto"])
+
+    def test_fechar_marca_resolvida_com_data_e_nota(self):
+        r = self.reavaliar("0001-a", {"s2": {"nota": "O autor reescreveu e ficou correto."}})
+        self.assertEqual([c["id"] for c in r["a_reavaliar"]], ["s4"])
+        s = {x["id"]: x for x in self.lido()["sugestoes"]}["s2"]
+        self.assertEqual((s["status"], s["status_em"]), ("resolvida", HOJE))
+        self.assertEqual(s["reavaliacao"], {"nota": "O autor reescreveu e ficou correto.", "em": HOJE})
+
+    def test_so_mexe_em_status_status_em_e_reavaliacao(self):
+        antes = {x["id"]: x for x in self.lido()["sugestoes"]}
+        self.reavaliar("0001-a", {"s2": {"nota": "ok"}})
+        depois = {x["id"]: x for x in self.lido()["sugestoes"]}
+        self.assertEqual(depois["s2"]["trecho"], antes["s2"]["trecho"])
+        self.assertEqual(depois["s2"]["sugestao"], antes["s2"]["sugestao"])
+        self.assertEqual(depois["s2"]["validacao"], antes["s2"]["validacao"])
+        for outro in ("s1", "s3", "s4", "s5", "s6", "s7"):
+            self.assertEqual(depois[outro], antes[outro])
+
+    def test_fechar_exige_nota(self):
+        for ruim in ({"s2": {}}, {"s2": {"nota": "  "}}, {"s2": "ok"}):
+            with self.assertRaises(SystemExit, msg=str(ruim)):
+                self.reavaliar("0001-a", ruim)
+
+    def test_so_fecha_o_que_esta_na_lista_de_reavaliacao(self):
+        for ruim in ("s1", "s5", "s6", "s9"):  # trecho ainda lá, aceita, descartada, inexistente
+            with self.assertRaises(SystemExit, msg=ruim):
+                self.reavaliar("0001-a", {ruim: {"nota": "x"}})
+
+    def test_fechamento_invalido_nao_grava_nada_nem_o_que_estava_certo(self):
+        antes = self.arquivo_json().read_bytes()
+        with self.assertRaises(SystemExit):
+            self.reavaliar("0001-a", {"s2": {"nota": "ok"}, "s1": {"nota": "x"}})
+        self.assertEqual(self.arquivo_json().read_bytes(), antes)
+
+    def test_sem_revisoes_json_nao_cria_arquivo(self):
+        self.arquivo_json().unlink()
+        self.assertEqual(self.reavaliar("0001-a"), {"a_corrigir": 0, "a_reavaliar": []})
+        self.assertFalse(self.arquivo_json().exists())
+
+    def test_revisoes_json_invalido_nao_e_sobrescrito(self):
+        self.arquivo_json().write_text("{nao e json", encoding="utf-8")
+        with self.assertRaises(SystemExit):
+            self.reavaliar("0001-a", {"s1": {"nota": "x"}})
+        self.assertEqual(self.arquivo_json().read_text(encoding="utf-8"), "{nao e json")
+
+    def test_nunca_mexe_no_texto_do_post(self):
+        arquivo = self.m.POSTS / "0001-a" / "index.md"
+        antes = arquivo.read_bytes()
+        self.reavaliar("0001-a", {"s2": {"nota": "ok"}})
+        self.assertEqual(arquivo.read_bytes(), antes)
+

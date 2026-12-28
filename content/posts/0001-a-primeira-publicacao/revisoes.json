@@ -1,5 +1,6 @@
 {
-  "versao": 1,
+  "versao": 2,
+  "revisado_hash": "3805eb0cbb6d",
   "sugestoes": [
     {
       "id": "s1",
@@ -7,12 +8,13 @@
       "sugestao": "utilizar o meu tempo finito",
       "motivo": "utilizar pede objeto direto",
       "tipo": "regência",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:32-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s2",
@@ -20,24 +22,17 @@
       "sugestao": "Mas não desista de ler algum texto. Caso tenha o real interesse de ler, sugiro que procure outro blog",
       "motivo": "a frase parece misturar duas ideias; não sei ao certo o que você quis dizer",
       "tipo": "clareza",
-      "conferencia": {
-        "veredito": "duvidosa",
-        "comentario": "A frase é longa e encadeada, mas dá para ler como fala corrida. Não é um erro claro."
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "A frase é longa e encadeada, mas dá para ler como fala corrida. Não é um erro claro.",
+        "em": "2026-12-26"
       },
-      "status": "aberta",
-      "criada_em": "2026-12-26T17:42:32-03:00"
-    }
-  ],
-  "rodadas": [
-    {
-      "em": "2026-12-26T17:42:32-03:00",
-      "hash": "3805eb0cbb6d",
-      "resumo": "Poucos deslizes de regência e uma frase longa que vale reler.",
-      "segunda_leitura": true,
-      "ids": [
-        "s1",
-        "s2"
-      ]
+      "status": "resolvida",
+      "status_em": "2026-12-28",
+      "reavaliacao": {
+        "nota": "Agora está \"não desista de ler algum texto! Caso tenha...\": a frase foi separada.",
+        "em": "2026-12-28"
+      }
     }
   ]
 }

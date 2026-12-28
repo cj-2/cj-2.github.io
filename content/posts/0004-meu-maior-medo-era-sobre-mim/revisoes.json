@@ -1,5 +1,6 @@
 {
-  "versao": 1,
+  "versao": 2,
+  "revisado_hash": "fe7941cc2e62",
   "sugestoes": [
     {
       "id": "s1",
@@ -7,12 +8,13 @@
       "sugestao": "depender uma da outra",
       "motivo": "as partes são femininas",
       "tipo": "concordância",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "status_em": null
     },
     {
       "id": "s2",
@@ -20,12 +22,13 @@
       "sugestao": "obrigadas a se atualizarem juntas",
       "motivo": "regência e digitação",
       "tipo": "regência",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "status_em": null
     },
     {
       "id": "s3",
@@ -33,12 +36,13 @@
       "sugestao": "atualizando rápido demais",
       "motivo": "demais = excessivamente",
       "tipo": "ortografia",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "status_em": null
     },
     {
       "id": "s4",
@@ -46,12 +50,13 @@
       "sugestao": "atualizam rápido demais",
       "motivo": "demais = excessivamente",
       "tipo": "ortografia",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "status_em": null
     },
     {
       "id": "s5",
@@ -59,12 +64,13 @@
       "sugestao": "tão rápido quanto deveria",
       "motivo": "tão ... quanto",
       "tipo": "ortografia",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "status_em": null
     },
     {
       "id": "s6",
@@ -72,12 +78,13 @@
       "sugestao": "estava dependendo do quê",
       "motivo": "digitação",
       "tipo": "digitação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "status_em": null
     },
     {
       "id": "s7",
@@ -85,12 +92,13 @@
       "sugestao": "sustentado durante a sua vida útil",
       "motivo": "particípio concorda com 'sistema'",
       "tipo": "concordância",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "status_em": null
     },
     {
       "id": "s8",
@@ -98,12 +106,13 @@
       "sugestao": "medo de não conseguir acompanhar o que",
       "motivo": "falta 'de' e o infinitivo",
       "tipo": "regência",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "status_em": null
     },
     {
       "id": "s9",
@@ -111,12 +120,13 @@
       "sugestao": "havia muitos erros",
       "motivo": "concordância",
       "tipo": "concordância",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "status_em": null
     },
     {
       "id": "s10",
@@ -124,12 +134,13 @@
       "sugestao": "é possível criar sistemas",
       "motivo": "infinitivo",
       "tipo": "digitação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "status_em": null
     },
     {
       "id": "s11",
@@ -137,12 +148,13 @@
       "sugestao": "por trás dos panos",
       "motivo": "a expressão é 'por trás'",
       "tipo": "ortografia",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "status_em": null
     },
     {
       "id": "s12",
@@ -150,12 +162,13 @@
       "sugestao": "até argumentam que não há",
       "motivo": "descreve um fato, pede indicativo",
       "tipo": "concordância",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "status_em": null
     },
     {
       "id": "s13",
@@ -163,12 +176,13 @@
       "sugestao": "A cada dia aumenta",
       "motivo": "'a cada dia', não 'há'",
       "tipo": "ortografia",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "status_em": null
     },
     {
       "id": "s14",
@@ -176,12 +190,13 @@
       "sugestao": "à medida que os projetos evoluem",
       "motivo": "crase",
       "tipo": "crase",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "status_em": null
     },
     {
       "id": "s15",
@@ -189,12 +204,13 @@
       "sugestao": "tem a intenção",
       "motivo": "ortografia",
       "tipo": "ortografia",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "status_em": null
     },
     {
       "id": "s16",
@@ -202,12 +218,13 @@
       "sugestao": "estou sentindo em relação à minha vida",
       "motivo": "gerúndio e crase",
       "tipo": "digitação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "status_em": null
     },
     {
       "id": "s17",
@@ -215,12 +232,13 @@
       "sugestao": "fique à vontade",
       "motivo": "crase",
       "tipo": "crase",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
+      "status_em": null
     },
     {
       "id": "s18",
@@ -228,40 +246,13 @@
       "sugestao": "Hoje, se organizar bem, nossos projetos já saem",
       "motivo": "a vírgula separa o adjunto adverbial",
       "tipo": "pontuação",
-      "conferencia": {
-        "veredito": "nova",
-        "comentario": "Sem a vírgula, 'Hoje se organizar bem' parece uma oração só."
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Sem a vírgula, 'Hoje se organizar bem' parece uma oração só.",
+        "em": "2026-12-26"
       },
       "status": "aberta",
-      "criada_em": "2026-12-26T17:42:33-03:00"
-    }
-  ],
-  "rodadas": [
-    {
-      "em": "2026-12-26T17:42:33-03:00",
-      "hash": "fe7941cc2e62",
-      "resumo": "Muita concordância e digitação; nada que mude o que você diz.",
-      "segunda_leitura": true,
-      "ids": [
-        "s1",
-        "s2",
-        "s3",
-        "s4",
-        "s5",
-        "s6",
-        "s7",
-        "s8",
-        "s9",
-        "s10",
-        "s11",
-        "s12",
-        "s13",
-        "s14",
-        "s15",
-        "s16",
-        "s17",
-        "s18"
-      ]
+      "status_em": null
     }
   ]
 }
