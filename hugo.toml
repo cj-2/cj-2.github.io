@@ -69,3 +69,6 @@ capitalizeListTitles = false
   enable = true   # ==destaque== vira <mark>
 [markup.goldmark.extensions.extras.insert]
   enable = true   # ++inserido++ vira <ins>
+
+[permalinks.page]
+  posts = '/posts/:year/:month/:slug/'

@@ -160,7 +160,7 @@ A construção de "coisas inúteis" a partir de agora pode acabar sendo uma ferr
 
 Gastar tokens tentando se divertir com "projetos idiotas" como esse está se tornando um hobby valioso para mim. 
 
-No artigo "[Como "tento" me manter fiel aos estudos](/posts/como-tento-me-manter-fiel-aos-estudos)" eu citei algo parecido quando disse que sempre procuro achar uma oportunidade de criar "documentações" do funcionamento do que estou fazendo para estudar em um momento oportuno. Isso talvez isso te ajude também!
+No artigo [Como "tento" me manter fiel aos estudos]({{< relref "/posts/0002-como-tento-me-manter-fiel-aos-estudos" >}}) eu citei algo parecido quando disse que sempre procuro achar uma oportunidade de criar "documentações" do funcionamento do que estou fazendo para estudar em um momento oportuno. Isso talvez isso te ajude também!
 
 Agora sem delongas, retorno ao final original do texto: 
 
