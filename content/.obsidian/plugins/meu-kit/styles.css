@@ -1,0 +1,49 @@
+.meu-kit-revisao {
+  background: transparent;
+  color: inherit;
+  text-decoration: underline wavy var(--color-orange);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+.meu-kit-revisao-bloqueada { text-decoration-color: var(--text-muted); }
+.meu-kit-flutuante {
+  position: fixed;
+  z-index: var(--layer-popover);
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-s);
+}
+.meu-kit-popover { max-width: 320px; max-height: 50vh; overflow: auto; padding: var(--size-4-2); font-size: var(--font-ui-small); }
+.meu-kit-sugestao + .meu-kit-sugestao { border-top: 1px solid var(--background-modifier-border); margin-top: var(--size-4-2); padding-top: var(--size-4-2); }
+.meu-kit-origem { color: var(--text-faint); font-size: var(--font-ui-smaller); border-bottom: 1px solid var(--background-modifier-border); margin-bottom: var(--size-4-2); padding-bottom: var(--size-4-1); }
+.meu-kit-popover p { margin: var(--size-4-1) 0; }
+.meu-kit-tipo { color: var(--text-accent); margin-right: var(--size-4-2); }
+.meu-kit-trecho, .meu-kit-conferencia { color: var(--text-muted); }
+.meu-kit-bloqueio { color: var(--text-warning); }
+.meu-kit-opcoes { display: flex; flex-direction: column; gap: var(--size-4-1); }
+.meu-kit-opcoes button { height: auto; white-space: normal; text-align: left; }
+.meu-kit-selo { color: var(--text-muted); font-style: italic; }
+.meu-kit-nota { color: var(--text-muted); }
+.meu-kit-painel { font-size: var(--font-ui-small); user-select: text; }
+.meu-kit-fechada { opacity: 0.65; }
+.meu-kit-painel .meu-kit-opcoes, .meu-kit-popover .meu-kit-opcoes, .meu-kit-confirmacao .meu-kit-opcoes { flex-direction: row; }
+.meu-kit-confirmacao pre { white-space: pre-wrap; user-select: text; }
+.workspace-tab-header[data-meu-kit-contador] { position: relative; }
+.workspace-tab-header[data-meu-kit-contador]::after {
+  content: attr(data-meu-kit-contador);
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0 3px;
+  border-radius: var(--radius-s);
+  background: var(--color-orange);
+  color: var(--text-on-accent);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.2;
+  pointer-events: none;
+}
+.meu-kit-artigo > summary { cursor: pointer; font-weight: var(--font-semibold); margin: var(--size-4-2) 0; }
+.meu-kit-barra[hidden] { display: none; }
+.meu-kit-ir { cursor: pointer; }
+.meu-kit-ir:hover { background: var(--background-modifier-hover); }

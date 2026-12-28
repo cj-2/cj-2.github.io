@@ -5,5 +5,9 @@
   "newLinkFormat": "relative",
   "attachmentFolderPath": "./img",
   "alwaysUpdateLinks": true,
-  "propertiesInDocument": "source"
+  "propertiesInDocument": "source",
+  "defaultViewMode": "source",
+  "livePreview": false,
+  "foldHeading": true,
+  "showLineNumber": true
 }

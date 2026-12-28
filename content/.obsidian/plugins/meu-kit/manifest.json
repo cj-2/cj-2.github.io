@@ -1,0 +1,9 @@
+{
+  "id": "meu-kit",
+  "name": "meu-kit",
+  "version": "0.4.1",
+  "minAppVersion": "1.7.2",
+  "description": "Kit pessoal de modificações, em módulos que podem ser ligados e desligados.",
+  "author": "Carlos Júnior",
+  "isDesktopOnly": false
+}
