@@ -387,5 +387,133 @@ class TestAnteriores(Base):
             self.anteriores("9999-nao-existe")
 
 
+class TestReavaliar(Base):
+    """`reavaliar` grava em cada sugestão a situação conclusiva (aberta, aceita, modificada) pelo texto de agora."""
+
+    def preparar(self, extras=None):
+        self.criar_post("0001-a")
+        sugestoes = [
+            {"id": "s1", "trecho": "Eu fui na loja", "sugestao": "Eu fui à loja", "tipo": "crase"},
+            {"id": "s2", "trecho": "frase que sumiu", "sugestao": "Mais um parágrafo"},
+            {"id": "s3", "trecho": "outra que sumiu", "sugestao": "algo diferente"},
+        ]
+        self.escrever_json({"versao": 1, "sugestoes": sugestoes, **(extras or {})})
+
+    def reavaliar(self, pasta="0001-a", conclusoes=None):
+        if conclusoes is not None:
+            self.stdin({"conclusoes": conclusoes})
+        saida = io.StringIO()
+        with contextlib.redirect_stdout(saida):
+            self.m.reavaliar(pasta, ler_conclusoes=conclusoes is not None)
+        return json.loads(saida.getvalue())
+
+    def por_id(self):
+        return {s["id"]: s for s in self.lido()["sugestoes"]}
+
+    def test_grava_a_situacao_e_a_data_de_cada_sugestao(self):
+        self.preparar()
+        self.reavaliar()
+        s = self.por_id()
+        self.assertEqual([s[i]["situacao"] for i in ("s1", "s2", "s3")], ["aberta", "aceita", "modificada"])
+        for i in ("s1", "s2", "s3"):
+            self.assertEqual(s[i]["avaliada_em"], AGORA_ISO)
+
+    def test_nunca_mexe_no_trecho_na_sugestao_nem_nos_outros_campos(self):
+        self.preparar({"campo_do_dono": "fica"})
+        antes = self.lido()
+        self.reavaliar()
+        depois = self.lido()
+        self.assertEqual(depois["campo_do_dono"], "fica")
+        for velho, novo in zip(antes["sugestoes"], depois["sugestoes"]):
+            for campo, valor in velho.items():
+                self.assertEqual(novo[campo], valor)
+
+    def test_devolve_a_contagem_e_quem_precisa_de_conclusao(self):
+        self.preparar()
+        r = self.reavaliar()
+        self.assertEqual(r["contagem"], {"aberta": 1, "aceita": 1, "modificada": 1})
+        self.assertEqual([x["id"] for x in r["modificadas_sem_conclusao"]], ["s3"])
+        self.assertEqual(r["modificadas_sem_conclusao"][0]["trecho"], "outra que sumiu")
+        self.assertEqual(r["a_corrigir"], 1)
+
+    def test_conclusao_resolvida_ou_pendente_de_uma_modificada(self):
+        self.preparar()
+        self.reavaliar(conclusoes={"s3": {"resultado": "pendente", "comentario": "ainda falta a vírgula"}})
+        c = self.por_id()["s3"]["conclusao"]
+        self.assertEqual((c["resultado"], c["comentario"]), ("pendente", "ainda falta a vírgula"))
+        self.assertEqual(c["hash"], self.m.hash_do_texto(self.m.POSTS / "0001-a" / "index.md"))
+        r = self.reavaliar()
+        self.assertEqual(r["modificadas_sem_conclusao"], [])
+        self.assertEqual(r["a_corrigir"], 2)  # a aberta + a modificada que ainda tem problema
+
+    def test_modificada_resolvida_nao_conta_como_a_corrigir(self):
+        self.preparar()
+        r = self.reavaliar(conclusoes={"s3": {"resultado": "resolvida", "comentario": "ficou bom"}})
+        self.assertEqual(r["a_corrigir"], 1)
+
+    def test_conclusao_so_vale_para_modificada(self):
+        self.preparar()
+        with self.assertRaises(SystemExit):
+            self.reavaliar(conclusoes={"s1": {"resultado": "resolvida"}})
+        self.assertNotIn("situacao", self.por_id()["s1"])  # nada foi gravado
+
+    def test_conclusao_invalida_e_recusada_sem_gravar_nada(self):
+        self.preparar()
+        for ruim in ({"s9": {"resultado": "resolvida"}}, {"s3": {"resultado": "talvez"}}, {"s3": {"resultado": "pendente"}}):
+            with self.assertRaises(SystemExit):
+                self.reavaliar(conclusoes=ruim)
+        self.assertNotIn("situacao", self.por_id()["s3"])
+
+    def test_conclusao_antiga_vale_se_o_texto_nao_mudou_e_perde_a_validade_se_mudou(self):
+        self.preparar()
+        self.reavaliar(conclusoes={"s3": {"resultado": "resolvida", "comentario": "ok"}})
+        self.assertEqual(self.reavaliar()["modificadas_sem_conclusao"], [])
+        caminho = self.m.POSTS / "0001-a" / "index.md"
+        caminho.write_text(caminho.read_text(encoding="utf-8") + "\nMais uma linha.\n", encoding="utf-8")
+        self.assertEqual([x["id"] for x in self.reavaliar()["modificadas_sem_conclusao"]], ["s3"])
+
+    def test_se_a_sugestao_deixa_de_ser_modificada_a_conclusao_some(self):
+        self.preparar()
+        self.reavaliar(conclusoes={"s3": {"resultado": "pendente", "comentario": "x"}})
+        caminho = self.m.POSTS / "0001-a" / "index.md"
+        caminho.write_text(caminho.read_text(encoding="utf-8") + "\nalgo diferente\n", encoding="utf-8")
+        self.reavaliar()
+        s3 = self.por_id()["s3"]
+        self.assertEqual(s3["situacao"], "aceita")
+        self.assertNotIn("conclusao", s3)
+
+    def test_sem_revisoes_json_nao_cria_arquivo(self):
+        self.criar_post("0001-a")
+        r = self.reavaliar()
+        self.assertEqual(r["a_corrigir"], 0)
+        self.assertFalse(self.arquivo_json().exists())
+
+    def test_revisoes_json_invalido_nao_e_sobrescrito(self):
+        self.criar_post("0001-a")
+        self.arquivo_json().write_text("{quebrado", encoding="utf-8")
+        with self.assertRaises(SystemExit):
+            self.reavaliar()
+        self.assertEqual(self.arquivo_json().read_text(encoding="utf-8"), "{quebrado")
+
+    def test_nunca_mexe_no_texto_do_post(self):
+        self.preparar()
+        caminho = self.m.POSTS / "0001-a" / "index.md"
+        antes = caminho.read_bytes()
+        self.reavaliar(conclusoes={"s3": {"resultado": "resolvida"}})
+        self.assertEqual(caminho.read_bytes(), antes)
+
+    def test_gravar_marca_as_sugestoes_novas_como_abertas(self):
+        self.criar_post("0001-a")
+        self.gravar("0001-a", {"resumo": "Um ponto.", "sugestoes": [SUGESTAO]})
+        s = self.lido()["sugestoes"][0]
+        self.assertEqual((s["situacao"], s["avaliada_em"]), ("aberta", AGORA_ISO))
+
+    def test_listar_traz_quantas_sugestoes_ha_a_corrigir(self):
+        self.preparar()
+        self.reavaliar(conclusoes={"s3": {"resultado": "pendente", "comentario": "x"}})
+        (item,) = self.listar()
+        self.assertEqual(item["sugestoes_a_corrigir"], 2)
+
+
 if __name__ == "__main__":
     unittest.main()

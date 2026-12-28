@@ -5,6 +5,31 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-28 — Minimizar a janela, painel na lista de posts e avaliação conclusiva da skill
+
+**O quê:** três coisas ligadas ao modo de revisão.
+1. **Minimizar:** a janela ganhou um ícone − que recolhe tudo e deixa só o resumo, sem desligar o modo
+   (as marcas continuam no texto; o × continua desligando).
+2. **Painel na lista de posts:** em `/posts/` (só no `hugo server`) um botão **Revisões dos posts** abre uma
+   janela com quantas correções cada post ainda tem a fazer.
+3. **`reavaliar` na skill `/revisar`:** toda vez que a skill roda, ela primeiro compara as sugestões antigas
+   com o texto de agora e grava a `situacao` (aberta, aceita, modificada). Nas modificadas, lê o que o autor
+   escreveu e conclui `resolvida` ou `pendente` (com comentário). Isso alimenta a contagem da lista.
+
+**Por quê:** o dono precisava abrir post por post para saber se ainda havia algo a corrigir. A lista de posts
+é montada pelo Hugo, que não tem como olhar o texto como o navegador faz; então a avaliação precisa estar
+**gravada** no JSON. Isso reverte, de propósito e só para a lista, a decisão anterior de "não gravar a
+situação": a tela do post continua calculando na hora (exata); a lista usa a última avaliação, e mostra a data
+dela para o número não enganar.
+
+**O que dá para aprender:** (a) um *partial que devolve valor* (`{{ return ... }}`) serve como "função" do
+Hugo, mas o `return` tem de ser a última instrução, então guarde o resultado numa variável (um `return` dentro
+de `with` não funciona); (b) dado derivado que é caro ou impossível de calcular onde você precisa pode ser
+guardado como *cache*, desde que se saiba **quando foi calculado** e quem o atualiza; (c) a conclusão sobre
+uma sugestão modificada guarda o `hash` do texto: se o texto muda, ela perde a validade sozinha.
+
+---
+
 ## 2026-12-28 — Botão de copiar o texto incorreto na lista de revisão
 
 **O quê:** cada sugestão da janela do modo de revisão ganhou um ícone de copiar ao lado do texto

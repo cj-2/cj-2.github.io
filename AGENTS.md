@@ -132,15 +132,19 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
   `scripts/buscar_discussoes.py` roda no workflow e gera `data/discussoes.json`; nunca edite esse
   arquivo à mão. Ver `docs/11-comentarios-github.md`.
 - **Revisão no texto** (ver `docs/16-revisoes.md`): sugestões de correção de escrita de um post ficam
-  em `revisoes.json` na pasta dele e só aparecem no `hugo server`, no botão "Modo de revisão" (marca o
-  trecho dentro do texto). **A situação de cada sugestão não é gravada**: a tela a calcula olhando o
-  texto (trecho ainda lá = aberta; trecho sumiu e o texto da sugestão apareceu = aceita; sumiu e a
-  sugestão não está lá = modificada pelo autor). **Nunca altere o texto dos posts** nem mude a voz do
-  dono: só sugira. O `revisoes.json` nunca vai para o site (`config/production/hugo.toml`). Não há
-  API nem servidor que grave nada por causa da tela. A skill `/revisar`
-  (`.claude/skills/revisar/`) é quem **grava** o `revisoes.json`, só pelo `revisoes.py gravar` (só acrescenta
-  sugestões; nunca edite o arquivo à mão nem apague sugestões). O subagente `conferente-de-revisao` faz a
-  segunda leitura e **nunca descarta**: comenta e ajusta, e o dono decide na tela.
+  em `revisoes.json` na pasta dele e só aparecem no `hugo server`: no botão "Modo de revisão" do post
+  (marca o trecho dentro do texto; a janela tem ícone de minimizar) e, na lista `/posts/`, no botão
+  "Revisões dos posts" (quantas correções faltam em cada post). **Na tela do post a situação é calculada
+  na hora, pelo texto** (trecho ainda lá = aberta; trecho sumiu e o texto da sugestão apareceu = aceita;
+  sumiu e a sugestão não está lá = modificada pelo autor). **Na lista de posts vale a última avaliação
+  gravada pela skill** (`situacao`, `avaliada_em` e, nas modificadas, `conclusao` resolvida/pendente).
+  **Nunca altere o texto dos posts** nem mude a voz do dono: só sugira. O `revisoes.json` nunca vai
+  para o site (`config/production/hugo.toml`). Não há API nem servidor, e a tela não grava nada. A skill
+  `/revisar` (`.claude/skills/revisar/`) é quem **grava** o `revisoes.json`, só por `revisoes.py`:
+  `gravar` acrescenta sugestões novas e `reavaliar` atualiza a avaliação das existentes (roda sempre
+  que a skill roda); nenhum apaga sugestão nem toca em `trecho`/`sugestao`, e nunca edite o arquivo à
+  mão. O subagente `conferente-de-revisao` faz a segunda leitura e **nunca descarta**: comenta e ajusta,
+  e o dono decide na tela.
 - Comentários dos agentes: ficam em `data/comentarios/<pasta-do-artigo>.json`, com data real e
   sem apagar os antigos. A área só aparece em artigos publicados ou com `publicDraft: true`.
   Respostas em thread usam `em_resposta_a`. A skill `/comentar` (`.claude/skills/comentar/`) grava

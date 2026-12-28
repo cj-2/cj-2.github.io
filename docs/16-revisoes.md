@@ -14,7 +14,11 @@ intocável: o agente só sugere.
 2. No `hugo server`, o post que tem esse arquivo ganha o botão **Modo de revisão** logo abaixo do título.
 3. Ao ligar o botão:
    - abre uma **janela flutuante** (canto de baixo à esquerda, fixa na tela mesmo rolando, com rolagem
-     própria e botão × para fechar) com a **lista de todas as sugestões**, em qualquer situação;
+     própria, botão × para fechar e botão **−** para minimizar) com a **lista de todas as sugestões**, em
+     qualquer situação;
+   - **minimizar** (ícone −) recolhe a janela e deixa só o resumo com as contagens, **sem desligar o
+     modo**: as marcas continuam no texto, e o ícone vira ˄ para restaurar (a escolha sobrevive ao
+     recarregamento, via `sessionStorage`). O × continua desligando o modo;
    - o **trecho** de cada sugestão aberta fica **marcado dentro do texto** (sublinhado ondulado);
    - "Ver no texto" leva até a marca; clicar numa marca destaca a sugestão na lista;
    - o **ícone de copiar** ao lado do texto incorreto manda o trecho para a área de transferência (um
@@ -39,10 +43,15 @@ intocável: o agente só sugere.
    crase). O resumo do topo continua contando todas ("4 abertas, 1 aceita, 2 modificadas pelo autor").
    "Limpar filtros" aparece quando algo está filtrado, e os filtros sobrevivem ao recarregamento da
    página (`sessionStorage`).
-6. **No site publicado nada disso existe**: nem o botão, nem a lista, nem o arquivo.
+6. **Na lista de posts (`/posts/`)** há um botão **Revisões dos posts** que abre uma janela com, para cada
+   post que tem `revisoes.json`, **quantas correções ainda faltam** ("5 a corrigir, 2 resolvidas"), com
+   link para o post e a data da última avaliação. Esses números **não são calculados na hora**: vêm do
+   que a skill `/revisar` gravou na última vez que avaliou o post (veja "Avaliação conclusiva" abaixo),
+   porque o Hugo, ao montar a lista, não tem como olhar o texto de cada post como o navegador faz.
+7. **No site publicado nada disso existe**: nem os botões, nem as listas, nem o arquivo.
 
-O modo de revisão **não altera o texto do post** e **não grava nada**: quem corrige é o dono, no
-`index.md`, e a tela só reflete o que ele escreveu.
+O modo de revisão **não altera o texto do post** e **a tela não grava nada**: quem corrige é o dono, no
+`index.md`, e a tela só reflete o que ele escreveu. Quem grava a avaliação é a skill.
 
 > **Sobre a API que existiu:** uma versão anterior tinha um servidor local (`scripts/revisao_servidor.py`)
 > com botões para marcar sugestões como aplicadas ou descartadas, gravando um `status` no JSON. Foi
@@ -80,6 +89,15 @@ O modo de revisão **não altera o texto do post** e **não grava nada**: quem c
 | `criada_em` | não | data ISO de quando a sugestão foi levantada. |
 | `conferencia` | não | a segunda leitura (veja a seção da skill). |
 
+Campos que a skill `/revisar` grava na **avaliação** (comando `reavaliar`; `gravar` já põe `situacao`
+e `avaliada_em` nas sugestões novas):
+
+| Campo | O que é |
+|---|---|
+| `situacao` | `aberta`, `aceita` ou `modificada`, calculada pelo texto no momento da avaliação. |
+| `avaliada_em` | data ISO dessa avaliação. |
+| `conclusao` | só em sugestão `modificada`: `{"resultado": "resolvida" ou "pendente", "comentario": "...", "hash": "..."}`. É o veredito da skill depois de **ler o que o autor escreveu no lugar** e comparar com a sugestão. O `hash` é o do texto naquele momento: se o texto mudar, a conclusão deixa de valer e a skill precisa avaliar de novo. |
+
 Os campos `status` e `atualizada_em` do formato antigo, se ainda estiverem em algum arquivo, são
 **ignorados**: a situação vem do texto.
 
@@ -101,6 +119,11 @@ ou `sugestao`. É melhor errar alto do que esconder uma sugestão.
   que só vale no build de produção, faz o Hugo fingir que o arquivo não existe. Os arquivos de
   `config/<ambiente>/` se juntam ao `hugo.toml` conforme o ambiente (`development` no `hugo server`,
   `production` no `hugo`, mesmo com `-D`).
+- **`_partials/revisao-contagem.html`** e **`_partials/revisao-lista.html`**: o primeiro lê o
+  `revisoes.json` de um post e **devolve um `dict`** com as contagens (`return`, um *partial que
+  devolve valor*; o `return` precisa ser a última coisa do arquivo, por isso o resultado é guardado numa
+  variável e devolvido no fim); o segundo, chamado pelo `section.html` só na seção `posts`, monta o botão
+  e a janela da lista de posts. O JS dela (`assets/js/revisao-lista.js`) só abre e fecha.
 - **`themes/lume/assets/js/revisao.js`**: liga o botão, marca e desmarca o texto. A conta "onde está
   o trecho?" (`textoComMapa`, `localizarTrecho`, `situacaoDaSugestao`, os filtros) fica em `logica.js`, que
   não mexe na tela e por isso é testada em `tests/unit`. Ele só procura dentro de `.prose` (o texto
@@ -111,16 +134,44 @@ ou `sugestao`. É melhor errar alto do que esconder uma sugestão.
 - **CSS** (`.rev*` e `mark.rev-marca` no `main.css`): só usa as variáveis de cor que já existem,
   então vale para os 4 estilos nas 3 cores sem blocos novos.
 
+## Avaliação conclusiva (a contagem que se atualiza)
+
+A tela do post calcula a situação na hora. Mas a **lista de posts** precisa de um número por post sem
+abrir cada um, e o Hugo só enxerga o JSON. Por isso a skill `/revisar`, **toda vez que roda**, começa
+reavaliando o que já existia (`revisoes.py reavaliar`): compara cada sugestão com o texto de agora e
+grava a situação. Para as **modificadas** (o autor escreveu outra coisa que não a sugestão), ela lê o
+trecho novo e conclui: **resolvida** (o problema sumiu, mesmo que de outro jeito) ou **pendente** (o
+problema continua; exige um comentário do que falta). A conta da lista é:
+
+| Na avaliação | Conta como |
+|---|---|
+| `aberta` | **a corrigir** |
+| `modificada` + `pendente` | **a corrigir** |
+| `aceita` | resolvida |
+| `modificada` + `resolvida` | resolvida |
+| `modificada` sem conclusão | a conferir |
+| sem o campo `situacao` | sem avaliação (o post nunca passou pelo `reavaliar`) |
+
+Os números da lista valem **até a próxima vez que você editar o texto sem rodar `/revisar`**: a janela
+mostra a data da avaliação ("avaliado em ...") para isso. O modo de revisão dentro do post continua
+exato, porque calcula na hora.
+
 ## A skill `/revisar`
 
 A skill (`.claude/skills/revisar/SKILL.md`) e o script `revisoes.py` (só biblioteca padrão) gravam o
-`revisoes.json`. O script tem três comandos:
+`revisoes.json`. O script tem quatro comandos:
 
-- `listar`: os posts, com o `hash` do texto atual, se ele **mudou** desde a última revisão e quantas
-  sugestões há. A "última revisão" é a última entrada de `rodadas` no próprio JSON.
+- `listar`: os posts, com o `hash` do texto atual, se ele **mudou** desde a última revisão, quantas
+  sugestões há e quantas estão **a corrigir** (`sugestoes_a_corrigir`). A "última revisão" é a última entrada de `rodadas` no próprio JSON.
 - `anteriores <pasta>`: **todas** as sugestões do post, com a `situacao` (aberta, aceita ou modificada,
   calculada pelo texto como na tela), para o agente não repetir nada.
 - `gravar <pasta>`: recebe um JSON pela entrada padrão e **acrescenta** as sugestões ao arquivo.
+- `reavaliar <pasta> [--conclusoes]`: grava `situacao` e `avaliada_em` em todas as sugestões do post e,
+  com `--conclusoes` (JSON na entrada padrão), a `conclusao` das modificadas. Só mexe nesses três campos
+  (nunca em `trecho`, `sugestao`, `motivo`...); recusa conclusão para sugestão que não está modificada,
+  resultado inválido ou `pendente` sem comentário (e então não grava nada); se uma sugestão deixa de
+  estar modificada, a conclusão dela é removida. Imprime a contagem, quantas faltam a corrigir e as
+  modificadas ainda sem conclusão.
 
 Travas do `gravar`:
 - só **acrescenta**: nunca apaga nem muda o que já existe e nunca toca no `index.md`;
@@ -166,11 +217,11 @@ sumiu para algo diferente. Serve para desenvolver e testar a tela.
 
 - `tests/unit/logica.test.mjs`: as funções puras (achar trecho, ignorar quebra de linha, `ocorrencia`, a situação, filtros, contagem).
 - `tests/render/revisao-no-texto.test.mjs`: botão e lista só em desenvolvimento; nada (nem o JSON) em
-  produção; build que falha com JSON errado; `status` antigo ignorado.
+  produção; build que falha com JSON errado; `status` antigo ignorado; a contagem da lista de posts.
 - `tests/e2e/revisao.spec.js`: ligar, marcar, desligar sem deixar rastro, "Ver no texto", aberta/aceita/modificada,
-  janela flutuante, filtros, copiar o texto incorreto.
-- `tests/python/test_revisoes.py`: o script da skill (`listar`, `anteriores`, `gravar`, o texto plano, a segunda leitura).
-- Dados fictícios em `tests/fixtures/content/posts/com-revisao/` (s1 a s4 abertas, s5 aceita, s6 e s7 modificadas).
+  janela flutuante, minimizar, filtros, copiar o texto incorreto, o painel da lista de posts.
+- `tests/python/test_revisoes.py`: o script da skill (`listar`, `anteriores`, `gravar`, `reavaliar`, o texto plano, a segunda leitura).
+- Dados fictícios em `tests/fixtures/content/posts/com-revisao/` (s1 a s4 abertas, s5 aceita, s6 e s7 modificadas; a s6 com conclusão "resolvida" e a s7 com "pendente", ou seja, 5 a corrigir e 2 resolvidas na lista de posts).
 
 ## Próximos passos (ainda não feitos)
 

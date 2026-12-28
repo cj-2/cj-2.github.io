@@ -22,11 +22,14 @@
       <button type="button" class="rev-botao" aria-pressed="false" aria-controls="revisao-painel">Modo de revisão</button>
       <aside id="revisao-painel" class="rev-painel" aria-label="Sugestões de correção deste texto" hidden>
         <button type="button" class="rev-fechar" aria-label="Fechar revisão">×</button>
+        {{/* minimizar só recolhe a janela (fica o resumo); o modo de revisão e as marcas no texto continuam. */}}
+        <button type="button" class="rev-minimizar" aria-label="Minimizar a janela" title="Minimizar a janela" aria-expanded="true"><svg class="rev-minimizar-icone" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg><svg class="rev-minimizar-volta" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
         <p class="rev-resumo">
           <strong>Sugestões de correção</strong>:
           <span class="rev-contagens"></span>.
           <span class="rev-so-dev">Só aparece no ambiente de desenvolvimento.</span>
         </p>
+        <div class="rev-corpo">
         <div class="rev-filtros" role="group" aria-label="Filtrar sugestões">
           <span class="rev-filtros-rotulo">Mostrar:</span>
           <button type="button" class="rev-filtro" data-situacao="aberta" aria-pressed="true" title="O trecho ainda está no texto">Abertas</button>
@@ -55,11 +58,14 @@
                 {{ with .original }}<p class="rev-original">Sugestão original do primeiro agente: <ins>{{ . }}</ins></p>{{ end }}
               {{ end }}{{ end }}
               <p class="rev-aviso" hidden></p>
+              {{/* conclusão gravada pela skill /revisar (reavaliar) sobre uma sugestão que o autor modificou; o JS só a mostra enquanto a sugestão estiver "modificada" */}}
+              {{ with .conclusao }}<p class="rev-conclusao" hidden><strong>Avaliação ({{ .resultado }}):</strong> {{ .comentario }}</p>{{ end }}
               {{ with .criada_em }}<p class="rev-datas">criada em {{ time.Format "02/01/2006" . }}</p>{{ end }}
             </li>
           {{ end }}
         </ol>
         <p class="rev-vazio" hidden>Nenhuma sugestão com esses filtros.</p>
+        </div>
       </aside>
     </div>
 

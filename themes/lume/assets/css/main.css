@@ -1093,6 +1093,19 @@ a.externo::after {
   width: 1.6rem; height: 1.6rem; line-height: 1; font-size: 1.1rem; cursor: pointer;
   color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 999px;
 }
+.rev-minimizar {
+  position: sticky; top: 0; float: right; margin: -0.4rem 0.3rem 0 0.5rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.6rem; height: 1.6rem; padding: 0; cursor: pointer;
+  color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 999px;
+}
+.rev-minimizar:hover, .rev-minimizar:focus-visible { color: var(--accent); border-color: var(--accent); }
+.rev-minimizar .rev-minimizar-volta, .rev-painel[data-minimizado="true"] .rev-minimizar-icone { display: none; }
+.rev-painel[data-minimizado="true"] .rev-minimizar-volta { display: inline; }
+/* minimizada: fica só o resumo com as contagens e os dois ícones; o texto continua marcado */
+.rev-painel[data-minimizado="true"] { width: min(20rem, calc(100vw - 1.5rem)); overflow-y: visible; }
+.rev-painel[data-minimizado="true"] .rev-corpo, .rev-painel[data-minimizado="true"] .rev-so-dev { display: none; }
+.rev-painel[data-minimizado="true"] .rev-resumo { margin: 0; }
 .rev-painel[hidden] { display: none; }
 .rev-resumo { margin: 0 0 0.5rem; }
 .rev-so-dev { color: var(--muted); font-size: 0.8rem; }
@@ -1113,6 +1126,16 @@ a.externo::after {
 .rev-frase del { text-decoration: line-through; opacity: 0.8; }
 .rev-frase ins { text-decoration: none; font-weight: 600; }
 .rev-aviso { color: var(--accent); font-size: 0.8rem; }
+.rev-conclusao { font-size: 0.85rem; }
+.rev-conclusao[hidden] { display: none; }
+.rev-posts { margin: 0; padding: 0; list-style: none; }
+.rev-post { margin: 0.5rem 0; padding: 0.35rem 0.6rem; border-left: 3px solid var(--border); }
+.rev-post[data-a-corrigir]:not([data-a-corrigir="0"]) { border-left-color: var(--accent); }
+.rev-post a { font-weight: 600; }
+.rev-post-contagens { display: block; font-size: 0.85rem; color: var(--muted); }
+.rev-post-a-corrigir { color: var(--accent); font-weight: 600; }
+.rev-post[data-a-corrigir="0"] .rev-post-a-corrigir { color: var(--muted); font-weight: inherit; }
+.rev-post .rev-datas { display: block; }
 .rev-conferencia, .rev-original { font-size: 0.85rem; }
 .rev-original ins { text-decoration: none; font-weight: 600; }
 .rev-datas, .rev-motivo { color: var(--muted); font-size: 0.8rem; }

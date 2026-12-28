@@ -23,6 +23,17 @@ no "Modo de revisão" do `hugo server` (ver docs/16-revisoes.md). Comandos (da r
       confirmada|ajustada|duvidosa|nova, "comentario", "original"}. Confere que cada trecho existe
       MESMO no texto da página; id e data são postos aqui, nunca inventados.
       Nunca apaga nem altera o que já está no arquivo. Se algo estiver errado, não grava nada.
+      As sugestões novas já nascem com "situacao": "aberta".
+
+  python .claude/skills/revisar/revisoes.py reavaliar <pasta-do-artigo> [--conclusoes]
+      Compara cada sugestão que o artigo já tem com o texto de agora e GRAVA a situação conclusiva
+      ("situacao": aberta | aceita | modificada, mais "avaliada_em") em cada uma: é com isso que a lista
+      de posts do `hugo server` conta quantas correções ainda faltam. Para as "modificadas" (o autor
+      trocou o trecho por outra coisa que não é a sugestão), quem decide se o problema ficou resolvido é a
+      skill, depois de ler o texto: com --conclusoes lê da entrada padrão
+      {"conclusoes": {"s3": {"resultado": "resolvida|pendente", "comentario": "..."}}}.
+      Só acrescenta/atualiza esses campos (situacao, avaliada_em, conclusao): trecho, sugestão e o resto
+      nunca são tocados. Imprime a contagem, quantas faltam a corrigir e as modificadas sem conclusão.
 """
 import argparse
 import hashlib
@@ -38,6 +49,7 @@ RAIZ = Path(__file__).resolve().parents[3]
 POSTS = RAIZ / "content" / "posts"
 NOME_DE_PASTA = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 VEREDITOS = ("confirmada", "ajustada", "duvidosa", "nova")
+RESULTADOS = ("resolvida", "pendente")  # conclusão da skill sobre uma sugestão modificada pelo autor
 
 
 def agora():
@@ -158,6 +170,23 @@ def situacao_de(sugestao, texto):
     return "aceita" if normalizar(str(sugestao.get("sugestao", ""))) in texto else "modificada"
 
 
+def situacao_conclusiva(sugestao, texto, hash_atual):
+    """A situação final da sugestão: aberta, aceita, resolvida/pendente (modificada com conclusão da skill
+    ainda válida para o texto de agora) ou "modificada" (ninguém concluiu ainda)."""
+    situacao = situacao_de(sugestao, texto)
+    if situacao != "modificada":
+        return situacao
+    c = sugestao.get("conclusao")
+    if isinstance(c, dict) and c.get("hash") == hash_atual and c.get("resultado") in RESULTADOS:
+        return c["resultado"]
+    return "modificada"
+
+
+def a_corrigir(conclusivas):
+    """Quantas ainda pedem atenção do dono: as abertas e as modificadas que continuam com problema."""
+    return sum(1 for x in conclusivas if x in ("aberta", "pendente"))
+
+
 # ---------------------------------------------------------------- comandos
 
 def listar():
@@ -188,6 +217,7 @@ def listar():
             "mudou": atual != ultimo,
             "sugestoes_total": len(sugestoes),
             "sugestoes_abertas": sum(1 for s in sugestoes if situacao_de(s, texto) == "aberta"),
+            "sugestoes_a_corrigir": a_corrigir([situacao_conclusiva(s, texto, atual) for s in sugestoes]),
         })
         saida.append(item)
     print(json.dumps(saida, ensure_ascii=False, indent=2))
@@ -330,7 +360,7 @@ def gravar(pasta):
             continue
         s_id = f"s{numero}"
         numero += 1
-        dados["sugestoes"].append({"id": s_id, **s, "criada_em": momento})
+        dados["sugestoes"].append({"id": s_id, **s, "criada_em": momento, "situacao": "aberta", "avaliada_em": momento})
         ids.append(s_id)
 
     dados.setdefault("rodadas", []).append({
@@ -347,17 +377,79 @@ def gravar(pasta):
           + (f" (ids: {', '.join(ids)})" if ids else ""))
 
 
+def reavaliar(pasta, ler_conclusoes=False):
+    caminho = caminho_do_post(pasta)
+    try:
+        dados = ler_revisoes(pasta)
+    except (ValueError, OSError) as e:
+        sys.exit(f"o revisoes.json que já existe é inválido, não vou mexer nele: {e}")
+    if dados is None:
+        print(json.dumps({"contagem": {"aberta": 0, "aceita": 0, "modificada": 0}, "a_corrigir": 0,
+                          "modificadas_sem_conclusao": []}, ensure_ascii=False, indent=2))
+        return
+    conclusoes = {}
+    if ler_conclusoes:
+        try:
+            pedido = json.loads(sys.stdin.read())
+        except json.JSONDecodeError as erro:
+            sys.exit(f"JSON inválido: {erro}")
+        conclusoes = pedido.get("conclusoes") if isinstance(pedido, dict) else None
+        if not isinstance(conclusoes, dict):
+            sys.exit("o JSON precisa ser {\"conclusoes\": {\"s3\": {\"resultado\": ..., \"comentario\": ...}}}")
+
+    texto = texto_do_artigo(pasta)
+    hash_atual = hash_do_texto(caminho)
+    por_id = {str(s.get("id")): s for s in dados["sugestoes"]}
+    erros = []
+    for s_id, c in conclusoes.items():
+        s = por_id.get(s_id)
+        if s is None:
+            erros.append(f"{s_id}: não existe essa sugestão")
+        elif situacao_de(s, texto) != "modificada":
+            erros.append(f"{s_id}: só sugestão modificada pelo autor recebe conclusão (esta está {situacao_de(s, texto)})")
+        elif not isinstance(c, dict) or c.get("resultado") not in RESULTADOS:
+            erros.append(f"{s_id}: 'resultado' precisa ser {' ou '.join(RESULTADOS)}")
+        elif c["resultado"] == "pendente" and not normalizar(str(c.get("comentario", ""))):
+            erros.append(f"{s_id}: 'pendente' exige um 'comentario' dizendo o que ainda falta")
+    if erros:
+        sys.exit("nada foi gravado:\n- " + "\n- ".join(erros))
+
+    momento = agora().isoformat()
+    contagem = {"aberta": 0, "aceita": 0, "modificada": 0}
+    conclusivas, sem_conclusao = [], []
+    for s in dados["sugestoes"]:
+        situacao = situacao_de(s, texto)
+        s["situacao"], s["avaliada_em"] = situacao, momento
+        contagem[situacao] += 1
+        if situacao != "modificada":
+            s.pop("conclusao", None)  # a conclusão só faz sentido enquanto o autor tiver mudado para outra coisa
+        elif str(s.get("id")) in conclusoes:
+            c = conclusoes[str(s["id"])]
+            s["conclusao"] = {"resultado": c["resultado"], "comentario": normalizar(str(c.get("comentario", ""))), "hash": hash_atual}
+        conclusivas.append(situacao_conclusiva(s, texto, hash_atual))
+        if conclusivas[-1] == "modificada":
+            sem_conclusao.append({"id": s.get("id"), "trecho": s.get("trecho"), "sugestao": s.get("sugestao"), "tipo": s.get("tipo", "")})
+    gravar_revisoes(arquivo_de_revisoes(pasta), dados)
+    print(json.dumps({"contagem": contagem, "a_corrigir": a_corrigir(conclusivas),
+                      "modificadas_sem_conclusao": sem_conclusao}, ensure_ascii=False, indent=2))
+
+
 def main():
     ap = argparse.ArgumentParser(description="Ajudante da skill /revisar")
     sub = ap.add_subparsers(dest="comando", required=True)
     sub.add_parser("listar")
     sub.add_parser("anteriores").add_argument("pasta")
     sub.add_parser("gravar").add_argument("pasta")
+    rea = sub.add_parser("reavaliar")
+    rea.add_argument("pasta")
+    rea.add_argument("--conclusoes", action="store_true", help="lê as conclusões das modificadas da entrada padrão")
     args = ap.parse_args()
     if args.comando == "listar":
         listar()
     elif args.comando == "anteriores":
         anteriores(args.pasta)
+    elif args.comando == "reavaliar":
+        reavaliar(args.pasta, args.conclusoes)
     else:
         gravar(args.pasta)
 

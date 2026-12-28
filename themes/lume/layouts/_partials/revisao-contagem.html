@@ -1,0 +1,32 @@
+{{/* Conta as correções de UM post a partir do revisoes.json dele (só vale no `hugo server`). Recebe a página
+     e devolve um dict, ou nada se o post não tem revisoes.json. A situação de cada sugestão foi GRAVADA pela
+     skill /revisar (comando `reavaliar`), então a contagem é a da última avaliação:
+       aberta                                -> a_corrigir
+       modificada + conclusão "pendente"     -> a_corrigir (o autor mexeu, mas o problema continua)
+       aceita, ou modificada + "resolvida"   -> resolvidas
+       modificada sem conclusão              -> a_conferir (a skill ainda não olhou)
+       sem o campo "situacao"                -> sem_avaliacao (nunca passou pelo `reavaliar`)
+     Detalhes: docs/16-revisoes.md. */}}
+{{ $resultado := false }}
+{{ with .Resources.Get "revisoes.json" }}
+  {{ $dados := . | transform.Unmarshal }}
+  {{ $aCorrigir := 0 }}{{ $resolvidas := 0 }}{{ $aConferir := 0 }}{{ $semAvaliacao := 0 }}{{ $avaliada := "" }}
+  {{ range $dados.sugestoes }}
+    {{ $situacao := .situacao | default "" }}
+    {{ if eq $situacao "aberta" }}
+      {{ $aCorrigir = add $aCorrigir 1 }}
+    {{ else if eq $situacao "aceita" }}
+      {{ $resolvidas = add $resolvidas 1 }}
+    {{ else if eq $situacao "modificada" }}
+      {{ $resultado := "" }}{{ with .conclusao }}{{ $resultado = .resultado | default "" }}{{ end }}
+      {{ if eq $resultado "pendente" }}{{ $aCorrigir = add $aCorrigir 1 }}
+      {{ else if eq $resultado "resolvida" }}{{ $resolvidas = add $resolvidas 1 }}
+      {{ else }}{{ $aConferir = add $aConferir 1 }}{{ end }}
+    {{ else }}
+      {{ $semAvaliacao = add $semAvaliacao 1 }}
+    {{ end }}
+    {{ with .avaliada_em }}{{ if gt . $avaliada }}{{ $avaliada = . }}{{ end }}{{ end }}
+  {{ end }}
+  {{ $resultado = dict "total" (len $dados.sugestoes) "a_corrigir" $aCorrigir "resolvidas" $resolvidas "a_conferir" $aConferir "sem_avaliacao" $semAvaliacao "avaliada_em" $avaliada }}
+{{ end }}
+{{ return $resultado }}

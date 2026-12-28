@@ -140,3 +140,69 @@ test("cada sugestão tem um botão (ícone) de copiar o texto incorreto, com nom
     assert.match(item, /<button[^>]*class="rev-copiar"[^>]*aria-label="Copiar o texto incorreto"[^>]*>\s*<svg/, id);
   }
 });
+
+test("o painel da revisão tem um botão de minimizar (sem desligar o modo) além do de fechar", () => {
+  const html = lerPagina(dev, POST);
+  assert.match(html, /<button[^>]*class="rev-minimizar"[^>]*aria-label="Minimizar a janela"[^>]*aria-expanded="true"/);
+  assert.match(html, /<button[^>]*class="rev-fechar"/);
+  assert.match(html, /<div class="rev-corpo">[\s\S]*rev-filtros[\s\S]*rev-lista[\s\S]*<\/div>/); // o que some ao minimizar
+});
+
+test("a conclusão da skill para uma sugestão modificada aparece na lista", () => {
+  const html = lerPagina(dev, POST);
+  const s7 = html.match(/<li class="rev-item"[^>]*data-id="s7"[\s\S]*?<\/li>/)[0];
+  assert.match(s7, /<p class="rev-conclusao"[^>]*><strong>Avaliação \(pendente\):<\/strong> Ainda falta a crase\./);
+  const s1 = html.match(/<li class="rev-item"[^>]*data-id="s1"[\s\S]*?<\/li>/)[0];
+  assert.doesNotMatch(s1, /rev-conclusao/);
+});
+
+// ---- painel de revisões na lista de posts (/posts/) ----
+const resumoDe = (html, pasta) => html.match(new RegExp(`<li class="rev-post"[^>]*data-pasta="${pasta}"[\\s\\S]*?</li>`))?.[0];
+
+test("a lista de posts (dev) tem o painel com a contagem de cada post que tem revisoes.json", () => {
+  const html = lerPagina(dev, "posts");
+  assert.match(html, /<button[^>]*class="rev-botao"[^>]*aria-pressed="false"[^>]*aria-controls="revisao-lista-painel"[^>]*>\s*Revisões dos posts/);
+  const li = resumoDe(html, "com-revisao");
+  assert.ok(li, "faltou o post com revisão");
+  assert.match(li, /href="\/posts\/com-revisao\/"/);
+  assert.match(li, /data-a-corrigir="5"/); // s1-s4 abertas + s7 (modificada com conclusão "pendente")
+  assert.match(li, /5 a corrigir/);
+  assert.match(li, /2 resolvidas/); // s5 aceita + s6 (modificada "resolvida")
+  assert.match(li, /avaliado em 03\/11\/2026/);
+  assert.doesNotMatch(html, /data-pasta="publicado"/); // post sem revisoes.json fica de fora
+  assert.match(html, /5 a corrigir em 1 post/);
+});
+
+test("sugestão sem 'situacao' (ainda não avaliada pela skill) conta como 'sem avaliação', e modificada sem conclusão como 'a conferir'", () => {
+  const d = criarSite((raiz) => {
+    const arq = path.join(raiz, "content/posts/com-revisao/revisoes.json");
+    const j = JSON.parse(fs.readFileSync(arq, "utf8"));
+    delete j.sugestoes[0].situacao; // s1
+    delete j.sugestoes[6].conclusao; // s7: modificada sem conclusão
+    fs.writeFileSync(arq, JSON.stringify(j));
+  });
+  try {
+    const { saida } = construir(d, ["--environment", "development"]);
+    const li = resumoDe(lerPagina(saida, "posts"), "com-revisao");
+    assert.match(li, /3 a corrigir/);
+    assert.match(li, /1 sem avaliação/);
+    assert.match(li, /1 a conferir/);
+  } finally {
+    limpar(d);
+  }
+});
+
+test("a lista de posts em PRODUÇÃO não tem painel de revisões", () => {
+  const html = lerPagina(prod, "posts");
+  assert.doesNotMatch(html, /revisao-lista|rev-post|Revisões dos posts/);
+});
+
+test("sem nenhum revisoes.json a lista de posts não ganha botão", () => {
+  const d = criarSite((raiz) => fs.rmSync(path.join(raiz, "content/posts/com-revisao/revisoes.json")));
+  try {
+    const { saida } = construir(d, ["--environment", "development"]);
+    assert.doesNotMatch(lerPagina(saida, "posts"), /revisao-lista/);
+  } finally {
+    limpar(d);
+  }
+});

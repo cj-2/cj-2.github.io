@@ -253,3 +253,85 @@ test("copiar vale para qualquer situação (também a modificada pelo autor) e n
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("um trecho que o autor reescreveu");
   await expect(marcas(page)).toHaveCount(antes);
 });
+
+// ---- Minimizar a janela (sem desligar o modo de revisão) ----
+const minimizar = (page) => painel(page).getByRole("button", { name: /Minimizar a janela|Restaurar a janela/ });
+
+test("minimizar recolhe a janela (só fica o resumo) e mantém as marcas no texto", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  const alta = (await painel(page).boundingBox()).height;
+  const marcadas = await marcas(page).count();
+  await minimizar(page).click();
+  await expect(painel(page)).toBeVisible();
+  await expect(page.locator(".rev-corpo")).toBeHidden();
+  await expect(page.locator(".rev-contagens")).toBeVisible();
+  expect((await painel(page).boundingBox()).height).toBeLessThan(alta / 2);
+  await expect(botao(page)).toHaveAttribute("aria-pressed", "true"); // o modo continua ligado
+  await expect(marcas(page)).toHaveCount(marcadas);
+  await expect(minimizar(page)).toHaveAccessibleName("Restaurar a janela");
+  await expect(minimizar(page)).toHaveAttribute("aria-expanded", "false");
+});
+
+test("restaurar traz a lista de volta, e o estado minimizado sobrevive ao recarregamento", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  await minimizar(page).click();
+  await page.reload();
+  await expect(painel(page)).toBeVisible();
+  await expect(page.locator(".rev-corpo")).toBeHidden();
+  await minimizar(page).click();
+  await expect(page.locator(".rev-corpo")).toBeVisible();
+  await expect(minimizar(page)).toHaveAttribute("aria-expanded", "true");
+});
+
+test("fechar a janela minimizada ainda desliga o modo; ligar de novo abre a janela inteira", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  await minimizar(page).click();
+  await painel(page).getByRole("button", { name: "Fechar revisão" }).click();
+  await expect(marcas(page)).toHaveCount(0);
+  await botao(page).click();
+  await expect(page.locator(".rev-corpo")).toBeVisible();
+});
+
+test("a conclusão da skill aparece só na sugestão modificada", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  await expect(page.locator('.rev-item[data-id="s7"] .rev-conclusao')).toBeVisible();
+  await expect(page.locator('.rev-item[data-id="s7"] .rev-conclusao')).toContainText("Ainda falta a crase.");
+});
+
+// ---- Painel de revisões na lista de posts ----
+const botaoLista = (page) => page.getByRole("button", { name: "Revisões dos posts" });
+const painelLista = (page) => page.locator("#revisao-lista-painel");
+
+test("a lista de posts abre um painel com quantas correções cada post tem a fazer", async ({ page }) => {
+  await page.goto("/posts/");
+  await expect(painelLista(page)).toBeHidden();
+  await botaoLista(page).click();
+  await expect(painelLista(page)).toBeVisible();
+  const li = painelLista(page).locator('.rev-post[data-pasta="com-revisao"]');
+  await expect(li).toContainText("5 a corrigir");
+  await expect(li).toContainText("2 resolvidas");
+  await expect(painelLista(page).locator(".rev-post")).toHaveCount(1); // só quem tem revisoes.json
+  expect(await painelLista(page).evaluate((el) => getComputedStyle(el).position)).toBe("fixed");
+});
+
+test("clicar no post do painel abre o post e fechar o painel o esconde", async ({ page }) => {
+  await page.goto("/posts/");
+  await botaoLista(page).click();
+  await painelLista(page).getByRole("button", { name: "Fechar painel de revisões" }).click();
+  await expect(painelLista(page)).toBeHidden();
+  await expect(botaoLista(page)).toHaveAttribute("aria-pressed", "false");
+  await botaoLista(page).click();
+  await painelLista(page).getByRole("link", { name: "Artigo com revisão de teste" }).click();
+  await expect(page).toHaveURL(/\/posts\/com-revisao\/$/);
+});
+
+test("o painel da lista continua aberto depois de recarregar a página", async ({ page }) => {
+  await page.goto("/posts/");
+  await botaoLista(page).click();
+  await page.reload();
+  await expect(painelLista(page)).toBeVisible();
+});

@@ -6,6 +6,7 @@
 //  - ao ligar o "Modo de revisão", cada sugestão ABERTA tem o trecho marcado dentro do texto;
 //  - "Ver no texto" leva até a marca, e clicar na marca destaca a sugestão na lista;
 //  - o ícone de copiar ao lado do texto incorreto manda o trecho para a área de transferência (para buscar no editor);
+//  - o ícone de minimizar recolhe a janela (fica só o resumo) sem desligar o modo nem tirar as marcas;
 //  - ao desligar, o texto volta ao que era (as marcas são só enfeite).
 // A conta de "onde está o trecho" e as contagens ficam em logica.js (testadas em tests/unit).
 import { localizarTrecho, situacaoDaSugestao, contagemPorSituacao, rotuloDaContagem, passaNoFiltro, SITUACOES } from "./logica.js";
@@ -25,6 +26,7 @@ if (raiz && caixa && dadosEl) {
     modificada: "O trecho sumiu e o texto da sugestão não está no artigo: o autor mudou para outra coisa.",
   };
   const GUARDA = "revisaoLigada"; // sessionStorage: o hugo server recarrega a página quando o texto muda
+  const GUARDA_MINIMIZADA = "revisaoMinimizada"; // sessionStorage: a janela minimizada continua assim depois de recarregar
   const GUARDA_FILTROS = "revisaoFiltros"; // sessionStorage: os filtros sobrevivem ao recarregamento
 
   /** Os pedaços de texto do artigo, na ordem, e o texto todo (é nele que o trecho é procurado). */
@@ -122,6 +124,8 @@ if (raiz && caixa && dadosEl) {
     const aviso = li.querySelector(".rev-aviso");
     aviso.hidden = situacao === "aberta";
     aviso.textContent = AVISOS[situacao] ?? "";
+    const conclusao = li.querySelector(".rev-conclusao"); // a avaliação da skill só vale enquanto o autor tiver mudado para outra coisa
+    if (conclusao) conclusao.hidden = situacao !== "modificada";
     return situacao;
   }
 
@@ -133,6 +137,18 @@ if (raiz && caixa && dadosEl) {
   function destacar(el) {
     document.querySelectorAll(".rev-foco").forEach((x) => x.classList.remove("rev-foco"));
     el.classList.add("rev-foco");
+  }
+
+  const minimizar = painel.querySelector(".rev-minimizar");
+
+  function minimizada(sim) {
+    if (sim) painel.dataset.minimizado = "true";
+    else delete painel.dataset.minimizado;
+    minimizar.setAttribute("aria-expanded", String(!sim));
+    minimizar.setAttribute("aria-label", sim ? "Restaurar a janela" : "Minimizar a janela");
+    minimizar.title = minimizar.getAttribute("aria-label");
+    if (sim) sessionStorage.setItem(GUARDA_MINIMIZADA, "1");
+    else sessionStorage.removeItem(GUARDA_MINIMIZADA);
   }
 
   function ligar() {
@@ -154,7 +170,12 @@ if (raiz && caixa && dadosEl) {
   // ---- ligações com a tela ----
   atualizarContagens(dados.sugestoes.map(atualizarItem));
 
-  painel.querySelector(".rev-fechar").addEventListener("click", desligar);
+  painel.querySelector(".rev-fechar").addEventListener("click", () => {
+    minimizada(false); // ao ligar de novo a janela volta inteira
+    desligar();
+  });
+  minimizar.addEventListener("click", () => minimizada(!painel.dataset.minimizado));
+  if (sessionStorage.getItem(GUARDA_MINIMIZADA)) minimizada(true);
   for (const b of botoesSituacao) {
     b.addEventListener("click", () => {
       const x = b.dataset.situacao;

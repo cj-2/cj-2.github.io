@@ -12,7 +12,9 @@
         "veredito": "ajustada",
         "comentario": "Mantive a crase e tirei a vírgula.",
         "original": "Eu fui, à loja"
-      }
+      },
+      "situacao": "aberta",
+      "avaliada_em": "2026-11-03T10:00:00-03:00"
     },
     {
       "id": "s2",
@@ -24,7 +26,9 @@
       "conferencia": {
         "veredito": "duvidosa",
         "comentario": "Pode ser a voz do autor."
-      }
+      },
+      "situacao": "aberta",
+      "avaliada_em": "2026-11-03T10:00:00-03:00"
     },
     {
       "id": "s3",
@@ -35,7 +39,9 @@
       "conferencia": {
         "veredito": "confirmada",
         "comentario": ""
-      }
+      },
+      "situacao": "aberta",
+      "avaliada_em": "2026-11-03T10:00:00-03:00"
     },
     {
       "id": "s4",
@@ -43,7 +49,9 @@
       "sugestao": "bananas",
       "tipo": "concordância",
       "ocorrencia": 2,
-      "criada_em": "2026-11-02T10:00:00-03:00"
+      "criada_em": "2026-11-02T10:00:00-03:00",
+      "situacao": "aberta",
+      "avaliada_em": "2026-11-03T10:00:00-03:00"
     },
     {
       "id": "s5",
@@ -51,8 +59,9 @@
       "sugestao": "frase corrigida",
       "tipo": "digitação",
       "motivo": "o autor aplicou",
-      "status": "aplicada",
-      "criada_em": "2026-10-30T09:00:00-03:00"
+      "criada_em": "2026-10-30T09:00:00-03:00",
+      "situacao": "aceita",
+      "avaliada_em": "2026-11-03T10:00:00-03:00"
     },
     {
       "id": "s6",
@@ -60,14 +69,27 @@
       "sugestao": "pães frescos",
       "tipo": "concordância",
       "motivo": "o autor preferiu manter",
-      "status": "descartada",
-      "criada_em": "2026-10-30T09:00:00-03:00"
+      "criada_em": "2026-10-30T09:00:00-03:00",
+      "situacao": "modificada",
+      "avaliada_em": "2026-11-03T10:00:00-03:00",
+      "conclusao": {
+        "resultado": "resolvida",
+        "comentario": "A nova frase ficou correta.",
+        "hash": "abc123"
+      }
     },
     {
       "id": "s7",
       "trecho": "um trecho que o autor reescreveu",
       "sugestao": "outro",
-      "criada_em": "2026-10-30T09:00:00-03:00"
+      "criada_em": "2026-10-30T09:00:00-03:00",
+      "situacao": "modificada",
+      "avaliada_em": "2026-11-03T10:00:00-03:00",
+      "conclusao": {
+        "resultado": "pendente",
+        "comentario": "Ainda falta a crase.",
+        "hash": "abc123"
+      }
     }
   ]
 }

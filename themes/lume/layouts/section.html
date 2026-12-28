@@ -4,5 +4,6 @@
     <h1>{{ .Title }}</h1>
     {{ .Content }}
   </header>
+  {{ if eq .Section "posts" }}{{ partial "revisao-lista.html" . }}{{ end }}
   {{ partial "post-list.html" .Pages }}
 {{ end }}
