@@ -16,13 +16,13 @@ build:
 
 # A corrida em círculos
 
-Um conceito interessante de se seguir ao desenvolver algum sistema é que partes diferentes do sistema não devam depender um das outras quando há a necessidade que ambas as partes tenham a liberdade de evoluírem sozinhas. Caso contrário, ambas as partes serão obrigadas a atualizem juntas.
+Um conceito interessante de se seguir ao desenvolver algum sistema é que partes diferentes do sistema não devam depender uma da outra quando há a necessidade que ambas as partes tenham a liberdade de evoluírem sozinhas. Caso contrário, ambas as partes serão obrigadas a se atualizarem juntas.
 
-Minha percepção é que uma das partes da minha vida está atualizando rápido de mais, e eu não estou conseguindo me atualizar tão rápido quando deveria...
+Minha percepção é que uma das partes da minha vida está atualizando rápido demais, e eu não estou conseguindo me atualizar tão rápido quanto deveria...
 
 O que eu nunca esperei, é que uma parte tão frágil de mim seria exposta tão rapidamente. Já que sempre tive falhas e lacunas de conhecimentos antes não tão ameaçados descaradamente.
 
-As ferramentas agora atualizam rápido de mais, criam sozinhas e na maior parte do tempo parecem não precisar mais de você. 
+As ferramentas agora atualizam rápido demais, criam sozinhas e na maior parte do tempo parecem não precisar mais de você. 
 
 É como se vende e como "funcionam" de forma satisfatória em boa parte das tarefas do dia a dia.
 
@@ -32,7 +32,7 @@ Minha dependência de que os projetos que trabalhava se desenvolvessem devagar o
 
 Que fato interessante da "nova realidade" não é mesmo? A dependência saiu do profissional competente para algo autônomo que custa a mensalidade de algumas centenas de reais.
 
-Isso me faz pensar, quem antes estava dependo do quê?
+Isso me faz pensar, quem antes estava dependendo do quê?
 
 ## Meu grande círculo quebrado
 
@@ -56,11 +56,11 @@ Nossos trabalhos sempre foram falhos e sempre existiram buracos que não consegu
 
 A desculpa não importa. Prazos, chefia, priorização de entregas… etc. 
 
-A santa bagunça é que guiava a maioria dos projetos... Hoje se organizar bem, nossos projetos já saem com uma arquitetura limpa, implementando testes automatizados e com CI/CD para publicação.
+A santa bagunça é que guiava a maioria dos projetos... Hoje, se organizar bem, nossos projetos já saem com uma arquitetura limpa, implementando testes automatizados e com CI/CD para publicação.
 
 É claro que quem irá conseguir fazer algo assim serão apenas as pessoas que já possuem certos conhecimentos da área. 
 
-Não é qualquer pessoa que vai tirar um sistema do zero até produção com extrema "delicadeza" aos detalhes importantes que fazem um sistema ser "bem" sustentando durante a sua vida útil.
+Não é qualquer pessoa que vai tirar um sistema do zero até produção com extrema "delicadeza" aos detalhes importantes que fazem um sistema ser "bem" sustentado durante a sua vida útil.
 
 Mas mesmo aqui entra uma parte que cutuca o nosso ego, uma boa parte dos desenvolvedores nunca trabalharam em sistemas tão organizados, ou se já trabalharam, tiveram dificuldades em mantê-los respeitando as boas práticas de organização e arquitetura, como hoje é possível com o uso de agentes.
 
@@ -70,15 +70,15 @@ Essa situação desconfortável me leva ao seguinte questionamento:
 
 O que me leva também ao próximo questionamento:
 
-> "Será que o meu medo de perder o "controle" dos processos é na verdade o medo não conseguir acompanha o que a ferramenta me traz?"
+> "Será que o meu medo de perder o "controle" dos processos é na verdade o medo de não conseguir acompanha o que a ferramenta me traz?"
 
-No início havia muito erros e depois começou a melhorar. Agora "usando direito" é possível cria sistemas sem saber a linguagem de programação por trás, o banco de dados e a biblioteca de componentes da interface do usuário.
+No início havia muitos erros e depois começou a melhorar. Agora "usando direito" é possível criar sistemas sem saber a linguagem de programação por trás, o banco de dados e a biblioteca de componentes da interface do usuário.
 
 Você estava preparado para isso? Eu com certeza não estava, e senti que tudo veio para cima de mim como uma avalanche!
 
 ## O que veio com a avalanche
 
-Enquanto há pessoas que não estão mais se importando em entender como as coisas funcionam por de trás dos panos, e às vezes até argumentem que não há mais necessidade de se fazer isso, eu mantenho uma opinião um pouco diferente.
+Enquanto há pessoas que não estão mais se importando em entender como as coisas funcionam por trás dos panos, e às vezes até argumentam que não há mais necessidade de se fazer isso, eu mantenho uma opinião um pouco diferente.
 
 Em vez de "estudar menos" para fazer algo, eu sou da opinião de que para ser possível manter todo tipo de sistema, de atrocidades até os mais sofisticados, teremos que estudar muito mais.
 
@@ -92,19 +92,18 @@ Antes era um pouco mais fácil e aprendíamos com o tempo, subíamos de cargo e 
 
 Não está sendo mais assim e nem deve mudar tão cedo. 
 
-Há cada dia aumenta a quantidade de código que revisamos e é cada vez mais comum ser necessário revisarmos códigos que fazem coisas que nunca implementamos na mão.
+A cada dia aumenta a quantidade de código que revisamos e é cada vez mais comum ser necessário revisarmos códigos que fazem coisas que nunca implementamos na mão.
 
 A não ser que joguemos toda essa responsabilidade também para os agentes, em projetos que há necessidade de ter "segurança do código" a régua só aumenta.
 
 Antes de concluir o texto, eu não posso negar que em certos projetos a qualidade de código aumentou e as entregas foram feitas de forma mais ágil. 
 
-É de se esperar que boas ferramentas em boas mãos consigam fazer "milagres", mas negar que a quantidade de tópicos que precisamos entender só aumenta a medida que os projetos evoluem é mentir para si mesmo.
+É de se esperar que boas ferramentas em boas mãos consigam fazer "milagres", mas negar que a quantidade de tópicos que precisamos entender só aumenta à medida que os projetos evoluem é mentir para si mesmo.
 
 ## Notas finais
 
-Esse texto não tem a intensão de te convencer a pensar o mesmo que eu, o objetivo talvez beire ao oposto. 
+Esse texto não tem a intenção de te convencer a pensar o mesmo que eu, o objetivo talvez beire ao oposto. 
 
-Tentei transmitir algo que estou sentido em relação a minha vida, e entendo que quem está lendo provavelmente possui uma interpretação diferente da realidade.
+Tentei transmitir algo que estou sentindo em relação à minha vida, e entendo que quem está lendo provavelmente possui uma interpretação diferente da realidade.
 
-Então fique a vontade para deixar sua opinião! Ficarei muito feliz em saber como pensa.
-
+Então fique à vontade para deixar sua opinião! Ficarei muito feliz em saber como pensa.
