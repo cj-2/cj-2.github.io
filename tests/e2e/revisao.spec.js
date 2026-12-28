@@ -366,3 +366,41 @@ test("o ícone de minimizar e o de copiar seguem o estilo da interface (sem raio
     }
   }
 });
+
+// ---- As duas janelas (revisão do post e lista de revisões dos posts) não disputam o mesmo espaço ----
+test("em tela larga a lista de revisões dos posts abre ao lado da janela do post, sem cobri-la", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  await botaoLista(page).click();
+  const a = await painel(page).boundingBox();
+  const b = await painelLista(page).boundingBox();
+  expect(a.x + a.width).toBeLessThanOrEqual(b.x); // lado a lado
+  await expect(painelLista(page)).toBeInViewport({ ratio: 1 });
+});
+
+test("a lista encosta na janela do post quando ela é minimizada (sem sobrar buraco nem sobrepor)", async ({ page }) => {
+  await page.goto(POST);
+  await botao(page).click();
+  await botaoLista(page).click();
+  await minimizar(page).click();
+  const a = await painel(page).boundingBox();
+  const b = await painelLista(page).boundingBox();
+  expect(b.x).toBeGreaterThanOrEqual(a.x + a.width);
+  expect(b.x - (a.x + a.width)).toBeLessThan(30);
+});
+
+test("sozinha, a lista fica no canto, como sempre", async ({ page }) => {
+  await page.goto(POST);
+  await botaoLista(page).click();
+  expect((await painelLista(page).boundingBox()).x).toBeLessThan(20);
+});
+
+test("em tela estreita a janela do post fica por cima da lista (a que o autor está usando)", async ({ page }) => {
+  await page.setViewportSize({ width: 700, height: 800 });
+  await page.goto(POST);
+  await botaoLista(page).click();
+  await botao(page).click();
+  const a = await painel(page).boundingBox();
+  const noTopo = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest("#revisao-painel") !== null, [a.x + a.width / 2, a.y + 20]);
+  expect(noTopo).toBe(true);
+});

@@ -1120,7 +1120,14 @@ a.externo::after {
 .rev-painel[data-minimizado="true"] { width: min(20rem, calc(100vw - 1.5rem)); overflow-y: visible; }
 .rev-painel[data-minimizado="true"] .rev-corpo, .rev-painel[data-minimizado="true"] .rev-so-dev { display: none; }
 .rev-painel[data-minimizado="true"] .rev-resumo { margin: 0; }
-.rev-painel-lista { z-index: 21; }
+/* Duas janelas, dois assuntos: a da revisão do post (a que está em uso) e a lista de revisões dos posts.
+   Em tela larga a lista abre AO LADO da janela do post (encostada nela, mesmo minimizada); em tela estreita não
+   há espaço, então a janela do post fica por cima e a lista volta quando ela é minimizada ou fechada. */
+.rev-painel-lista { z-index: 19; }
+@media (min-width: 900px) {
+  body:has(#revisao-painel:not([hidden])) .rev-painel-lista { left: calc(0.75rem + min(26rem, 100vw - 1.5rem) + 0.75rem); }
+  body:has(#revisao-painel[data-minimizado="true"]) .rev-painel-lista { left: calc(0.75rem + min(20rem, 100vw - 1.5rem) + 0.75rem); }
+}
 .rev-painel[hidden] { display: none; }
 .rev-resumo { margin: 0 0 0.5rem; }
 .rev-so-dev { color: var(--muted); font-size: 0.8rem; }

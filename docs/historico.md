@@ -20,6 +20,11 @@ abrir a lista de posts para ver as pendências. Sobre o "minimizar não funciona
 HTML novo, porque o `hugo server` serve o JS sem nome com hash. Com `fingerprint` o endereço muda quando o
 arquivo muda.
 
+**Ajuste depois:** as duas janelas (a do post e a lista de revisões) abriam no mesmo canto e a lista cobria a do
+post. Agora, em tela larga, a lista abre ao lado (`body:has(#revisao-painel:not([hidden]))` empurra a lista
+para a direita); em tela estreita a do post fica por cima. Lição: duas janelas `position: fixed` no mesmo
+canto sempre disputam; decida a posição de cada uma junto, não uma de cada vez.
+
 **O que dá para aprender:** num tema com vários estilos, um componente novo só está pronto quando aparece
 nos grupos de seletores de **cada** estilo (e nos testes). Reaproveitar uma classe existente (`.controles`)
 dá o visual certo de graça. E recurso estático sem hash no nome pode ficar velho no navegador.

@@ -50,7 +50,9 @@ intocável: o agente só sugere.
    link para o post e a data da última avaliação. Esses números **não são calculados na hora**: vêm do
    que a skill `/revisar` gravou na última vez que avaliou o post (veja "Avaliação conclusiva" abaixo),
    porque o Hugo, ao montar a página, não tem como olhar o texto de cada post como o navegador faz. As
-   janelas ficam acima do menu, sem cobri-lo.
+   janelas ficam acima do menu, sem cobri-lo. Se a janela do post também estiver aberta, em tela larga (a partir
+   de 900px) a lista abre **ao lado** dela (CSS com `:has()`, encostando mesmo quando a do post é minimizada);
+   em tela estreita a janela do post fica por cima, e a lista reaparece ao minimizá-la ou fechá-la.
 7. **No site publicado nada disso existe**: nem os botões, nem as listas, nem o arquivo.
 
 O modo de revisão **não altera o texto do post** e **a tela não grava nada**: quem corrige é o dono, no
