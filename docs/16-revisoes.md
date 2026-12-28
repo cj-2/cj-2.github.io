@@ -44,12 +44,27 @@ intocável: o agente só sugere.
    nova usam só a cor de destaque. O resto fica recolhido num **Detalhes** (`<details>`, fechado de início): o comentário da segunda
    leitura, a sugestão original do primeiro agente, o comentário da avaliação, a explicação da situação e as
    datas (criada, avaliada, ocorrência). Nada é descartado, só dobrado.
-6. A janela tem **filtros**: botões de situação (**Abertas**, **Aceitas**, **Modificadas pelo autor**,
-   ligados/desligados) e um seletor de **tipo** (os tipos que existem no arquivo, mais "Sem tipo"). O
-   filtro vale para a lista **e para as marcas no texto** (filtrar por `crase` deixa só as marcas de
-   crase). O resumo do topo continua contando todas ("4 abertas, 1 aceita, 2 modificadas pelo autor").
-   "Limpar filtros" aparece quando algo está filtrado, e os filtros sobrevivem ao recarregamento da
-   página (`sessionStorage`).
+6. A janela tem **filtros**, em três partes. O resumo do topo ("5 a corrigir (1 pendente) · 1 você corrigiu ·
+   1 você reescreveu") conta por estado e cada parte é clicável (aplica o filtro, mesmo com a janela minimizada).
+   - **Estado** (escolha única, com a contagem em cada botão): o estado junta a *situação* (calculada pelo texto)
+     com a *conclusão* da skill nas modificadas.
+
+     | Estado | Quando |
+     |---|---|
+     | **A corrigir** | aberta (trecho ainda no texto), ou modificada que a skill concluiu `pendente` |
+     | **Você corrigiu** | o trecho sumiu e o texto da sugestão apareceu (você escreveu **como sugerido**) |
+     | **Você reescreveu** | o trecho sumiu, escreveu **de outro jeito** e a skill concluiu `resolvida` |
+     | **A conferir** | você mexeu, mas a skill `/revisar` ainda não avaliou |
+     | **Todas** | tudo (padrão) |
+   - **Segunda leitura** (só aparece se alguma sugestão passou por ela): `Confirmada`, `Ajustada`, `Duvidosa`,
+     `Nova`, com a contagem. Clicar de novo desmarca. Duvidosa e Nova têm a borda de destaque (pedem atenção).
+     Combina com o estado (ex.: "A corrigir" + "Duvidosa").
+   - **Tipo**: o seletor, como antes.
+
+   O filtro vale para a lista **e para as marcas no texto**. "Limpar filtros" aparece quando algo está filtrado,
+   e os filtros sobrevivem ao recarregamento (`sessionStorage`). O formato do `revisoes.json` não mudou: tudo
+   isso sai de `situacao`, `conclusao` e `conferencia`, que já existiam. A lógica está em `logica.js`
+   (`estadoDaSugestao`, `passaNoFiltro`...), testada em `tests/unit`.
 7. **Menu administrativo flutuante** (canto de baixo à esquerda, em **todas** as páginas do `hugo server`, sem
    precisar ir à lista de posts): uma barra pequena, igual à barra de controles de aparência, com o botão
    **Revisões dos posts** (o número no canto é o total de correções a fazer). Ele abre uma janela com, para

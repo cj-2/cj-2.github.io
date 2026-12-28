@@ -5,6 +5,23 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-28 — Filtros por estado: quem agiu e como ficou
+
+**O quê:** o filtro "Abertas / Aceitas / Modificadas pelo autor" foi trocado por **estados** de escolha única:
+**A corrigir**, **Você corrigiu** (escreveu como sugerido), **Você reescreveu** (de outro jeito, e a skill achou
+que resolveu), **A conferir** (a skill ainda não avaliou) e **Todas**. Ganhou também um filtro de **segunda
+leitura** (Confirmada, Ajustada, Duvidosa, Nova), que só aparece quando existe, e o resumo do topo ficou
+clicável. O selo de cada sugestão usa os mesmos nomes. O formato do `revisoes.json` não mudou.
+
+**Por quê:** "Aceitas" misturava o que o autor corrigiu como a IA sugeriu com o que a IA concluiu, e "a corrigir"
+(o número que importa) estava espalhado por dois botões.
+
+**O que dá para aprender:** dois eixos diferentes (a situação, que vem do texto, e a conclusão, que vem da skill)
+viram um só vocabulário para quem usa a tela. A regra fica numa função pura (`estadoDaSugestao`), testada sem
+navegador; a tela só liga os botões a ela.
+
+---
+
 ## 2026-12-28 — Detalhes de cada sugestão, sem poluir a lista
 
 **O quê:** a segunda leitura e a avaliação da skill agora aparecem como **selinhos** na linha de cima de cada

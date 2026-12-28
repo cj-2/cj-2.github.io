@@ -44,13 +44,35 @@ test("cada sugestão mostra o trecho, a sugestão, o tipo e o motivo", () => {
   assert.match(html, /ir a \+ a loja/);
 });
 
-test("o painel traz os três filtros de situação, ligados de início; a contagem fica por conta do revisao.js", () => {
+test("o painel traz o filtro de estado (escolha única, 'Todas' marcada de início); a contagem fica por conta do revisao.js", () => {
   const html = lerPagina(dev, POST);
-  for (const [situacao, nome] of [["aberta", "Abertas"], ["aceita", "Aceitas"], ["modificada", "Modificadas pelo autor"]]) {
-    assert.match(html, new RegExp(`<button[^>]*class="rev-filtro"[^>]*data-situacao="${situacao}"[^>]*aria-pressed="true"[^>]*>${nome}</button>`));
+  for (const [estado, nome, marcado] of [["todas", "Todas", true], ["a-corrigir", "A corrigir", false], ["voce-corrigiu", "Você corrigiu", false], ["voce-reescreveu", "Você reescreveu", false], ["a-conferir", "A conferir", false]]) {
+    assert.match(html, new RegExp(`<button[^>]*class="rev-filtro"[^>]*data-estado="${estado}"[^>]*aria-pressed="${marcado}"[^>]*>\\s*${nome}\\s*<span class="rev-n"></span>`));
   }
   assert.match(html, /<span class="rev-contagens"><\/span>/);
-  assert.doesNotMatch(html, /Trecho sumiu|rev-acao|rev-servidor|data-servidor/);
+  assert.doesNotMatch(html, /data-situacao="(aberta|aceita|modificada)"[^>]*aria-pressed|Trecho sumiu|rev-acao|rev-servidor|data-servidor/);
+});
+
+test("o filtro de segunda leitura só existe quando alguma sugestão passou por ela, e destaca duvidosa e nova", () => {
+  const html = lerPagina(dev, POST);
+  for (const v of ["confirmada", "ajustada", "duvidosa", "nova"]) {
+    assert.match(html, new RegExp(`<button[^>]*class="rev-filtro"[^>]*data-veredito="${v}"[^>]*aria-pressed="false"`), v);
+  }
+  assert.match(html, /data-veredito="duvidosa"[^>]*data-atencao="true"/);
+  assert.match(html, /data-veredito="nova"[^>]*data-atencao="true"/);
+  assert.doesNotMatch(html, /data-veredito="confirmada"[^>]*data-atencao/);
+  const d = criarSite((raiz) => {
+    const arq = path.join(raiz, "content/posts/com-revisao/revisoes.json");
+    const j = JSON.parse(fs.readFileSync(arq, "utf8"));
+    for (const s of j.sugestoes) delete s.conferencia;
+    fs.writeFileSync(arq, JSON.stringify(j));
+  });
+  try {
+    const { saida } = construir(d, ["--environment", "development"]);
+    assert.doesNotMatch(lerPagina(saida, POST), /rev-filtros-ia|data-veredito="duvidosa"[^>]*aria-pressed/);
+  } finally {
+    limpar(d);
+  }
 });
 
 test("os dados vão no HTML como JSON para o revisao.js marcar o texto", () => {
