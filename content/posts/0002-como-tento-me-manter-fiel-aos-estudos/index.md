@@ -21,7 +21,7 @@ Para mim, o que também veio com esse lado positivo foi uma sensação de que al
 
 Isso não era totalmente verdade, apesar da simplicidade dos códigos, afirmar uma compreensão mais profunda dos seus funcionamentos sem testes sempre pecou um pouco com a verdade. 
 
-Agora o jogo mudou e a necessidade de testes se tornou ainda maior, considerando o uso de IA constante nos projetos, é praticamente obrigatório ter uma suíte de teste "parruda" entre nós, o que pode desencorajar alterações simples na mão, já que obriga aos programadores que mexerem nos códigos (aquelas alterações simples que a gente sempre fez) que são já mantido por agentes revisarem e corrigirem dezenas de testes, e de quebra ainda terem a chance real de travar algum CI/CD no caminho. 
+Agora o jogo mudou e a necessidade de testes se tornou ainda maior, considerando o uso de IA constante nos projetos, é praticamente obrigatório ter uma suíte de testes "parruda" entre nós, o que pode desencorajar alterações simples na mão, já que obriga os programadores que mexerem nos códigos (aquelas alterações simples que a gente sempre fez) que já são mantidos por agentes a revisarem e corrigirem dezenas de testes, e de quebra ainda terem a chance real de travar algum CI/CD no caminho. 
 
 Se pensar bem, isso não é tão ruim, certo? Temos mais testes, mais "segurança", mas o outro lado da moeda é que isso faz a dependência em sempre utilizar IA aumentar a cada evolução de um projeto.
 
@@ -31,7 +31,7 @@ Porém, contrariando um pouco o novo "jeito certo de fazer as coisas", sem nadar
 
 > _O que posso fazer para não ficar tão dependente de todos esses novos processos?_
 
-Não consegui até agora encontrar uma resposta simples, mas suspeito que uma alternativa seja usar a mesma tática dos treinamentos dos agentes e tentar "roubar um pouco processo" o conhecimento que importa.
+Não consegui até agora encontrar uma resposta simples, mas suspeito que uma alternativa seja usar a mesma tática dos treinamentos dos agentes e tentar "roubar um pouco do processo" o conhecimento que importa.
 
 ## Roubando o ladrão
 
@@ -39,7 +39,7 @@ Aproveitando das assinaturas comuns com _tokens_ quase de graça que temos dispo
 
 Construir algo em uma "área diferente" forçava em certos contextos absorver muitos _conhecimentos intermediários_ antes mesmo de começar a quebrar a cabeça tentando implementar a _primeira versão útil do novo programa_.
 
-Mas gerar por gerar não faz muita diferença para o conhecimento de quem está atrás da cadeira do computador, e de certa forma, com gerações passiva só criamos algo que _"funciona"_, mas acabamos não sabendo explicar com muita certeza o _"como funciona"_. 
+Mas gerar por gerar não faz muita diferença para o conhecimento de quem está atrás da cadeira do computador, e de certa forma, com gerações passivas só criamos algo que _"funciona"_, mas acabamos não sabendo explicar com muita certeza o _"como funciona"_. 
 
 Aqui pode acabar surgindo a opinião comum de algumas pessoas que simplesmente ==não ligam por que algo funciona ou não==, e não vou ser hipócrita, às vezes também sou assim, e seria hipócrita em dizer que me interesso em saber 100% das decisões que fizeram meu projeto funcionar. 
 

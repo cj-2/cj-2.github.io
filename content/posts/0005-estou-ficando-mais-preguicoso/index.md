@@ -18,17 +18,17 @@ build:
 
 Não sei se é algo comum em quem está utilizando IA todos os dias, mas estou ficando a cada dia mais preguiçoso.
 
-Está cada vez mais difícil ter ânimo para ler todo o texto que os agentes pedem uma avaliação, essa sensação é bem maior em projetos pessoais.
+Está cada vez mais difícil ter ânimo para ler todo o texto gerado pelos agentes, e essa sensação é bem maior em projetos pessoais.
 
 Tem momentos em que _"só quero que fique pronto"_ e o absurdo disso é que no passado para desenvolver os mesmos projetos que estou tocando hoje, os resultados de algumas horas levariam provavelmente alguns dias de desenvolvimento focado.
 
 Quanto mais "fácil", mais chato parece ficar.
 
-A empolgação que teria programando e aprendendo enquanto faço as coisas se converteram em poucas horas de revisão e tomadas de decisões adiantadas.
+As várias horas que passaria programando e aprendendo enquanto desenvolvia se transformaram em poucas horas de revisão e tomadas de decisões adiantadas.
 
 ## O _flow_ perdido
 
-Vou ser sincero aqui, em vários dos momentos em resolvi criar um novo projeto, minha motivação estava bem mais ligada em começar a programar em entrar no estado de _flow_ do que simplesmente ter o resultado pronto.
+Vou ser sincero aqui, em vários dos momentos em que resolvi criar um novo projeto, minha motivação estava bem mais ligada em começar a programar em e entrar no estado de _flow_ do que simplesmente ter o resultado pronto.
 
 O resultado pronto é apenas a _linha de chegada_ (não no sentido de nunca mais ter que corrigir ou desenvolver algo, isso dificilmente acontece). 
 
@@ -40,7 +40,7 @@ Há certos momentos que sim, até consigo experimentar uma sensação parecida, 
 
 Não vou dizer que é ruim, é uma padronização muito interessante e cria uma linha de evolução do projeto, uma linguagem de comunicação comum entre outras pessoas no projeto… Mas é chato, chatão!
 
-Minha tendência fora do trabalho é cada vez mais aceitar no eterno _"next next next..."_ depois que já foi criado a _spec_ (especificação) do que eu quero que seja desenvolvido. 
+Minha tendência fora do trabalho é cada vez mais aceitar no eterno _"next next next..."_ depois que já foi criada a _spec_ (especificação) do que eu quero que seja desenvolvido. 
 
 Em um projeto que já tem suas regras, _stack_ e padrões definidos, o resultado costuma ser até razoável sem muita "atenção aos detalhes".
 
@@ -50,6 +50,6 @@ Isso me dá um medo danado, só de imaginar que isso já deva estar acontecendo 
 
 ## A impaciência
 
-Já não sou uma pessoa muito paciente por natureza, mas a minha sensação é que a minha impaciência pelo _"resultado final"_, já que não exite mais a jornada interna, é cada vez maior.
+Já não sou uma pessoa muito paciente por natureza, mas a minha sensação é que a minha impaciência pelo _"resultado final"_, já que não existe mais a jornada interna, é cada vez maior.
 
-A impaciência e necessidade do "novo" que as redes sociais acabam causando em que usa com muita frequência traduzida no desenvolvimento de software.
+A impaciência e necessidade do "novo" que as redes sociais acabam causando em quem usa com muita frequência traduzida no desenvolvimento de software.

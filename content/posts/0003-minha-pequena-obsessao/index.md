@@ -29,11 +29,11 @@ Uma puta sorte, vou te dizer. Mas era uma realidade da época, foi um pouco depo
 
 Olhando para trás, eu fico satisfeito de ter tido a experiência de ter trabalhado como programador na perspectiva mais antiga, no estilo mecânico e escritor de código. Era o que o mercado precisava naquele momento e eu conseguia entregar.
 
-Outro detalhe importante é que sempre fui muito curioso (um pouco preguiçoso) e continuei estudando a medida que passava os anos, corri atrás de concluir um curso superior e consegui chegar até aqui. De certa forma, acredito que foi isso que me salvou, e nesse momento que escrevo o texto, ainda estou empregado. 
+Outro detalhe importante é que sempre fui muito curioso (um pouco preguiçoso) e continuei estudando à medida que passavam os anos, corri atrás de concluir um curso superior e consegui chegar até aqui. De certa forma, acredito que foi isso que me salvou, e nesse momento que escrevo o texto, ainda estou empregado. 
 
 ## O que andava junto
 
-Embalado com minha obsessão (você pode chamar de hiperfoco caso ache que obsessão é uma palavra muito forte) veio também uma necessidade pulsante de visualizar meu progresso, e para conseguir fazer isso, me agarrei a uma forma de mensurar meu tempo, indo de um caderninho que registrava quantos _Pomodoros_ fiz em no dia a dia, até extensões de navegador e editor de códigos que me vigiava 100% do tempo.
+Embalado com minha obsessão (você pode chamar de hiperfoco caso ache que obsessão é uma palavra muito forte) veio também a necessidade de visualizar meu progresso, e para conseguir fazer isso, me agarrei a uma forma de mensurar meu tempo, indo de um caderninho que registrava quantos _Pomodoros_ fiz no dia a dia, até extensões de navegador e editor de códigos que me vigiavam 100% do tempo.
 
 Se não me esquecer, irei anexar aqui uma foto desse caderninho!
 
@@ -49,19 +49,19 @@ Tá aí, meu caderninho.
 
 Todo o tempo que passava programando me deixava empolgado e mais focado em continuar "pontuando" em meus métodos de registrar progresso.
 
-A medida que fui melhorando minhas habilidades de desenvolvedor, até cheguei a criar alguns projetos que envolviam cronômetros, painéis gráficos e tabelas, tudo para conseguir visualizar meu esforço. 
+À medida que fui melhorando minhas habilidades de desenvolvedor, até cheguei a criar alguns projetos que envolviam cronômetros, painéis gráficos e tabelas, tudo para conseguir visualizar meu esforço. 
 
 Nesse caminho houve um projeto que acabou se destacando mais e estou preparando alguns textos para falar sobre sua importância durante minha carreira.
 
-Essa obsessão acabou se tornando algo impactante durante um período da minha vida, e até fez sentido por um tempo, mas em algum momento acabou parando e fazer sentido.
+Essa obsessão acabou se tornando algo impactante durante um período da minha vida, e até fez sentido por um tempo, mas em algum momento acabou parando de fazer sentido.
 
 Algo parecido já havia acontecido antes, em menor escala, já que bem antes de tentar ganhar a vida na área de tecnologia, em uma de minhas tentativas sem sucesso de me manter focado nos estudos e passar em uma faculdade (não aconteceu naquela época), já vinha utilizando a técnica do _Pomodoro_ ao meu favor.
 
 Presumo que caso a pessoa que está lendo esse texto já tenha procurado técnicas de estudo para se manter focado deva saber do que se trata a técnica do _Pomodoro_, mas caso não saiba, não tem problema, nesse [link aqui](https://pt.wikipedia.org/wiki/T%C3%A9cnica_pomodoro) do _Wikipedia_ tem uma explicação melhor do que eu poderia dar.
 
-É engraçado, e um pouco louco pensar sobre isso, já que essa tentativa de trancafiar o meu tempo gasto em atividades produtivas é algo que vem me acompanhando a um bom tempo, muito antes de começar a me aventurar na arte dos computadores.
+É engraçado, e um pouco louco pensar sobre isso, já que essa tentativa de trancafiar o meu tempo gasto em atividades produtivas é algo que vem me acompanhando há um bom tempo, muito antes de começar a me aventurar na arte dos computadores.
 
-Posso dizer também que essa obsessão tenha berado à um gerenciamento tóxico de mim mesmo.
+Posso dizer também que essa obsessão tenha beirado um gerenciamento tóxico de mim mesmo.
 
 ## Meu micro gerenciamento
 
@@ -71,7 +71,7 @@ A ferramenta se trata do [WakaTime](https://wakatime.com/), que acompanhado de e
 
 Meu progresso era registrado nesse perfil: [\@caarlos](https://wakatime.com/@caarlos). Os _status_ do último ano estão todos zerados, já que em algum momento simplesmente parei de utilizar já que não fazia mais questão.
 
-O engraçado é que, conversando com alguns colegas de trabalhado sobre o site, descobri que algumas profissionais possuem uma péssima memória dessa ferramenta, já que em algumas empresas já foi utilizada para fazer micro gestão dos funcionários... 
+O engraçado é que, conversando com alguns colegas de trabalho sobre o site, descobri que algumas profissionais possuem uma péssima memória dessa ferramenta, já que em algumas empresas já foi utilizada para fazer micro gestão dos funcionários... 
 
 Irei incluir um _print_ da minha página, pois não sei quanto tempo essa ferramenta deve ficar de pé:
 
@@ -101,6 +101,6 @@ Como eu fiz isso deve render um tutorial, estou desenvolvendo também uma ferram
 
 ## O "quase" desapego
 
-Essa obsessão ainda não acabou, de certa forma só ficou um pouco mais saudável, a minha primeira ferramenta de estudos que também tinha o papel de registrar meu tempo morreu e voltou e agora com o auxilio das novas ferramentas eu consegui extender para uma ferramenta bem mais útil que consuia fazer com meu tempo curto no passado.
+Essa obsessão ainda não acabou, de certa forma só ficou um pouco mais saudável, a minha primeira ferramenta de estudos que também tinha o papel de registrar meu tempo morreu e voltou e agora com o auxílio das novas ferramentas eu consegui estender para uma ferramenta bem mais útil que conseguia fazer com meu tempo curto no passado.
 
 <!-- Continuar texto aqui. -->

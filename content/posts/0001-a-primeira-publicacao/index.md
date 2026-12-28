@@ -23,9 +23,9 @@ Mas sem perder tempo com um amontoado de palavras, posso dizer que estou naquela
 
 Há quem possa pensar que escrever na era da IA é uma perda de tempo, e que ninguém terá o interesse e paciência de ler o que uma pessoa qualquer está escrevendo em um pequeno blog... Mas isso não é o mais importante no final, certo? 
 
-Considero esse tipo de exercício um desafio pessoal, não pretendo utilizar do meu tempo finito na terra apenas procurando o agrado alheio. 
+Considero esse tipo de exercício um desafio pessoal, não pretendo utilizar o meu tempo finito na terra apenas procurando o agrado alheio. 
 
-Eu te entendo, é difícil decidir o que consumir hoje em dia, e talvez o que eu escreva aqui não vá lhe agradar como espera… Mas não desista de ler algum texto, caso tenha o real interesse de ler, sugiro que procure outro blog que agrade seus interesses pessoais, sem grilo. 
+Eu te entendo, é difícil decidir o que consumir hoje em dia, e talvez o que eu escreva aqui não vá lhe agradar como espera… Mas não desista de ler algum texto! Caso tenha o real interesse de ler, sugiro que procure outro blog que agrade seus interesses pessoais, sem grilo. 
 
 No último caso, escrevam vocês mesmos o que quiserem ler... 
 
