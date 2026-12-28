@@ -1,5 +1,6 @@
 {
-  "versao": 1,
+  "versao": 2,
+  "revisado_hash": "91adf4243900",
   "sugestoes": [
     {
       "id": "s1",
@@ -7,13 +8,13 @@
       "sugestao": "me acompanha há um bom tempo",
       "motivo": "'há' indica tempo decorrido",
       "tipo": "ortografia",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:34-03:00",
-      "situacao": "aceita",
-      "avaliada_em": "2026-12-28T11:59:25-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s2",
@@ -21,18 +22,16 @@
       "sugestao": "Depois que esse projeto foi derrubado, o desenvolvimento acabou morrendo",
       "motivo": "regência de 'depois que'; vírgula depois de 'derrubado' ajuda a leitura",
       "tipo": "regência",
-      "conferencia": {
-        "veredito": "ajustada",
-        "comentario": "Acrescentei a vírgula depois de 'derrubado'. Se preferir só a troca, 'Depois que esse projeto foi derrubado o desenvolvimento' já está correto.",
-        "original": "Depois que esse projeto foi derrubado o desenvolvimento acabou morrendo"
+      "validacao": {
+        "decisao": "alterada",
+        "nota": "Acrescentei a vírgula depois de 'derrubado'. Se preferir só a troca, 'Depois que esse projeto foi derrubado o desenvolvimento' já está correto. Proposta original do primeiro agente: \"Depois que esse projeto foi derrubado o desenvolvimento acabou morrendo\".",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:34-03:00",
-      "situacao": "modificada",
-      "avaliada_em": "2026-12-28T11:59:25-03:00",
-      "conclusao": {
-        "resultado": "resolvida",
-        "comentario": "A vírgula foi posta. Ficou \"Depois de que\", que a norma mais formal evita, mas é comum e é voz do autor.",
-        "hash": "d56496cce45b"
+      "status": "resolvida",
+      "status_em": "2026-12-28",
+      "reavaliacao": {
+        "nota": "A vírgula foi posta. Ficou \"Depois de que\", que a norma mais formal evita, mas é comum e é voz do autor.",
+        "em": "2026-12-28"
       }
     },
     {
@@ -41,13 +40,13 @@
       "sugestao": "refatorando o sistema",
       "motivo": "palavra sobrando",
       "tipo": "digitação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:34-03:00",
-      "situacao": "aceita",
-      "avaliada_em": "2026-12-28T11:59:25-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s4",
@@ -55,18 +54,13 @@
       "sugestao": "reacender meu projeto",
       "motivo": "'ascender' significa subir; aqui é 'acender de novo'",
       "tipo": "ortografia",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": "O verbo 'ascender' tem outro sentido, então a correção é além da ortografia."
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "O verbo 'ascender' tem outro sentido, então a correção é além da ortografia.",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:34-03:00",
-      "situacao": "modificada",
-      "avaliada_em": "2026-12-28T11:59:25-03:00",
-      "conclusao": {
-        "resultado": "pendente",
-        "comentario": "Ainda está \"reascender\": o correto é \"reacender\" (acender de novo).",
-        "hash": "d56496cce45b"
-      }
+      "status": "aberta",
+      "status_em": null
     },
     {
       "id": "s5",
@@ -74,13 +68,13 @@
       "sugestao": "os agentes do Claude",
       "motivo": "concordância",
       "tipo": "concordância",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:34-03:00",
-      "situacao": "aceita",
-      "avaliada_em": "2026-12-28T11:59:25-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s6",
@@ -88,13 +82,13 @@
       "sugestao": "até que ponto dá para levar",
       "motivo": "'dá' é do verbo dar",
       "tipo": "acentuação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:34-03:00",
-      "situacao": "aceita",
-      "avaliada_em": "2026-12-28T11:59:25-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s7",
@@ -102,13 +96,13 @@
       "sugestao": "me ajudou a abrir a cabeça",
       "motivo": "regência",
       "tipo": "regência",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:34-03:00",
-      "situacao": "aceita",
-      "avaliada_em": "2026-12-28T11:59:25-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s8",
@@ -116,13 +110,13 @@
       "sugestao": "reescrever",
       "motivo": "sem hífen antes de 'e'",
       "tipo": "ortografia",
-      "conferencia": {
-        "veredito": "nova",
-        "comentario": "Mesmo padrão do 're-ascender'."
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Mesmo padrão do 're-ascender'.",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:34-03:00",
-      "situacao": "aceita",
-      "avaliada_em": "2026-12-28T11:59:25-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s9",
@@ -130,17 +124,16 @@
       "sugestao": "É claro, é minha própria ferramenta funcional, não é um produto fechado, mas a maior vantagem",
       "motivo": "pode ter faltado um 'não'; não sei o que você quis dizer",
       "tipo": "clareza",
-      "conferencia": {
-        "veredito": "nova",
-        "comentario": "Sem o 'não' a frase se contradiz, mas você pode ter querido dizer 'fechado' como acabado. Vale confirmar."
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Sem o 'não' a frase se contradiz, mas você pode ter querido dizer 'fechado' como acabado. Vale confirmar.",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:34-03:00",
-      "situacao": "modificada",
-      "avaliada_em": "2026-12-28T11:59:25-03:00",
-      "conclusao": {
-        "resultado": "resolvida",
-        "comentario": "A frase foi reescrita (\"além de criar uma ferramenta pessoal funcional...\") e o trecho truncado sumiu.",
-        "hash": "d56496cce45b"
+      "status": "resolvida",
+      "status_em": "2026-12-28",
+      "reavaliacao": {
+        "nota": "A frase foi reescrita (\"além de criar uma ferramenta pessoal funcional...\") e o trecho truncado sumiu.",
+        "em": "2026-12-28"
       }
     },
     {
@@ -149,33 +142,13 @@
       "sugestao": "rendeu algumas boas horas",
       "motivo": "'rendeu bem algumas horas' soa truncado",
       "tipo": "clareza",
-      "conferencia": {
-        "veredito": "duvidosa",
-        "comentario": "Primeiro agente: pode ser a voz do autor; só dúvida de leitura."
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "Primeiro agente: pode ser a voz do autor; só dúvida de leitura.",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:34-03:00",
-      "situacao": "aceita",
-      "avaliada_em": "2026-12-28T11:59:25-03:00"
-    }
-  ],
-  "rodadas": [
-    {
-      "em": "2026-12-26T17:42:34-03:00",
-      "hash": "91adf4243900",
-      "resumo": "Erros de regência e digitação; uma frase pode ter perdido o 'não'.",
-      "segunda_leitura": true,
-      "ids": [
-        "s1",
-        "s2",
-        "s3",
-        "s4",
-        "s5",
-        "s6",
-        "s7",
-        "s8",
-        "s9",
-        "s10"
-      ]
+      "status": "aceita",
+      "status_em": "2026-12-28"
     }
   ]
 }

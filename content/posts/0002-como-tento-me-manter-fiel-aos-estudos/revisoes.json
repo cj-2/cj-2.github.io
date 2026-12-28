@@ -1,5 +1,6 @@
 {
-  "versao": 1,
+  "versao": 2,
+  "revisado_hash": "cad4ae82afdb",
   "sugestoes": [
     {
       "id": "s1",
@@ -7,14 +8,13 @@
       "sugestao": "que já são mantidos por agentes a revisarem",
       "motivo": "concordância e ordem de 'já são mantidos'",
       "tipo": "concordância",
-      "conferencia": {
-        "veredito": "ajustada",
-        "comentario": "Acrescentei o 'a' antes de 'revisarem' (obriga ... a revisarem).",
-        "original": "que já são mantidos por agentes revisarem"
+      "validacao": {
+        "decisao": "alterada",
+        "nota": "Acrescentei o 'a' antes de 'revisarem' (obriga ... a revisarem). Proposta original do primeiro agente: \"que já são mantidos por agentes revisarem\".",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:32-03:00",
-      "situacao": "aceita",
-      "avaliada_em": "2026-12-28T11:59:23-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s2",
@@ -22,13 +22,13 @@
       "sugestao": "obriga os programadores que mexerem",
       "motivo": "obrigar pede objeto direto",
       "tipo": "regência",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:32-03:00",
-      "situacao": "aceita",
-      "avaliada_em": "2026-12-28T11:59:23-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s3",
@@ -36,13 +36,13 @@
       "sugestao": "Isso não era totalmente verdade: apesar da simplicidade dos códigos, afirmar",
       "motivo": "duas orações ligadas só por vírgula",
       "tipo": "pontuação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:32-03:00",
-      "situacao": "aberta",
-      "avaliada_em": "2026-12-28T11:59:23-03:00"
+      "status": "aberta",
+      "status_em": null
     },
     {
       "id": "s4",
@@ -50,13 +50,13 @@
       "sugestao": "roubar um pouco do processo",
       "motivo": "falta a preposição",
       "tipo": "digitação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:32-03:00",
-      "situacao": "aceita",
-      "avaliada_em": "2026-12-28T11:59:23-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s5",
@@ -64,13 +64,13 @@
       "sugestao": "com gerações passivas só criamos",
       "motivo": "concordância",
       "tipo": "concordância",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:32-03:00",
-      "situacao": "aceita",
-      "avaliada_em": "2026-12-28T11:59:23-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s6",
@@ -78,14 +78,13 @@
       "sugestao": "estou me referindo aqui a apenas",
       "motivo": "digitação; referir-se pede 'a', sem crase antes de 'apenas'",
       "tipo": "digitação",
-      "conferencia": {
-        "veredito": "ajustada",
-        "comentario": "'Referir-se' pede a preposição 'a'; mantive sem crase.",
-        "original": "estou me referindo aqui apenas"
+      "validacao": {
+        "decisao": "alterada",
+        "nota": "'Referir-se' pede a preposição 'a'; mantive sem crase. Proposta original do primeiro agente: \"estou me referindo aqui apenas\".",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:32-03:00",
-      "situacao": "aberta",
-      "avaliada_em": "2026-12-28T11:59:23-03:00"
+      "status": "aberta",
+      "status_em": null
     },
     {
       "id": "s7",
@@ -93,13 +92,13 @@
       "sugestao": "logo após ter feito",
       "motivo": "após + infinitivo dispensa 'de'",
       "tipo": "regência",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:32-03:00",
-      "situacao": "aberta",
-      "avaliada_em": "2026-12-28T11:59:23-03:00"
+      "status": "aberta",
+      "status_em": null
     },
     {
       "id": "s8",
@@ -107,13 +106,13 @@
       "sugestao": "concretizar esse pedido em alguma",
       "motivo": "digitação",
       "tipo": "digitação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:32-03:00",
-      "situacao": "aberta",
-      "avaliada_em": "2026-12-28T11:59:23-03:00"
+      "status": "aberta",
+      "status_em": null
     },
     {
       "id": "s9",
@@ -121,13 +120,13 @@
       "sugestao": "O lado bom disso tudo é que",
       "motivo": "vírgula entre sujeito e verbo",
       "tipo": "pontuação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:32-03:00",
-      "situacao": "aberta",
-      "avaliada_em": "2026-12-28T11:59:23-03:00"
+      "status": "aberta",
+      "status_em": null
     },
     {
       "id": "s10",
@@ -135,13 +134,13 @@
       "sugestao": "espécie de documentação pessoal",
       "motivo": "concordância",
       "tipo": "concordância",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:32-03:00",
-      "situacao": "aberta",
-      "avaliada_em": "2026-12-28T11:59:23-03:00"
+      "status": "aberta",
+      "status_em": null
     },
     {
       "id": "s11",
@@ -149,13 +148,13 @@
       "sugestao": "gerando o",
       "motivo": "construção truncada",
       "tipo": "clareza",
-      "conferencia": {
-        "veredito": "duvidosa",
-        "comentario": "Parece truncado, mas pode ser 'só gerando' ou 'ao gerar'. Vale conferir o que você quis dizer."
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "Parece truncado, mas pode ser 'só gerando' ou 'ao gerar'. Vale conferir o que você quis dizer.",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:32-03:00",
-      "situacao": "aberta",
-      "avaliada_em": "2026-12-28T11:59:23-03:00"
+      "status": "aberta",
+      "status_em": null
     },
     {
       "id": "s12",
@@ -163,13 +162,13 @@
       "sugestao": "pois à medida que avançamos",
       "motivo": "crase em 'à medida que'",
       "tipo": "crase",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:32-03:00",
-      "situacao": "aberta",
-      "avaliada_em": "2026-12-28T11:59:23-03:00"
+      "status": "aberta",
+      "status_em": null
     },
     {
       "id": "s13",
@@ -177,13 +176,13 @@
       "sugestao": "é bem provável que não esteja mesmo",
       "motivo": "regência",
       "tipo": "regência",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:32-03:00",
-      "situacao": "aberta",
-      "avaliada_em": "2026-12-28T11:59:23-03:00"
+      "status": "aberta",
+      "status_em": null
     },
     {
       "id": "s14",
@@ -191,13 +190,13 @@
       "sugestao": "que te ajudem a aprender",
       "motivo": "o sujeito (âncoras e artefatos) é plural",
       "tipo": "concordância",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:32-03:00",
-      "situacao": "aberta",
-      "avaliada_em": "2026-12-28T11:59:23-03:00"
+      "status": "aberta",
+      "status_em": null
     },
     {
       "id": "s15",
@@ -205,38 +204,13 @@
       "sugestao": "se necessário peçam sempre que as suas documentações venham",
       "motivo": "o texto fala com o leitor no plural",
       "tipo": "concordância",
-      "conferencia": {
-        "veredito": "nova",
-        "comentario": "Destoa do plural das frases vizinhas ('questionem', 'comparem')."
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Destoa do plural das frases vizinhas ('questionem', 'comparem').",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:32-03:00",
-      "situacao": "aberta",
-      "avaliada_em": "2026-12-28T11:59:23-03:00"
-    }
-  ],
-  "rodadas": [
-    {
-      "em": "2026-12-26T17:42:32-03:00",
-      "hash": "cad4ae82afdb",
-      "resumo": "Erros de digitação, concordância e regência espalhados; a voz informal foi preservada.",
-      "segunda_leitura": true,
-      "ids": [
-        "s1",
-        "s2",
-        "s3",
-        "s4",
-        "s5",
-        "s6",
-        "s7",
-        "s8",
-        "s9",
-        "s10",
-        "s11",
-        "s12",
-        "s13",
-        "s14",
-        "s15"
-      ]
+      "status": "aberta",
+      "status_em": null
     }
   ]
 }

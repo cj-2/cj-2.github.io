@@ -1,5 +1,6 @@
 {
-  "versao": 1,
+  "versao": 2,
+  "revisado_hash": "78ba4c3b5e02",
   "sugestoes": [
     {
       "id": "s1",
@@ -7,13 +8,13 @@
       "sugestao": "momentos em que resolvi",
       "motivo": "falta o 'que'",
       "tipo": "regência",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:33-03:00",
-      "situacao": "aceita",
-      "avaliada_em": "2026-12-28T11:59:24-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s2",
@@ -21,18 +22,13 @@
       "sugestao": "programar e entrar",
       "motivo": "conjunção",
       "tipo": "digitação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": "Outra opção sem mexer na estrutura: 'ligada a começar a programar e entrar'."
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "Outra opção sem mexer na estrutura: 'ligada a começar a programar e entrar'.",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:33-03:00",
-      "situacao": "modificada",
-      "avaliada_em": "2026-12-28T11:59:24-03:00",
-      "conclusao": {
-        "resultado": "pendente",
-        "comentario": "Ainda está \"programar em e entrar\": sobra o \"em\" (começar a programar e entrar no estado de flow).",
-        "hash": "2c4434544dd0"
-      }
+      "status": "aberta",
+      "status_em": null
     },
     {
       "id": "s3",
@@ -40,17 +36,16 @@
       "sugestao": "se converteu em poucas horas",
       "motivo": "o sujeito é 'A empolgação' (singular)",
       "tipo": "concordância",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:33-03:00",
-      "situacao": "modificada",
-      "avaliada_em": "2026-12-28T11:59:24-03:00",
-      "conclusao": {
-        "resultado": "resolvida",
-        "comentario": "Virou \"as várias horas ... se transformaram em poucas horas\", com a concordância certa.",
-        "hash": "2c4434544dd0"
+      "status": "resolvida",
+      "status_em": "2026-12-28",
+      "reavaliacao": {
+        "nota": "Virou \"as várias horas ... se transformaram em poucas horas\", com a concordância certa.",
+        "em": "2026-12-28"
       }
     },
     {
@@ -59,13 +54,13 @@
       "sugestao": "já foi criada a spec",
       "motivo": "'spec' é feminino",
       "tipo": "concordância",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:33-03:00",
-      "situacao": "aceita",
-      "avaliada_em": "2026-12-28T11:59:24-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s5",
@@ -73,13 +68,13 @@
       "sugestao": "existe mais",
       "motivo": "digitação",
       "tipo": "digitação",
-      "conferencia": {
-        "veredito": "confirmada",
-        "comentario": ""
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:33-03:00",
-      "situacao": "aceita",
-      "avaliada_em": "2026-12-28T11:59:24-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s6",
@@ -87,13 +82,13 @@
       "sugestao": "em quem usa com muita frequência",
       "motivo": "pronome; a frase ainda parece sem verbo principal",
       "tipo": "clareza",
-      "conferencia": {
-        "veredito": "duvidosa",
-        "comentario": "Mesmo com 'em quem', a frase fica sem verbo principal. Não inventei o verbo (pode ser 'vira', 'é traduzida'...); você decide."
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "Mesmo com 'em quem', a frase fica sem verbo principal. Não inventei o verbo (pode ser 'vira', 'é traduzida'...); você decide.",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:33-03:00",
-      "situacao": "aceita",
-      "avaliada_em": "2026-12-28T11:59:24-03:00"
+      "status": "aceita",
+      "status_em": "2026-12-28"
     },
     {
       "id": "s7",
@@ -101,35 +96,17 @@
       "sugestao": "todo o texto sobre o qual os agentes pedem uma avaliação",
       "motivo": "falta a preposição antes do 'que'",
       "tipo": "regência",
-      "conferencia": {
-        "veredito": "nova",
-        "comentario": "A leitura engasga sem a preposição."
+      "validacao": {
+        "decisao": "nova",
+        "nota": "A leitura engasga sem a preposição.",
+        "em": "2026-12-26"
       },
-      "criada_em": "2026-12-26T17:42:33-03:00",
-      "situacao": "modificada",
-      "avaliada_em": "2026-12-28T11:59:24-03:00",
-      "conclusao": {
-        "resultado": "resolvida",
-        "comentario": "A frase foi reescrita (\"todo o texto gerado pelos agentes\") e o problema de regência sumiu.",
-        "hash": "2c4434544dd0"
+      "status": "resolvida",
+      "status_em": "2026-12-28",
+      "reavaliacao": {
+        "nota": "A frase foi reescrita (\"todo o texto gerado pelos agentes\") e o problema de regência sumiu.",
+        "em": "2026-12-28"
       }
-    }
-  ],
-  "rodadas": [
-    {
-      "em": "2026-12-26T17:42:33-03:00",
-      "hash": "78ba4c3b5e02",
-      "resumo": "Poucos deslizes; uma frase final parece sem verbo.",
-      "segunda_leitura": true,
-      "ids": [
-        "s1",
-        "s2",
-        "s3",
-        "s4",
-        "s5",
-        "s6",
-        "s7"
-      ]
     }
   ]
 }
