@@ -6,7 +6,7 @@
   "shouldAutoCheck": false,
   "autoCheckDelay": 3000,
   "syncDictionary": false,
-  "pickyMode": false,
+  "pickyMode": true,
   "excludedPaths": "",
   "apiKeyStorage": "secret",
   "staticLanguage": "auto",
