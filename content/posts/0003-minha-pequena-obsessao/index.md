@@ -6,20 +6,21 @@ preview: ""
 draft: true
 publicDraft: false
 tags:
-    - pessoal
-    - pomodoro
-categories: 
-    - Pessoal
+  - reflexões
+  - desabafos
+categories:
+  - Pessoal
 slug: minha-pequena-obsessao
 build:
   publishResources: false
+lt-autocheck: true
 ---
 
 # A obsessão
 
-Quando decidi entrar na área de programação, eu experienciei um dos meus maiores surtos de hiperfoco como adulto. 
+Quando decidi entrar na área de programação, eu experienciei um dos meus maiores surtos de hiperfoco como adulto.
 
-Agora não consigo lembrar a conta de cabeça, mas pelo que me lembro foram mais ou menos três meses estudando mais de doze horas por dia com cursos da internet sobre: programação Web, JavaScript, _Front-End_ e um _framework_ chamado Vue.js.
+Agora não consigo lembrar a conta de cabeça, mas pelo que me lembro foram mais ou menos três meses estudando mais de dez horas por dia com cursos da internet sobre: programação Web, JavaScript, _Front-End_ e um _framework_ chamado Vue.js.
 
 No início não sabia muito bem o que estava fazendo, segui alguns cursos da Udemy, mastiguei o que dava para mastigar daqueles cursos enormes que ganham muitas vezes na quantidade e não necessariamente na qualidade.
 
@@ -33,7 +34,7 @@ Outro detalhe importante é que sempre fui muito curioso (um pouco preguiçoso) 
 
 ## O que andava junto
 
-Embalado com minha obsessão (você pode chamar de hiperfoco caso ache que obsessão é uma palavra muito forte) veio também a necessidade de visualizar meu progresso, e para conseguir fazer isso, me agarrei a uma forma de mensurar meu tempo, indo de um caderninho que registrava quantos _Pomodoros_ fiz no dia a dia, até extensões de navegador e editor de códigos que me vigiavam 100% do tempo.
+Embalado com minha obsessão (você pode chamar de hiperfoco caso ache que obsessão é uma palavra muito forte) veio também a necessidade de visualizar meu progresso, e para conseguir fazer isso, me agarrei a uma forma de mensurar meu tempo, indo de um caderninho que registrava quantos _Pomodoros_ fiz durante o dia, até extensões de navegador e editor de códigos que me vigiavam 100% do tempo.
 
 Se não me esquecer, irei anexar aqui uma foto desse caderninho!
 
@@ -57,7 +58,7 @@ Essa obsessão acabou se tornando algo impactante durante um período da minha v
 
 Algo parecido já havia acontecido antes, em menor escala, já que bem antes de tentar ganhar a vida na área de tecnologia, em uma de minhas tentativas sem sucesso de me manter focado nos estudos e passar em uma faculdade (não aconteceu naquela época), já vinha utilizando a técnica do _Pomodoro_ ao meu favor.
 
-Presumo que caso a pessoa que está lendo esse texto já tenha procurado técnicas de estudo para se manter focado deva saber do que se trata a técnica do _Pomodoro_, mas caso não saiba, não tem problema, nesse [link aqui](https://pt.wikipedia.org/wiki/T%C3%A9cnica_pomodoro) do _Wikipedia_ tem uma explicação melhor do que eu poderia dar.
+Presumo que caso a pessoa que está lendo esse texto já tenha procurado técnicas de estudo para se manter focada, deva saber do que se trata a técnica do _Pomodoro_, mas caso não saiba, não tem problema, nesse [link aqui](https://pt.wikipedia.org/wiki/T%C3%A9cnica_pomodoro) do _Wikipedia_ tem uma explicação melhor do que eu poderia dar.
 
 É engraçado, e um pouco louco pensar sobre isso, já que essa tentativa de trancafiar o meu tempo gasto em atividades produtivas é algo que vem me acompanhando há um bom tempo, muito antes de começar a me aventurar na arte dos computadores.
 
@@ -71,7 +72,7 @@ A ferramenta se trata do [WakaTime](https://wakatime.com/), que acompanhado de e
 
 Meu progresso era registrado nesse perfil: [\@caarlos](https://wakatime.com/@caarlos). Os _status_ do último ano estão todos zerados, já que em algum momento simplesmente parei de utilizar já que não fazia mais questão.
 
-O engraçado é que, conversando com alguns colegas de trabalho sobre o site, descobri que algumas profissionais possuem uma péssima memória dessa ferramenta, já que em algumas empresas já foi utilizada para fazer micro gestão dos funcionários... 
+O engraçado é que, conversando com alguns colegas de trabalho sobre a ferramenta, descobri que algumas profissionais possuem uma péssima memória dessa ferramenta, já que em algumas empresas já foi utilizada para fazer micro gestão dos funcionários...
 
 Irei incluir um _print_ da minha página, pois não sei quanto tempo essa ferramenta deve ficar de pé:
 
@@ -97,10 +98,54 @@ Aqui pode ser um gancho para falar um pouco sobre desapego, já que nesse ano (2
 ![2018](./img/no-pc.png#original "Auto retrato em pixel art da minha vida agitada.")
 {{< /carrossel >}}
 
-Como eu fiz isso deve render um tutorial, estou desenvolvendo também uma ferramenta para desenhar… O conteúdo "original" desse artigo aqui era sobre como fazer isso, mas o texto não tinha ficado bom e quebrei no que está lendo agora e um próximo ensinando a fazer essa bobagem.
+Como fiz isso deve render um tutorial mais para frente. 
+
+Essa publicação originalmente também se tratava disso, mas resolvi quebrar em duas para fazer mais sentido o que estou tentando expressar aqui. 
+
+Para ficar mais interativo, estou desenvolvendo também uma ferramenta para desenhar junto e não ficar só a mercê do que é gerado. Link do que já existe [clicando aqui.](https://github.com/cj-2/repo-drawing)
 
 ## O "quase" desapego
 
-Essa obsessão ainda não acabou, de certa forma só ficou um pouco mais saudável, a minha primeira ferramenta de estudos que também tinha o papel de registrar meu tempo morreu e voltou e agora com o auxílio das novas ferramentas eu consegui estender para uma ferramenta bem mais útil que conseguia fazer com meu tempo curto no passado.
+Essa obsessão ainda não acabou, de certa forma só ficou um pouco mais saudável, e a minha primeira ferramenta de estudos, que tinha o papel de registrar meu tempo, morreu e voltou. 
 
-<!-- Continuar texto aqui. -->
+Agora com o auxílio das novas ferramentas de IA, consegui evoluir o projeto para uma ferramenta bem mais útil do que conseguiria fazer com meu tempo curto no passado (além da preguiça, programar também poderia ser chato às vezes).
+
+Quando finalizar o texto sobre irei adicionar o link aqui para quem tiver interesse, e caso transforme a ferramenta em algo público, irei fazer o mesmo.
+
+## O que tiro disso
+
+Estou achando um pouco difícil tirar uma conclusão desse texto, já que para mim o resultado se tornou mais um relato ou desabafo, do que um texto com início, meio e fim.
+
+Mas talvez dê para tirar algo e refletir sobre o que é importante nas nossas vidas.
+
+Tentei desesperadamente gerar uma forma de ver meu sucesso, e foquei boa parte do tempo considerando apenas meu tempo produtivo nessa conta.
+
+Hoje tenho 28 anos e ainda não conheci uma praia e nunca viajei para fora do país. 
+
+Há pessoas que nunca fizeram essas coisas também, porém sabem curtir seu tempo com a família e amigos. Isso pode ser uma forma mais inteligente de visualizar o sucesso na vida.
+
+Trabalhar não é a única coisa que importa e tem pessoas que gastam a vida toda para descobrir isso.
+
+É foda, às vezes ficamos desesperados e tentamos fazer de tudo para parecemos mais úteis, para quem sabe ser notados pelos nossos chefes, ganhar um pouco melhor e ter a sensação de estar evoluindo na vida. 
+
+O problema é que muitas vezes esquecemos que a vida não tem ponto de chegada.
+
+A vida passa em um sopro galera!
+
+### Se retratando comigo mesmo
+
+Na tentativa de consertar as coisas comigo, decidi mudar um pouco a forma com que gasto o meu tempo.
+
+A prioridade deixou de ser o que no passado me tornava mais útil para ser ==atividades nada produtivas==. 
+
+Se me agrada e me deixa feliz está valendo! 
+
+Agora ler um livro, jogar algum tipo jogo que não precise de uma tela de led virada para o meu rosto (como sudoku) ou qualquer outra idiotice que me dê algum tipo de prazer (como escrever nesse blog) é o que tem mais valor e mais pontua.
+
+E engraçado, ter que forçar isso a ponto de precisar bater uma meta de tempo em um "hobby" ou tempo de qualidade... A culpa disso só pode ser da sociedade viu, que lástima! 
+
+Para ser sincero, o fim desse texto passou mais do que eu esperava, então me dou por satisfeito.
+
+Então com isso já puxo a minha frase final para concluir alguma coisa:
+
+>Ser muito produtivo é superestimado, ==perder o seu tempo== às vezes é mais que necessário.
