@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "fe7941cc2e62",
+  "revisado_hash": "ab270e42d5c4",
   "sugestoes": [
     {
       "id": "s1",
@@ -55,8 +55,12 @@
         "nota": "",
         "em": "2026-12-26"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "resolvida",
+      "status_em": "2026-12-29",
+      "reavaliacao": {
+        "nota": "Virou \"atualizam rápido demais\", que está correto.",
+        "em": "2026-12-29"
+      }
     },
     {
       "id": "s5",
@@ -69,8 +73,12 @@
         "nota": "",
         "em": "2026-12-26"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "resolvida",
+      "status_em": "2026-12-29",
+      "reavaliacao": {
+        "nota": "Virou \"tão rápido quanto deveria\", que está correto.",
+        "em": "2026-12-29"
+      }
     },
     {
       "id": "s6",
@@ -111,8 +119,12 @@
         "nota": "",
         "em": "2026-12-26"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "resolvida",
+      "status_em": "2026-12-29",
+      "reavaliacao": {
+        "nota": "Continua com problema; ver s19.",
+        "em": "2026-12-29"
+      }
     },
     {
       "id": "s9",
@@ -250,6 +262,178 @@
         "decisao": "nova",
         "nota": "Sem a vírgula, 'Hoje se organizar bem' parece uma oração só.",
         "em": "2026-12-26"
+      },
+      "status": "resolvida",
+      "status_em": "2026-12-29",
+      "reavaliacao": {
+        "nota": "Virou \"Hoje, se organizar bem, nossos projetos já saem\", que está correto.",
+        "em": "2026-12-29"
+      }
+    },
+    {
+      "id": "s19",
+      "trecho": "medo de não conseguir acompanha o que",
+      "sugestao": "medo de não conseguir acompanhar o que",
+      "motivo": "Depois de \"conseguir\", o verbo fica no infinitivo: \"acompanhar\".",
+      "tipo": "ortografia",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "o \"de\" foi incluído, mas o verbo \"acompanha\" continua sem o r do infinitivo",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s20",
+      "trecho": "a necessidade que ambas",
+      "sugestao": "a necessidade de que ambas",
+      "motivo": "Necessidade \"de que\".",
+      "tipo": "regência",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s21",
+      "trecho": "O que eu nunca esperei, é que",
+      "sugestao": "O que eu nunca esperei é que",
+      "motivo": "A vírgula separava sujeito e verbo.",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s22",
+      "trecho": "os projetos que trabalhava",
+      "sugestao": "os projetos em que trabalhava",
+      "motivo": "Trabalha-se \"em\" um projeto.",
+      "tipo": "regência",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s23",
+      "trecho": "\"nova realidade\" não é mesmo",
+      "sugestao": "\"nova realidade\", não é mesmo",
+      "motivo": "Vírgula antes de \"não é mesmo\".",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s24",
+      "trecho": "não tão importante.",
+      "sugestao": "não tão importante...",
+      "motivo": "O período iniciado em \"Apesar de\" fica sem conclusão.",
+      "tipo": "clareza",
+      "validacao": {
+        "decisao": "alterada",
+        "nota": "O agente 1 propôs trocar o ponto por vírgula, mas sobraria uma vírgula antes de um novo parágrafo. Mudei para reticências, que assumem a frase como suspensa. Se a ideia era concluí-la, só você pode completar.",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s25",
+      "trecho": "que agora quando lutamos contra essas ferramentas não estamos",
+      "sugestao": "que agora, quando lutamos contra essas ferramentas, não estamos",
+      "motivo": "Isola a oração com \"quando\".",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s26",
+      "trecho": "não no sentido negativo já que",
+      "sugestao": "não no sentido negativo, já que",
+      "motivo": "Vírgula antes de \"já que\".",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s27",
+      "trecho": "virão também uma enorme complexidade",
+      "sugestao": "virá também uma enorme complexidade",
+      "motivo": "O sujeito é \"uma enorme complexidade\".",
+      "tipo": "concordância",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s28",
+      "trecho": "resolver soluções simples",
+      "sugestao": "resolver problemas simples",
+      "motivo": "Resolve-se um problema, não uma solução.",
+      "tipo": "clareza",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s29",
+      "trecho": "em projetos que há necessidade",
+      "sugestao": "em projetos em que há necessidade",
+      "motivo": "Falta o \"em\".",
+      "tipo": "regência",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s30",
+      "trecho": "beire ao oposto",
+      "sugestao": "beire o oposto",
+      "motivo": "Beirar algo, sem \"a\".",
+      "tipo": "regência",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
       },
       "status": "aberta",
       "status_em": null

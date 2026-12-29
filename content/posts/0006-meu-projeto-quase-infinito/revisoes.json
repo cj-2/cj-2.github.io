@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "91adf4243900",
+  "revisado_hash": "ca8ab96a8b29",
   "sugestoes": [
     {
       "id": "s1",
@@ -59,8 +59,12 @@
         "nota": "O verbo 'ascender' tem outro sentido, então a correção é além da ortografia.",
         "em": "2026-12-26"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "resolvida",
+      "status_em": "2026-12-29",
+      "reavaliacao": {
+        "nota": "Continua com problema; ver s11.",
+        "em": "2026-12-29"
+      }
     },
     {
       "id": "s5",
@@ -149,6 +153,118 @@
       },
       "status": "aceita",
       "status_em": "2026-12-28"
+    },
+    {
+      "id": "s11",
+      "trecho": "resolvi reascender meu projeto laboratório",
+      "sugestao": "resolvi reacender meu projeto laboratório",
+      "motivo": "No sentido de reavivar, o verbo é \"reacender\" (de acender); \"reascender\" significa subir de novo.",
+      "tipo": "ortografia",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "ainda está escrito \"reascender\"; só o trecho antigo, com \"re-ascender\", deixou de existir",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s12",
+      "trecho": "que não me recordo o nome",
+      "sugestao": "do qual não me recordo o nome",
+      "motivo": "Recordar-se \"de\" algo.",
+      "tipo": "regência",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s13",
+      "trecho": "volta para um motivo",
+      "sugestao": "volta por um motivo",
+      "motivo": "Volta \"por\" um motivo.",
+      "tipo": "regência",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s14",
+      "trecho": "até que após um tempo",
+      "sugestao": "até que, após um tempo",
+      "motivo": "Abre o trecho intercalado.",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "alterada",
+        "nota": "O agente 1 propôs \"depois de um tempo\"; mantive o \"após\" do autor e só acrescentei a vírgula, porque a troca não corrige erro.",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s15",
+      "trecho": "o Go e utilizando",
+      "sugestao": "o Go, e utilizando",
+      "motivo": "A vírgula fecha o aposto.",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s16",
+      "trecho": "com proxy, apis, front",
+      "sugestao": "com proxy, APIs, front",
+      "motivo": "Sigla em maiúsculas.",
+      "tipo": "ortografia",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s17",
+      "trecho": "Depois de que esse projeto foi derrubado",
+      "sugestao": "Depois que esse projeto foi derrubado",
+      "motivo": "Antes de verbo conjugado, é \"depois que\".",
+      "tipo": "regência",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Não estava na lista.",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s18",
+      "trecho": "me convenceu que eu estava ficando para trás",
+      "sugestao": "me convenceu de que eu estava ficando para trás",
+      "motivo": "Convence-se alguém \"de\" algo.",
+      "tipo": "regência",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Não estava na lista.",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "f11a92e04c5c",
+  "revisado_hash": "7ff8d01519b7",
   "sugestoes": [
     {
       "id": "s1",
@@ -194,6 +194,454 @@
         "decisao": "mantida",
         "nota": "",
         "em": "2026-12-26"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s15",
+      "trecho": "na época. Já que",
+      "sugestao": "na época, já que",
+      "motivo": "O ponto deixa a oração solta.",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s16",
+      "trecho": "acompanhando a um bom tempo",
+      "sugestao": "acompanhando há um bom tempo",
+      "motivo": "\"Há\" indica tempo passado.",
+      "tipo": "ortografia",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s17",
+      "trecho": "de forma inteligente conseguimos",
+      "sugestao": "de forma inteligente, conseguimos",
+      "motivo": "Fecha o trecho intercalado.",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s18",
+      "trecho": "Essa ferramenta chamada WakaTime",
+      "sugestao": "Essa ferramenta se chama WakaTime",
+      "motivo": "A frase está sem verbo.",
+      "tipo": "clareza",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s19",
+      "trecho": "micro gestão",
+      "sugestao": "microgestão",
+      "motivo": "Palavra única.",
+      "tipo": "ortografia",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s20",
+      "trecho": "da minha página pois",
+      "sugestao": "da minha página, pois",
+      "motivo": "Vírgula antes de \"pois\".",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s21",
+      "trecho": "micro-gerenciados",
+      "sugestao": "microgerenciados",
+      "motivo": "Sem hífen.",
+      "tipo": "ortografia",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s22",
+      "trecho": "não interpretaria várias bobagens",
+      "sugestao": "não faria várias bobagens",
+      "motivo": "O sentido ficou confuso.",
+      "tipo": "clareza",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "\"Interpretaria\" parece palavra trocada. Se a ideia era \"encenar\" as bobagens, por brincadeira, dá para ignorar.",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s23",
+      "trecho": "muito viáveis já que",
+      "sugestao": "muito viáveis, já que",
+      "motivo": "Vírgula antes de \"já que\".",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s24",
+      "trecho": "re-escrever",
+      "sugestao": "reescrever",
+      "motivo": "Sem hífen.",
+      "tipo": "ortografia",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s25",
+      "trecho": "um detalhe apesar de um pouco óbvio me passou",
+      "sugestao": "um detalhe, apesar de um pouco óbvio, me passou",
+      "motivo": "Isola o trecho intercalado.",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s26",
+      "trecho": "de uma honestidade do seu autor",
+      "sugestao": "da honestidade do seu autor",
+      "motivo": "Artigo definido.",
+      "tipo": "clareza",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s27",
+      "trecho": "nesses gráficos depende puramente",
+      "sugestao": "nesses gráficos dependem puramente",
+      "motivo": "Sujeito composto.",
+      "tipo": "concordância",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s28",
+      "trecho": "e tentou desenhar",
+      "sugestao": "e tentado desenhar",
+      "motivo": "Segue \"tenha tido... e tentado\".",
+      "tipo": "concordância",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s29",
+      "trecho": "semi criativa",
+      "sugestao": "semicriativa",
+      "motivo": "Palavra única.",
+      "tipo": "ortografia",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s30",
+      "trecho": "O B a bá",
+      "sugestao": "O bê-á-bá",
+      "motivo": "Grafia da expressão.",
+      "tipo": "ortografia",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s31",
+      "trecho": "atento a menos tempo por que",
+      "sugestao": "atento há menos tempo porque",
+      "motivo": "\"Há\" (tempo) e \"porque\" (causa).",
+      "tipo": "ortografia",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s32",
+      "trecho": "evitando o máximo",
+      "sugestao": "evitando ao máximo",
+      "motivo": "A expressão é \"ao máximo\".",
+      "tipo": "regência",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s33",
+      "trecho": "início, até ter que",
+      "sugestao": "no início, até ter que",
+      "motivo": "Falta o \"no\".",
+      "tipo": "digitação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s34",
+      "trecho": "já que se quisesse",
+      "sugestao": "já que, se quisesse",
+      "motivo": "Vírgula antes da condição.",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s35",
+      "trecho": "até que por achar",
+      "sugestao": "até que, por achar",
+      "motivo": "Abre o trecho intercalado.",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s36",
+      "trecho": "se esquecer, lembrar de novo",
+      "sugestao": "se esquecer, lembre de novo",
+      "motivo": "Imperativo, como \"questione\".",
+      "tipo": "concordância",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s37",
+      "trecho": "é que, você chama",
+      "sugestao": "é que você chama",
+      "motivo": "Vírgula sobrando.",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s38",
+      "trecho": "muito mais rápido a criação",
+      "sugestao": "muito mais rápida a criação",
+      "motivo": "Concorda com \"a criação\".",
+      "tipo": "concordância",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s39",
+      "trecho": "conceito e ferramentas",
+      "sugestao": "conceitos e ferramentas",
+      "motivo": "Plural.",
+      "tipo": "concordância",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s40",
+      "trecho": "que te interessa",
+      "sugestao": "que te interessam",
+      "motivo": "Concorda com \"áreas\".",
+      "tipo": "concordância",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s41",
+      "trecho": "a forma que estávamos",
+      "sugestao": "a forma como estávamos",
+      "motivo": "\"A forma como\".",
+      "tipo": "regência",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s42",
+      "trecho": "em 2018, em que representa uma realidade",
+      "sugestao": "em 2018, que representa uma realidade",
+      "motivo": "Com \"em que\", o verbo fica sem sujeito.",
+      "tipo": "regência",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "A preposição sobrando não foi apontada.",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s43",
+      "trecho": "É engraçado, e um pouco louco pensar sobre isso",
+      "sugestao": "É engraçado, e um pouco louco, pensar sobre isso",
+      "motivo": "Fecha o trecho intercalado.",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Só a primeira vírgula foi colocada.",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s44",
+      "trecho": "Uma gracinha não é mesmo?",
+      "sugestao": "Uma gracinha, não é mesmo?",
+      "motivo": "Vírgula antes de \"não é mesmo\".",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Ficou de fora da lista.",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s45",
+      "trecho": "Se não souber pesquise.",
+      "sugestao": "Se não souber, pesquise.",
+      "motivo": "Vírgula depois da condição.",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Ficou de fora da lista.",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s46",
+      "trecho": "utilizando IA vai ser papo para outro artigo",
+      "sugestao": "utilizando IA vão ser papo para outro artigo",
+      "motivo": "O sujeito é composto.",
+      "tipo": "concordância",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "O verbo está longe do sujeito.",
+        "em": "2026-12-29"
       },
       "status": "aberta",
       "status_em": null

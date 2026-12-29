@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "75aa414bb339",
+  "revisado_hash": "84ef90c7669d",
   "sugestoes": [
     {
       "id": "s1",
@@ -155,6 +155,286 @@
       },
       "status": "aceita",
       "status_em": "2026-12-28"
+    },
+    {
+      "id": "s12",
+      "trecho": "ao meu favor",
+      "sugestao": "a meu favor",
+      "motivo": "A forma recomendada é \"a meu favor\".",
+      "tipo": "regência",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s13",
+      "trecho": "É engraçado, e um pouco louco pensar",
+      "sugestao": "É engraçado, e um pouco louco, pensar",
+      "motivo": "Fecha o trecho intercalado.",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s14",
+      "trecho": "essa obsessão tenha beirado",
+      "sugestao": "essa obsessão beirou",
+      "motivo": "Depois de \"posso dizer que\", usa-se o indicativo.",
+      "tipo": "concordância",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s15",
+      "trecho": "mencionado sobre extensões",
+      "sugestao": "mencionado extensões",
+      "motivo": "Menciona-se algo, sem \"sobre\".",
+      "tipo": "regência",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s16",
+      "trecho": "que acompanhado de extensões",
+      "sugestao": "que, acompanhado de extensões",
+      "motivo": "Abre o trecho intercalado.",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s17",
+      "trecho": "simplesmente parei de utilizar já que não fazia",
+      "sugestao": "simplesmente parei de utilizar porque não fazia",
+      "motivo": "\"Já que\" aparece duas vezes na mesma frase.",
+      "tipo": "clareza",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s18",
+      "trecho": "algumas profissionais",
+      "sugestao": "alguns profissionais",
+      "motivo": "Parece digitação.",
+      "tipo": "digitação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s19",
+      "trecho": "ficar só a mercê",
+      "sugestao": "ficar só à mercê",
+      "motivo": "\"À mercê\" leva crase.",
+      "tipo": "crase",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s20",
+      "trecho": "o texto sobre irei adicionar",
+      "sugestao": "o texto sobre ela, irei adicionar",
+      "motivo": "Falta uma palavra depois de \"sobre\".",
+      "tipo": "clareza",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s21",
+      "trecho": "relato ou desabafo, do que",
+      "sugestao": "relato ou desabafo do que",
+      "motivo": "Sem vírgula em \"mais... do que\".",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s22",
+      "trecho": "para parecemos mais úteis",
+      "sugestao": "para parecermos mais úteis",
+      "motivo": "Infinitivo \"parecermos\".",
+      "tipo": "digitação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s23",
+      "trecho": "para quem sabe ser notados",
+      "sugestao": "para, quem sabe, sermos notados",
+      "motivo": "\"Sermos\" e \"quem sabe\" entre vírgulas.",
+      "tipo": "concordância",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s24",
+      "trecho": "me deixa feliz está valendo",
+      "sugestao": "me deixa feliz, está valendo",
+      "motivo": "Vírgula depois da condição.",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s25",
+      "trecho": "algum tipo jogo",
+      "sugestao": "algum tipo de jogo",
+      "motivo": "Falta o \"de\".",
+      "tipo": "digitação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s26",
+      "trecho": "E engraçado, ter",
+      "sugestao": "É engraçado ter",
+      "motivo": "\"É\" com acento, sem vírgula.",
+      "tipo": "ortografia",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s27",
+      "trecho": "da sociedade viu",
+      "sugestao": "da sociedade, viu",
+      "motivo": "Vírgula antes de \"viu\".",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s28",
+      "trecho": "em um sopro galera",
+      "sugestao": "em um sopro, galera",
+      "motivo": "Vírgula antes do vocativo.",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s29",
+      "trecho": "Meu micro gerenciamento",
+      "sugestao": "Meu microgerenciamento",
+      "motivo": "\"Micro\" se junta à palavra seguinte.",
+      "tipo": "ortografia",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Título da seção.",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s30",
+      "trecho": "fazer micro gestão",
+      "sugestao": "fazer microgestão",
+      "motivo": "\"Micro\" se junta à palavra seguinte.",
+      "tipo": "ortografia",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Mesmo problema do título.",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s31",
+      "trecho": "cursos da internet sobre: programação Web",
+      "sugestao": "cursos da internet sobre programação Web",
+      "motivo": "Os dois-pontos separam \"sobre\" do complemento.",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Basta retirar os dois-pontos.",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "78ba4c3b5e02",
+  "revisado_hash": "c0f750ed05d7",
   "sugestoes": [
     {
       "id": "s1",
@@ -27,8 +27,12 @@
         "nota": "Outra opção sem mexer na estrutura: 'ligada a começar a programar e entrar'.",
         "em": "2026-12-26"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "resolvida",
+      "status_em": "2026-12-29",
+      "reavaliacao": {
+        "nota": "Continua com problema; ver s8.",
+        "em": "2026-12-29"
+      }
     },
     {
       "id": "s3",
@@ -107,6 +111,76 @@
         "nota": "A frase foi reescrita (\"todo o texto gerado pelos agentes\") e o problema de regência sumiu.",
         "em": "2026-12-28"
       }
+    },
+    {
+      "id": "s8",
+      "trecho": "programar em e entrar",
+      "sugestao": "programar e entrar",
+      "motivo": "sobrou um \"em\" antes do \"e\"",
+      "tipo": "digitação",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "o autor acrescentou o \"e\", mas o \"em\" ficou sobrando",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s9",
+      "trecho": "é que no passado para desenvolver",
+      "sugestao": "é que, no passado, para desenvolver",
+      "motivo": "Isola \"no passado\".",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "Já há vírgula depois de \"hoje\"; isolar \"no passado\" separa os adjuntos sem mudar a voz.",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s10",
+      "trecho": "certos momentos que sim",
+      "sugestao": "certos momentos em que sim",
+      "motivo": "Falta o \"em\".",
+      "tipo": "regência",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "O próprio texto usa \"momentos em que\" em outros trechos.",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s11",
+      "trecho": "projetos que devo trabalhar",
+      "sugestao": "projetos em que devo trabalhar",
+      "motivo": "Trabalha-se \"em\" um projeto.",
+      "tipo": "regência",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "A preposição é necessária.",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s12",
+      "trecho": "com muita frequência traduzida",
+      "sugestao": "com muita frequência, traduzida",
+      "motivo": "Sem a vírgula, lê-se \"frequência traduzida\".",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "A vírgula resolve e preserva a frase nominal de fechamento.",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
     }
   ]
 }

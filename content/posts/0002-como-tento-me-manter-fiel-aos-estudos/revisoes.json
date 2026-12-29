@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "cad4ae82afdb",
+  "revisado_hash": "10361a0121cb",
   "sugestoes": [
     {
       "id": "s1",
@@ -211,6 +211,160 @@
       },
       "status": "aceita",
       "status_em": "2026-12-28"
+    },
+    {
+      "id": "s16",
+      "trecho": "códigos mais simples não sentíamos",
+      "sugestao": "códigos mais simples, não sentíamos",
+      "motivo": "A vírgula fecha a oração \"ao escrevermos...\".",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s17",
+      "trecho": "a dependência em sempre utilizar",
+      "sugestao": "a dependência de sempre utilizar",
+      "motivo": "Dependência \"de\" algo.",
+      "tipo": "regência",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s18",
+      "trecho": "Aproveitando das assinaturas",
+      "sugestao": "Aproveitando as assinaturas",
+      "motivo": "Aproveitar algo, sem \"de\".",
+      "tipo": "regência",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s19",
+      "trecho": "em certos contextos absorver",
+      "sugestao": "em certos contextos a absorver",
+      "motivo": "\"Forçava ... a absorver\".",
+      "tipo": "regência",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s20",
+      "trecho": "orientar os agentes que criem",
+      "sugestao": "orientar os agentes para que criem",
+      "motivo": "Falta o \"para\".",
+      "tipo": "regência",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s21",
+      "trecho": "os textos que não pretendo abrir mão",
+      "sugestao": "os textos, dos quais não pretendo abrir mão",
+      "motivo": "Abrir mão \"de\" algo.",
+      "tipo": "regência",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s22",
+      "trecho": "Caso contrário só iria",
+      "sugestao": "Caso contrário, só iria",
+      "motivo": "Vírgula após \"caso contrário\".",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s23",
+      "trecho": "Essa outra abordagem, também não é",
+      "sugestao": "Essa outra abordagem também não é",
+      "motivo": "A vírgula separava sujeito e verbo.",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s24",
+      "trecho": "e até argumentarem bem",
+      "sugestao": "e até argumentar bem",
+      "motivo": "Depois de \"podem\", o verbo fica no infinitivo.",
+      "tipo": "concordância",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s25",
+      "trecho": "se necessário peçam",
+      "sugestao": "se necessário, peçam",
+      "motivo": "Vírgula após \"se necessário\".",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s26",
+      "trecho": "em movimento amigos e amigas",
+      "sugestao": "em movimento, amigos e amigas",
+      "motivo": "Vírgula antes do vocativo.",
+      "tipo": "pontuação",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-29"
+      },
+      "status": "aberta",
+      "status_em": null
     }
   ]
 }
