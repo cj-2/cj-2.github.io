@@ -34,7 +34,7 @@ Acredito que a maioria das pessoas saiba do que se trata, porém, caso alguém n
 
 É engraçado, e um pouco louco, pensar sobre isso, já que essa tentativa de "capturar" o tempo é algo que vem me acompanhando há um bom tempo, muito antes de estar fazendo o que faço hoje.
 
-Algo positivo em toda essa revolução das IA é que, com essas ferramentas em mãos sendo usadas de forma inteligente, conseguimos evitar muito trabalho repetitivo.
+Algo positivo em toda essa revolução das IAs é que, com essas ferramentas em mãos sendo usadas de forma inteligente, conseguimos evitar muito trabalho repetitivo.
 
 > Não é mais necessário perder tanto tempo em dezenas de tarefas repetitivas.
 
@@ -48,7 +48,7 @@ Irei incluir um print da minha página, pois não sei quanto tempo essa ferramen
 
 ![Painel do WakaTime, está vazio de "pontinhos" por que parei de usar a um bom tempo.](img/wakatime.png#original)
 
-> Não mudei nada, nem foto, urls e o nick de usuário por "respeito" ao meu passado.
+> Não mudei nada, nem foto, nem URLs, nem o nick de usuário por "respeito" ao meu passado.
 
 Todo esse tempo com toda certeza me trazia um sentimento enorme de conquista no meu início de carreira... Fui bobo, mas fui feliz. Meus colegas que foram microgerenciados nem tanto.
 
@@ -58,27 +58,27 @@ Com quase toda certeza, uma boa parte das pessoas que estão nesse mundo já sen
 
 > _Mas e se pudéssemos mudar alguma coisa do passado?_
 
-Infelizmente viagens no tempo não parecem muito viáveis, já que ninguém voltou para levar de arrasta o "bigodinho", e se voltou ficou com preguiça de mudar as coisas.
+Infelizmente viagens no tempo não parecem muito viáveis, já que ninguém voltou para levar de arrasta o "bigodinho", e se voltou, ficou com preguiça de mudar as coisas.
 
 Mas existem algumas formas de "reescrever" o passado.
 
 ## O que foi tratado como verdade
 
-Por um bom tempo, um detalhe, apesar de um pouco óbvio, me passou despercebido, um dos indicativos que utilizava para visualizar meu "sucesso", e que desenhava um belo jardim de pontinhos verdes sempre dependeu da honestidade do seu autor.  
+Por um bom tempo, um detalhe, apesar de um pouco óbvio, me passou despercebido: um dos indicativos que utilizava para visualizar meu "sucesso", e que desenhava um belo jardim de pontinhos verdes, sempre dependeu da honestidade do seu autor.  
 
 ![Meu progresso de 2024, estava até bem "desenhadinho".](img/github-2024.png#original)
 
 Link do meu gráfico de 2024 [aqui](https://github.com/cj-2?tab=overview&from=2024-12-01&to=2024-12-31).
 
-Os `commits` sempre foram modificáveis e nunca refletiram o momento exato em que cada modificação foi feita em um projeto. Essa liberdade sempre existiu e caso queira desenhar um pequeno pontinho em qualquer dia do ano em seu github, você só precisa modificar a data de um commit que já existe.
+Os `commits` sempre foram modificáveis e nunca refletiram o momento exato em que cada modificação foi feita em um projeto. Essa liberdade sempre existiu e, caso queira desenhar um pequeno pontinho em qualquer dia do ano em seu GitHub, você só precisa modificar a data de um commit que já existe.
 
-Isso pode se desenrolar em algumas reflexões sobre seu dia a dia, como no caso daquele dia que você teve de descobrir quando um dos seus colegas de trabalho subiu aquela atualização catastrófica no projeto e o que sobrou foram apenas as datas dos `commits` feitos... Pode haver a chance de alguém ter tentado limpar a própria barra e mudado algumas datas...
+Isso pode se desenrolar em algumas reflexões sobre seu dia a dia, como no caso daquele dia em que você teve de descobrir quando um dos seus colegas de trabalho subiu aquela atualização catastrófica no projeto e o que sobrou foram apenas as datas dos `commits` feitos... Pode haver a chance de alguém ter tentado limpar a própria barra e mudado algumas datas...
 
 ## Brincando com o passado
 
 Considerando que esses pontinhos são registros modificáveis, e que o progresso e o que está descrito nesses gráficos dependem puramente da honestidade do dono do perfil, pode ser bem fácil fazer o que bem entendermos com isso.
 
-Minha ideia aqui não é sujar seu histórico imaculado, não mais do que a IA já deve estar fazendo adicionando uma quantidade gigantesca de commits diários nos seus repositórios. É algo mais sutil e agradável.
+Minha ideia aqui não é sujar seu histórico imaculado, não mais do que a IA já deve estar fazendo, adicionando uma quantidade gigantesca de commits diários nos seus repositórios. É algo mais sutil e agradável.
 
 Já que, apesar da minha inocência latente sobre esses fatos, esses gráficos de certa forma sempre me pareceram algo como um tipo de pixelart monocromática, e é bem provável que alguém já tenha tido a mesma conclusão que eu e tentado desenhar algo engraçado em seu perfil.
 
@@ -98,7 +98,7 @@ O ano de 2020 aparentemente foi um ano com muita pirataria e buscas do One Piece
 
 ![O gnomo.](img/gnomo.png#original)
 
-Já em 2019 parece insinuar que fiz uma viagem para [São Tomé das Letras](https://pt.wikipedia.org/wiki/S%C3%A3o_Thom%C3%A9_das_Letras) e acabei visitando gnomos nas florestas... Ao contrário do que aconteceu em 2018, que representa uma realidade mais perto da minha vida:
+Já 2019 parece insinuar que fiz uma viagem para [São Tomé das Letras](https://pt.wikipedia.org/wiki/S%C3%A3o_Thom%C3%A9_das_Letras) e acabei visitando gnomos nas florestas... Ao contrário do que aconteceu em 2018, que representa uma realidade mais perto da minha vida:
 
 ![Um garoto em seu computador.](img/no-pc.png#original)
 
@@ -106,13 +106,13 @@ Uma gracinha, não é mesmo? Antes tinha uma baleia meio esquisita em 2018, reso
 
 ## O bê-á-bá
 
-Antes de entregar o ouro, tenho alguns comentários sobre como fiz isso ~~no caso o claude~~. É muito importante ficar atento na geração desses agentes! >! Eu estou atento há menos tempo porque acabei evitando ao máximo cair de cabeça nessa bolha. !<
+Antes de entregar o ouro, tenho alguns comentários sobre como fiz isso ~~no caso, o Claude~~. É muito importante ficar atento na geração desses agentes! >! Eu estou atento há menos tempo porque acabei evitando ao máximo cair de cabeça nessa bolha. !<
 
 O primeiro script que fazia a geração dos desenhos estava demorando cerca de 5 minutos para montar cada  resultado (desenho por ano). 
 
 Eu que meio que liguei o ~~foda-se~~ "não me afeta tanto" no início, até ter que fazer uma revisão para essa publicação e tentar mudar um desenho que não tinha gostado tanto (o da baleia que citei como feio ali pra cima no texto).
 
-Minha primeira "solução" foi modificar a skill do agente para criar um repositório por desenho, o que faria "sentido", já que, se quisesse modificar algum era só apagar um dos repositórios e dale mineração de pontinhos verdes...
+Minha primeira "solução" foi modificar a skill do agente para criar um repositório por desenho, o que faria "sentido", já que, se quisesse modificar algum, era só apagar um dos repositórios e dale mineração de pontinhos verdes...
 
 Mas até que, por achar que tava demorando a criação do exemplo (outro detalhe), pedi isso aqui:
 
@@ -122,7 +122,7 @@ Na real, sem piadinhas com meu prompt, nem eu sei o que eu falei, a IA entendeu 
 
 > Aviso a todos e a mim, sempre questione a implementação dos malditos agentes, se esquecer, lembre de novo!
 
-Tá vendo? Até quando a gente inventa algo sem necessidade se aprende algo. Nunca tinha visto na minha frente esse tal de `git fast-import`.
+Tá vendo? Até quando a gente inventa algo sem necessidade, se aprende algo. Nunca tinha visto na minha frente esse tal de `git fast-import`.
 
 ### O repositório
 
@@ -148,7 +148,7 @@ Pessoalmente eu ainda não estudei profundamente o script que faz isso, então n
 
 ## Conclusão
 
-Mesmo esse artigo não sendo um texto sério e explicativo contendo conceitos profundos da engenharia de software, minha tentativa aqui é tentar demonstrar possibilidades da utilização da IA na exploração de conceitos e ferramentas que envolvem nossa área de tecnologia.
+Mesmo esse artigo não sendo um texto sério e explicativo contendo conceitos profundos da engenharia de software, minha intenção aqui é tentar demonstrar possibilidades da utilização da IA na exploração de conceitos e ferramentas que envolvem nossa área de tecnologia.
 
 Esses artifícios também podem ser replicados para diferentes áreas de conhecimento que te interessam.
 
@@ -164,6 +164,6 @@ No artigo [Como "tento" me manter fiel aos estudos]({{< relref "/posts/0002-como
 
 Agora sem delongas, retorno ao final original do texto: 
 
-> Sua vida era uma mentira e seus pontinhos verdes uma mentira colorida maior ainda.
+> Sua vida era uma mentira e seus pontinhos verdes, uma mentira colorida maior ainda.
 
 Muito obrigado pela atenção.

@@ -704,8 +704,8 @@
         "nota": "",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s48",
@@ -719,8 +719,8 @@
         "nota": "",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s49",
@@ -734,8 +734,8 @@
         "nota": "",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s50",
@@ -749,8 +749,8 @@
         "nota": "",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s51",
@@ -764,8 +764,8 @@
         "nota": "",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s52",
@@ -779,8 +779,8 @@
         "nota": "",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s53",
@@ -794,8 +794,8 @@
         "nota": "",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s54",
@@ -824,8 +824,8 @@
         "nota": "",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s56",
@@ -839,8 +839,8 @@
         "nota": "",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s57",
@@ -869,8 +869,8 @@
         "nota": "",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s59",
@@ -884,8 +884,8 @@
         "nota": "Com vírgula, as duas orações se emendam.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s60",
@@ -899,8 +899,8 @@
         "nota": "Só a segunda vírgula está no texto.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s61",
@@ -914,8 +914,8 @@
         "nota": "Nome da plataforma.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s62",
@@ -929,8 +929,8 @@
         "nota": "Os dois gerúndios se atropelam.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s63",
@@ -944,8 +944,8 @@
         "nota": "Com \"em\", a frase fica sem sujeito.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     }
   ]
 }
