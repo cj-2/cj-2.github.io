@@ -20,7 +20,7 @@ lt-autocheck: true
 
 Quando decidi entrar na área de programação, eu experienciei um dos meus maiores surtos de hiperfoco como adulto.
 
-Agora não consigo lembrar a conta de cabeça, mas pelo que me lembro foram mais ou menos três meses estudando mais de dez horas por dia com cursos da internet sobre: programação Web, JavaScript, _Front-End_ e um _framework_ chamado Vue.js.
+Agora não consigo lembrar a conta de cabeça, mas pelo que me lembro foram mais ou menos três meses estudando várias horas por dia com cursos da internet sobre programação WEB, JavaScript, _Front-End_ e um _framework_ chamado Vue.js.
 
 No início não sabia muito bem o que estava fazendo, segui alguns cursos da Udemy, mastiguei o que dava para mastigar daqueles cursos enormes que ganham muitas vezes na quantidade e não necessariamente na qualidade.
 
@@ -30,11 +30,11 @@ Uma puta sorte, vou te dizer. Mas era uma realidade da época, foi um pouco depo
 
 Olhando para trás, eu fico satisfeito de ter tido a experiência de ter trabalhado como programador na perspectiva mais antiga, no estilo mecânico e escritor de código. Era o que o mercado precisava naquele momento e eu conseguia entregar.
 
-Outro detalhe importante é que sempre fui muito curioso (um pouco preguiçoso) e continuei estudando à medida que passavam os anos, corri atrás de concluir um curso superior e consegui chegar até aqui. De certa forma, acredito que foi isso que me salvou, e nesse momento que escrevo o texto, ainda estou empregado. 
+Algo que me ajudou ao longo da minha carreira foi que sempre fui muito curioso e continuei estudando à medida que passavam os anos, corri atrás de concluir um curso superior e consegui chegar até aqui. De certa forma, acredito que foi isso que me manteve empregado, e até o momento que escrevo o texto, continuo trabalhando. 
 
 ## O que andava junto
 
-Embalado com minha obsessão (você pode chamar de hiperfoco caso ache que obsessão é uma palavra muito forte) veio também a necessidade de visualizar meu progresso, e para conseguir fazer isso, me agarrei a uma forma de mensurar meu tempo, indo de um caderninho que registrava quantos _Pomodoros_ fiz durante o dia, até extensões de navegador e editor de códigos que me vigiavam 100% do tempo.
+Embalado com minha obsessão (você pode chamar de hiperfoco caso ache que obsessão é uma palavra muito forte) veio também a necessidade de visualizar meu progresso, e para conseguir fazer isso, me agarrei a uma forma de mensurar meu tempo, indo de um caderninho que registrava quantos _Pomodoros_ fiz durante o dia, até extensões de navegador e editor de códigos que me vigiavam o que eu estava fazendo com o meu tempo.
 
 Se não me esquecer, irei anexar aqui uma foto desse caderninho!
 
@@ -54,33 +54,35 @@ Todo o tempo que passava programando me deixava empolgado e mais focado em conti
 
 Nesse caminho houve um projeto que acabou se destacando mais e estou preparando alguns textos para falar sobre sua importância durante minha carreira.
 
-Essa obsessão acabou se tornando algo impactante durante um período da minha vida, e até fez sentido por um tempo, mas em algum momento acabou parando de fazer sentido.
+Essa obsessão acabou se tornando algo me controlava durante um período da minha vida, e até fez sentido por um tempo, mas em algum momento parou de fazer sentido.
 
-Algo parecido já havia acontecido antes, em menor escala, já que bem antes de tentar ganhar a vida na área de tecnologia, em uma de minhas tentativas sem sucesso de me manter focado nos estudos e passar em uma faculdade (não aconteceu naquela época), já vinha utilizando a técnica do _Pomodoro_ ao meu favor.
+Algo parecido já havia acontecido antes, em menor escala, já que bem antes de tentar ganhar a vida na área de tecnologia, em uma de minhas tentativas sem sucesso de me manter focado nos estudos e passar em uma faculdade (não aconteceu naquela época), já vinha utilizando a técnica do _Pomodoro_ a meu favor.
 
-Presumo que caso a pessoa que está lendo esse texto já tenha procurado técnicas de estudo para se manter focada, deva saber do que se trata a técnica do _Pomodoro_, mas caso não saiba, não tem problema, nesse [link aqui](https://pt.wikipedia.org/wiki/T%C3%A9cnica_pomodoro) do _Wikipedia_ tem uma explicação melhor do que eu poderia dar.
+Presumo que caso o leitor desse texto já tenha procurado técnicas de estudo, deva saber do que se trata a técnica do _Pomodoro_, mas caso não saiba, não tem problema, nesse [link aqui](https://pt.wikipedia.org/wiki/T%C3%A9cnica_pomodoro) do _Wikipedia_ tem uma explicação melhor do que eu poderia dar.
 
-É engraçado, e um pouco louco pensar sobre isso, já que essa tentativa de trancafiar o meu tempo gasto em atividades produtivas é algo que vem me acompanhando há um bom tempo, muito antes de começar a me aventurar na arte dos computadores.
+É engraçado e um pouco louco pensar sobre isso, já que essa tentativa de trancafiar o meu tempo gasto em atividades produtivas é algo que vem me acompanhando há um bom tempo, muito antes de começar a me aventurar na arte dos computadores.
 
-Posso dizer também que essa obsessão tenha beirado um gerenciamento tóxico de mim mesmo.
+Posso dizer também que essa obsessão beirou um gerenciamento tóxico de mim mesmo.
 
-## Meu micro gerenciamento
+## Meu microgerenciamento
 
-Em uma parte do texto acima, havia mencionado sobre extensões que utilizei para registrar meu tempo programando, e essa menção aqui pode ser um pouco controversa dependendo da experiência do leitor.
+Em uma parte do texto acima, havia mencionado extensões que utilizei para registrar meu tempo, e essa menção pode causar sentimentos mistos dependendo da experiência do leitor.
 
-A ferramenta se trata do [WakaTime](https://wakatime.com/), que acompanhado de extensões para editores de código e navegadores, conseguia gravar quanto tempo estava sendo utilizado em cada linguagem de programação, no debug e utilizando os editores de código.
+Seu nome é [WakaTime](https://wakatime.com/), um painel online que junto de extensões para editores de código e navegadores, consegue gravar quanto tempo passa programando em cada linguagem de programação, no debug e utilizando os editores de código.
 
-Meu progresso era registrado nesse perfil: [\@caarlos](https://wakatime.com/@caarlos). Os _status_ do último ano estão todos zerados, já que em algum momento simplesmente parei de utilizar já que não fazia mais questão.
+O meu perfil é [\@caarlos](https://wakatime.com/@caarlos). 
 
-O engraçado é que, conversando com alguns colegas de trabalho sobre a ferramenta, descobri que algumas profissionais possuem uma péssima memória dessa ferramenta, já que em algumas empresas já foi utilizada para fazer micro gestão dos funcionários...
+Os _status_ do últimos anos estão todos zerados, já que em algum momento simplesmente parei de utilizar porque não fazia mais sentido.
 
-Irei incluir um _print_ da minha página, pois não sei quanto tempo essa ferramenta deve ficar de pé:
+O engraçado é que, conversando com alguns colegas de trabalho sobre a ferramenta, descobri que alguns profissionais possuem uma péssima memória dessa ferramenta, já que em algumas empresas já foi utilizada para fazer microgestão dos funcionários…
 
-![Minha página no WakaTime](./img/wakatime.png#original "Está vazio de \"pontinhos\" por que parei de usar a um bom tempo.")
+Irei incluir um _print_ da minha página para ilustrar:
 
-> Não mudei nada por respeito e preservação do meu passado.
+![Minha página no WakaTime](./img/wakatime.png#original "Esses gráficos e números me traziam um sentimento de conquista no início da minha carreira.")
 
-Esses gráficos e números me traziam um sentimento de conquista no início da minha carreira.
+Não atualizei nada, e antes que tente acessar o site, esse domínio não é mais meu.
+
+%%Revisão parou aqui%%
 
 ## Meu querido Github
 
@@ -95,7 +97,7 @@ Aqui pode ser um gancho para falar um pouco sobre desapego, já que nesse ano (2
 {{< carrossel titulo="Desenhos nos históricos do GitHub." >}}
 ![2019](./img/we-are.png#original "Essa é uma referência de One Piece.")
 ![2019](./img/gnomo.png#original "Um gnomo para deixar a vida de todo mundo mais mágica.")
-![2018](./img/no-pc.png#original "Auto retrato em pixel art da minha vida agitada.")
+![2018](./img/no-pc.png#original "Autorretrato em pixel art da minha vida agitada.")
 {{< /carrossel >}}
 
 Como fiz isso deve render um tutorial mais para frente. 

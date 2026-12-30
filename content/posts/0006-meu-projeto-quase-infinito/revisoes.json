@@ -165,8 +165,8 @@
         "nota": "ainda está escrito \"reascender\"; só o trecho antigo, com \"re-ascender\", deixou de existir",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-29"
     },
     {
       "id": "s12",
@@ -179,8 +179,8 @@
         "nota": "",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-29"
     },
     {
       "id": "s13",
@@ -193,8 +193,8 @@
         "nota": "",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-29"
     },
     {
       "id": "s14",
@@ -207,8 +207,8 @@
         "nota": "O agente 1 propôs \"depois de um tempo\"; mantive o \"após\" do autor e só acrescentei a vírgula, porque a troca não corrige erro.",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-29"
     },
     {
       "id": "s15",
@@ -221,8 +221,8 @@
         "nota": "",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-29"
     },
     {
       "id": "s16",
@@ -235,8 +235,8 @@
         "nota": "",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-29"
     },
     {
       "id": "s17",
@@ -249,8 +249,8 @@
         "nota": "Não estava na lista.",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-29"
     },
     {
       "id": "s18",
@@ -263,8 +263,8 @@
         "nota": "Não estava na lista.",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-29"
     }
   ]
 }
