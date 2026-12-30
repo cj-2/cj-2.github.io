@@ -694,8 +694,8 @@
         "nota": "",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s46",
@@ -709,8 +709,8 @@
         "nota": "",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s47",
@@ -724,8 +724,8 @@
         "nota": "",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     }
   ]
 }

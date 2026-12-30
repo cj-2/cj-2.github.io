@@ -25,9 +25,9 @@ Isso não era totalmente verdade, apesar da simplicidade dos códigos, afirmar u
 
 Agora o jogo mudou e a necessidade de testes se tornou ainda maior.
 
-Considerando o uso de IA constante nos projetos, é praticamente obrigatório ter uma suíte de testes solida, o que pode desencorajar alterações simples na mão, já que obriga os programadores a revisarem e corrigirem os testes criados pelos agentes de IA. 
+Considerando o uso de IA constante nos projetos, é praticamente obrigatório ter uma suíte de testes sólida, o que pode desencorajar alterações simples na mão, já que obriga os programadores a revisarem e corrigirem os testes criados pelos agentes de IA. 
 
-E mesmo nesses casos casos isolados, em que é necessário intervir e por a mão na massa, ignorar os testes não é uma boa opção, já que é bem provável que algum CI/CD quebre no processo. 
+E mesmo nesses casos isolados, em que é necessário intervir e pôr a mão na massa, ignorar os testes não é uma boa opção, já que é bem provável que algum CI/CD quebre no processo. 
 
 Se pensar bem, isso não é tão ruim, certo? Temos mais testes, mais "segurança", mas o outro lado da moeda é que isso faz a dependência de sempre utilizar IA aumentar a cada evolução de um projeto.
 

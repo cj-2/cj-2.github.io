@@ -784,8 +784,8 @@
         "nota": "O aposto tem a vírgula de abertura, falta a de fechamento.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     }
   ]
 }

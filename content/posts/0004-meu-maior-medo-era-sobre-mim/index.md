@@ -28,7 +28,7 @@ As ferramentas agora atualizam rápido demais, criam sozinhas e na maior parte d
 
 Minha dependência de que os projetos em que trabalhava se desenvolvessem devagar o suficiente para que minha compreensão crescesse junto não existe mais.
 
- O código que dependia do desenvolvedor, o trabalho que precisava de um profissional experiente já está andando "sozinho", e a máquina não parece depender mais tanto assim de nós.
+ O código que dependia do desenvolvedor, o trabalho que precisava de um profissional experiente, já está andando "sozinho", e a máquina não parece depender mais tanto assim de nós.
 
 Que fato interessante da "nova realidade", não é mesmo? A dependência saiu do profissional competente para algo autônomo que custa a mensalidade de algumas centenas de reais.
 
