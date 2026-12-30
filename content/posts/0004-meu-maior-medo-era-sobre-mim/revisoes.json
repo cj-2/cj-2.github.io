@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "366f61388a03",
+  "revisado_hash": "505f1098bf09",
   "sugestoes": [
     {
       "id": "s1",
@@ -662,6 +662,66 @@
       },
       "status": "descartada",
       "status_em": "2026-12-30"
+    },
+    {
+      "id": "s44",
+      "trecho": "extrema \"delicadeza\" aos detalhes",
+      "sugestao": "extrema \"delicadeza\" com os detalhes",
+      "motivo": "delicadeza com algo",
+      "tipo": "regência",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "\"Aos\" parece vir de \"atenção aos detalhes\".",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s45",
+      "trecho": "eu sou da opinião de que para ser possível",
+      "sugestao": "eu sou da opinião de que, para ser possível",
+      "motivo": "abre o trecho intercalado",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "A vírgula de fechamento já existe antes de \"teremos\".",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s46",
+      "trecho": "\"segurança do código\" a régua",
+      "sugestao": "\"segurança do código\", a régua",
+      "motivo": "separa o adjunto longo anteposto",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Sem a vírgula, \"a régua\" parece continuar o trecho.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s47",
+      "trecho": "perder o \"controle\" dos processos",
+      "sugestao": "perder o 'controle' dos processos",
+      "motivo": "aspas dentro de citação são simples",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Evita confusão sobre onde a citação fecha.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
     }
   ]
 }

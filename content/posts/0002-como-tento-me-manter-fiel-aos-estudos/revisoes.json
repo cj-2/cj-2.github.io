@@ -408,8 +408,12 @@
         "nota": "Substitui a s26: o \"e amigas\" saiu, mas a vírgula continua faltando.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "resolvida",
+      "status_em": "2026-12-30",
+      "reavaliacao": {
+        "nota": "O vocativo \"amigos\" saiu do texto.",
+        "em": "2026-12-30"
+      }
     }
   ]
 }

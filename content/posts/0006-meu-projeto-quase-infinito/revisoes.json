@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "9a297f0c4a36",
+  "revisado_hash": "66e1de1210db",
   "sugestoes": [
     {
       "id": "s1",
@@ -341,8 +341,12 @@
         "nota": "Há um só Time Project, então a oração só acrescenta informação.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "resolvida",
+      "status_em": "2026-12-30",
+      "reavaliacao": {
+        "nota": "As duas vírgulas foram colocadas.",
+        "em": "2026-12-30"
+      }
     },
     {
       "id": "s23",
@@ -358,6 +362,21 @@
       },
       "status": "aceita",
       "status_em": "2026-12-30"
+    },
+    {
+      "id": "s24",
+      "trecho": "como posteriormente, de tecnologias",
+      "sugestao": "como, posteriormente, de tecnologias",
+      "motivo": "falta a primeira vírgula do trecho intercalado",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Só existe a segunda vírgula.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
     }
   ]
 }

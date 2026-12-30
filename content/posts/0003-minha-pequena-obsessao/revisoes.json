@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "a595bbcc3ebc",
+  "revisado_hash": "ec2eeb3e9f87",
   "sugestoes": [
     {
       "id": "s1",
@@ -506,8 +506,12 @@
         "nota": "Substitui a s23.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "resolvida",
+      "status_em": "2026-12-30",
+      "reavaliacao": {
+        "nota": "Virou \"e sermos notados\", correto.",
+        "em": "2026-12-30"
+      }
     },
     {
       "id": "s34",
@@ -536,8 +540,12 @@
         "nota": "",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "resolvida",
+      "status_em": "2026-12-30",
+      "reavaliacao": {
+        "nota": "Virou \"dos últimos anos\", correto.",
+        "em": "2026-12-30"
+      }
     },
     {
       "id": "s36",
@@ -628,6 +636,81 @@
       },
       "status": "aceita",
       "status_em": "2026-12-30"
+    },
+    {
+      "id": "s42",
+      "trecho": "parecermos mais úteis, e sermos notados",
+      "sugestao": "parecermos mais úteis, sermos notados",
+      "motivo": "o \"e\" antecipa o fim da enumeração",
+      "tipo": "clareza",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "descartada",
+        "nota": "Não é erro: o \", e\" dá ênfase de fala.",
+        "em": "2026-12-30"
+      },
+      "status": "descartada_pela_revisao",
+      "status_em": "2026-12-30"
+    },
+    {
+      "id": "s43",
+      "trecho": "Se retratando comigo mesmo",
+      "sugestao": "Me retratando comigo mesmo",
+      "motivo": "\"comigo\" pede \"me\"",
+      "tipo": "concordância",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Está no subtítulo.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s44",
+      "trecho": "do Wikipedia",
+      "sugestao": "da Wikipedia",
+      "motivo": "a enciclopédia é \"a Wikipédia\"",
+      "tipo": "concordância",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Gênero do nome.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s45",
+      "trecho": "Meu querido Github",
+      "sugestao": "Meu querido GitHub",
+      "motivo": "grafia do nome próprio",
+      "tipo": "ortografia",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Título da seção.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s46",
+      "trecho": "os status do Github",
+      "sugestao": "os status do GitHub",
+      "motivo": "grafia do nome próprio",
+      "tipo": "ortografia",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Mesma grafia.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
     }
   ]
 }
