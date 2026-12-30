@@ -17,7 +17,7 @@ Comandos (da raiz do projeto):
       texto. Não repita o que já foi sugerido.
 
   python .claude/skills/revisar/revisoes.py gravar <pasta-do-artigo>
-      Lê da entrada padrão {"sugestoes": [{"trecho", "sugestao", "motivo", "tipo", "ocorrencia",
+      Lê da entrada padrão {"sugestoes": [{"trecho", "sugestao", "motivo", "tipo", "categoria": erro|melhoria, "ocorrencia",
       "validacao": {"decisao": mantida|alterada|nova|descartada, "nota"}}]} e ACRESCENTA as
       sugestões ao revisoes.json (cria o arquivo se não existir). A `validacao` é a decisão do
       segundo agente; "descartada" grava a sugestão com status "descartada_pela_revisao" (ela
@@ -48,6 +48,7 @@ NOME_DE_PASTA = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 VERSAO = 2
 DECISOES = ("mantida", "alterada", "nova", "descartada")
 DECISOES_COM_NOTA = ("alterada", "nova", "descartada")  # a mantida não precisa explicar
+CATEGORIAS = ("erro", "melhoria")  # erro = a corrigir; melhoria = opcional (o plugin separa por aqui)
 STATUS_PARA_REAVALIAR = ("aberta",)  # se o trecho sumiu, o autor mexeu ali (não há botão: ele só edita o texto)
 
 
@@ -277,6 +278,9 @@ def validar(dados, texto, bruto):
             if not 1 <= ocorrencia <= vezes:
                 erros.append(f"sugestão {i}: 'ocorrencia' {ocorrencia} fora do intervalo 1 a {vezes}: {trecho!r}")
                 continue
+        if s.get("categoria") not in CATEGORIAS:
+            erros.append(f"sugestão {i}: falta a 'categoria' ({'|'.join(CATEGORIAS)}): {trecho!r}")
+            continue
         validacao, problema = validar_validacao(s.get("validacao"))
         if problema:
             erros.append(f"sugestão {i}: {problema}")
@@ -286,6 +290,7 @@ def validar(dados, texto, bruto):
             "sugestao": sugestao,
             "motivo": normalizar(str(s.get("motivo", ""))),
             "tipo": normalizar(str(s.get("tipo", ""))),
+            "categoria": s["categoria"],
             "validacao": validacao,
         }
         if vezes > 1:

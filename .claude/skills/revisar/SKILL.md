@@ -90,24 +90,29 @@ Argumentos opcionais (`$ARGUMENTS`):
    existir revisão anterior, dá para olhar o que mudou com `git diff` / `git log -p -- <caminho>`
    (só leitura; as edições podem nem estar commitadas) e prestar mais atenção nos trechos novos,
    mas **leia o texto todo**: um erro num parágrafo antigo também vale, se ainda não foi apontado.
-   Levante as sugestões seguindo as regras de voz abaixo. Em geral entre 0 e 15; se houver mais,
-   priorize os erros claros e diga no resumo final que há mais.
+   Levante as sugestões seguindo as regras de voz abaixo e dê a cada uma uma `categoria`:
+   - `erro`: ortografia, digitação, acentuação, crase, concordância, regência, pontuação
+     obrigatória, palavra faltando ou sobrando. **Sem limite: aponte todos.** Parar no meio faz o
+     dono achar que o texto está limpo quando não está.
+   - `melhoria`: opcional, não é erro (vírgula facultativa, clareza, forma que a norma recomenda mas
+     o uso aceita). **No máximo 5 por artigo**, as mais úteis; se ficaram outras de fora, diga no
+     resumo final. Na dúvida entre as duas, é `melhoria`.
 
 5. **Validar (agente 2) e gravar.** Chame **uma vez por artigo** o subagente
    `conferente-de-revisao` (ferramenta Agent, `subagent_type: conferente-de-revisao`) com a
-   **Validação**. Pule só se a sua lista estiver vazia (e ainda assim, se o texto for grande, vale
-   pedir que ele procure o que passou batido). O prompt contém só:
+   **Validação**, **mesmo com a lista vazia**: além de validar, ele faz a segunda busca, parágrafo por
+   parágrafo. O prompt contém só:
 
    ```
    Tarefa: Validação
    Texto: <caminho do index.md>
    Sugestões (n: trecho -> sugestão [motivo]):
-   1: ...
-   2: ...
+   1: (erro) ...
+   2: (melhoria) ...
    Responda apenas com o JSON do seu formato.
    ```
 
-   Monte o JSON de cada sugestão com a decisão dele em `validacao`:
+   Se ele devolver `categoria` diferente da sua, vale a dele. Monte o JSON de cada sugestão com a decisão dele em `validacao`:
    - `mantida` → `"validacao": {"decisao": "mantida"}` (nota opcional);
    - `alterada` → use a **`sugestao_ajustada`** dele como `sugestao`; a nota dele (que cita a
      proposta original) vai em `"validacao": {"decisao": "alterada", "nota": "..."}`;
@@ -126,6 +131,7 @@ Argumentos opcionais (`$ARGUMENTS`):
    python .claude/skills/revisar/revisoes.py gravar <pasta> <<'REVISAO_JSON'
    {"sugestoes": [
       {"tipo": "crase", "trecho": "Eu fui na loja", "sugestao": "Eu fui à loja", "motivo": "ir a + a loja",
+       "categoria": "erro",
        "validacao": {"decisao": "mantida"}}
     ]}
    REVISAO_JSON
@@ -142,6 +148,8 @@ Argumentos opcionais (`$ARGUMENTS`):
    - `motivo`: uma frase curta, sem sermão. `tipo`: uma palavra, que agrupa as sugestões (ortografia,
      acentuação, crase, concordância, regência, pontuação, repetição, digitação, clareza). Os dois
      são opcionais.
+   - `categoria`: obrigatória, `erro` ou `melhoria` (passo 4). Também vale para a sugestão nova da
+     reavaliação.
    - **Não informe** `id`, `status`, datas nem hash: o script cria (`s1`, `s2`...) e guarda o hash do
      texto revisado (`revisado_hash`) para o `listar` saber que ele foi revisado.
    - **Sem nada a corrigir, grave mesmo assim** (`"sugestoes": []`): isso marca o texto como
@@ -152,7 +160,8 @@ Argumentos opcionais (`$ARGUMENTS`):
 
 6. **Commitar os `revisoes.json`** (regra 5) e fazer o **resumo final** para o dono, em português:
    por artigo, quantas sugestões novas (ids) e os 2 ou 3 destaques; o que a validação **alterou ou
-   descartou** (1 linha cada, com a nota); o que a reavaliação **fechou** e o que virou sugestão
+   descartou** (1 linha cada, com a nota); `erro` e `melhoria` contados em separado; que lista vazia
+   quer dizer "não achei mais nada", e não "não há mais erros"; o que a reavaliação **fechou** e o que virou sugestão
    nova; o que o script **ignorou** por já existir; quais artigos foram pulados; e quantas sugestões
    estão `aberta` em cada post. Lembre que **nada foi alterado nos textos**, que quem marca
    aceita ou descartada é o plugin do Obsidian, e diga qual commit guardou os JSONs.

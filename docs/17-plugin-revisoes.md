@@ -36,6 +36,7 @@ final. O plugin deve **preservar esse formato** ao gravar, para o diff do git fi
       "sugestao": "Depois que esse projeto foi derrubado, o desenvolvimento",
       "motivo": "Regência de 'depois que'; a vírgula ajuda a leitura.",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "alterada",
         "nota": "O revisor propôs 'Depois que o projeto foi derrubado o desenvolvimento'; mantive o 'esse' do autor.",
@@ -65,6 +66,7 @@ final. O plugin deve **preservar esse formato** ao gravar, para o diff do git fi
 | `sugestao` | texto | sim | o mesmo trecho já corrigido, com a menor mudança possível. |
 | `motivo` | texto | sim (pode ser `""`) | uma frase curta explicando o erro. |
 | `tipo` | texto | sim (pode ser `""`) | uma palavra para agrupar: ortografia, acentuação, crase, concordância, regência, pontuação, repetição, digitação, clareza. Lista aberta: aceite valores novos. |
+| `categoria` | texto | **não** (sugestões antigas não têm) | `erro`: a corrigir. `melhoria`: opcional, não é erro; mostre separado e não conte como "a corrigir". **Ausente = `erro`.** |
 | `ocorrencia` | número | só se o trecho se repete | qual repetição do trecho no texto (1 = primeira). Ausente = o trecho é único. |
 | `validacao` | objeto | sim | a decisão do segundo agente (veja abaixo). |
 | `status` | texto | sim | a situação da sugestão (seção 3). |
