@@ -122,6 +122,7 @@ Antes de concluir qualquer mudança em templates, CSS ou configuração, rode
   (`.GitInfo`, `.File`, `.Section`) ou o git. Os campos já existentes (`title`, `draft`,
   `publicDraft`, `tags`, `toc`...) seguem funcionando, mas não crie regras novas que dependam
   de um campo novo do front matter.
+  Exceção pedida pelo dono: `pausarRevisao: true` tira o texto da `/revisar` (ver `docs/16-revisoes.md`).
 - Status de alteração dos posts: vem do **git**, só do arquivo principal da page bundle
   (`index.md`; imagens e outros arquivos da pasta não contam). "Última alteração" usa `.GitInfo`
   (`enableGitInfo = true`) e a lista completa vem de `data/historico.json`, gerado por

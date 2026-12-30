@@ -91,6 +91,25 @@ Cada lado só mexe no que é seu: a skill acrescenta sugestões, preenche a vali
 momento em que algo além do JSON é escrito. Isso evita conflito de escrita no mesmo arquivo. Se o dono escrever a correção sem clicar em
 nada, o trecho some da nota: o plugin esconde a sugestão e a próxima `/revisar` a fecha.
 
+## Pausar a revisão de um texto
+
+Um rascunho, ou um texto guardado para virar outra coisa, pode ficar fora da revisão. No Obsidian,
+adicione a propriedade `pausarRevisao` (tipo caixa de seleção) e marque. No Markdown fica assim:
+
+```yaml
+---
+title: Uma ideia solta
+draft: true
+pausarRevisao: true
+---
+```
+
+- Só `true` pausa. Sem a propriedade, ou com ela desmarcada, o texto é revisado normalmente.
+- A `/revisar` pula o texto inteiro, mesmo com `--forcar`, e avisa que pulou. O script também
+  recusa `gravar` e `reavaliar --fechamentos`, então não depende só de o agente lembrar.
+- As sugestões que já existiam continuam no `revisoes.json` (o plugin ainda as mostra).
+- Para voltar a revisar, desmarque ou apague a propriedade.
+
 ## A skill `/revisar`
 
 Arquivos: `.claude/skills/revisar/SKILL.md` (as instruções), `revisoes.py` (a parte mecânica e as

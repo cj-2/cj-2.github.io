@@ -11,6 +11,8 @@ Comandos (da raiz do projeto):
   python .claude/skills/revisar/revisoes.py listar
       Lista em JSON os artigos (publicados, rascunhos públicos e rascunhos comuns), com o hash da
       versão atual do texto, se ele mudou desde a última revisão e quantas sugestões há.
+      `pausada: true` = o post tem `pausarRevisao: true` no front matter: `gravar` e
+      `reavaliar --fechamentos` recusam mexer nele.
 
   python .claude/skills/revisar/revisoes.py anteriores <pasta-do-artigo>
       Mostra TODAS as sugestões que o artigo já tem (qualquer status) e se o trecho ainda está no
@@ -46,6 +48,7 @@ RAIZ = Path(__file__).resolve().parents[3]
 POSTS = RAIZ / "content" / "posts"
 NOME_DE_PASTA = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 VERSAO = 2
+CHAVE_PAUSA = "pausarRevisao"  # propriedade do front matter
 DECISOES = ("mantida", "alterada", "nova", "descartada")
 DECISOES_COM_NOTA = ("alterada", "nova", "descartada")  # a mantida não precisa explicar
 CATEGORIAS = ("erro", "melhoria")  # erro = a corrigir; melhoria = opcional (o plugin separa por aqui)
@@ -74,6 +77,16 @@ def valor_bool(fm, chave):
 def valor_texto(fm, chave):
     m = re.search(rf"^{chave}:\s*(.+)$", fm, re.M)
     return m.group(1).strip().strip("\"'") if m else ""
+
+
+def pausada(caminho):
+    """O dono pediu para não revisar este texto por enquanto (`pausarRevisao: true`)."""
+    return valor_bool(front_matter(Path(caminho).read_text(encoding="utf-8")), CHAVE_PAUSA)
+
+
+def recusar_se_pausada(caminho):
+    if pausada(caminho):
+        sys.exit(f"nada foi gravado: o artigo está com '{CHAVE_PAUSA}: true' (o dono não quer correções nele agora)")
 
 
 def hash_do_texto(caminho):
@@ -189,6 +202,7 @@ def listar():
             "titulo": valor_texto(fm, "title"),
             "caminho": caminho.relative_to(RAIZ).as_posix(),
             "tipo": tipo_do_post(fm),
+            "pausada": valor_bool(fm, CHAVE_PAUSA),
         }
         ultimo, sugestoes = None, []
         texto = texto_do_artigo(pasta)
@@ -308,6 +322,7 @@ def proximo_id(sugestoes):
 
 def gravar(pasta):
     caminho = caminho_do_post(pasta)
+    recusar_se_pausada(caminho)
     try:
         dados_pedido = json.loads(sys.stdin.read())
     except json.JSONDecodeError as erro:
@@ -347,7 +362,9 @@ def gravar(pasta):
 
 
 def reavaliar(pasta, ler_fechamentos=False):
-    caminho_do_post(pasta)
+    caminho = caminho_do_post(pasta)
+    if ler_fechamentos:
+        recusar_se_pausada(caminho)
     try:
         dados = ler_revisoes(pasta)
     except (ValueError, OSError) as e:

@@ -5,6 +5,19 @@ Entradas mais recentes no topo.
 
 ---
 
+## 2026-12-30 — Pausar a revisão de um texto (`pausarRevisao`)
+
+**O quê:** um post com `pausarRevisao: true` no front matter não é revisado pela `/revisar`.
+
+**Por quê:** nem todo texto está pronto para receber correções: pode ser um rascunho ou material
+guardado para virar outra coisa.
+
+**O que dá para aprender:** a regra fica no script, e não só nas instruções da skill, porque uma trava
+em código não depende de o agente lembrar. O front matter pode ter campos que o Hugo ignora: eles
+servem para as suas ferramentas. Ver [16-revisoes.md](16-revisoes.md).
+
+---
+
 ## 2026-12-28 — Revisão passa para o Obsidian: dois agentes, um status gravado, e a tela do blog sai
 
 **O quê:** o formato do `revisoes.json` foi simplificado (`versao: 2`) e a interface de revisão **saiu do
