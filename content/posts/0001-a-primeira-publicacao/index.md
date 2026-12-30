@@ -21,13 +21,13 @@ Gosto de acreditar que todo esforço "reflexivo" que faço aumenta a chance de t
 
 Mas sem perder tempo com um amontoado de palavras, posso dizer que estou naquela fase de fazer o que quero (ou que me convenci que quero), e nesse momento oportuno o que "quero" é escrever um pouco do que penso na internet (ou no que sobrou dela).
 
-Há quem possa pensar que escrever na era da IA é uma perda de tempo, e que ninguém terá o interesse e paciência de ler o que uma pessoa qualquer está escrevendo em um pequeno blog... Mas isso não é o mais importante no final, certo? 
+Há quem possa pensar que escrever na era da IA é uma perda de tempo, e que ninguém terá o interesse e a paciência de ler o que uma pessoa qualquer está escrevendo em um pequeno blog… Mas isso não é o mais importante no final, certo? 
 
-Considero esse tipo de exercício um desafio pessoal, não pretendo utilizar o meu tempo finito na terra apenas procurando o agrado alheio. 
+Considero esse tipo de exercício um desafio pessoal, não pretendo utilizar o meu tempo finito na Terra apenas procurando o agrado alheio. 
 
 Eu te entendo, é difícil decidir o que consumir hoje em dia, e talvez o que eu escreva aqui não vá lhe agradar como espera… Mas não desista de ler algum texto! Caso tenha o real interesse de ler, sugiro que procure outro blog que agrade seus interesses pessoais, sem grilo. 
 
-No último caso, escrevam vocês mesmos o que quiserem ler... 
+Em último caso, escrevam vocês mesmos o que quiserem ler... 
 
 _"Antes de ler o livro que o guru lhe deu, você tem que escrever o seu"_  (Raul Seixas, Todo mundo explica)
 

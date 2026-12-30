@@ -16,21 +16,21 @@ build:
 
 # A corrida em círculos
 
-Um conceito interessante de se seguir ao desenvolver algum sistema é que partes diferentes do sistema não devam depender uma da outra quando há a necessidade que ambas as partes tenham a liberdade de evoluírem sozinhas. Caso contrário, ambas as partes serão obrigadas a se atualizarem juntas.
+Um conceito interessante de se seguir ao desenvolver algum sistema é que partes diferentes do sistema não devam depender uma da outra quando há a necessidade de que ambas as partes tenham a liberdade de evoluírem sozinhas. Caso contrário, ambas as partes serão obrigadas a se atualizarem juntas.
 
 Minha percepção é que uma das partes da minha vida está atualizando rápido demais, e eu não estou conseguindo me atualizar tão rápido quanto deveria...
 
-O que eu nunca esperei, é que uma parte tão frágil de mim seria exposta tão rapidamente. Já que sempre tive falhas e lacunas de conhecimentos antes não tão ameaçados descaradamente.
+O que eu nunca esperei é que uma parte tão frágil de mim seria exposta tão rapidamente. Já que sempre tive falhas e lacunas de conhecimentos antes não tão ameaçados descaradamente.
 
 As ferramentas agora atualizam rápido demais, criam sozinhas e na maior parte do tempo parecem não precisar mais de você. 
 
 É como se vende e como "funcionam" de forma satisfatória em boa parte das tarefas do dia a dia.
 
-Minha dependência de que os projetos que trabalhava se desenvolvessem devagar o suficiente para que minha compreensão crescesse junto não existe mais.
+Minha dependência de que os projetos em que trabalhava se desenvolvessem devagar o suficiente para que minha compreensão crescesse junto não existe mais.
 
  O código que dependia do desenvolvedor, o trabalho que precisava de um profissional experiente já está andando "sozinho", e a máquina não parece depender mais tanto assim de nós.
 
-Que fato interessante da "nova realidade" não é mesmo? A dependência saiu do profissional competente para algo autônomo que custa a mensalidade de algumas centenas de reais.
+Que fato interessante da "nova realidade", não é mesmo? A dependência saiu do profissional competente para algo autônomo que custa a mensalidade de algumas centenas de reais.
 
 Isso me faz pensar, quem antes estava dependendo do quê?
 
@@ -44,7 +44,7 @@ Triste realidade para os apaixonados, o trabalho que empolgava agora só faz sen
 
 ## Já não sabia tanto assim
 
-Apesar de toda essa paixão pela área, pelo código e a sensação de estar construindo algo com minhas mãos serem removidas do jogo e se tornarem algo não tão importante.
+Apesar de toda essa paixão pela área, pelo código e a sensação de estar construindo algo com minhas mãos serem removidas do jogo e se tornarem algo não tão importante...
 
 O que demorei a entender é que não era a evolução extraordinária das inteligências artificiais e sua atuação na substituição dos trabalhos repetitivos que me ameaçavam. 
 
@@ -66,11 +66,11 @@ Mas mesmo aqui entra uma parte que cutuca o nosso ego, uma boa parte dos desenvo
 
 Essa situação desconfortável me leva ao seguinte questionamento: 
 
-> "Será que agora quando lutamos contra essas ferramentas não estamos apenas com medo de admitir nossas lacunas de conhecimento e ignorâncias?" 
+> "Será que agora, quando lutamos contra essas ferramentas, não estamos apenas com medo de admitir nossas lacunas de conhecimento e ignorâncias?" 
 
 O que me leva também ao próximo questionamento:
 
-> "Será que o meu medo de perder o "controle" dos processos é na verdade o medo de não conseguir acompanha o que a ferramenta me traz?"
+> "Será que o meu medo de perder o "controle" dos processos é na verdade o medo de não conseguir acompanhar o que a ferramenta me traz?"
 
 No início havia muitos erros e depois começou a melhorar. Agora "usando direito" é possível criar sistemas sem saber a linguagem de programação por trás, o banco de dados e a biblioteca de componentes da interface do usuário.
 
@@ -82,11 +82,11 @@ Enquanto há pessoas que não estão mais se importando em entender como as cois
 
 Em vez de "estudar menos" para fazer algo, eu sou da opinião de que para ser possível manter todo tipo de sistema, de atrocidades até os mais sofisticados, teremos que estudar muito mais.
 
-O preço da "ignorância" de alguns, não no sentido negativo já que há pessoas extremamente criativas sem muito conhecimento técnico construindo produtos, cairá em nossas mãos.
+O preço da "ignorância" de alguns, não no sentido negativo, já que há pessoas extremamente criativas sem muito conhecimento técnico construindo produtos, cairá em nossas mãos.
 
-E com eles virão também uma enorme complexidade em quantidades exorbitantes de "novas coisas" a se entender. 
+E com eles virá também uma enorme complexidade em quantidades exorbitantes de "novas coisas" a se entender. 
 
-Já que os agentes não se limitam em certos momentos e acabam criando canhões para resolver soluções simples, e nesses casos, pessoas não técnicas não irão conseguir intervir no meio do desenvolvimento.
+Já que os agentes não se limitam em certos momentos e acabam criando canhões para resolver problemas simples, e nesses casos, pessoas não técnicas não irão conseguir intervir no meio do desenvolvimento.
 
 Antes era um pouco mais fácil e aprendíamos com o tempo, subíamos de cargo e as "responsabilidades do saber" vinham com a cadeira.
 
@@ -94,7 +94,7 @@ Não está sendo mais assim e nem deve mudar tão cedo.
 
 A cada dia aumenta a quantidade de código que revisamos e é cada vez mais comum ser necessário revisarmos códigos que fazem coisas que nunca implementamos na mão.
 
-A não ser que joguemos toda essa responsabilidade também para os agentes, em projetos que há necessidade de ter "segurança do código" a régua só aumenta.
+A não ser que joguemos toda essa responsabilidade também para os agentes, em projetos em que há necessidade de ter "segurança do código" a régua só aumenta.
 
 Antes de concluir o texto, eu não posso negar que em certos projetos a qualidade de código aumentou e as entregas foram feitas de forma mais ágil. 
 
@@ -102,7 +102,7 @@ Antes de concluir o texto, eu não posso negar que em certos projetos a qualidad
 
 ## Notas finais
 
-Esse texto não tem a intenção de te convencer a pensar o mesmo que eu, o objetivo talvez beire ao oposto. 
+Esse texto não tem a intenção de te convencer a pensar o mesmo que eu, o objetivo talvez beire o oposto. 
 
 Tentei transmitir algo que estou sentindo em relação à minha vida, e entendo que quem está lendo provavelmente possui uma interpretação diferente da realidade.
 

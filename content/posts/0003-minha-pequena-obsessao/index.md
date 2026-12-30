@@ -104,7 +104,7 @@ Como fiz isso deve render um tutorial mais para frente.
 
 Essa publicação originalmente também se tratava disso, mas resolvi quebrar em duas para fazer mais sentido o que estou tentando expressar aqui. 
 
-Para ficar mais interativo, estou desenvolvendo também uma ferramenta para desenhar junto e não ficar só a mercê do que é gerado. Link do que já existe [clicando aqui.](https://github.com/cj-2/repo-drawing)
+Para ficar mais interativo, estou desenvolvendo também uma ferramenta para desenhar junto e não ficar só à mercê do que é gerado. Link do que já existe [clicando aqui.](https://github.com/cj-2/repo-drawing)
 
 ## O "quase" desapego
 
@@ -112,11 +112,11 @@ Essa obsessão ainda não acabou, de certa forma só ficou um pouco mais saudáv
 
 Agora com o auxílio das novas ferramentas de IA, consegui evoluir o projeto para uma ferramenta bem mais útil do que conseguiria fazer com meu tempo curto no passado (além da preguiça, programar também poderia ser chato às vezes).
 
-Quando finalizar o texto sobre irei adicionar o link aqui para quem tiver interesse, e caso transforme a ferramenta em algo público, irei fazer o mesmo.
+Quando finalizar o texto sobre ela, irei adicionar o link aqui para quem tiver interesse, e caso transforme a ferramenta em algo público, irei fazer o mesmo.
 
 ## O que tiro disso
 
-Estou achando um pouco difícil tirar uma conclusão desse texto, já que para mim o resultado se tornou mais um relato ou desabafo, do que um texto com início, meio e fim.
+Estou achando um pouco difícil tirar uma conclusão desse texto, já que para mim o resultado se tornou mais um relato ou desabafo do que um texto com início, meio e fim.
 
 Mas talvez dê para tirar algo e refletir sobre o que é importante nas nossas vidas.
 
@@ -128,11 +128,11 @@ Há pessoas que nunca fizeram essas coisas também, porém sabem curtir seu temp
 
 Trabalhar não é a única coisa que importa e tem pessoas que gastam a vida toda para descobrir isso.
 
-É foda, às vezes ficamos desesperados e tentamos fazer de tudo para parecemos mais úteis, para quem sabe ser notados pelos nossos chefes, ganhar um pouco melhor e ter a sensação de estar evoluindo na vida. 
+É foda, às vezes ficamos desesperados e tentamos fazer de tudo para parecermos mais úteis, e quem sabe ser notados pelos nossos chefes, ganhar um pouco melhor e ter a sensação de estar evoluindo na vida. 
 
 O problema é que muitas vezes esquecemos que a vida não tem ponto de chegada.
 
-A vida passa em um sopro galera!
+A vida passa em um sopro!
 
 ### Se retratando comigo mesmo
 
@@ -140,11 +140,11 @@ Na tentativa de consertar as coisas comigo, decidi mudar um pouco a forma com qu
 
 A prioridade deixou de ser o que no passado me tornava mais útil para ser ==atividades nada produtivas==. 
 
-Se me agrada e me deixa feliz está valendo! 
+Se me agrada e me deixa feliz, está valendo! 
 
-Agora ler um livro, jogar algum tipo jogo que não precise de uma tela de led virada para o meu rosto (como sudoku) ou qualquer outra idiotice que me dê algum tipo de prazer (como escrever nesse blog) é o que tem mais valor e mais pontua.
+Agora ler um livro, jogar algum tipo de jogo que não precise de uma tela de led virada para o meu rosto (como sudoku) ou qualquer outra idiotice que me dê algum tipo de prazer (como escrever nesse blog) é o que tem mais valor e mais pontua.
 
-E engraçado, ter que forçar isso a ponto de precisar bater uma meta de tempo em um "hobby" ou tempo de qualidade... A culpa disso só pode ser da sociedade viu, que lástima! 
+É engraçado ter que forçar isso a ponto de precisar bater uma meta de tempo em um "hobby" ou tempo de qualidade… A culpa disso só pode ser da sociedade, que lástima! 
 
 Para ser sincero, o fim desse texto passou mais do que eu esperava, então me dou por satisfeito.
 

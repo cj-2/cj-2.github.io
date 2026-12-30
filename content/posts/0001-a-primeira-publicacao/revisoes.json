@@ -48,8 +48,8 @@
         "nota": "A falta do artigo é discreta na leitura.",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s4",
@@ -63,8 +63,8 @@
         "nota": "Troca só a preposição, sem mexer no tom.",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s5",
@@ -78,8 +78,8 @@
         "nota": "Ajuste só de maiúscula.",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     }
   ]
 }

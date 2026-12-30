@@ -131,8 +131,8 @@
         "nota": "o autor acrescentou o \"e\", mas o \"em\" ficou sobrando",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s9",
@@ -146,8 +146,8 @@
         "nota": "Já há vírgula depois de \"hoje\"; isolar \"no passado\" separa os adjuntos sem mudar a voz.",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s10",
@@ -161,8 +161,8 @@
         "nota": "O próprio texto usa \"momentos em que\" em outros trechos.",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s11",
@@ -176,8 +176,8 @@
         "nota": "A preposição é necessária.",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s12",
@@ -191,8 +191,8 @@
         "nota": "A vírgula resolve e preserva a frase nominal de fechamento.",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     }
   ]
 }

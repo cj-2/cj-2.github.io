@@ -17,13 +17,15 @@ slug: como-tento-me-manter-fiel-aos-estudos
 
 Bom, não é novidade para ninguém que a IA deixou praticamente todas as tarefas repetitivas mais fáceis de executar e validar, e com essa nova realidade podemos começar a acreditar que a necessidade de se aprender certos assuntos pode acabar morrendo. 
 
-Para mim, o que também veio com esse lado positivo foi uma sensação de que algumas tarefas do dia a dia começaram a acumular uma **complexidade sutil** que antes não existia. Um exemplo disso é que muitas vezes por falta de tempo, ao escrevermos códigos mais simples não sentíamos a obrigação de escrever algum tipo de teste já que "entendíamos" o que o código deveria fazer.
+Para mim, o que também veio com esse lado positivo foi uma sensação de que algumas tarefas do dia a dia começaram a acumular uma **complexidade sutil** que antes não existia. 
+
+Um exemplo disso é que muitas vezes por falta de tempo, ao escrevermos códigos mais simples, não sentíamos a obrigação de escrever algum tipo de teste já que "entendíamos" o que o código deveria fazer.
 
 Isso não era totalmente verdade, apesar da simplicidade dos códigos, afirmar uma compreensão mais profunda dos seus funcionamentos sem testes sempre pecou um pouco com a verdade. 
 
 Agora o jogo mudou e a necessidade de testes se tornou ainda maior, considerando o uso de IA constante nos projetos, é praticamente obrigatório ter uma suíte de testes "parruda" entre nós, o que pode desencorajar alterações simples na mão, já que obriga os programadores que mexerem nos códigos (aquelas alterações simples que a gente sempre fez) que já são mantidos por agentes a revisarem e corrigirem dezenas de testes, e de quebra ainda terem a chance real de travar algum CI/CD no caminho. 
 
-Se pensar bem, isso não é tão ruim, certo? Temos mais testes, mais "segurança", mas o outro lado da moeda é que isso faz a dependência em sempre utilizar IA aumentar a cada evolução de um projeto.
+Se pensar bem, isso não é tão ruim, certo? Temos mais testes, mais "segurança", mas o outro lado da moeda é que isso faz a dependência de sempre utilizar IA aumentar a cada evolução de um projeto.
 
 Mas tudo bem, entender as mudanças que acontecem e a nossa nova realidade é uma habilidade importante para não ficar para trás.
 
@@ -35,9 +37,9 @@ Não consegui até agora encontrar uma resposta simples, mas suspeito que uma al
 
 ## Roubando o ladrão
 
-Aproveitando das assinaturas comuns com _tokens_ quase de graça que temos disponíveis hoje, comecei a gerar projetos que ==não tinha tempo ou conhecimento técnico para construir==, já que num passado não tão distante, aprender algo novo podia demandar um bom tempo. 
+Aproveitando as assinaturas comuns com _tokens_ quase de graça que temos disponíveis hoje, comecei a gerar projetos que ==não tinha tempo ou conhecimento técnico para construir==, já que num passado não tão distante, aprender algo novo podia demandar um bom tempo. 
 
-Construir algo em uma "área diferente" forçava em certos contextos absorver muitos _conhecimentos intermediários_ antes mesmo de começar a quebrar a cabeça tentando implementar a _primeira versão útil do novo programa_.
+Construir algo em uma "área diferente" forçava em certos contextos a absorver muitos _conhecimentos intermediários_ antes mesmo de começar a quebrar a cabeça tentando implementar a _primeira versão útil do novo programa_.
 
 Mas gerar por gerar não faz muita diferença para o conhecimento de quem está atrás da cadeira do computador, e de certa forma, com gerações passivas só criamos algo que _"funciona"_, mas acabamos não sabendo explicar com muita certeza o _"como funciona"_. 
 
@@ -55,7 +57,7 @@ Tenho de admitir, muita coisa ficou mais simples e seria idiotice tentar argumen
 
 ## Geração de documentações contínuas
 
-Não consigo ver vantagem em gerar qualquer tipo de programa desde o nível de estudos ou até mesmo de produção sem orientar os agentes que criem uma documentação "explicativa" da arquitetura, tomadas de decisões importantes e implementações específicas que garantiram o funcionamento de todo o projeto. 
+Não consigo ver vantagem em gerar qualquer tipo de programa desde o nível de estudos ou até mesmo de produção sem orientar os agentes para que criem uma documentação "explicativa" da arquitetura, tomadas de decisões importantes e implementações específicas que garantiram o funcionamento de todo o projeto. 
 
 Eu não estou me referindo aqui a apenas _regras de negócio_, ou algo do gênero. Algumas abordagens como o `SDD` já criam algo do tipo, e suprem o objetivo delas. O que tento criar aqui **é um pouco diferente.**
 
@@ -69,7 +71,7 @@ O lado bom disso tudo é que o gasto com `tokens` no final é quase irrelevante 
 
 ### Exemplo real
 
-Caso tenha curiosidade, esse blog foi gerado utilizando [Hugo](https://gohugo.io/), meu agente fez quase tudo, menos os textos que não pretendo abrir mão, faz parte do meu hobby escrever os textos.
+Caso tenha curiosidade, esse blog foi gerado utilizando [Hugo](https://gohugo.io/), meu agente fez quase tudo, menos os textos, dos quais não pretendo abrir mão, faz parte do meu hobby escrever os textos.
 
 Aqui é um bom exemplo da "documentação contínua" que citei no texto. O blog tem a sua própria documentação de _decisões tomadas_ na geração da **estrutura, temas e configurações** como mostra o exemplo:
 
@@ -92,7 +94,7 @@ Desde já, antes que uma ideia surja na sua cabeça para tentar me desestabiliza
 
 > Não, ==eu não volto de forma instantânea== em cada projeto que crio e estudo tudo de uma vez.
 
-Faço isso apenas quando arranjo tempo suficiente para tratar essas documentações com o carinho necessário exigido quando queremos entender e aprender algo de verdade. Caso contrário só iria bater o olho em um amontoado de textos e converter todo esse esforço em algo "inútil". 
+Faço isso apenas quando arranjo tempo suficiente para tratar essas documentações com o carinho necessário exigido quando queremos entender e aprender algo de verdade. Caso contrário, só iria bater o olho em um amontoado de textos e converter todo esse esforço em algo "inútil". 
 
 Seria uma perda de tempo.
 
@@ -100,7 +102,7 @@ Falando em tempo, outra coisa que podemos fazer é tentar economizar nosso tempo
 
 ## Documentações pessoais
 
-Essa outra abordagem, também não é nada muito fora da curva, se trata de criar uma espécie de documentação pessoal à medida que surge a necessidade de entender sobre um novo assunto, linguagem ou ferramenta.
+Essa outra abordagem também não é nada muito fora da curva, se trata de criar uma espécie de documentação pessoal à medida que surge a necessidade de entender sobre um novo assunto, linguagem ou ferramenta.
 
 A ideia aqui é matar a necessidade de ter de encarar enormes documentações, gerando o "resumo" do que sei que preciso ~~ou acho que sei~~. 
 
@@ -116,10 +118,11 @@ Simples? Sim. Entretanto, as coisas simples costumam funcionar bem para mim.
 
 Uma grande ressalva aqui, por segurança de todos que estão lendo o artigo (e para mim também). 
 
-Não confiem 100% nessas documentações geradas pelos agentes de IA, eles podem inventar coisas que não existem e até argumentarem bem, justificando uma informação A ou B que tiraram ~~da bunda~~ de seus treinamentos. 
+Não confiem 100% nessas documentações geradas pelos agentes de IA, eles podem inventar coisas que não existem e até argumentar bem, justificando uma informação A ou B que tiraram ~~da bunda~~ de seus treinamentos. 
 
 Usem de base, e sempre que encontrarem algo que não parece certo, ==é bem provável que não esteja mesmo.== 
-Então questionem os textos e comparem com outras fontes, se necessário peçam sempre que as suas documentações venham com links de referências e explicações externas de sites confiáveis e oficiais.
+
+Então questionem os textos e comparem com outras fontes, se necessário, peçam sempre que as suas documentações venham com links de referências e explicações externas de sites confiáveis e oficiais.
 
 ## Antes do texto acabar
 
@@ -129,4 +132,4 @@ Lidar com todas essas mudanças que a IA fez ao entrar no meio do jogo não est�
 
 As novas tecnologias que estão surgindo não são perfeitas e nunca serão, e continuar aprendendo sempre foi a chave para libertar as pessoas das correntes que vão surgindo.
 
-Então continuem em movimento amigos e amigas! Não deixem a peteca cair.
+Então continuem em movimento amigos. Não deixem a peteca cair!

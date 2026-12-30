@@ -300,8 +300,8 @@
         "nota": "o \"de\" foi incluído, mas o verbo \"acompanha\" continua sem o r do infinitivo",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s20",
@@ -315,8 +315,8 @@
         "nota": "",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s21",
@@ -330,8 +330,8 @@
         "nota": "",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s22",
@@ -345,8 +345,8 @@
         "nota": "",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s23",
@@ -360,8 +360,8 @@
         "nota": "",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s24",
@@ -375,8 +375,8 @@
         "nota": "O agente 1 propôs trocar o ponto por vírgula, mas sobraria uma vírgula antes de um novo parágrafo. Mudei para reticências, que assumem a frase como suspensa. Se a ideia era concluí-la, só você pode completar.",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s25",
@@ -390,8 +390,8 @@
         "nota": "",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s26",
@@ -405,8 +405,8 @@
         "nota": "",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s27",
@@ -420,8 +420,8 @@
         "nota": "",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s28",
@@ -435,8 +435,8 @@
         "nota": "",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s29",
@@ -450,8 +450,8 @@
         "nota": "",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s30",
@@ -465,8 +465,8 @@
         "nota": "",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     }
   ]
 }
