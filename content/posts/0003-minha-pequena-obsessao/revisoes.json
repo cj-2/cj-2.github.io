@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "ec2eeb3e9f87",
+  "revisado_hash": "d7d23c02dfff",
   "sugestoes": [
     {
       "id": "s1",
@@ -679,8 +679,12 @@
         "nota": "Gênero do nome.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "resolvida",
+      "status_em": "2026-12-30",
+      "reavaliacao": {
+        "nota": "Virou \"da Wikipedia\", correto.",
+        "em": "2026-12-30"
+      }
     },
     {
       "id": "s45",
@@ -711,6 +715,21 @@
       },
       "status": "aceita",
       "status_em": "2026-12-30"
+    },
+    {
+      "id": "s47",
+      "trecho": "contribuir com minha sensação de conquista",
+      "sugestao": "contribuir para minha sensação de conquista",
+      "motivo": "ajudar a gerar algo pede \"para\"",
+      "tipo": "regência",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Apareceu na segunda leitura.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
     }
   ]
 }

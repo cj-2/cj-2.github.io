@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "505f1098bf09",
+  "revisado_hash": "373b28a6deb6",
   "sugestoes": [
     {
       "id": "s1",
@@ -718,6 +718,55 @@
       "validacao": {
         "decisao": "nova",
         "nota": "Evita confusão sobre onde a citação fecha.",
+        "em": "2026-12-30"
+      },
+      "status": "resolvida",
+      "status_em": "2026-12-30",
+      "reavaliacao": {
+        "nota": "As aspas internas saíram.",
+        "em": "2026-12-30"
+      }
+    },
+    {
+      "id": "s48",
+      "trecho": "uma parte tão frágil de mim seria exposta",
+      "sugestao": "uma parte tão frágil de mim fosse exposta",
+      "motivo": "\"nunca esperei que\" pede o subjuntivo",
+      "tipo": "concordância",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "\"Seria\" soa natural na fala, mas a norma pede \"fosse\".",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s49",
+      "trecho": "Agora \"usando direito\" é possível",
+      "sugestao": "Agora, \"usando direito\", é possível",
+      "motivo": "expressão intercalada entre vírgulas",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "As aspas disfarçam a falta das vírgulas.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s50",
+      "trecho": "e nesses casos, pessoas não técnicas",
+      "sugestao": "e, nesses casos, pessoas não técnicas",
+      "motivo": "falta a vírgula de abertura",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Só existe a de fechamento. Primeiro agente: depois de \"e\" essa vírgula é facultativa.",
         "em": "2026-12-30"
       },
       "status": "aberta",

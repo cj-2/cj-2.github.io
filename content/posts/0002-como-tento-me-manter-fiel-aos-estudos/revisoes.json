@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "5e9884b8afc3",
+  "revisado_hash": "eed5074f4422",
   "sugestoes": [
     {
       "id": "s1",
@@ -442,8 +442,12 @@
         "nota": "Basta mover o parêntese.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "resolvida",
+      "status_em": "2026-12-30",
+      "reavaliacao": {
+        "nota": "O parêntese saiu; a frase ficou correta.",
+        "em": "2026-12-30"
+      }
     },
     {
       "id": "s30",
@@ -547,8 +551,12 @@
         "nota": "Mantém o efeito de autocorreção.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "resolvida",
+      "status_em": "2026-12-30",
+      "reavaliacao": {
+        "nota": "A vírgula foi colocada.",
+        "em": "2026-12-30"
+      }
     },
     {
       "id": "s37",
@@ -624,6 +632,51 @@
       },
       "status": "aceita",
       "status_em": "2026-12-30"
+    },
+    {
+      "id": "s42",
+      "trecho": "por entender essas facilidades que a gente pode",
+      "sugestao": "por entender essas facilidades é que a gente pode",
+      "motivo": "falta o \"é\" de \"justamente por... é que\"",
+      "tipo": "clareza",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "alterada",
+        "nota": "Passou de erro para melhoria: sem o \"é\" é construção corrente na fala.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s43",
+      "trecho": "abrir mão, faz parte do meu hobby",
+      "sugestao": "abrir mão: faz parte do meu hobby",
+      "motivo": "separar a explicação",
+      "tipo": "pontuação",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "descartada",
+        "nota": "A vírgula é aceitável no texto informal.",
+        "em": "2026-12-30"
+      },
+      "status": "descartada_pela_revisao",
+      "status_em": "2026-12-30"
+    },
+    {
+      "id": "s44",
+      "trecho": "se tornou ainda maior, considerando o uso de IA",
+      "sugestao": "se tornou ainda maior: considerando o uso de IA",
+      "motivo": "a vírgula emenda duas orações independentes",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Primeiro agente: é do mesmo tipo da s3, que você descartou; a vírgula é aceitável.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "66e1de1210db",
+  "revisado_hash": "f65936a0d951",
   "sugestoes": [
     {
       "id": "s1",
@@ -375,8 +375,12 @@
         "nota": "Só existe a segunda vírgula.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "resolvida",
+      "status_em": "2026-12-30",
+      "reavaliacao": {
+        "nota": "O \"posteriormente\" saiu.",
+        "em": "2026-12-30"
+      }
     }
   ]
 }
