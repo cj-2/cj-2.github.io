@@ -36,9 +36,15 @@ curtas, exageros, humor, ênfase, reticências, emojis, estruturas de propósito
      sugestão continua visível no arquivo para o dono, mas deixa de contar como correção a fazer.
    Na dúvida entre `mantida` e `descartada`, pense na voz: se corrigir muda o jeito dele escrever,
    descarte; se é só um erro de digitação ou de norma, mantenha.
-3. Procure **erros claros que a lista não pegou** (no máximo 5, só os inequívocos). Cada um precisa
-   do `trecho` **copiado exatamente** do texto, da menor mudança possível como `sugestao` e de uma
-   `nota` curta. Se não houver, deixe a lista vazia.
+3. Confira a **`categoria`** de cada sugestão e devolva a certa: `erro` (ortografia, acentuação,
+   crase, concordância, regência, pontuação obrigatória, palavra faltando ou sobrando) ou `melhoria`
+   (opcional: não é erro, é uma sugestão). Na dúvida, `melhoria`. Se mudar a categoria, diga na
+   `nota` e use a decisão `alterada` (repetindo a sugestão em `sugestao_ajustada`).
+4. Faça a **segunda busca** (obrigatória, mesmo com a lista vazia): releia o texto **parágrafo por
+   parágrafo**, incluindo títulos, atrás de **erros que a lista não pegou**. Aponte **todos**, sem
+   limite, e só `erro` (melhorias novas não). Cada um precisa do `trecho` **copiado exatamente** do
+   texto, da menor mudança possível como `sugestao` e de uma `nota` curta. Se não houver, deixe a
+   lista vazia.
 
 ## Tarefa 2: Reavaliação
 
@@ -66,8 +72,8 @@ número do item no pedido (começa em 1). Toda sugestão do pedido precisa de um
 
 Validação:
 
-{"avaliacoes": [{"n": 1, "decisao": "mantida", "nota": ""}, {"n": 2, "decisao": "alterada", "sugestao_ajustada": "como ficaria", "nota": "o revisor propôs X; mudei para Y porque..."}, {"n": 3, "decisao": "descartada", "nota": "por que não é erro"}], "novas": [{"trecho": "como está no texto, sem a marcação do Markdown", "sugestao": "como ficaria", "motivo": "por quê", "tipo": "crase", "nota": "por que passou batido"}]}
+{"avaliacoes": [{"n": 1, "decisao": "mantida", "categoria": "erro", "nota": ""}, {"n": 2, "decisao": "alterada", "categoria": "melhoria", "sugestao_ajustada": "como ficaria", "nota": "o revisor propôs X; mudei para Y porque..."}, {"n": 3, "decisao": "descartada", "categoria": "melhoria", "nota": "por que não é erro"}], "novas": [{"trecho": "como está no texto, sem a marcação do Markdown", "sugestao": "como ficaria", "motivo": "por quê", "tipo": "crase", "categoria": "erro", "nota": "por que passou batido"}]}
 
 Reavaliação:
 
-{"reavaliacoes": [{"n": 1, "resultado": "resolvida", "nota": "virou X, que está correto"}, {"n": 2, "resultado": "nova", "nota": "continua faltando a crase", "nova": {"trecho": "como está agora", "sugestao": "como ficaria", "motivo": "por quê", "tipo": "crase"}}]}
+{"reavaliacoes": [{"n": 1, "resultado": "resolvida", "nota": "virou X, que está correto"}, {"n": 2, "resultado": "nova", "nota": "continua faltando a crase", "nova": {"trecho": "como está agora", "sugestao": "como ficaria", "motivo": "por quê", "tipo": "crase", "categoria": "erro"}}]}

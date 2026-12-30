@@ -16,6 +16,13 @@ removida. A voz do autor é intocável: ninguém reescreve o texto do dono.
 | **Você** (plugin do Obsidian) | decide o destino | `status`: `aceita` ou `descartada` (ou volta para `aberta`). Para corrigir de outro jeito, basta editar o texto |
 | **Agente 2**, na rodada seguinte | **reavalia** o que o autor mexeu | fecha como `resolvida` ou cria uma sugestão nova |
 
+## Erro x melhoria
+
+Antes a skill mirava até 15 sugestões por post. Zerar a lista passava a impressão de texto limpo, e a
+rodada seguinte trazia mais coisa. Agora **os erros não têm limite** e o agente 2 faz uma segunda
+busca obrigatória, parágrafo por parágrafo. O limite (5 por post) vale só para `melhoria`, que não é
+erro. Ainda assim, nenhuma leitura garante pegar tudo.
+
 ## O ciclo de vida
 
 ```
@@ -42,6 +49,7 @@ removida. A voz do autor é intocável: ninguém reescreve o texto do dono.
       "sugestao": "Depois que esse projeto foi derrubado, o desenvolvimento",
       "motivo": "Regência de 'depois que'; a vírgula ajuda a leitura.",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": { "decisao": "alterada", "nota": "O revisor propôs 'Depois que o projeto...'; mantive o 'esse' do autor.", "em": "2026-12-28" },
       "status": "aberta",
       "status_em": null
@@ -58,6 +66,7 @@ removida. A voz do autor é intocável: ninguém reescreve o texto do dono.
 | `trecho` | skill | o texto **como aparece na página** (sem a marcação do Markdown); é o que o plugin procura na nota |
 | `sugestao` | skill | o mesmo trecho corrigido, com a menor mudança possível |
 | `motivo`, `tipo` | skill | uma frase e uma palavra (crase, concordância...); opcionais |
+| `categoria` | skill | `erro` (a corrigir) ou `melhoria` (opcional); é por aqui que o plugin separa |
 | `ocorrencia` | skill | só quando o trecho se repete: qual repetição (1, 2...) |
 | `validacao` | skill (agente 2) | `decisao` (`mantida`, `alterada`, `nova` ou `descartada`), `nota` e `em` (data) |
 | `status`, `status_em` | skill **e plugin** | veja a tabela abaixo; `status_em` é a data (`AAAA-MM-DD`) em que o status mudou |
@@ -98,7 +107,7 @@ Comandos do `revisoes.py` (da raiz do projeto):
 | `reavaliar <pasta> --fechamentos` | fecha as sugestões indicadas como `resolvida` (entrada: `{"fechamentos": {"s3": {"nota": "..."}}}`) |
 
 Travas: nunca escreve nos `index.md`; recusa (e não grava nada) se um `trecho` não existir de verdade
-no texto, se a sugestão for igual ao trecho, se faltar a `validacao` (ou a `nota` de `alterada`,
+no texto, se a sugestão for igual ao trecho, se faltar a `categoria` ou a `validacao` (ou a `nota` de `alterada`,
 `nova` e `descartada`), ou se o trecho se repetir sem `ocorrencia`; nunca apaga nem altera o que já
 está no arquivo (exceto os campos de fechamento); a gravação é atômica. A skill ainda commita os
 `revisoes.json` que gerou, sozinhos, num commit próprio (`Gera revisões dos posts`), e nunca o texto

@@ -1420,3 +1420,12 @@ dois modos de cor; bugs de contraste não aparecem no build.
 **Aprendizado:** o `--force` no `hugo new site .` permite criar o site numa pasta que já
 existe; e fixar a versão do Hugo no CI evita surpresas quando uma versão nova muda algum
 comportamento.
+
+## Revisão: erro separado de melhoria (30/12/2026)
+
+- **O quê:** cada sugestão do `revisoes.json` ganhou `categoria` (`erro` ou `melhoria`). Erros não têm
+  mais limite por post e o segundo agente faz uma segunda busca obrigatória.
+- **Por quê:** com o teto de sugestões, zerar a lista dava a falsa impressão de que o texto estava
+  corrigido.
+- **O que aprender:** um limite de saída precisa ser avisado; senão "acabou a lista" é lido como
+  "acabaram os problemas".

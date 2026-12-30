@@ -97,7 +97,7 @@ SUGESTAO = {"trecho": "Eu fui na loja", "sugestao": "Eu fui à loja", "motivo": 
 
 
 MANTIDA = {"decisao": "mantida"}
-SUGESTAO = {"trecho": "Eu fui na loja", "sugestao": "Eu fui à loja", "motivo": "crase", "tipo": "crase", "validacao": MANTIDA}
+SUGESTAO = {"trecho": "Eu fui na loja", "sugestao": "Eu fui à loja", "motivo": "crase", "tipo": "crase", "categoria": "erro", "validacao": MANTIDA}
 
 
 def sug(**mudancas):
@@ -205,7 +205,7 @@ class TestGravar(Base):
         self.gravar("0001-a", {"sugestoes": [SUGESTAO]})
         d = self.lido()
         self.assertEqual(set(d), {"versao", "revisado_hash", "sugestoes"})
-        self.assertEqual(set(d["sugestoes"][0]), {"id", "trecho", "sugestao", "motivo", "tipo", "validacao", "status", "status_em"})
+        self.assertEqual(set(d["sugestoes"][0]), {"id", "trecho", "sugestao", "motivo", "tipo", "categoria", "validacao", "status", "status_em"})
 
     def test_guarda_o_hash_do_texto_revisado_no_topo(self):
         self.criar_post("0001-a")
@@ -337,6 +337,24 @@ class TestGravar(Base):
         self.gravar("0001-a", {"sugestoes": [sug(trecho="  Eu fui   na loja ", sugestao="Eu fui\nà loja", motivo=" crase  ", tipo=" Crase ")]})
         s = self.lido()["sugestoes"][0]
         self.assertEqual((s["trecho"], s["sugestao"], s["motivo"], s["tipo"]), ("Eu fui na loja", "Eu fui à loja", "crase", "Crase"))
+
+
+class TestCategoria(Base):
+    """Separa o que é erro (a corrigir) do que é melhoria opcional; o plugin usa o campo."""
+
+    def test_guarda_erro_e_melhoria(self):
+        self.criar_post("0001-a")
+        self.gravar("0001-a", {"sugestoes": [SUGESTAO, sug(trecho="muita gente", sugestao="muitas pessoas", categoria="melhoria")]})
+        self.assertEqual([s["categoria"] for s in self.lido()["sugestoes"]], ["erro", "melhoria"])
+
+    def test_sem_categoria_ou_com_outra_nao_grava_nada(self):
+        self.criar_post("0001-a")
+        sem = {k: v for k, v in SUGESTAO.items() if k != "categoria"}
+        for ruim in (sem, sug(categoria="opcional"), sug(categoria=None)):
+            with self.assertRaises(SystemExit) as erro:
+                self.gravar("0001-a", {"sugestoes": [ruim]})
+            self.assertIn("categoria", str(erro.exception))
+        self.assertFalse(self.arquivo_json().exists())
 
 
 class TestValidacao(Base):
