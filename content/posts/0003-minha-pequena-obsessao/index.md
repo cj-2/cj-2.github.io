@@ -1,9 +1,9 @@
 ---
 title: Minha pequena obsessão
 description: Que me persegue quase a vida inteira.
-date: 2026-11-29T14:48:29.064Z
+date: 2026-12-30T19:22:00.000Z
 preview: ""
-draft: true
+draft: false
 publicDraft: false
 tags:
   - reflexões
@@ -58,7 +58,7 @@ Essa obsessão acabou se tornando algo que me controlava durante um período da 
 
 Algo parecido já havia acontecido antes, em menor escala, já que bem antes de tentar ganhar a vida na área de tecnologia, em uma de minhas tentativas sem sucesso de me manter focado nos estudos e passar em uma faculdade (não aconteceu naquela época), já vinha utilizando a técnica do _Pomodoro_ a meu favor.
 
-Presumo que caso o leitor desse texto já tenha procurado técnicas de estudo, deva saber do que se trata a técnica do _Pomodoro_, mas caso não saiba, não tem problema, nesse [link aqui](https://pt.wikipedia.org/wiki/T%C3%A9cnica_pomodoro) da _Wikipedia_ tem uma explicação melhor do que eu poderia dar.
+Presumo que, caso o leitor desse texto já tenha procurado técnicas de estudo, deva saber do que se trata a técnica do _Pomodoro_, mas caso não saiba, não tem problema, nesse [link aqui](https://pt.wikipedia.org/wiki/T%C3%A9cnica_pomodoro) da _Wikipedia_ tem uma explicação melhor do que eu poderia dar.
 
 É engraçado e um pouco louco pensar sobre isso, já que essa tentativa de trancafiar o meu tempo gasto em atividades produtivas é algo que vem me acompanhando há um bom tempo, muito antes de começar a me aventurar na arte dos computadores.
 
