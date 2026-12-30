@@ -5,6 +5,8 @@
   text-underline-offset: 3px;
   cursor: help;
 }
+/* antes da bloqueada: a cor dela vale também para melhoria */
+.meu-kit-revisao-melhoria { text-decoration: underline dotted var(--text-muted); }
 .meu-kit-revisao-bloqueada { text-decoration-color: var(--text-muted); }
 .meu-kit-flutuante {
   position: fixed;
@@ -14,9 +16,17 @@
   border-radius: var(--radius-m);
   box-shadow: var(--shadow-s);
 }
-.meu-kit-popover { max-width: 320px; max-height: 50vh; overflow: auto; padding: var(--size-4-2); font-size: var(--font-ui-small); }
+.meu-kit-popover { max-width: 320px; max-height: 50vh; overflow: auto; padding: var(--size-4-2); font-size: var(--font-ui-small); background-color: var(--background-primary); color: var(--text-normal); }
+/* o invólucro do hover é do CodeMirror, cujo tema base o pinta de claro em qualquer tema do Obsidian */
+.cm-tooltip.cm-tooltip:has(> .meu-kit-popover) {
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-s);
+}
 .meu-kit-sugestao + .meu-kit-sugestao { border-top: 1px solid var(--background-modifier-border); margin-top: var(--size-4-2); padding-top: var(--size-4-2); }
-.meu-kit-origem { color: var(--text-faint); font-size: var(--font-ui-smaller); border-bottom: 1px solid var(--background-modifier-border); margin-bottom: var(--size-4-2); padding-bottom: var(--size-4-1); }
+.meu-kit-origem { color: var(--text-muted); font-size: var(--font-ui-smaller); border-bottom: 1px solid var(--background-modifier-border); margin-bottom: var(--size-4-2); padding-bottom: var(--size-4-1); }
 .meu-kit-popover p { margin: var(--size-4-1) 0; }
 .meu-kit-tipo { color: var(--text-accent); margin-right: var(--size-4-2); }
 .meu-kit-trecho, .meu-kit-conferencia { color: var(--text-muted); }
@@ -24,6 +34,7 @@
 .meu-kit-opcoes { display: flex; flex-direction: column; gap: var(--size-4-1); }
 .meu-kit-opcoes button { height: auto; white-space: normal; text-align: left; }
 .meu-kit-selo { color: var(--text-muted); font-style: italic; }
+.meu-kit-categoria { margin-right: var(--size-4-2); padding: 0 var(--size-4-1); border: 1px dotted var(--text-muted); border-radius: var(--radius-s); color: var(--text-muted); font-size: var(--font-ui-smaller); }
 .meu-kit-nota { color: var(--text-muted); }
 .meu-kit-painel { font-size: var(--font-ui-small); user-select: text; }
 .meu-kit-fechada { opacity: 0.65; }
@@ -45,5 +56,41 @@
 }
 .meu-kit-artigo > summary { cursor: pointer; font-weight: var(--font-semibold); margin: var(--size-4-2) 0; }
 .meu-kit-barra[hidden] { display: none; }
+.meu-kit-filtros { display: flex; flex-wrap: wrap; gap: var(--size-4-2); }
+.meu-kit-grupo { margin-left: var(--size-4-3); }
+.meu-kit-grupo > summary { cursor: pointer; color: var(--text-muted); margin: var(--size-4-1) 0; }
+.meu-kit-draft {
+  margin-left: var(--size-4-2);
+  padding: 0 var(--size-4-1);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-weight: normal;
+}
 .meu-kit-ir { cursor: pointer; }
 .meu-kit-ir:hover { background: var(--background-modifier-hover); }
+.meu-kit-carrossel-fonte > :not(.meu-kit-carrossel) { display: none !important; }
+.meu-kit-carrossel { margin: var(--size-4-4) 0; }
+.meu-kit-carrossel-titulo { color: var(--text-muted); font-size: var(--font-ui-small); text-align: center; margin-bottom: var(--size-4-2); }
+.meu-kit-carrossel-cena { position: relative; }
+.meu-kit-carrossel-faixa { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; border-radius: var(--radius-m); scrollbar-width: none; }
+.meu-kit-carrossel-faixa:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) { .meu-kit-carrossel-faixa { scroll-behavior: smooth; } }
+.meu-kit-carrossel-slide { flex: 0 0 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; scroll-snap-align: center; scroll-snap-stop: always; }
+.meu-kit-carrossel-slide img { width: auto; max-width: 100%; max-height: min(70vh, 40rem); }
+.meu-kit-carrossel-legenda { margin: var(--size-4-2) 0 0; color: var(--text-muted); font-size: var(--font-ui-small); font-style: italic; text-align: center; }
+.meu-kit-carrossel-ausente { width: 100%; padding: var(--size-4-12) var(--size-4-4); box-sizing: border-box; border: 1px dashed var(--background-modifier-border); border-radius: var(--radius-m); color: var(--text-warning); text-align: center; }
+.meu-kit-carrossel button.meu-kit-carrossel-anterior,
+.meu-kit-carrossel button.meu-kit-carrossel-proxima { position: absolute; top: 50%; width: 2.5rem; height: 2.5rem; margin-top: -1.25rem; display: grid; place-items: center; padding: 0; border: 1px solid var(--background-modifier-border); border-radius: 50%; background: var(--background-primary); color: var(--text-normal); line-height: 0; cursor: pointer; }
+.meu-kit-carrossel button svg { display: block; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.meu-kit-carrossel button.meu-kit-carrossel-anterior { left: 0.75rem; }
+.meu-kit-carrossel button.meu-kit-carrossel-proxima { right: 0.75rem; }
+.meu-kit-carrossel button:hover:not(:disabled) { color: var(--text-accent); }
+.meu-kit-carrossel button:disabled { opacity: 0.35; cursor: default; }
+.meu-kit-carrossel-bolinhas { display: flex; flex-wrap: wrap; justify-content: center; margin-top: var(--size-4-2); }
+.meu-kit-carrossel button.meu-kit-carrossel-bolinha { width: 1.5rem; height: 1.5rem; display: grid; place-items: center; padding: 0; border: 0; background: none; box-shadow: none; cursor: pointer; }
+.meu-kit-carrossel-bolinha::before { content: ""; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--text-muted); opacity: 0.45; }
+.meu-kit-carrossel-bolinha[aria-current="true"]::before { background: var(--interactive-accent); opacity: 1; transform: scale(1.25); }
+.meu-kit-carrossel-aviso { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.meu-kit-carrossel-erro { color: var(--text-warning); font-size: var(--font-ui-small); }
