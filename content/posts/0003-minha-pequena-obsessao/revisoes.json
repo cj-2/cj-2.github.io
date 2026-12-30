@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "2b64808a492c",
+  "revisado_hash": "7f4e9d2b9a1c",
   "sugestoes": [
     {
       "id": "s1",
@@ -730,6 +730,21 @@
       },
       "status": "aceita",
       "status_em": "2026-12-30"
+    },
+    {
+      "id": "s48",
+      "trecho": "Presumo que caso o leitor desse texto",
+      "sugestao": "Presumo que, caso o leitor desse texto",
+      "motivo": "abre a oração intercalada",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Só há a vírgula de fechamento. Primeiro agente: omitir a de abertura depois de \"que\" é muito comum.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
     }
   ]
 }
