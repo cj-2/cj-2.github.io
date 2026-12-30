@@ -739,8 +739,8 @@
         "nota": "\"Seria\" soa natural na fala, mas a norma pede \"fosse\".",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s49",
@@ -754,8 +754,8 @@
         "nota": "As aspas disfarçam a falta das vírgulas.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s50",
@@ -769,8 +769,8 @@
         "nota": "Só existe a de fechamento. Primeiro agente: depois de \"e\" essa vírgula é facultativa.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "descartada",
+      "status_em": "2026-12-30"
     }
   ]
 }

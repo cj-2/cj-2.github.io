@@ -86,7 +86,7 @@ Não atualizei nada, e antes que tente acessar o site, esse domínio não é mai
 
 ## Meu querido GitHub
 
-Além disso, os _status_ do _GitHub_ também serviram de insumo para massagear meu ego e contribuir com minha sensação de conquista: 
+Além disso, os _status_ do _GitHub_ também serviram de insumo para massagear meu ego e contribuir para minha sensação de conquista: 
 
 ![Meu 2024 no Github.](./img/github-2024.png#original "Meu 2024 estava até bem \"desenhadinho\".")
 

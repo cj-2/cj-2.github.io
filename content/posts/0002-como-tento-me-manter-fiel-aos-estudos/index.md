@@ -23,7 +23,11 @@ Um exemplo disso é que muitas vezes por falta de tempo, ao escrevermos códigos
 
 Isso não era totalmente verdade, apesar da simplicidade dos códigos, afirmar uma compreensão mais profunda dos seus funcionamentos sem testes sempre pecou um pouco com a verdade. 
 
-Agora o jogo mudou e a necessidade de testes se tornou ainda maior, considerando o uso de IA constante nos projetos, é praticamente obrigatório ter uma suíte de testes "parruda" entre nós, o que pode desencorajar alterações simples na mão, já que obriga os programadores que mexerem nos códigos que já são mantidos por agentes a revisarem e corrigirem dezenas de testes, e de quebra ainda terem a chance real de travar algum CI/CD no caminho. 
+Agora o jogo mudou e a necessidade de testes se tornou ainda maior.
+
+Considerando o uso de IA constante nos projetos, é praticamente obrigatório ter uma suíte de testes solida, o que pode desencorajar alterações simples na mão, já que obriga os programadores a revisarem e corrigirem os testes criados pelos agentes de IA. 
+
+E mesmo nesses casos casos isolados, em que é necessário intervir e por a mão na massa, ignorar os testes não é uma boa opção, já que é bem provável que algum CI/CD quebre no processo. 
 
 Se pensar bem, isso não é tão ruim, certo? Temos mais testes, mais "segurança", mas o outro lado da moeda é que isso faz a dependência de sempre utilizar IA aumentar a cada evolução de um projeto.
 
@@ -53,7 +57,7 @@ A abstração é importante, é o que faz o desenvolvimento andar.
 
 Se em todo projeto de um novo sistema fosse necessário implementar do topo ao _uga uga_ da linguagem de máquina, seria melhor _continuar usando o bom e velho papel e caneta_.
 
-Tenho de admitir, muita coisa ficou mais simples e seria idiotice tentar argumentar o contrário, mas justamente por entender essas facilidades que a gente pode tentar ++surfar em toda essa geração contínua++ de linhas de código e textos.
+Tenho de admitir, muita coisa ficou mais simples e seria idiotice tentar argumentar o contrário, mas justamente por entender essas facilidades é que a gente pode tentar ++surfar em toda essa geração contínua++ de linhas de código e textos.
 
 ## Geração de documentações contínuas
 

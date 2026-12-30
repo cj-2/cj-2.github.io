@@ -20,7 +20,7 @@ Um conceito interessante de se seguir ao desenvolver algum sistema é que partes
 
 Minha percepção é que uma das partes da minha vida está atualizando rápido demais, e eu não estou conseguindo me atualizar tão rápido quanto deveria...
 
-O que eu nunca esperei é que uma parte tão frágil de mim seria exposta tão rapidamente, já que sempre tive falhas e lacunas de conhecimento antes não tão ameaçadas descaradamente.
+O que eu nunca esperei é que uma parte tão frágil de mim fosse exposta tão rapidamente, já que sempre tive falhas e lacunas de conhecimento antes não tão ameaçadas descaradamente.
 
 As ferramentas agora atualizam rápido demais, criam sozinhas e na maior parte do tempo parecem não precisar mais de você. 
 
@@ -72,7 +72,7 @@ O que me leva também ao próximo questionamento:
 
 > "Será que o meu medo de perder o controle dos processos é na verdade o medo de não conseguir acompanhar o que a ferramenta me traz?"
 
-No início havia muitos erros e depois começou a melhorar. Agora "usando direito" é possível criar sistemas sem saber a linguagem de programação por trás, o banco de dados e a biblioteca de componentes da interface do usuário.
+No início havia muitos erros e depois começou a melhorar. Agora, "usando direito", é possível criar sistemas sem saber a linguagem de programação por trás, o banco de dados e a biblioteca de componentes da interface do usuário.
 
 Você estava preparado para isso? Eu com certeza não estava, e senti que tudo veio para cima de mim como uma avalanche!
 
