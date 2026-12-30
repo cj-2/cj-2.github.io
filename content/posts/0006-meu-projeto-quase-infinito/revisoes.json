@@ -8,6 +8,7 @@
       "sugestao": "me acompanha há um bom tempo",
       "motivo": "'há' indica tempo decorrido",
       "tipo": "ortografia",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -22,6 +23,7 @@
       "sugestao": "Depois que esse projeto foi derrubado, o desenvolvimento acabou morrendo",
       "motivo": "regência de 'depois que'; vírgula depois de 'derrubado' ajuda a leitura",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "alterada",
         "nota": "Acrescentei a vírgula depois de 'derrubado'. Se preferir só a troca, 'Depois que esse projeto foi derrubado o desenvolvimento' já está correto. Proposta original do primeiro agente: \"Depois que esse projeto foi derrubado o desenvolvimento acabou morrendo\".",
@@ -40,6 +42,7 @@
       "sugestao": "refatorando o sistema",
       "motivo": "palavra sobrando",
       "tipo": "digitação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -54,6 +57,7 @@
       "sugestao": "reacender meu projeto",
       "motivo": "'ascender' significa subir; aqui é 'acender de novo'",
       "tipo": "ortografia",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "O verbo 'ascender' tem outro sentido, então a correção é além da ortografia.",
@@ -72,6 +76,7 @@
       "sugestao": "os agentes do Claude",
       "motivo": "concordância",
       "tipo": "concordância",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -86,6 +91,7 @@
       "sugestao": "até que ponto dá para levar",
       "motivo": "'dá' é do verbo dar",
       "tipo": "acentuação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -100,6 +106,7 @@
       "sugestao": "me ajudou a abrir a cabeça",
       "motivo": "regência",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -114,6 +121,7 @@
       "sugestao": "reescrever",
       "motivo": "sem hífen antes de 'e'",
       "tipo": "ortografia",
+      "categoria": "erro",
       "validacao": {
         "decisao": "nova",
         "nota": "Mesmo padrão do 're-ascender'.",
@@ -128,6 +136,7 @@
       "sugestao": "É claro, é minha própria ferramenta funcional, não é um produto fechado, mas a maior vantagem",
       "motivo": "pode ter faltado um 'não'; não sei o que você quis dizer",
       "tipo": "clareza",
+      "categoria": "erro",
       "validacao": {
         "decisao": "nova",
         "nota": "Sem o 'não' a frase se contradiz, mas você pode ter querido dizer 'fechado' como acabado. Vale confirmar.",
@@ -146,6 +155,7 @@
       "sugestao": "rendeu algumas boas horas",
       "motivo": "'rendeu bem algumas horas' soa truncado",
       "tipo": "clareza",
+      "categoria": "melhoria",
       "validacao": {
         "decisao": "mantida",
         "nota": "Primeiro agente: pode ser a voz do autor; só dúvida de leitura.",
@@ -160,6 +170,7 @@
       "sugestao": "resolvi reacender meu projeto laboratório",
       "motivo": "No sentido de reavivar, o verbo é \"reacender\" (de acender); \"reascender\" significa subir de novo.",
       "tipo": "ortografia",
+      "categoria": "erro",
       "validacao": {
         "decisao": "nova",
         "nota": "ainda está escrito \"reascender\"; só o trecho antigo, com \"re-ascender\", deixou de existir",
@@ -174,6 +185,7 @@
       "sugestao": "do qual não me recordo o nome",
       "motivo": "Recordar-se \"de\" algo.",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -188,6 +200,7 @@
       "sugestao": "volta por um motivo",
       "motivo": "Volta \"por\" um motivo.",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -202,6 +215,7 @@
       "sugestao": "até que, após um tempo",
       "motivo": "Abre o trecho intercalado.",
       "tipo": "pontuação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "alterada",
         "nota": "O agente 1 propôs \"depois de um tempo\"; mantive o \"após\" do autor e só acrescentei a vírgula, porque a troca não corrige erro.",
@@ -216,6 +230,7 @@
       "sugestao": "o Go, e utilizando",
       "motivo": "A vírgula fecha o aposto.",
       "tipo": "pontuação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -230,6 +245,7 @@
       "sugestao": "com proxy, APIs, front",
       "motivo": "Sigla em maiúsculas.",
       "tipo": "ortografia",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -244,6 +260,7 @@
       "sugestao": "Depois que esse projeto foi derrubado",
       "motivo": "Antes de verbo conjugado, é \"depois que\".",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "nova",
         "nota": "Não estava na lista.",
@@ -258,6 +275,7 @@
       "sugestao": "me convenceu de que eu estava ficando para trás",
       "motivo": "Convence-se alguém \"de\" algo.",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "nova",
         "nota": "Não estava na lista.",

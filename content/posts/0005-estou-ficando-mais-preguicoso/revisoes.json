@@ -8,6 +8,7 @@
       "sugestao": "momentos em que resolvi",
       "motivo": "falta o 'que'",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -22,6 +23,7 @@
       "sugestao": "programar e entrar",
       "motivo": "conjunção",
       "tipo": "digitação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "Outra opção sem mexer na estrutura: 'ligada a começar a programar e entrar'.",
@@ -40,6 +42,7 @@
       "sugestao": "se converteu em poucas horas",
       "motivo": "o sujeito é 'A empolgação' (singular)",
       "tipo": "concordância",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -58,6 +61,7 @@
       "sugestao": "já foi criada a spec",
       "motivo": "'spec' é feminino",
       "tipo": "concordância",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -72,6 +76,7 @@
       "sugestao": "existe mais",
       "motivo": "digitação",
       "tipo": "digitação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -86,6 +91,7 @@
       "sugestao": "em quem usa com muita frequência",
       "motivo": "pronome; a frase ainda parece sem verbo principal",
       "tipo": "clareza",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "Mesmo com 'em quem', a frase fica sem verbo principal. Não inventei o verbo (pode ser 'vira', 'é traduzida'...); você decide.",
@@ -100,6 +106,7 @@
       "sugestao": "todo o texto sobre o qual os agentes pedem uma avaliação",
       "motivo": "falta a preposição antes do 'que'",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "nova",
         "nota": "A leitura engasga sem a preposição.",
@@ -118,6 +125,7 @@
       "sugestao": "programar e entrar",
       "motivo": "sobrou um \"em\" antes do \"e\"",
       "tipo": "digitação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "nova",
         "nota": "o autor acrescentou o \"e\", mas o \"em\" ficou sobrando",
@@ -132,6 +140,7 @@
       "sugestao": "é que, no passado, para desenvolver",
       "motivo": "Isola \"no passado\".",
       "tipo": "pontuação",
+      "categoria": "melhoria",
       "validacao": {
         "decisao": "mantida",
         "nota": "Já há vírgula depois de \"hoje\"; isolar \"no passado\" separa os adjuntos sem mudar a voz.",
@@ -146,6 +155,7 @@
       "sugestao": "certos momentos em que sim",
       "motivo": "Falta o \"em\".",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "O próprio texto usa \"momentos em que\" em outros trechos.",
@@ -160,6 +170,7 @@
       "sugestao": "projetos em que devo trabalhar",
       "motivo": "Trabalha-se \"em\" um projeto.",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "A preposição é necessária.",
@@ -174,6 +185,7 @@
       "sugestao": "com muita frequência, traduzida",
       "motivo": "Sem a vírgula, lê-se \"frequência traduzida\".",
       "tipo": "pontuação",
+      "categoria": "melhoria",
       "validacao": {
         "decisao": "mantida",
         "nota": "A vírgula resolve e preserva a frase nominal de fechamento.",

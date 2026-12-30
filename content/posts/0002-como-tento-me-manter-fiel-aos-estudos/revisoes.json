@@ -8,6 +8,7 @@
       "sugestao": "que já são mantidos por agentes a revisarem",
       "motivo": "concordância e ordem de 'já são mantidos'",
       "tipo": "concordância",
+      "categoria": "erro",
       "validacao": {
         "decisao": "alterada",
         "nota": "Acrescentei o 'a' antes de 'revisarem' (obriga ... a revisarem). Proposta original do primeiro agente: \"que já são mantidos por agentes revisarem\".",
@@ -22,6 +23,7 @@
       "sugestao": "obriga os programadores que mexerem",
       "motivo": "obrigar pede objeto direto",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -36,6 +38,7 @@
       "sugestao": "Isso não era totalmente verdade: apesar da simplicidade dos códigos, afirmar",
       "motivo": "duas orações ligadas só por vírgula",
       "tipo": "pontuação",
+      "categoria": "melhoria",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -50,6 +53,7 @@
       "sugestao": "roubar um pouco do processo",
       "motivo": "falta a preposição",
       "tipo": "digitação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -64,6 +68,7 @@
       "sugestao": "com gerações passivas só criamos",
       "motivo": "concordância",
       "tipo": "concordância",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -78,6 +83,7 @@
       "sugestao": "estou me referindo aqui a apenas",
       "motivo": "digitação; referir-se pede 'a', sem crase antes de 'apenas'",
       "tipo": "digitação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "alterada",
         "nota": "'Referir-se' pede a preposição 'a'; mantive sem crase. Proposta original do primeiro agente: \"estou me referindo aqui apenas\".",
@@ -92,6 +98,7 @@
       "sugestao": "logo após ter feito",
       "motivo": "após + infinitivo dispensa 'de'",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -106,6 +113,7 @@
       "sugestao": "concretizar esse pedido em alguma",
       "motivo": "digitação",
       "tipo": "digitação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -120,6 +128,7 @@
       "sugestao": "O lado bom disso tudo é que",
       "motivo": "vírgula entre sujeito e verbo",
       "tipo": "pontuação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -134,6 +143,7 @@
       "sugestao": "espécie de documentação pessoal",
       "motivo": "concordância",
       "tipo": "concordância",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -148,6 +158,7 @@
       "sugestao": "gerando o",
       "motivo": "construção truncada",
       "tipo": "clareza",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "Parece truncado, mas pode ser 'só gerando' ou 'ao gerar'. Vale conferir o que você quis dizer.",
@@ -162,6 +173,7 @@
       "sugestao": "pois à medida que avançamos",
       "motivo": "crase em 'à medida que'",
       "tipo": "crase",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -176,6 +188,7 @@
       "sugestao": "é bem provável que não esteja mesmo",
       "motivo": "regência",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -190,6 +203,7 @@
       "sugestao": "que te ajudem a aprender",
       "motivo": "o sujeito (âncoras e artefatos) é plural",
       "tipo": "concordância",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -204,6 +218,7 @@
       "sugestao": "se necessário peçam sempre que as suas documentações venham",
       "motivo": "o texto fala com o leitor no plural",
       "tipo": "concordância",
+      "categoria": "erro",
       "validacao": {
         "decisao": "nova",
         "nota": "Destoa do plural das frases vizinhas ('questionem', 'comparem').",
@@ -218,6 +233,7 @@
       "sugestao": "códigos mais simples, não sentíamos",
       "motivo": "A vírgula fecha a oração \"ao escrevermos...\".",
       "tipo": "pontuação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -232,6 +248,7 @@
       "sugestao": "a dependência de sempre utilizar",
       "motivo": "Dependência \"de\" algo.",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -246,6 +263,7 @@
       "sugestao": "Aproveitando as assinaturas",
       "motivo": "Aproveitar algo, sem \"de\".",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -260,6 +278,7 @@
       "sugestao": "em certos contextos a absorver",
       "motivo": "\"Forçava ... a absorver\".",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -274,6 +293,7 @@
       "sugestao": "orientar os agentes para que criem",
       "motivo": "Falta o \"para\".",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -288,6 +308,7 @@
       "sugestao": "os textos, dos quais não pretendo abrir mão",
       "motivo": "Abrir mão \"de\" algo.",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -302,6 +323,7 @@
       "sugestao": "Caso contrário, só iria",
       "motivo": "Vírgula após \"caso contrário\".",
       "tipo": "pontuação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -316,6 +338,7 @@
       "sugestao": "Essa outra abordagem também não é",
       "motivo": "A vírgula separava sujeito e verbo.",
       "tipo": "pontuação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -330,6 +353,7 @@
       "sugestao": "e até argumentar bem",
       "motivo": "Depois de \"podem\", o verbo fica no infinitivo.",
       "tipo": "concordância",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -344,6 +368,7 @@
       "sugestao": "se necessário, peçam",
       "motivo": "Vírgula após \"se necessário\".",
       "tipo": "pontuação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -358,6 +383,7 @@
       "sugestao": "em movimento, amigos e amigas",
       "motivo": "Vírgula antes do vocativo.",
       "tipo": "pontuação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",

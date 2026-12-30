@@ -8,6 +8,7 @@
       "sugestao": "fiz no dia a dia",
       "motivo": "palavra sobrando",
       "tipo": "digitação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -22,6 +23,7 @@
       "sugestao": "que me vigiavam 100% do tempo",
       "motivo": "o sujeito são as extensões",
       "tipo": "concordância",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -36,6 +38,7 @@
       "sugestao": "à medida que passavam os anos",
       "motivo": "crase e concordância com 'os anos'",
       "tipo": "crase",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -50,6 +53,7 @@
       "sugestao": "À medida que fui melhorando",
       "motivo": "crase",
       "tipo": "crase",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -64,6 +68,7 @@
       "sugestao": "parando de fazer sentido",
       "motivo": "regência",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -78,6 +83,7 @@
       "sugestao": "acompanhando há um bom tempo",
       "motivo": "'há' indica tempo decorrido",
       "tipo": "ortografia",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -92,6 +98,7 @@
       "sugestao": "tenha beirado um",
       "motivo": "digitação; beirar pede objeto direto",
       "tipo": "digitação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "Se a ideia era 'chegado a um', você pode preferir essa forma.",
@@ -106,6 +113,7 @@
       "sugestao": "colegas de trabalho",
       "motivo": "digitação",
       "tipo": "digitação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -120,6 +128,7 @@
       "sugestao": "auxílio das novas",
       "motivo": "acentuação",
       "tipo": "acentuação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -134,6 +143,7 @@
       "sugestao": "estender para",
       "motivo": "ortografia",
       "tipo": "ortografia",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -148,6 +158,7 @@
       "sugestao": "conseguia fazer",
       "motivo": "digitação",
       "tipo": "digitação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -162,6 +173,7 @@
       "sugestao": "a meu favor",
       "motivo": "A forma recomendada é \"a meu favor\".",
       "tipo": "regência",
+      "categoria": "melhoria",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -176,6 +188,7 @@
       "sugestao": "É engraçado, e um pouco louco, pensar",
       "motivo": "Fecha o trecho intercalado.",
       "tipo": "pontuação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -190,6 +203,7 @@
       "sugestao": "essa obsessão beirou",
       "motivo": "Depois de \"posso dizer que\", usa-se o indicativo.",
       "tipo": "concordância",
+      "categoria": "melhoria",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -204,6 +218,7 @@
       "sugestao": "mencionado extensões",
       "motivo": "Menciona-se algo, sem \"sobre\".",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -218,6 +233,7 @@
       "sugestao": "que, acompanhado de extensões",
       "motivo": "Abre o trecho intercalado.",
       "tipo": "pontuação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -232,6 +248,7 @@
       "sugestao": "simplesmente parei de utilizar porque não fazia",
       "motivo": "\"Já que\" aparece duas vezes na mesma frase.",
       "tipo": "clareza",
+      "categoria": "melhoria",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -246,6 +263,7 @@
       "sugestao": "alguns profissionais",
       "motivo": "Parece digitação.",
       "tipo": "digitação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -260,6 +278,7 @@
       "sugestao": "ficar só à mercê",
       "motivo": "\"À mercê\" leva crase.",
       "tipo": "crase",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -274,6 +293,7 @@
       "sugestao": "o texto sobre ela, irei adicionar",
       "motivo": "Falta uma palavra depois de \"sobre\".",
       "tipo": "clareza",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -288,6 +308,7 @@
       "sugestao": "relato ou desabafo do que",
       "motivo": "Sem vírgula em \"mais... do que\".",
       "tipo": "pontuação",
+      "categoria": "melhoria",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -302,6 +323,7 @@
       "sugestao": "para parecermos mais úteis",
       "motivo": "Infinitivo \"parecermos\".",
       "tipo": "digitação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -316,6 +338,7 @@
       "sugestao": "para, quem sabe, sermos notados",
       "motivo": "\"Sermos\" e \"quem sabe\" entre vírgulas.",
       "tipo": "concordância",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -330,6 +353,7 @@
       "sugestao": "me deixa feliz, está valendo",
       "motivo": "Vírgula depois da condição.",
       "tipo": "pontuação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -344,6 +368,7 @@
       "sugestao": "algum tipo de jogo",
       "motivo": "Falta o \"de\".",
       "tipo": "digitação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -358,6 +383,7 @@
       "sugestao": "É engraçado ter",
       "motivo": "\"É\" com acento, sem vírgula.",
       "tipo": "ortografia",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -372,6 +398,7 @@
       "sugestao": "da sociedade, viu",
       "motivo": "Vírgula antes de \"viu\".",
       "tipo": "pontuação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -386,6 +413,7 @@
       "sugestao": "em um sopro, galera",
       "motivo": "Vírgula antes do vocativo.",
       "tipo": "pontuação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -400,6 +428,7 @@
       "sugestao": "Meu microgerenciamento",
       "motivo": "\"Micro\" se junta à palavra seguinte.",
       "tipo": "ortografia",
+      "categoria": "erro",
       "validacao": {
         "decisao": "nova",
         "nota": "Título da seção.",
@@ -414,6 +443,7 @@
       "sugestao": "fazer microgestão",
       "motivo": "\"Micro\" se junta à palavra seguinte.",
       "tipo": "ortografia",
+      "categoria": "erro",
       "validacao": {
         "decisao": "nova",
         "nota": "Mesmo problema do título.",
@@ -428,6 +458,7 @@
       "sugestao": "cursos da internet sobre programação Web",
       "motivo": "Os dois-pontos separam \"sobre\" do complemento.",
       "tipo": "pontuação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "nova",
         "nota": "Basta retirar os dois-pontos.",

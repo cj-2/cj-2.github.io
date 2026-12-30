@@ -8,6 +8,7 @@
       "sugestao": "utilizar o meu tempo finito",
       "motivo": "utilizar pede objeto direto",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -22,6 +23,7 @@
       "sugestao": "Mas não desista de ler algum texto. Caso tenha o real interesse de ler, sugiro que procure outro blog",
       "motivo": "a frase parece misturar duas ideias; não sei ao certo o que você quis dizer",
       "tipo": "clareza",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "A frase é longa e encadeada, mas dá para ler como fala corrida. Não é um erro claro.",
@@ -40,6 +42,7 @@
       "sugestao": "ninguém terá o interesse e a paciência de ler",
       "motivo": "\"paciência\" é feminino e pede o próprio artigo.",
       "tipo": "concordância",
+      "categoria": "melhoria",
       "validacao": {
         "decisao": "nova",
         "nota": "A falta do artigo é discreta na leitura.",
@@ -54,6 +57,7 @@
       "sugestao": "Em último caso, escrevam vocês mesmos",
       "motivo": "A expressão é \"em último caso\".",
       "tipo": "regência",
+      "categoria": "melhoria",
       "validacao": {
         "decisao": "nova",
         "nota": "Troca só a preposição, sem mexer no tom.",
@@ -68,6 +72,7 @@
       "sugestao": "meu tempo finito na Terra",
       "motivo": "O planeta se escreve com maiúscula.",
       "tipo": "ortografia",
+      "categoria": "melhoria",
       "validacao": {
         "decisao": "nova",
         "nota": "Ajuste só de maiúscula.",

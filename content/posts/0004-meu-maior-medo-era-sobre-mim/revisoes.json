@@ -8,6 +8,7 @@
       "sugestao": "depender uma da outra",
       "motivo": "as partes são femininas",
       "tipo": "concordância",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -22,6 +23,7 @@
       "sugestao": "obrigadas a se atualizarem juntas",
       "motivo": "regência e digitação",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -36,6 +38,7 @@
       "sugestao": "atualizando rápido demais",
       "motivo": "demais = excessivamente",
       "tipo": "ortografia",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -50,6 +53,7 @@
       "sugestao": "atualizam rápido demais",
       "motivo": "demais = excessivamente",
       "tipo": "ortografia",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -68,6 +72,7 @@
       "sugestao": "tão rápido quanto deveria",
       "motivo": "tão ... quanto",
       "tipo": "ortografia",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -86,6 +91,7 @@
       "sugestao": "estava dependendo do quê",
       "motivo": "digitação",
       "tipo": "digitação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -100,6 +106,7 @@
       "sugestao": "sustentado durante a sua vida útil",
       "motivo": "particípio concorda com 'sistema'",
       "tipo": "concordância",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -114,6 +121,7 @@
       "sugestao": "medo de não conseguir acompanhar o que",
       "motivo": "falta 'de' e o infinitivo",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -132,6 +140,7 @@
       "sugestao": "havia muitos erros",
       "motivo": "concordância",
       "tipo": "concordância",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -146,6 +155,7 @@
       "sugestao": "é possível criar sistemas",
       "motivo": "infinitivo",
       "tipo": "digitação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -160,6 +170,7 @@
       "sugestao": "por trás dos panos",
       "motivo": "a expressão é 'por trás'",
       "tipo": "ortografia",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -174,6 +185,7 @@
       "sugestao": "até argumentam que não há",
       "motivo": "descreve um fato, pede indicativo",
       "tipo": "concordância",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -188,6 +200,7 @@
       "sugestao": "A cada dia aumenta",
       "motivo": "'a cada dia', não 'há'",
       "tipo": "ortografia",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -202,6 +215,7 @@
       "sugestao": "à medida que os projetos evoluem",
       "motivo": "crase",
       "tipo": "crase",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -216,6 +230,7 @@
       "sugestao": "tem a intenção",
       "motivo": "ortografia",
       "tipo": "ortografia",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -230,6 +245,7 @@
       "sugestao": "estou sentindo em relação à minha vida",
       "motivo": "gerúndio e crase",
       "tipo": "digitação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -244,6 +260,7 @@
       "sugestao": "fique à vontade",
       "motivo": "crase",
       "tipo": "crase",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -258,6 +275,7 @@
       "sugestao": "Hoje, se organizar bem, nossos projetos já saem",
       "motivo": "a vírgula separa o adjunto adverbial",
       "tipo": "pontuação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "nova",
         "nota": "Sem a vírgula, 'Hoje se organizar bem' parece uma oração só.",
@@ -276,6 +294,7 @@
       "sugestao": "medo de não conseguir acompanhar o que",
       "motivo": "Depois de \"conseguir\", o verbo fica no infinitivo: \"acompanhar\".",
       "tipo": "ortografia",
+      "categoria": "erro",
       "validacao": {
         "decisao": "nova",
         "nota": "o \"de\" foi incluído, mas o verbo \"acompanha\" continua sem o r do infinitivo",
@@ -290,6 +309,7 @@
       "sugestao": "a necessidade de que ambas",
       "motivo": "Necessidade \"de que\".",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -304,6 +324,7 @@
       "sugestao": "O que eu nunca esperei é que",
       "motivo": "A vírgula separava sujeito e verbo.",
       "tipo": "pontuação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -318,6 +339,7 @@
       "sugestao": "os projetos em que trabalhava",
       "motivo": "Trabalha-se \"em\" um projeto.",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -332,6 +354,7 @@
       "sugestao": "\"nova realidade\", não é mesmo",
       "motivo": "Vírgula antes de \"não é mesmo\".",
       "tipo": "pontuação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -346,6 +369,7 @@
       "sugestao": "não tão importante...",
       "motivo": "O período iniciado em \"Apesar de\" fica sem conclusão.",
       "tipo": "clareza",
+      "categoria": "melhoria",
       "validacao": {
         "decisao": "alterada",
         "nota": "O agente 1 propôs trocar o ponto por vírgula, mas sobraria uma vírgula antes de um novo parágrafo. Mudei para reticências, que assumem a frase como suspensa. Se a ideia era concluí-la, só você pode completar.",
@@ -360,6 +384,7 @@
       "sugestao": "que agora, quando lutamos contra essas ferramentas, não estamos",
       "motivo": "Isola a oração com \"quando\".",
       "tipo": "pontuação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -374,6 +399,7 @@
       "sugestao": "não no sentido negativo, já que",
       "motivo": "Vírgula antes de \"já que\".",
       "tipo": "pontuação",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -388,6 +414,7 @@
       "sugestao": "virá também uma enorme complexidade",
       "motivo": "O sujeito é \"uma enorme complexidade\".",
       "tipo": "concordância",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -402,6 +429,7 @@
       "sugestao": "resolver problemas simples",
       "motivo": "Resolve-se um problema, não uma solução.",
       "tipo": "clareza",
+      "categoria": "melhoria",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -416,6 +444,7 @@
       "sugestao": "em projetos em que há necessidade",
       "motivo": "Falta o \"em\".",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
@@ -430,6 +459,7 @@
       "sugestao": "beire o oposto",
       "motivo": "Beirar algo, sem \"a\".",
       "tipo": "regência",
+      "categoria": "erro",
       "validacao": {
         "decisao": "mantida",
         "nota": "",
