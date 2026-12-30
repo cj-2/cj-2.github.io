@@ -357,6 +357,39 @@ class TestCategoria(Base):
         self.assertFalse(self.arquivo_json().exists())
 
 
+class TestPausarRevisao(Base):
+    """`pausarRevisao: true` no front matter: o dono não quer correções nesse texto por enquanto."""
+
+    PAUSADO = "draft: true\npausarRevisao: true"
+
+    def pedido(self):
+        return {"sugestoes": [{"trecho": "Eu fui na loja", "sugestao": "Eu fui à loja",
+                               "categoria": "erro", "validacao": {"decisao": "mantida"}}]}
+
+    def test_listar_marca_so_os_posts_pausados(self):
+        self.criar_post("0001-a", front=self.PAUSADO)
+        self.criar_post("0002-b", front="draft: true\npausarRevisao: false")
+        self.criar_post("0003-c")
+        pausadas = {p["pasta"]: p["pausada"] for p in self.listar()}
+        self.assertEqual(pausadas, {"0001-a": True, "0002-b": False, "0003-c": False})
+
+    def test_gravar_recusa_post_pausado(self):
+        self.criar_post("0001-a", front=self.PAUSADO)
+        with self.assertRaises(SystemExit) as erro:
+            self.gravar("0001-a", self.pedido())
+        self.assertIn("pausarRevisao", str(erro.exception))
+        self.assertFalse(self.arquivo_json().exists())
+
+    def test_fechamentos_recusa_post_pausado_e_nao_mexe_no_arquivo(self):
+        post = self.criar_post("0001-a")
+        self.gravar("0001-a", self.pedido())
+        post.write_text(f"---\ntitle: Meu post\n{self.PAUSADO}\n---\n\nOutro texto.\n", encoding="utf-8")
+        antes = self.arquivo_json().read_bytes()
+        with self.assertRaises(SystemExit):
+            self.reavaliar("0001-a", {"s1": {"nota": "resolvida"}})
+        self.assertEqual(self.arquivo_json().read_bytes(), antes)
+
+
 class TestValidacao(Base):
     """O segundo agente decide sobre cada sugestão do primeiro: manter, alterar ou descartar."""
 

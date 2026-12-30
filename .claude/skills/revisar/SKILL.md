@@ -47,8 +47,11 @@ Argumentos opcionais (`$ARGUMENTS`):
 
 1. **Listar.** Da raiz do projeto: `python .claude/skills/revisar/revisoes.py listar`.
    Cada item traz `pasta`, `titulo`, `caminho`, `tipo` (`publicado`, `rascunho público` ou
-   `rascunho`), `mudou`, `sugestoes_total`, `sugestoes_abertas` e `a_reavaliar`.
+   `rascunho`), `pausada`, `mudou`, `sugestoes_total`, `sugestoes_abertas` e `a_reavaliar`.
    - Se `$ARGUMENTS` trouxer uma pasta, fique só com ela.
+   - **`pausada: true` → pule o artigo em todos os passos** (não reavalie, não busque, não chame o
+     conferente), mesmo com `--forcar` ou se o dono pediu a pasta dele. Avise quais foram pulados por
+     isso; para revisar, o dono remove a propriedade `pausarRevisao`. Nunca a remova você.
    - Sem `--forcar`, **pule os artigos com `mudou: false`** e avise o dono quais foram pulados.
    - Se não sobrar nenhum, diga isso e termine.
    - `revisoes_json_invalido: true` → o arquivo do post está quebrado; avise o dono e não mexa nele.
