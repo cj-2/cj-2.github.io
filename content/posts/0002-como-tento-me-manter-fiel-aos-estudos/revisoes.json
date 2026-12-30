@@ -427,8 +427,8 @@
         "nota": "Passiva com \"se\". Primeiro agente: com infinitivo o singular também é aceito; pode descartar.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "descartada",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s29",
@@ -457,8 +457,8 @@
         "nota": "Primeiro agente: a vírgula separaria o verbo do objeto; eu descartaria.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "descartada",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s31",
@@ -472,8 +472,8 @@
         "nota": "Falta a preposição.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s32",
@@ -487,8 +487,8 @@
         "nota": "Primeiro agente: \"o papel e a caneta\" também está correto; eu descartaria.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s33",
@@ -502,8 +502,8 @@
         "nota": "Uso consagrado.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s34",
@@ -517,8 +517,8 @@
         "nota": "O \"ou\" sobra.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s35",
@@ -532,8 +532,8 @@
         "nota": "Período com várias orações justapostas.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s36",
@@ -562,8 +562,8 @@
         "nota": "Palavra sobrando.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s38",
@@ -577,8 +577,8 @@
         "nota": "Opcional na escrita.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "descartada",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s39",
@@ -592,8 +592,8 @@
         "nota": "Primeiro agente: a vírgula é aceitável no tom do texto.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s40",
@@ -607,8 +607,8 @@
         "nota": "Ambiguidade de pontuação.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s41",
@@ -622,8 +622,8 @@
         "nota": "O que vem depois explica a ideia.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     }
   ]
 }

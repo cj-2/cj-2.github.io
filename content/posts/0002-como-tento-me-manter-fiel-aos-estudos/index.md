@@ -23,7 +23,7 @@ Um exemplo disso é que muitas vezes por falta de tempo, ao escrevermos códigos
 
 Isso não era totalmente verdade, apesar da simplicidade dos códigos, afirmar uma compreensão mais profunda dos seus funcionamentos sem testes sempre pecou um pouco com a verdade. 
 
-Agora o jogo mudou e a necessidade de testes se tornou ainda maior, considerando o uso de IA constante nos projetos, é praticamente obrigatório ter uma suíte de testes "parruda" entre nós, o que pode desencorajar alterações simples na mão, já que obriga os programadores que mexerem nos códigos (aquelas alterações simples que a gente sempre fez) que já são mantidos por agentes a revisarem e corrigirem dezenas de testes, e de quebra ainda terem a chance real de travar algum CI/CD no caminho. 
+Agora o jogo mudou e a necessidade de testes se tornou ainda maior, considerando o uso de IA constante nos projetos, é praticamente obrigatório ter uma suíte de testes "parruda" entre nós, o que pode desencorajar alterações simples na mão, já que obriga os programadores que mexerem nos códigos que já são mantidos por agentes a revisarem e corrigirem dezenas de testes, e de quebra ainda terem a chance real de travar algum CI/CD no caminho. 
 
 Se pensar bem, isso não é tão ruim, certo? Temos mais testes, mais "segurança", mas o outro lado da moeda é que isso faz a dependência de sempre utilizar IA aumentar a cada evolução de um projeto.
 
@@ -43,7 +43,7 @@ Construir algo em uma "área diferente" forçava em certos contextos a absorver 
 
 Mas gerar por gerar não faz muita diferença para o conhecimento de quem está atrás da cadeira do computador, e de certa forma, com gerações passivas só criamos algo que _"funciona"_, mas acabamos não sabendo explicar com muita certeza o _"como funciona"_. 
 
-Aqui pode acabar surgindo a opinião comum de algumas pessoas que simplesmente ==não ligam por que algo funciona ou não==, e não vou ser hipócrita, às vezes também sou assim, e seria hipócrita em dizer que me interesso em saber 100% das decisões que fizeram meu projeto funcionar. 
+Aqui pode acabar surgindo a opinião comum de algumas pessoas que simplesmente ==não ligam para por que algo funciona ou não==, e não vou ser hipócrita, às vezes também sou assim, e seria hipócrita em dizer que me interesso em saber 100% das decisões que fizeram meu projeto funcionar. 
 
 _Mas tem partes que importam, e outras ++partes que importam muito mais!++_
 
@@ -51,13 +51,13 @@ _Mas tem partes que importam, e outras ++partes que importam muito mais!++_
 
 A abstração é importante, é o que faz o desenvolvimento andar. 
 
-Se em todo projeto de um novo sistema fosse necessário implementar do topo ao _uga uga_ da linguagem de máquina, seria melhor _continuar usando o bom e velho papel e a caneta_.
+Se em todo projeto de um novo sistema fosse necessário implementar do topo ao _uga uga_ da linguagem de máquina, seria melhor _continuar usando o bom e velho papel e caneta_.
 
-Tenho de admitir, muita coisa ficou mais simples e seria idiotice tentar argumentar o contrário, mas justamente por entender essas facilidades que a gente pode tentar ++surfar em toda essa geração contínua++ de linhas de códigos e textos.
+Tenho de admitir, muita coisa ficou mais simples e seria idiotice tentar argumentar o contrário, mas justamente por entender essas facilidades que a gente pode tentar ++surfar em toda essa geração contínua++ de linhas de código e textos.
 
 ## Geração de documentações contínuas
 
-Não consigo ver vantagem em gerar qualquer tipo de programa desde o nível de estudos ou até mesmo de produção sem orientar os agentes para que criem uma documentação "explicativa" da arquitetura, tomadas de decisões importantes e implementações específicas que garantiram o funcionamento de todo o projeto. 
+Não consigo ver vantagem em gerar qualquer tipo de programa desde o nível de estudos até mesmo o de produção sem orientar os agentes para que criem uma documentação "explicativa" da arquitetura, tomadas de decisões importantes e implementações específicas que garantiram o funcionamento de todo o projeto. 
 
 Eu não estou me referindo aqui a apenas _regras de negócio_, ou algo do gênero. Algumas abordagens como o `SDD` já criam algo do tipo, e suprem o objetivo delas. O que tento criar aqui **é um pouco diferente.**
 
@@ -71,7 +71,7 @@ O lado bom disso tudo é que o gasto com `tokens` no final é quase irrelevante 
 
 ### Exemplo real
 
-Caso tenha curiosidade, esse blog foi gerado utilizando [Hugo](https://gohugo.io/), meu agente fez quase tudo, menos os textos, dos quais não pretendo abrir mão, faz parte do meu hobby escrever os textos.
+Caso tenha curiosidade, esse blog foi gerado utilizando [Hugo](https://gohugo.io/); meu agente fez quase tudo, menos os textos, dos quais não pretendo abrir mão, faz parte do meu hobby escrever os textos.
 
 Aqui é um bom exemplo da "documentação contínua" que citei no texto. O blog tem a sua própria documentação de _decisões tomadas_ na geração da **estrutura, temas e configurações** como mostra o exemplo:
 
@@ -90,11 +90,11 @@ docs:
 
 Segue esse [link](https://github.com/cj-2/cj-2.github.io/tree/main/docs) para visualizar essa parte da documentação.
 
-Desde já, antes que uma ideia surja na sua cabeça para tentar me desestabilizar emocionalmente ~~contradizer~~, faço algumas ressalvas para não me vender como um hipócrita (reforçando novamente). 
+Desde já, antes que uma ideia surja na sua cabeça para tentar me desestabilizar emocionalmente, ~~contradizer~~, faço algumas ressalvas para não me vender como um hipócrita (reforçando novamente). 
 
 > Não, ==eu não volto de forma instantânea== em cada projeto que crio e estudo tudo de uma vez.
 
-Faço isso apenas quando arranjo tempo suficiente para tratar essas documentações com o carinho necessário exigido quando queremos entender e aprender algo de verdade. Caso contrário, só iria bater o olho em um amontoado de textos e converter todo esse esforço em algo "inútil". 
+Faço isso apenas quando arranjo tempo suficiente para tratar essas documentações com o carinho exigido quando queremos entender e aprender algo de verdade. Caso contrário, só iria bater o olho em um amontoado de textos e converter todo esse esforço em algo "inútil". 
 
 Seria uma perda de tempo.
 
@@ -118,15 +118,15 @@ Simples? Sim. Entretanto, as coisas simples costumam funcionar bem para mim.
 
 Uma grande ressalva aqui, por segurança de todos que estão lendo o artigo (e para mim também). 
 
-Não confiem 100% nessas documentações geradas pelos agentes de IA, eles podem inventar coisas que não existem e até argumentar bem, justificando uma informação A ou B que tiraram ~~da bunda~~ de seus treinamentos. 
+Não confiem 100% nessas documentações geradas pelos agentes de IA; eles podem inventar coisas que não existem e até argumentar bem, justificando uma informação A ou B que tiraram ~~da bunda~~ de seus treinamentos. 
 
 Usem de base, e sempre que encontrarem algo que não parece certo, ==é bem provável que não esteja mesmo.== 
 
-Então questionem os textos e comparem com outras fontes, se necessário, peçam sempre que as suas documentações venham com links de referências e explicações externas de sites confiáveis e oficiais.
+Então questionem os textos e comparem com outras fontes; se necessário, peçam sempre que as suas documentações venham com links de referências e explicações externas de sites confiáveis e oficiais.
 
 ## Antes do texto acabar
 
-Olha, o que funciona para mim pode não funcionar tão bem para você, estou ciente disso. Mas a ideia aqui é simples, é ==criar âncoras e artefatos pessoais== que te ajudem a aprender como caminhar nessa bagunça geral.
+Olha, o que funciona para mim pode não funcionar tão bem para você, estou ciente disso. Mas a ideia aqui é simples: é ==criar âncoras e artefatos pessoais== que te ajudem a aprender como caminhar nessa bagunça geral.
 
 Lidar com todas essas mudanças que a IA fez ao entrar no meio do jogo não está sendo fácil para mim, e acredito que não esteja sendo fácil para você (considerando que tenha chegado nessa parte do texto).
 

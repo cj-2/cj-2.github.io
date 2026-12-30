@@ -58,7 +58,7 @@ Essa obsessão acabou se tornando algo que me controlava durante um período da 
 
 Algo parecido já havia acontecido antes, em menor escala, já que bem antes de tentar ganhar a vida na área de tecnologia, em uma de minhas tentativas sem sucesso de me manter focado nos estudos e passar em uma faculdade (não aconteceu naquela época), já vinha utilizando a técnica do _Pomodoro_ a meu favor.
 
-Presumo que caso o leitor desse texto já tenha procurado técnicas de estudo, deva saber do que se trata a técnica do _Pomodoro_, mas caso não saiba, não tem problema, nesse [link aqui](https://pt.wikipedia.org/wiki/T%C3%A9cnica_pomodoro) do _Wikipedia_ tem uma explicação melhor do que eu poderia dar.
+Presumo que caso o leitor desse texto já tenha procurado técnicas de estudo, deva saber do que se trata a técnica do _Pomodoro_, mas caso não saiba, não tem problema, nesse [link aqui](https://pt.wikipedia.org/wiki/T%C3%A9cnica_pomodoro) da _Wikipedia_ tem uma explicação melhor do que eu poderia dar.
 
 É engraçado e um pouco louco pensar sobre isso, já que essa tentativa de trancafiar o meu tempo gasto em atividades produtivas é algo que vem me acompanhando há um bom tempo, muito antes de começar a me aventurar na arte dos computadores.
 
@@ -84,9 +84,9 @@ Não atualizei nada, e antes que tente acessar o site, esse domínio não é mai
 
 %%Revisão parou aqui%%
 
-## Meu querido Github
+## Meu querido GitHub
 
-Além disso, os _status_ do _Github_ também serviram de insumo para massagear meu ego e contribuir com minha sensação de conquista: 
+Além disso, os _status_ do _GitHub_ também serviram de insumo para massagear meu ego e contribuir com minha sensação de conquista: 
 
 ![Meu 2024 no Github.](./img/github-2024.png#original "Meu 2024 estava até bem \"desenhadinho\".")
 
@@ -134,7 +134,7 @@ O problema é que muitas vezes esquecemos que a vida não tem ponto de chegada.
 
 A vida passa em um sopro!
 
-### Se retratando comigo mesmo
+### Me retratando comigo mesmo
 
 Na tentativa de consertar as coisas comigo, decidi mudar um pouco a forma com que gasto o meu tempo.
 

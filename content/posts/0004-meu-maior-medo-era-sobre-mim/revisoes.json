@@ -675,8 +675,8 @@
         "nota": "\"Aos\" parece vir de \"atenção aos detalhes\".",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "descartada",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s45",
@@ -690,8 +690,8 @@
         "nota": "A vírgula de fechamento já existe antes de \"teremos\".",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s46",
@@ -705,8 +705,8 @@
         "nota": "Sem a vírgula, \"a régua\" parece continuar o trecho.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s47",

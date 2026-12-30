@@ -70,7 +70,7 @@ Essa situação desconfortável me leva ao seguinte questionamento:
 
 O que me leva também ao próximo questionamento:
 
-> "Será que o meu medo de perder o "controle" dos processos é na verdade o medo de não conseguir acompanhar o que a ferramenta me traz?"
+> "Será que o meu medo de perder o controle dos processos é na verdade o medo de não conseguir acompanhar o que a ferramenta me traz?"
 
 No início havia muitos erros e depois começou a melhorar. Agora "usando direito" é possível criar sistemas sem saber a linguagem de programação por trás, o banco de dados e a biblioteca de componentes da interface do usuário.
 
@@ -80,7 +80,7 @@ Você estava preparado para isso? Eu com certeza não estava, e senti que tudo v
 
 Enquanto há pessoas que não estão mais se importando em entender como as coisas funcionam por trás dos panos, e às vezes até argumentam que não há mais necessidade de se fazer isso, eu mantenho uma opinião um pouco diferente.
 
-Em vez de "estudar menos" para fazer algo, eu sou da opinião de que para ser possível manter todo tipo de sistema, de atrocidades até os mais sofisticados, teremos que estudar muito mais.
+Em vez de "estudar menos" para fazer algo, eu sou da opinião de que, para ser possível manter todo tipo de sistema, de atrocidades até os mais sofisticados, teremos que estudar muito mais.
 
 O preço da "ignorância" de alguns, não no sentido negativo, já que há pessoas extremamente criativas sem muito conhecimento técnico construindo produtos, cairá em nossas mãos.
 
@@ -94,7 +94,7 @@ Não está sendo mais assim e nem deve mudar tão cedo.
 
 A cada dia aumenta a quantidade de código que revisamos e é cada vez mais comum ser necessário revisarmos códigos que fazem coisas que nunca implementamos na mão.
 
-A não ser que joguemos toda essa responsabilidade também para os agentes, em projetos em que há necessidade de ter "segurança do código" a régua só aumenta.
+A não ser que joguemos toda essa responsabilidade também para os agentes, em projetos em que há necessidade de ter "segurança do código", a régua só aumenta.
 
 Antes de concluir o texto, eu não posso negar que em certos projetos a qualidade de código aumentou e as entregas foram feitas de forma mais ágil. 
 

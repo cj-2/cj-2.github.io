@@ -32,7 +32,7 @@ A ideia do artigo é dizer por que eu ainda bato cabeça com esse projeto e o qu
 
 De certa forma, o projeto já morreu algumas vezes, mas sempre volta por um motivo um pouco diferente.
 
-De início usei como projeto principal para estudos, tanto de tecnologias de front-end como Vue.js e TypeScript, como posteriormente, de tecnologias de back-end como C#, .NET e banco de dados como o PostgreSQL.
+De início usei como projeto principal para estudos, tanto de tecnologias de front-end como Vue.js e TypeScript, como de tecnologias de back-end como C#, .NET e banco de dados como o PostgreSQL.
 
 Era meu projeto laboratório, e em um momento durante minha faculdade foi uma ferramenta que funcionava em produção e tinha dados reais sendo registrados, a maioria meus, mas houve uso de outros usuários.
 
