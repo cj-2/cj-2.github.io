@@ -5,6 +5,7 @@ date: 2026-11-29T14:48:29.064Z
 preview: ""
 draft: true
 publicDraft: false
+pausarRevisao: true
 tags:
     - github
     - projetos
