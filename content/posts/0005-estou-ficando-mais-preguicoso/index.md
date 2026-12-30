@@ -36,7 +36,7 @@ O interessante era o caminho!
 
 ### Cada vez mais raro
 
-Há certos momentos em que sim, até consigo experimentar uma sensação parecida, mas quando estou utilizando métodos mais definidos como _SDD_ que trazem um caminho mais padronizado, etapas bem estabelecidas, questionários… A coisa começa a ficar chata rapidamente.
+Há certos momentos em que, sim, até consigo experimentar uma sensação parecida, mas quando estou utilizando métodos mais definidos como *SDD*, que trazem um caminho mais padronizado, etapas bem estabelecidas, questionários… A coisa começa a ficar chata rapidamente.
 
 Não vou dizer que é ruim, é uma padronização muito interessante e cria uma linha de evolução do projeto, uma linguagem de comunicação comum entre outras pessoas no projeto… Mas é chato, chatão!
 

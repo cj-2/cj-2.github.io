@@ -132,4 +132,4 @@ Lidar com todas essas mudanças que a IA fez ao entrar no meio do jogo não est�
 
 As novas tecnologias que estão surgindo não são perfeitas e nunca serão, e continuar aprendendo sempre foi a chave para libertar as pessoas das correntes que vão surgindo.
 
-Então continuem em movimento amigos. Não deixem a peteca cair!
+Continuem em movimento, não deixem a peteca cair!

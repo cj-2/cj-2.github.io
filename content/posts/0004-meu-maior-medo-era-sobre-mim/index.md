@@ -20,11 +20,11 @@ Um conceito interessante de se seguir ao desenvolver algum sistema é que partes
 
 Minha percepção é que uma das partes da minha vida está atualizando rápido demais, e eu não estou conseguindo me atualizar tão rápido quanto deveria...
 
-O que eu nunca esperei é que uma parte tão frágil de mim seria exposta tão rapidamente. Já que sempre tive falhas e lacunas de conhecimentos antes não tão ameaçados descaradamente.
+O que eu nunca esperei é que uma parte tão frágil de mim seria exposta tão rapidamente, já que sempre tive falhas e lacunas de conhecimento antes não tão ameaçadas descaradamente.
 
 As ferramentas agora atualizam rápido demais, criam sozinhas e na maior parte do tempo parecem não precisar mais de você. 
 
-É como se vende e como "funcionam" de forma satisfatória em boa parte das tarefas do dia a dia.
+É como se vendem e como "funcionam" de forma satisfatória em boa parte das tarefas do dia a dia.
 
 Minha dependência de que os projetos em que trabalhava se desenvolvessem devagar o suficiente para que minha compreensão crescesse junto não existe mais.
 
@@ -32,25 +32,25 @@ Minha dependência de que os projetos em que trabalhava se desenvolvessem devaga
 
 Que fato interessante da "nova realidade", não é mesmo? A dependência saiu do profissional competente para algo autônomo que custa a mensalidade de algumas centenas de reais.
 
-Isso me faz pensar, quem antes estava dependendo do quê?
+Isso me faz pensar: quem antes estava dependendo do quê?
 
 ## Meu grande círculo quebrado
 
 Remover dependências sempre pareceu algo bom, mas agora a realidade bate na porta e a dependência que está sendo removida é de nós mesmos, profissionais. 
 
-Quando se falava de código era algo bom, agora parece uma piada triste, e a sensação é de que o meu valor está indo embora aos poucos...
+Quando se falava de código, era algo bom, agora parece uma piada triste, e a sensação é de que o meu valor está indo embora aos poucos...
 
 Triste realidade para os apaixonados, o trabalho que empolgava agora só faz sentido como hobby, e eu não estava preparado para isso.
 
 ## Já não sabia tanto assim
 
-Apesar de toda essa paixão pela área, pelo código e a sensação de estar construindo algo com minhas mãos serem removidas do jogo e se tornarem algo não tão importante...
+Apesar de toda essa paixão pela área, pelo código e a sensação de estar construindo algo com minhas mãos ser removida do jogo e se tornar algo não tão importante...
 
-O que demorei a entender é que não era a evolução extraordinária das inteligências artificiais e sua atuação na substituição dos trabalhos repetitivos que me ameaçavam. 
+O que demorei a entender é que não era a evolução extraordinária das inteligências artificiais e sua atuação na substituição dos trabalhos repetitivos que me ameaçava. 
 
 > Era o tanto que eu sabia naquele ponto.
 
-Vamos ser sinceros, apesar de toda nossa paixão por desenvolvimento de software, a maioria dos sistemas não possuía toda essa arquitetura e organização que criticamos nos resultados que uma IA consegue fazer.
+Vamos ser sinceros, apesar de toda nossa paixão por desenvolvimento de software, a maioria dos sistemas não possuía toda essa arquitetura e organização que criticamos nos resultados que uma IA consegue entregar.
 
 Nossos trabalhos sempre foram falhos e sempre existiram buracos que não conseguíamos fechar nos projetos feitos por programadores reais. 
 
@@ -60,9 +60,9 @@ A santa bagunça é que guiava a maioria dos projetos... Hoje, se organizar bem,
 
 É claro que quem irá conseguir fazer algo assim serão apenas as pessoas que já possuem certos conhecimentos da área. 
 
-Não é qualquer pessoa que vai tirar um sistema do zero até produção com extrema "delicadeza" aos detalhes importantes que fazem um sistema ser "bem" sustentado durante a sua vida útil.
+Não é qualquer pessoa que vai tirar um sistema do zero até a produção com extrema "delicadeza" aos detalhes importantes que fazem um sistema ser "bem" sustentado durante a sua vida útil.
 
-Mas mesmo aqui entra uma parte que cutuca o nosso ego, uma boa parte dos desenvolvedores nunca trabalharam em sistemas tão organizados, ou se já trabalharam, tiveram dificuldades em mantê-los respeitando as boas práticas de organização e arquitetura, como hoje é possível com o uso de agentes.
+Mas mesmo aqui entra uma parte que cutuca o nosso ego, uma boa parte dos desenvolvedores nunca trabalharam em sistemas tão organizados, ou, se já trabalharam, tiveram dificuldades em mantê-los respeitando as boas práticas de organização e arquitetura, como hoje é possível com o uso de agentes.
 
 Essa situação desconfortável me leva ao seguinte questionamento: 
 

@@ -30,11 +30,11 @@ Uma puta sorte, vou te dizer. Mas era uma realidade da época, foi um pouco depo
 
 Olhando para trás, eu fico satisfeito de ter tido a experiência de ter trabalhado como programador na perspectiva mais antiga, no estilo mecânico e escritor de código. Era o que o mercado precisava naquele momento e eu conseguia entregar.
 
-Algo que me ajudou ao longo da minha carreira foi que sempre fui muito curioso e continuei estudando à medida que passavam os anos, corri atrás de concluir um curso superior e consegui chegar até aqui. De certa forma, acredito que foi isso que me manteve empregado, e até o momento que escrevo o texto, continuo trabalhando. 
+Algo que me ajudou ao longo da minha carreira foi que sempre fui muito curioso e continuei estudando à medida que passavam os anos, corri atrás de concluir um curso superior e consegui chegar até aqui. De certa forma, acredito que foi isso que me manteve empregado, e até o momento em que escrevo o texto, continuo trabalhando. 
 
 ## O que andava junto
 
-Embalado com minha obsessão (você pode chamar de hiperfoco caso ache que obsessão é uma palavra muito forte) veio também a necessidade de visualizar meu progresso, e para conseguir fazer isso, me agarrei a uma forma de mensurar meu tempo, indo de um caderninho que registrava quantos _Pomodoros_ fiz durante o dia, até extensões de navegador e editor de códigos que me vigiavam o que eu estava fazendo com o meu tempo.
+Embalado com minha obsessão (você pode chamar de hiperfoco caso ache que obsessão é uma palavra muito forte) veio também a necessidade de visualizar meu progresso, e para conseguir fazer isso, me agarrei a uma forma de mensurar meu tempo, indo de um caderninho que registrava quantos _Pomodoros_ fiz durante o dia, até extensões de navegador e editor de códigos que vigiavam o que eu estava fazendo com o meu tempo.
 
 Se não me esquecer, irei anexar aqui uma foto desse caderninho!
 
@@ -52,9 +52,9 @@ Todo o tempo que passava programando me deixava empolgado e mais focado em conti
 
 À medida que fui melhorando minhas habilidades de desenvolvedor, até cheguei a criar alguns projetos que envolviam cronômetros, painéis gráficos e tabelas, tudo para conseguir visualizar meu esforço. 
 
-Nesse caminho houve um projeto que acabou se destacando mais e estou preparando alguns textos para falar sobre sua importância durante minha carreira.
+Nesse caminho houve um projeto que acabou se destacando mais, e estou preparando alguns textos para falar sobre sua importância durante minha carreira.
 
-Essa obsessão acabou se tornando algo me controlava durante um período da minha vida, e até fez sentido por um tempo, mas em algum momento parou de fazer sentido.
+Essa obsessão acabou se tornando algo que me controlava durante um período da minha vida, e até fez sentido por um tempo, mas em algum momento parou de fazer sentido.
 
 Algo parecido já havia acontecido antes, em menor escala, já que bem antes de tentar ganhar a vida na área de tecnologia, em uma de minhas tentativas sem sucesso de me manter focado nos estudos e passar em uma faculdade (não aconteceu naquela época), já vinha utilizando a técnica do _Pomodoro_ a meu favor.
 
@@ -68,11 +68,11 @@ Posso dizer também que essa obsessão beirou um gerenciamento tóxico de mim me
 
 Em uma parte do texto acima, havia mencionado extensões que utilizei para registrar meu tempo, e essa menção pode causar sentimentos mistos dependendo da experiência do leitor.
 
-Seu nome é [WakaTime](https://wakatime.com/), um painel online que junto de extensões para editores de código e navegadores, consegue gravar quanto tempo passa programando em cada linguagem de programação, no debug e utilizando os editores de código.
+Seu nome é [WakaTime](https://wakatime.com/), um painel online que, junto de extensões para editores de código e navegadores, consegue gravar quanto tempo passa programando em cada linguagem de programação, no debug e utilizando os editores de código.
 
 O meu perfil é [\@caarlos](https://wakatime.com/@caarlos). 
 
-Os _status_ do últimos anos estão todos zerados, já que em algum momento simplesmente parei de utilizar porque não fazia mais sentido.
+Os _status_ dos últimos anos estão todos zerados, já que em algum momento simplesmente parei de utilizar porque não fazia mais sentido.
 
 O engraçado é que, conversando com alguns colegas de trabalho sobre a ferramenta, descobri que alguns profissionais possuem uma péssima memória dessa ferramenta, já que em algumas empresas já foi utilizada para fazer microgestão dos funcionários…
 
@@ -86,13 +86,13 @@ Não atualizei nada, e antes que tente acessar o site, esse domínio não é mai
 
 ## Meu querido Github
 
-Alheio a isso, os _status_ do _Github_ também serviram de insumo para massagear meu ego e contribuir com minha sensação de conquista: 
+Além disso, os _status_ do _Github_ também serviram de insumo para massagear meu ego e contribuir com minha sensação de conquista: 
 
 ![Meu 2024 no Github.](./img/github-2024.png#original "Meu 2024 estava até bem \"desenhadinho\".")
 
 Link do gráfico [aqui](https://github.com/cj-2?tab=overview&from=2024-12-01&to=2024-12-31).
 
-Aqui pode ser um gancho para falar um pouco sobre desapego, já que nesse ano (2026) cheguei a um ponto de bagunçar as coisas da seguinte forma:
+Aqui pode ser um gancho para falar um pouco sobre desapego, já que neste ano (2026) cheguei a um ponto de bagunçar as coisas da seguinte forma:
 
 {{< carrossel titulo="Desenhos nos históricos do GitHub." >}}
 ![2019](./img/we-are.png#original "Essa é uma referência de One Piece.")
@@ -128,7 +128,7 @@ Há pessoas que nunca fizeram essas coisas também, porém sabem curtir seu temp
 
 Trabalhar não é a única coisa que importa e tem pessoas que gastam a vida toda para descobrir isso.
 
-É foda, às vezes ficamos desesperados e tentamos fazer de tudo para parecermos mais úteis, e quem sabe ser notados pelos nossos chefes, ganhar um pouco melhor e ter a sensação de estar evoluindo na vida. 
+É foda, às vezes ficamos desesperados e tentamos fazer de tudo para parecermos mais úteis, e sermos notados pelos nossos chefes, ganhar um pouco melhor e ter a sensação de estar evoluindo na vida. 
 
 O problema é que muitas vezes esquecemos que a vida não tem ponto de chegada.
 
@@ -146,7 +146,7 @@ Agora ler um livro, jogar algum tipo de jogo que não precise de uma tela de led
 
 É engraçado ter que forçar isso a ponto de precisar bater uma meta de tempo em um "hobby" ou tempo de qualidade… A culpa disso só pode ser da sociedade, que lástima! 
 
-Para ser sincero, o fim desse texto passou mais do que eu esperava, então me dou por satisfeito.
+Para ser sincero, o fim desse texto passou do que eu esperava, então me dou por satisfeito.
 
 Então com isso já puxo a minha frase final para concluir alguma coisa:
 

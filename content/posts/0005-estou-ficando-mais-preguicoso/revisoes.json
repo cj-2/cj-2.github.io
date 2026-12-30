@@ -251,8 +251,8 @@
         "nota": "Sem artigo, para o \"que\" não parecer se referir ao SDD. Vale também uma vírgula antes de \"como\".",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s17",
@@ -266,8 +266,8 @@
         "nota": "Falta a primeira das duas vírgulas.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     }
   ]
 }

@@ -480,8 +480,8 @@
         "nota": "",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s32",
@@ -495,8 +495,8 @@
         "nota": "Passou de erro para melhoria: \"se vende\" pode ter a IA como sujeito implícito.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s33",
@@ -510,8 +510,8 @@
         "nota": "",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s34",
@@ -525,8 +525,8 @@
         "nota": "Passou de melhoria para erro: é concordância.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s35",
@@ -555,8 +555,8 @@
         "nota": "",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s37",
@@ -570,8 +570,8 @@
         "nota": "",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s38",
@@ -585,8 +585,8 @@
         "nota": "O próprio texto usa \"lacunas de conhecimento\" mais adiante.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s39",
@@ -600,8 +600,8 @@
         "nota": "O plural parece atraído por \"mãos\". Primeiro agente: o plural também pode ser lido como sujeito composto (paixão e sensação); avalie.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s40",
@@ -615,8 +615,8 @@
         "nota": "O plural é aceitável, mas ambíguo.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s41",
@@ -630,8 +630,8 @@
         "nota": "Opcional.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s42",
@@ -645,8 +645,8 @@
         "nota": "Falta a vírgula antes de \"se já trabalharam\".",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s43",
@@ -660,8 +660,8 @@
         "nota": "\"Eles\" não tem antecedente claro. Primeiro agente: \"eles\" pode retomar os \"produtos\"; se foi essa a ideia, descarte.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "descartada",
+      "status_em": "2026-12-30"
     }
   ]
 }

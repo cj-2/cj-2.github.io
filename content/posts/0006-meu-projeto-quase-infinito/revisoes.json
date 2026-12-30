@@ -296,8 +296,8 @@
         "nota": "",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s20",
@@ -326,8 +326,8 @@
         "nota": "Só a troca de \"para\" por \"de\"; vírgulas em \"posteriormente\" são opcionais.",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     },
     {
       "id": "s22",
@@ -356,8 +356,8 @@
         "nota": "\"Sobre minha tendência\" completa \"havia escrito\".",
         "em": "2026-12-30"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "aceita",
+      "status_em": "2026-12-30"
     }
   ]
 }
