@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "f4e81ca3547b",
+  "revisado_hash": "5e9884b8afc3",
   "sugestoes": [
     {
       "id": "s1",
@@ -414,6 +414,216 @@
         "nota": "O vocativo \"amigos\" saiu do texto.",
         "em": "2026-12-30"
       }
+    },
+    {
+      "id": "s28",
+      "trecho": "a necessidade de se aprender certos assuntos",
+      "sugestao": "a necessidade de se aprenderem certos assuntos",
+      "motivo": "o verbo concorda com \"certos assuntos\"",
+      "tipo": "concordância",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Passiva com \"se\". Primeiro agente: com infinitivo o singular também é aceito; pode descartar.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s29",
+      "trecho": "os programadores que mexerem nos códigos (aquelas alterações simples que a gente sempre fez) que já são mantidos por agentes",
+      "sugestao": "os programadores que mexerem (aquelas alterações simples que a gente sempre fez) nos códigos que já são mantidos por agentes",
+      "motivo": "o parêntese separa \"códigos\" da oração que fala deles",
+      "tipo": "clareza",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Basta mover o parêntese.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s30",
+      "trecho": "tentar \"roubar um pouco do processo\" o conhecimento",
+      "sugestao": "tentar \"roubar um pouco do processo\", o conhecimento",
+      "motivo": "a leitura trava entre as aspas e o objeto",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Primeiro agente: a vírgula separaria o verbo do objeto; eu descartaria.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s31",
+      "trecho": "não ligam por que algo funciona ou não",
+      "sugestao": "não ligam para por que algo funciona ou não",
+      "motivo": "\"ligar\" (se importar) pede \"para\"",
+      "tipo": "regência",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Falta a preposição.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s32",
+      "trecho": "o bom e velho papel e a caneta",
+      "sugestao": "o bom e velho papel e caneta",
+      "motivo": "expressão fixa \"papel e caneta\"",
+      "tipo": "palavra",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Primeiro agente: \"o papel e a caneta\" também está correto; eu descartaria.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s33",
+      "trecho": "linhas de códigos e textos",
+      "sugestao": "linhas de código e textos",
+      "motivo": "\"linhas de código\" fica no singular",
+      "tipo": "concordância",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Uso consagrado.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s34",
+      "trecho": "desde o nível de estudos ou até mesmo de produção",
+      "sugestao": "desde o nível de estudos até mesmo o de produção",
+      "motivo": "a construção é \"desde... até\"",
+      "tipo": "palavra",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "O \"ou\" sobra.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s35",
+      "trecho": "gerado utilizando Hugo, meu agente fez quase tudo",
+      "sugestao": "gerado utilizando Hugo; meu agente fez quase tudo",
+      "motivo": "duas orações independentes",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Período com várias orações justapostas.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s36",
+      "trecho": "desestabilizar emocionalmente contradizer,",
+      "sugestao": "desestabilizar emocionalmente, contradizer,",
+      "motivo": "separar o riscado do advérbio",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Mantém o efeito de autocorreção.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s37",
+      "trecho": "com o carinho necessário exigido quando queremos",
+      "sugestao": "com o carinho exigido quando queremos",
+      "motivo": "\"necessário\" e \"exigido\" dizem o mesmo",
+      "tipo": "repetição",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Palavra sobrando.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s38",
+      "trecho": "fora da curva, se trata de criar",
+      "sugestao": "fora da curva, trata-se de criar",
+      "motivo": "pronome no início da oração",
+      "tipo": "colocação",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Opcional na escrita.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s39",
+      "trecho": "geradas pelos agentes de IA, eles podem inventar",
+      "sugestao": "geradas pelos agentes de IA; eles podem inventar",
+      "motivo": "duas orações independentes",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Primeiro agente: a vírgula é aceitável no tom do texto.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s40",
+      "trecho": "comparem com outras fontes, se necessário, peçam sempre",
+      "sugestao": "comparem com outras fontes; se necessário, peçam sempre",
+      "motivo": "não fica claro a que \"se necessário\" se liga",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Ambiguidade de pontuação.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s41",
+      "trecho": "a ideia aqui é simples, é",
+      "sugestao": "a ideia aqui é simples: é",
+      "motivo": "dois-pontos antes da explicação",
+      "tipo": "pontuação",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "O que vem depois explica a ideia.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
     }
   ]
 }
