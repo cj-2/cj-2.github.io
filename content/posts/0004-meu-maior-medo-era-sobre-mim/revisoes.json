@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "373b28a6deb6",
+  "revisado_hash": "22b59bab3f5f",
   "sugestoes": [
     {
       "id": "s1",
@@ -771,6 +771,21 @@
       },
       "status": "descartada",
       "status_em": "2026-12-30"
+    },
+    {
+      "id": "s51",
+      "trecho": "o trabalho que precisava de um profissional experiente já está andando",
+      "sugestao": "o trabalho que precisava de um profissional experiente, já está andando",
+      "motivo": "fechar o aposto",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "O aposto tem a vírgula de abertura, falta a de fechamento.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
     }
   ]
 }

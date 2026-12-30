@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "eed5074f4422",
+  "revisado_hash": "a75bcf968b03",
   "sugestoes": [
     {
       "id": "s1",
@@ -673,6 +673,55 @@
       "validacao": {
         "decisao": "nova",
         "nota": "Primeiro agente: é do mesmo tipo da s3, que você descartou; a vírgula é aceitável.",
+        "em": "2026-12-30"
+      },
+      "status": "resolvida",
+      "status_em": "2026-12-30",
+      "reavaliacao": {
+        "nota": "Agora são duas frases, com ponto final.",
+        "em": "2026-12-30"
+      }
+    },
+    {
+      "id": "s45",
+      "trecho": "suíte de testes solida",
+      "sugestao": "suíte de testes sólida",
+      "motivo": "\"sólida\" é proparoxítona",
+      "tipo": "acentuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s46",
+      "trecho": "nesses casos casos isolados",
+      "sugestao": "nesses casos isolados",
+      "motivo": "\"casos\" repetido",
+      "tipo": "repetição",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s47",
+      "trecho": "e por a mão na massa",
+      "sugestao": "e pôr a mão na massa",
+      "motivo": "o verbo \"pôr\" tem acento",
+      "tipo": "acentuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
         "em": "2026-12-30"
       },
       "status": "aberta",
