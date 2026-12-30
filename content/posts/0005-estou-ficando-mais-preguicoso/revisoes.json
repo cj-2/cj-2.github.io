@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "c0f750ed05d7",
+  "revisado_hash": "6ce97eb32936",
   "sugestoes": [
     {
       "id": "s1",
@@ -193,6 +193,81 @@
       },
       "status": "aceita",
       "status_em": "2026-12-30"
+    },
+    {
+      "id": "s13",
+      "trecho": "cada vez mais aceitar no eterno",
+      "sugestao": "cada vez mais entrar no eterno",
+      "motivo": "\"aceitar no\" soa incompleto",
+      "tipo": "clareza",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "descartada",
+        "nota": "Entende-se: é ir aprovando tudo, como num instalador.",
+        "em": "2026-12-30"
+      },
+      "status": "descartada_pela_revisao",
+      "status_em": "2026-12-30"
+    },
+    {
+      "id": "s14",
+      "trecho": "com muita frequência, traduzida",
+      "sugestao": "com muita frequência, traduzidas",
+      "motivo": "concorda com \"impaciência e necessidade\"",
+      "tipo": "concordância",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "descartada",
+        "nota": "Com um só artigo, forma uma ideia única; o singular é aceito.",
+        "em": "2026-12-30"
+      },
+      "status": "descartada_pela_revisao",
+      "status_em": "2026-12-30"
+    },
+    {
+      "id": "s15",
+      "trecho": "projetos feitos por pessoas que não entendam",
+      "sugestao": "projetos feitos por pessoas que não entendem",
+      "motivo": "modo verbal",
+      "tipo": "clareza",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "descartada",
+        "nota": "O subjuntivo está correto: pessoas hipotéticas.",
+        "em": "2026-12-30"
+      },
+      "status": "descartada_pela_revisao",
+      "status_em": "2026-12-30"
+    },
+    {
+      "id": "s16",
+      "trecho": "como SDD que trazem",
+      "sugestao": "como SDD, que trazem",
+      "motivo": "vírgula da explicativa",
+      "tipo": "pontuação",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "alterada",
+        "nota": "Sem artigo, para o \"que\" não parecer se referir ao SDD. Vale também uma vírgula antes de \"como\".",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s17",
+      "trecho": "momentos em que sim, até consigo",
+      "sugestao": "momentos em que, sim, até consigo",
+      "motivo": "\"sim\" intercalado fica entre vírgulas",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Falta a primeira das duas vírgulas.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
     }
   ]
 }

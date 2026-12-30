@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "ca8ab96a8b29",
+  "revisado_hash": "9a297f0c4a36",
   "sugestoes": [
     {
       "id": "s1",
@@ -283,6 +283,81 @@
       },
       "status": "aceita",
       "status_em": "2026-12-29"
+    },
+    {
+      "id": "s19",
+      "trecho": "para deixar bem feito",
+      "sugestao": "para deixar bem feitos",
+      "motivo": "refere-se a \"cronômetros\"",
+      "tipo": "concordância",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s20",
+      "trecho": "houve uso de outros usuários",
+      "sugestao": "houve uso por outros usuários",
+      "motivo": "evitar ambiguidade",
+      "tipo": "clareza",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "descartada",
+        "nota": "A frase está correta e não há ambiguidade real.",
+        "em": "2026-12-30"
+      },
+      "status": "descartada_pela_revisao",
+      "status_em": "2026-12-30"
+    },
+    {
+      "id": "s21",
+      "trecho": "como posteriormente para tecnologias de back-end",
+      "sugestao": "como posteriormente de tecnologias de back-end",
+      "motivo": "paralelismo com \"tanto de\"",
+      "tipo": "regência",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "alterada",
+        "nota": "Só a troca de \"para\" por \"de\"; vírgulas em \"posteriormente\" são opcionais.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s22",
+      "trecho": "O \"Time Project\" que anteriormente já teve o nome \"Registra meu tempo aí!\" começou",
+      "sugestao": "O \"Time Project\", que anteriormente já teve o nome \"Registra meu tempo aí!\", começou",
+      "motivo": "oração explicativa entre vírgulas",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Há um só Time Project, então a oração só acrescenta informação.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s23",
+      "trecho": "em outro artigo que irei reescrever sobre minha tendência",
+      "sugestao": "em outro artigo, que irei reescrever, sobre minha tendência",
+      "motivo": "sem vírgulas parece \"reescrever sobre\"",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "\"Sobre minha tendência\" completa \"havia escrito\".",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
     }
   ]
 }

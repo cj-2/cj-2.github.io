@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "7ff8d01519b7",
+  "revisado_hash": "00d61868c044",
   "sugestoes": [
     {
       "id": "s1",
@@ -691,6 +691,261 @@
       },
       "status": "aceita",
       "status_em": "2026-12-30"
+    },
+    {
+      "id": "s47",
+      "trecho": "e se voltou ficou com preguiça",
+      "sugestao": "e se voltou, ficou com preguiça",
+      "motivo": "vírgula após a oração anteposta",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s48",
+      "trecho": "de pontinhos verdes sempre dependeu",
+      "sugestao": "de pontinhos verdes, sempre dependeu",
+      "motivo": "fechar a intercalação",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s49",
+      "trecho": "daquele dia que você teve",
+      "sugestao": "daquele dia em que você teve",
+      "motivo": "o dia em que",
+      "tipo": "regência",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s50",
+      "trecho": "no caso o claude",
+      "sugestao": "no caso, o Claude",
+      "motivo": "vírgula e nome próprio",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s51",
+      "trecho": "se quisesse modificar algum era só",
+      "sugestao": "se quisesse modificar algum, era só",
+      "motivo": "fechar a oração condicional",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s52",
+      "trecho": "sem necessidade se aprende algo",
+      "sugestao": "sem necessidade, se aprende algo",
+      "motivo": "vírgula após a oração anteposta",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s53",
+      "trecho": "minha tentativa aqui é tentar",
+      "sugestao": "minha intenção aqui é tentar",
+      "motivo": "\"tentativa é tentar\"",
+      "tipo": "repetição",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s54",
+      "trecho": "A forma que eu \"gravava\"",
+      "sugestao": "A forma como eu \"gravava\"",
+      "motivo": "como mais adiante no texto",
+      "tipo": "regência",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "descartada",
+        "nota": "Construção corrente e clara no registro informal.",
+        "em": "2026-12-30"
+      },
+      "status": "descartada_pela_revisao",
+      "status_em": "2026-12-30"
+    },
+    {
+      "id": "s55",
+      "trecho": "nem foto, urls e o nick",
+      "sugestao": "nem foto, nem URLs, nem o nick",
+      "motivo": "paralelismo",
+      "tipo": "clareza",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s56",
+      "trecho": "toda essa revolução das IA é",
+      "sugestao": "toda essa revolução das IAs é",
+      "motivo": "plural da sigla",
+      "tipo": "concordância",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s57",
+      "trecho": "acredito que isso continua sendo",
+      "sugestao": "acredito que isso continue sendo",
+      "motivo": "modo verbal",
+      "tipo": "clareza",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "descartada",
+        "nota": "O indicativo é aceito e expressa a convicção do autor.",
+        "em": "2026-12-30"
+      },
+      "status": "descartada_pela_revisao",
+      "status_em": "2026-12-30"
+    },
+    {
+      "id": "s58",
+      "trecho": "verdes uma mentira colorida",
+      "sugestao": "verdes, uma mentira colorida",
+      "motivo": "verbo omitido",
+      "tipo": "pontuação",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s59",
+      "trecho": "me passou despercebido, um dos indicativos",
+      "sugestao": "me passou despercebido: um dos indicativos",
+      "motivo": "dois-pontos introduzem o detalhe",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Com vírgula, as duas orações se emendam.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s60",
+      "trecho": "e caso queira desenhar",
+      "sugestao": "e, caso queira desenhar",
+      "motivo": "abre a oração intercalada",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Só a segunda vírgula está no texto.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s61",
+      "trecho": "em seu github",
+      "sugestao": "em seu GitHub",
+      "motivo": "grafia do nome próprio",
+      "tipo": "ortografia",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Nome da plataforma.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s62",
+      "trecho": "já deve estar fazendo adicionando",
+      "sugestao": "já deve estar fazendo, adicionando",
+      "motivo": "separa a oração de gerúndio",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Os dois gerúndios se atropelam.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s63",
+      "trecho": "Já em 2019 parece insinuar",
+      "sugestao": "Já 2019 parece insinuar",
+      "motivo": "\"2019\" é o sujeito de \"parece\"",
+      "tipo": "regência",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Com \"em\", a frase fica sem sujeito.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "ab270e42d5c4",
+  "revisado_hash": "366f61388a03",
   "sugestoes": [
     {
       "id": "s1",
@@ -467,6 +467,201 @@
       },
       "status": "aceita",
       "status_em": "2026-12-30"
+    },
+    {
+      "id": "s31",
+      "trecho": "tão rapidamente. Já que sempre tive",
+      "sugestao": "tão rapidamente, já que sempre tive",
+      "motivo": "a oração com \"já que\" ficou solta",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s32",
+      "trecho": "É como se vende e como",
+      "sugestao": "É como se vendem e como",
+      "motivo": "concorda com \"as ferramentas\"",
+      "tipo": "concordância",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "alterada",
+        "nota": "Passou de erro para melhoria: \"se vende\" pode ter a IA como sujeito implícito.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s33",
+      "trecho": "Quando se falava de código era algo bom",
+      "sugestao": "Quando se falava de código, era algo bom",
+      "motivo": "vírgula após a oração anteposta",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s34",
+      "trecho": "antes não tão ameaçados",
+      "sugestao": "antes não tão ameaçadas",
+      "motivo": "concorda com \"falhas e lacunas\"",
+      "tipo": "concordância",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "alterada",
+        "nota": "Passou de melhoria para erro: é concordância.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s35",
+      "trecho": "a realidade bate na porta",
+      "sugestao": "a realidade bate à porta",
+      "motivo": "norma culta",
+      "tipo": "regência",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "descartada",
+        "nota": "\"Bater na porta\" é corrente no português do Brasil e combina com o tom do texto.",
+        "em": "2026-12-30"
+      },
+      "status": "descartada_pela_revisao",
+      "status_em": "2026-12-30"
+    },
+    {
+      "id": "s36",
+      "trecho": "do zero até produção",
+      "sugestao": "do zero até a produção",
+      "motivo": "falta o artigo",
+      "tipo": "clareza",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s37",
+      "trecho": "Isso me faz pensar, quem antes",
+      "sugestao": "Isso me faz pensar: quem antes",
+      "motivo": "dois-pontos antes da pergunta",
+      "tipo": "pontuação",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s38",
+      "trecho": "falhas e lacunas de conhecimentos",
+      "sugestao": "falhas e lacunas de conhecimento",
+      "motivo": "\"conhecimento\" fica no singular nessa expressão",
+      "tipo": "concordância",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "O próprio texto usa \"lacunas de conhecimento\" mais adiante.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s39",
+      "trecho": "a sensação de estar construindo algo com minhas mãos serem removidas do jogo e se tornarem algo não tão importante",
+      "sugestao": "a sensação de estar construindo algo com minhas mãos ser removida do jogo e se tornar algo não tão importante",
+      "motivo": "o verbo concorda com \"a sensação\"",
+      "tipo": "concordância",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "O plural parece atraído por \"mãos\". Primeiro agente: o plural também pode ser lido como sujeito composto (paixão e sensação); avalie.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s40",
+      "trecho": "sua atuação na substituição dos trabalhos repetitivos que me ameaçavam",
+      "sugestao": "sua atuação na substituição dos trabalhos repetitivos que me ameaçava",
+      "motivo": "o plural faz parecer que os trabalhos repetitivos eram a ameaça",
+      "tipo": "concordância",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "O plural é aceitável, mas ambíguo.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s41",
+      "trecho": "que criticamos nos resultados que uma IA consegue fazer",
+      "sugestao": "que criticamos nos resultados que uma IA consegue entregar",
+      "motivo": "\"fazer resultados\" soa estranho",
+      "tipo": "vocabulário",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Opcional.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s42",
+      "trecho": "tão organizados, ou se já trabalharam",
+      "sugestao": "tão organizados, ou, se já trabalharam",
+      "motivo": "condicional intercalada",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Falta a vírgula antes de \"se já trabalharam\".",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s43",
+      "trecho": "E com eles virá também uma enorme complexidade",
+      "sugestao": "E com ele virá também uma enorme complexidade",
+      "motivo": "o pronome retoma \"O preço\"",
+      "tipo": "concordância",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "\"Eles\" não tem antecedente claro. Primeiro agente: \"eles\" pode retomar os \"produtos\"; se foi essa a ideia, descarte.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
     }
   ]
 }

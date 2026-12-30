@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "84ef90c7669d",
+  "revisado_hash": "a595bbcc3ebc",
   "sugestoes": [
     {
       "id": "s1",
@@ -194,8 +194,12 @@
         "nota": "",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "resolvida",
+      "status_em": "2026-12-30",
+      "reavaliacao": {
+        "nota": "Virou \"É engraçado e um pouco louco pensar\", correto.",
+        "em": "2026-12-30"
+      }
     },
     {
       "id": "s14",
@@ -239,8 +243,12 @@
         "nota": "",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "resolvida",
+      "status_em": "2026-12-30",
+      "reavaliacao": {
+        "nota": "Falta a vírgula de abertura; ver s32.",
+        "em": "2026-12-30"
+      }
     },
     {
       "id": "s17",
@@ -344,8 +352,12 @@
         "nota": "",
         "em": "2026-12-29"
       },
-      "status": "aberta",
-      "status_em": null
+      "status": "resolvida",
+      "status_em": "2026-12-30",
+      "reavaliacao": {
+        "nota": "Continua com problema; ver s33.",
+        "em": "2026-12-30"
+      }
     },
     {
       "id": "s24",
@@ -466,6 +478,156 @@
       },
       "status": "aceita",
       "status_em": "2026-12-29"
+    },
+    {
+      "id": "s32",
+      "trecho": "um painel online que junto de extensões para editores de código e navegadores, consegue gravar",
+      "sugestao": "um painel online que, junto de extensões para editores de código e navegadores, consegue gravar",
+      "motivo": "falta a vírgula que abre a intercalação",
+      "tipo": "pontuação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Substitui a s16.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s33",
+      "trecho": "e quem sabe ser notados pelos nossos chefes",
+      "sugestao": "e, quem sabe, sermos notados pelos nossos chefes",
+      "motivo": "\"quem sabe\" intercalado e infinitivo concordando com \"nós\"",
+      "tipo": "concordância",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "nova",
+        "nota": "Substitui a s23.",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s34",
+      "trecho": "algo me controlava",
+      "sugestao": "algo que me controlava",
+      "motivo": "falta o \"que\"",
+      "tipo": "digitação",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s35",
+      "trecho": "Os status do últimos anos",
+      "sugestao": "Os status dos últimos anos",
+      "motivo": "plural",
+      "tipo": "concordância",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s36",
+      "trecho": "até o momento que escrevo o texto",
+      "sugestao": "até o momento em que escrevo o texto",
+      "motivo": "o momento em que",
+      "tipo": "regência",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s37",
+      "trecho": "que me vigiavam o que eu estava fazendo",
+      "sugestao": "que vigiavam o que eu estava fazendo",
+      "motivo": "\"me\" sobra: o objeto de vigiar já é \"o que eu estava fazendo\"",
+      "tipo": "regência",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s38",
+      "trecho": "acabou se destacando mais e estou preparando",
+      "sugestao": "acabou se destacando mais, e estou preparando",
+      "motivo": "sujeitos diferentes nas duas orações",
+      "tipo": "pontuação",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s39",
+      "trecho": "Alheio a isso,",
+      "sugestao": "Além disso,",
+      "motivo": "\"alheio a isso\" costuma significar \"sem relação com isso\"",
+      "tipo": "clareza",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s40",
+      "trecho": "já que nesse ano (2026)",
+      "sugestao": "já que neste ano (2026)",
+      "motivo": "o ano atual pede \"neste\"",
+      "tipo": "concordância",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s41",
+      "trecho": "o fim desse texto passou mais do que eu esperava",
+      "sugestao": "o fim desse texto passou do que eu esperava",
+      "motivo": "a ideia parece ser que o final foi além do esperado",
+      "tipo": "clareza",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
     }
   ]
 }

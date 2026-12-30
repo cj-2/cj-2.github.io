@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "revisado_hash": "bb57e8dfa08d",
+  "revisado_hash": "4335e6919904",
   "sugestoes": [
     {
       "id": "s1",
@@ -80,6 +80,66 @@
       },
       "status": "aceita",
       "status_em": "2026-12-30"
+    },
+    {
+      "id": "s6",
+      "trecho": "ou que me convenci que quero",
+      "sugestao": "ou que me convenci de que quero",
+      "motivo": "convencer-se de algo",
+      "tipo": "regência",
+      "categoria": "erro",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s7",
+      "trecho": "ou no pior dos casos, em movimento",
+      "sugestao": "ou, no pior dos casos, em movimento",
+      "motivo": "isolar \"no pior dos casos\"",
+      "tipo": "pontuação",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s8",
+      "trecho": "mas durante o amadurecimento dele,",
+      "sugestao": "mas, durante o amadurecimento dele,",
+      "motivo": "isolar o trecho intercalado",
+      "tipo": "pontuação",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
+    },
+    {
+      "id": "s9",
+      "trecho": "que agrade seus interesses pessoais",
+      "sugestao": "que agrade aos seus interesses pessoais",
+      "motivo": "agradar a (satisfazer)",
+      "tipo": "regência",
+      "categoria": "melhoria",
+      "validacao": {
+        "decisao": "mantida",
+        "nota": "",
+        "em": "2026-12-30"
+      },
+      "status": "aberta",
+      "status_em": null
     }
   ]
 }
