@@ -144,7 +144,7 @@ Se me agrada e me deixa feliz, está valendo!
 
 Agora ler um livro, jogar algum tipo de jogo que não precise de uma tela de led virada para o meu rosto (como sudoku) ou qualquer outra idiotice que me dê algum tipo de prazer (como escrever nesse blog) é o que tem mais valor e mais pontua.
 
-É engraçado ter que forçar isso a ponto de precisar bater uma meta de tempo em um "hobby" ou tempo de qualidade… A culpa disso só pode ser da sociedade, que lástima! 
+É no mínimo engraçado ter que me forçar a bater uma meta de tempo em uma atividade que gosto de fazer… Mas está funcionando, e é isso o que importa no final!
 
 Para ser sincero, o fim desse texto passou do que eu esperava, então me dou por satisfeito.
 
